@@ -1,0 +1,33 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles.css';
+import { t, type Lang } from '../lib/topics';
+interface Props { lang: Lang; title: string; altPath: string }
+const { lang, title, altPath } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other: Lang = lang === 'kk' ? 'ru' : 'kk';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · {t[lang].site}</title>
+  <link rel="icon" href={`${base}/favicon.svg`} />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href={`${base}/${lang}/`}><span class="logo">⚛</span> {t[lang].site}</a>
+    <nav class="lang">
+      <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk">ҚАЗ</a>
+      <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru">РУС</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">{t[lang].footer}</footer>
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
+      a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)));
+  </script>
+</body>
+</html>

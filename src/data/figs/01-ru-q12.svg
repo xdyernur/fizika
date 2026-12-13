@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3}.ln{stroke:#1f5fbf;stroke-width:2}.g{stroke:#ccd;stroke-dasharray:3 3}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker></defs>
+<g stroke="#1c2430" fill="none"><path d="M10 60H70V10M110 10V60H150M10 110H70V190M110 190V110H150"/></g>
+<line x1="15" y1="85" x2="60" y2="85" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="22" y="78" font-style="italic">υ₁</text>
+<line x1="95" y1="175" x2="95" y2="130" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="100" y="150" font-style="italic">υ₂</text>
+<line x1="250" y1="150" x2="205" y2="150" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="205" y="168" font-style="italic">υ₁</text>
+<line x1="250" y1="150" x2="250" y2="60" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="255" y="70" font-style="italic">υ₂</text>
+<line x1="250" y1="150" x2="205" y2="60" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="185" y="60" font-style="italic">υ₂,₁</text>
+<line x1="380" y1="150" x2="380" y2="90" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="386" y="96" font-style="italic">υ₁</text>
+<line x1="380" y1="150" x2="305" y2="150" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="305" y="168" font-style="italic">υ₂</text>
+<line x1="380" y1="150" x2="305" y2="90" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="290" y="86" font-style="italic">υ₂,₁</text>
+<line x1="420" y1="150" x2="420" y2="60" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="404" y="66" font-style="italic">υ₂</text>
+<line x1="420" y1="150" x2="470" y2="150" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="460" y="168" font-style="italic">υ₁</text>
+<line x1="420" y1="150" x2="470" y2="60" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="474" y="64" font-style="italic">υ₂,₁</text>
+<line x1="530" y1="150" x2="530" y2="110" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="514" y="112" font-style="italic">υ₂</text>
+<line x1="530" y1="150" x2="620" y2="150" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="606" y="168" font-style="italic">υ₁</text>
+<line x1="530" y1="150" x2="620" y2="110" stroke="#1c2430" stroke-width="1.6" marker-end="url(#ah)"/><text x="600" y="104" font-style="italic">υ₂,₁</text>
+<g font-size="14" text-anchor="middle"><text x="228" y="192">1</text><text x="345" y="192">2</text><text x="445" y="192">3</text><text x="575" y="192">4</text></g></svg>

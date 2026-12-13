@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics, t, type Lang } from '../../lib/topics';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const L = t[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={L.topics} altPath="">
+  <section class="hero">
+    <h1>{L.site}</h1>
+    <p>{L.tagline}</p>
+  </section>
+  <h2>{L.topics}</h2>
+  <ol class="grid">
+    {topics.map(tp => (
+      <li class={tp.ready ? 'card' : 'card off'}>
+        <span class="num">{tp.n}</span>
+        <div>
+          {tp.ready ? <a href={`${base}/${lang}/${tp.n}/`}>{tp[lang]}</a> : <span>{tp[lang]}</span>}
+          <div class="meta">
+            {tp.ready
+              ? <><a href={`${base}/${lang}/${tp.n}/`}>{L.theory}</a> · <a href={`${base}/${lang}/${tp.n}/test/`}>{L.test}</a> <span class="score" data-key={`result-${lang}-${tp.n}`}></span></>
+              : <span class="soon">{L.soon}</span>}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <script>
+    document.querySelectorAll<HTMLElement>('.score').forEach(el => {
+      const r = JSON.parse(localStorage.getItem(el.dataset.key!) || 'null');
+      if (r) el.textContent = `· ${r.score}/${r.total}`;
+    });
+  </script>
+</Base>

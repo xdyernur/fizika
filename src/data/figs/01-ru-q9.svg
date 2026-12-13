@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3}.ln{stroke:#1f5fbf;stroke-width:2}.g{stroke:#ccd;stroke-dasharray:3 3}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker></defs>
+<line class="ax" x1="40" y1="170" x2="345" y2="170" marker-end="url(#ah)"/><line class="ax" x1="40" y1="170" x2="40" y2="8" marker-end="url(#ah)"/>
+<g font-size="12"><text x="92" y="186">1</text><text x="147" y="186">2</text><text x="202" y="186">3</text><text x="257" y="186">4</text><text x="312" y="186">5</text><text x="30" y="186">0</text></g>
+<g class="ax"><line x1="95" y1="167" x2="95" y2="173"/><line x1="150" y1="167" x2="150" y2="173"/><line x1="205" y1="167" x2="205" y2="173"/><line x1="260" y1="167" x2="260" y2="173"/><line x1="315" y1="167" x2="315" y2="173"/></g>
+<text x="46" y="14">υ, м/с</text><text x="330" y="160">t, с</text>
+<g class="ln"><line x1="40" y1="20" x2="199.5" y2="170"/><line x1="40" y1="20" x2="254.5" y2="125"/><line x1="40" y1="86" x2="260" y2="86"/><line x1="40" y1="170" x2="254.5" y2="59"/><line x1="40" y1="170" x2="158" y2="18"/></g>
+<text x="203" y="160">1</text><text x="266" y="90">2</text><text x="260" y="58">3</text><text x="260" y="130">4</text><text x="162" y="20">5</text>
+</svg>

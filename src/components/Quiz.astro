@@ -1,0 +1,98 @@
+---
+import { md } from '../lib/math';
+import { t, type Lang } from '../lib/topics';
+interface Q { q: string; options: string[]; answer: string; fig?: string }
+interface Props { data: { questions: Q[] }; lang: Lang; storeKey: string }
+const { data, lang, storeKey } = Astro.props;
+const L = t[lang];
+const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const letters = ['A', 'B', 'C', 'D', 'E'];
+// Пока ключ проверяется в браузере; позже проверка уйдёт на сервер (Cloudflare Worker).
+const key = data.questions.map(q => q.answer).join('');
+---
+<form class="quiz" data-key={key} data-store={storeKey}
+  data-msg-unanswered={L.unanswered} data-msg-correct={L.correctIs}>
+  <div class="bar"><span>{L.answered}: <b class="cnt">0</b>{L.of}{data.questions.length}</span><span class="last" data-label={L.lastResult}></span></div>
+  {data.questions.map((q, i) => (
+    <fieldset class="q" id={`q${i + 1}`}>
+      <legend><span class="qn">{i + 1}</span> <span set:html={md(q.q)} /></legend>
+      {q.fig && <div class="fig" set:html={figs[`../data/figs/${q.fig}.svg`]} />}
+      <div class="opts">
+        {q.options.map((o, j) => (
+          <label class="opt"><input type="radio" name={`q${i}`} value={letters[j]} />
+            <span class="L">{letters[j]}</span><span set:html={md(o)} /></label>
+        ))}
+      </div>
+      <p class="fb"></p>
+    </fieldset>
+  ))}
+  <div class="actions">
+    <button type="submit" class="btn">{L.check}</button>
+    <button type="button" class="btn ghost retry" hidden>{L.retry}</button>
+  </div>
+  <div class="res" hidden><span class="big"></span><span class="lbl">{L.result}</span></div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.quiz').forEach(form => {
+    const key = form.dataset.key!;
+    const store = form.dataset.store!;
+    const qs = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset.q')];
+    const cnt = form.querySelector('.cnt')!;
+    const last = form.querySelector<HTMLElement>('.last')!;
+    const res = form.querySelector<HTMLElement>('.res')!;
+    const retry = form.querySelector<HTMLButtonElement>('.retry')!;
+    const showLast = () => {
+      const r = JSON.parse(localStorage.getItem(store) || 'null');
+      last.textContent = r ? `${last.dataset.label}: ${r.score}/${r.total}` : '';
+    };
+    showLast();
+    form.addEventListener('change', () => {
+      cnt.textContent = String(form.querySelectorAll('input:checked').length);
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = qs.map((f, i) => (f.querySelector('input:checked') ? 0 : i + 1)).filter(Boolean);
+      if (missing.length) {
+        alertBox(form, `${form.dataset.msgUnanswered} ${missing.join(', ')}`);
+        document.getElementById(`q${missing[0]}`)!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      let score = 0;
+      qs.forEach((f, i) => {
+        const v = (f.querySelector('input:checked') as HTMLInputElement).value;
+        const ok = v === key[i];
+        if (ok) score++;
+        f.classList.add(ok ? 'right' : 'wrong');
+        f.querySelectorAll<HTMLInputElement>('input').forEach(inp => {
+          inp.disabled = true;
+          if (inp.value === key[i]) inp.parentElement!.classList.add('correct');
+        });
+        f.querySelector('.fb')!.textContent = ok ? '✓' : `✗ ${form.dataset.msgCorrect}: ${key[i]}`;
+      });
+      localStorage.setItem(store, JSON.stringify({ score, total: qs.length, at: Date.now() }));
+      res.hidden = false;
+      res.querySelector('.big')!.textContent = `${score}/${qs.length} (${Math.round((score / qs.length) * 100)}%)`;
+      form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = true;
+      retry.hidden = false;
+      showLast();
+      res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    retry.addEventListener('click', () => {
+      form.reset();
+      qs.forEach(f => {
+        f.classList.remove('right', 'wrong');
+        f.querySelector('.fb')!.textContent = '';
+        f.querySelectorAll<HTMLInputElement>('input').forEach(inp => { inp.disabled = false; inp.parentElement!.classList.remove('correct'); });
+      });
+      res.hidden = true; retry.hidden = true; cnt.textContent = '0';
+      form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  function alertBox(form: HTMLFormElement, msg: string) {
+    let el = form.querySelector<HTMLElement>('.warn');
+    if (!el) { el = document.createElement('p'); el.className = 'warn'; form.querySelector('.actions')!.before(el); }
+    el.textContent = msg;
+  }
+</script>

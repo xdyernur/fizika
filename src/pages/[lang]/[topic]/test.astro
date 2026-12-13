@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../components/Quiz.astro';
+import { topics, t, pad, type Lang } from '../../../lib/topics';
+const tests = import.meta.glob('../../../data/tests/*.json', { eager: true }) as Record<string, any>;
+export function getStaticPaths() {
+  return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).map(lang => ({ params: { lang, topic: String(x.n) } })));
+}
+const lang = Astro.params.lang as Lang;
+const n = Number(Astro.params.topic);
+const tp = topics.find(x => x.n === n)!;
+const L = t[lang];
+const data = tests[`../../../data/tests/${pad(n)}-${lang}.json`].default;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={`${L.test}: ${tp[lang]}`} altPath={`${n}/test/`}>
+  <p class="crumbs"><a href={`${base}/${lang}/${n}/`}>← {L.toTheory}</a></p>
+  <p class="kicker">{L.topic} {n} · {L.test}</p>
+  <h1>{data.title}</h1>
+  <Quiz data={data} lang={lang} storeKey={`result-${lang}-${n}`} />
+</Base>
