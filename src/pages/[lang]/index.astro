@@ -28,8 +28,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     ))}
   </ol>
   <script>
+    import { load } from '../../lib/store';
     document.querySelectorAll<HTMLElement>('.score').forEach(el => {
-      const r = JSON.parse(localStorage.getItem(el.dataset.key!) || 'null');
+      const r = load(el.dataset.key!);
       if (r) el.textContent = `· ${r.score}/${r.total}`;
     });
   </script>

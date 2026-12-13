@@ -34,6 +34,7 @@ const key = data.questions.map(q => q.answer).join('');
 </form>
 
 <script>
+  import { load, save } from '../lib/store';
   document.querySelectorAll<HTMLFormElement>('form.quiz').forEach(form => {
     const key = form.dataset.key!;
     const store = form.dataset.store!;
@@ -43,7 +44,7 @@ const key = data.questions.map(q => q.answer).join('');
     const res = form.querySelector<HTMLElement>('.res')!;
     const retry = form.querySelector<HTMLButtonElement>('.retry')!;
     const showLast = () => {
-      const r = JSON.parse(localStorage.getItem(store) || 'null');
+      const r = load(store);
       last.textContent = r ? `${last.dataset.label}: ${r.score}/${r.total}` : '';
     };
     showLast();
@@ -70,7 +71,7 @@ const key = data.questions.map(q => q.answer).join('');
         });
         f.querySelector('.fb')!.textContent = ok ? '✓' : `✗ ${form.dataset.msgCorrect}: ${key[i]}`;
       });
-      localStorage.setItem(store, JSON.stringify({ score, total: qs.length, at: Date.now() }));
+      save(store, { score, total: qs.length, at: Date.now() });
       res.hidden = false;
       res.querySelector('.big')!.textContent = `${score}/${qs.length} (${Math.round((score / qs.length) * 100)}%)`;
       form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = true;

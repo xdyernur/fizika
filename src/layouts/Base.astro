@@ -26,8 +26,9 @@ const other: Lang = lang === 'kk' ? 'ru' : 'kk';
   <main><slot /></main>
   <footer class="foot">{t[lang].footer}</footer>
   <script>
+    import { save } from '../lib/store';
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
-      a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)));
+      a.addEventListener('click', () => save('lang', a.dataset.lang!)));
   </script>
 </body>
 </html>
