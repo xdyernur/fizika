@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320"><style>text{font:13px sans-serif;fill:#1c2430}</style><defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker><marker id="m5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker></defs>
+<line x1="10" y1="60" x2="305" y2="60" stroke="#1c2430" stroke-width="1.3" marker-end="url(#m5a)"/>
+<rect x="120" y="30" width="70" height="30" fill="#e8eefb" stroke="#1c2430" stroke-width="1.4"/>
+<line x1="155" y1="45" x2="250" y2="45" stroke="#c0392b" stroke-width="2" marker-end="url(#m5b)"/>
+<line x1="120" y1="56" x2="70" y2="56" stroke="#c0392b" stroke-width="2" marker-end="url(#m5b)"/>
+<text x="240" y="36" font-style="italic">F₁</text><text x="66" y="48" font-style="italic">F тр</text><text x="12" y="80">O</text><text x="296" y="80">x</text></svg>
