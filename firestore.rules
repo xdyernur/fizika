@@ -1,0 +1,83 @@
+rules_version = '2';
+// Правила безопасности Firestore для сайта «Физика 11».
+// Вставляются в консоли Firebase: Firestore Database → Rules (Правила) → Publish (Опубликовать).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function role() { return userDoc().role; }
+    function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
+    function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
+    function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
+    function goodResult(r) {
+      return r.keys().hasOnly(['n', 'best', 'last', 'total', 'tries', 'lang', 'at'])
+        && r.n is int && r.n >= 1 && r.n <= 30
+        && r.total is int && r.total > 0 && r.total <= 60
+        && r.best is int && r.best >= 0 && r.best <= r.total
+        && r.last is int && r.last >= 0 && r.last <= r.total
+        && r.tries is int && r.tries >= 1
+        && r.lang in ['kk', 'ru'] && r.at is int;
+    }
+
+    // Профиль. Роль выбирается один раз и потом не меняется.
+    match /users/{uid} {
+      allow read: if isMe(uid);
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'createdAt'])
+        && request.resource.data.role in ['teacher', 'student']
+        && goodName(request.resource.data.name)
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isMe(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && goodName(request.resource.data.name);
+
+      // Результаты ученика по темам (id = номер темы).
+      match /results/{n} {
+        allow read: if isMe(uid);
+        allow write: if isMe(uid) && role() == 'student'
+          && goodResult(request.resource.data) && n == string(request.resource.data.n);
+      }
+
+      // Список классов ученика (ссылки). Создать можно только после вступления в класс.
+      match /classes/{code} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && exists(/databases/$(database)/documents/classes/$(code)/members/$(uid))
+          && request.resource.data.keys().hasOnly(['name', 'teacherName', 'joinedAt']);
+      }
+    }
+
+    // Класс. Код класса = id документа (6 символов). Узнать класс можно только зная код.
+    match /classes/{code} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.teacherId == request.auth.uid;
+      allow create: if signedIn() && role() == 'teacher'
+        && code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt'])
+        && request.resource.data.teacherId == request.auth.uid
+        && goodName(request.resource.data.name)
+        && goodName(request.resource.data.teacherName);
+      allow update: if isTeacherOf(code)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'teacherName'])
+        && goodName(request.resource.data.name);
+      allow delete: if isTeacherOf(code);
+
+      // Ученики класса и копия их результатов. Учитель видит всех, ученик — только себя.
+      match /members/{uid} {
+        allow read: if isMe(uid) || isTeacherOf(code);
+        allow create: if isMe(uid) && role() == 'student'
+          && exists(/databases/$(database)/documents/classes/$(code))
+          && request.resource.data.keys().hasOnly(['name', 'email', 'joinedAt', 'results'])
+          && goodName(request.resource.data.name)
+          && request.resource.data.results is map && request.resource.data.results.size() <= 30;
+        allow update: if isMe(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'results'])
+          && goodName(request.resource.data.name)
+          && request.resource.data.results is map && request.resource.data.results.size() <= 30;
+        allow delete: if isMe(uid) || isTeacherOf(code);
+      }
+    }
+  }
+}

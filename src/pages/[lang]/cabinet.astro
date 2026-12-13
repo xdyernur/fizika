@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics, sections, pad, type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const A = at[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
+const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
+---
+<Base lang={lang} title={A.cabinet} altPath="cabinet/" nav="">
+  <div class="page" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-lang={lang}
+    data-topics={JSON.stringify(tps)} data-secs={JSON.stringify(secs)} data-on={authEnabled ? '1' : ''}>
+    <div class="center">
+      {authEnabled ? <p>{A.wait}</p> : <><h1>{A.soonT}</h1><p class="note">{A.soonP}</p></>}
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { h, fill, busy, errText } from '../../lib/dom';
+  import { pad } from '../../lib/topics';
+  const app = document.getElementById('app')!;
+  if (app.dataset.on) start();
+
+  async function start() {
+    const L = JSON.parse(app.dataset.l!);
+    const home = app.dataset.base!;
+    const lang = app.dataset.lang!;
+    const topics: { n: number; t: string; ready: boolean }[] = JSON.parse(app.dataset.topics!);
+    const secs: { from: number; to: number; t: string }[] = JSON.parse(app.dataset.secs!);
+    const a = await import('../../lib/account');
+    const u = await a.waitUser();
+    if (!u || !a.verified(u)) return location.replace(`${home}/login/`);
+    let p;
+    try { p = await a.getProfile(u.uid); } catch (e) { return app.replaceChildren(h('p', { class: 'msg err' }, errText(e, L))); }
+    if (!p) return location.replace(`${home}/login/`);
+    if (p.role === 'teacher') return location.replace(`${home}/teacher/`);
+    await a.importLocal(u.uid).catch(() => {});
+    let [results, classes] = await Promise.all([a.myResults(u.uid), a.joinedClasses(u.uid)]);
+    render();
+
+    function render() {
+      const byN = new Map(results.map(r => [r.n, r]));
+      const pct = (r: any) => Math.round((r.best / r.total) * 100);
+      const done = results.filter(r => pct(r) >= 60).length;
+      const avg = results.length ? Math.round(results.reduce((s, r) => s + pct(r), 0) / results.length) : null;
+      const tries = results.reduce((s, r) => s + r.tries, 0);
+      const fmt = (t: number) => new Date(t).toLocaleDateString(lang === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'short' });
+      const next = topics.find(t => t.ready && !byN.has(t.n)) || topics.find(t => t.ready)!;
+
+      const nameEl = h('h1', {}, p!.name);
+      const head = h('div', { class: 'phead' },
+        h('div', { class: 'who' }, h('span', { class: 'ava', 'aria-hidden': 'true' }, (p!.name[0] || '?').toUpperCase()),
+          h('div', {}, nameEl, h('div', { class: 'meta' },
+            classes.length ? classes.map(c => `${c.name} · ${L.teacherL}: ${c.teacherName}`).join(' / ') : (u!.email || '')))),
+        h('div', { class: 'row' },
+          h('a', { class: 'btn', href: `${home}/${next.n}/${byN.has(next.n) ? '' : 'test/'}` }, `${L.topic} ${next.n} →`),
+          h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout)));
+
+      const kpis = h('div', { class: 'kpis' },
+        kpi(L.topicsDone, h('b', {}, String(done), h('small', {}, ' / 30'))),
+        kpi(L.avg, h('b', { style: avg != null && avg >= 80 ? 'color:var(--ok-tx)' : '' }, avg == null ? '—' : `${avg}%`)),
+        kpi(L.attempts, h('b', {}, String(tries))),
+        kpi(L.myClasses, h('b', {}, String(classes.length))));
+
+      const rows = topics.filter(t => t.ready || byN.has(t.n)).map(t => {
+        const r = byN.get(t.n);
+        const v = r ? pct(r) : 0;
+        return h('tr', {},
+          h('td', {}, h('span', { class: 'tn' }, pad(t.n)), t.t),
+          h('td', {}, h('div', { class: 'bar' }, h('div', {}, h('i', { style: `width:${v}%;background:${v >= 80 ? 'var(--ok)' : 'var(--or)'}` })), h('span', {}, r ? `${v}%` : '—'))),
+          h('td', { class: 'mono' }, r ? String(r.tries) : '0'),
+          h('td', { class: 'dt', style: 'color:var(--mut)' }, r ? fmt(r.at) : '—'),
+          h('td', { style: 'text-align:right' }, h('a', { href: `${home}/${t.n}/test/`, style: 'font-weight:600;font-size:14px' }, r ? L.improve : L.start)));
+      });
+      const table = h('section', { class: 'panel' }, h('h2', {}, L.results), h('div', { class: 'scroll' },
+        h('table', { class: 'rt' }, h('thead', {}, h('tr', {}, ...[L.topic, L.best, L.tries, L.date, ''].map(x => h('th', {}, x)))), h('tbody', {}, ...rows))));
+
+      const bySec = h('section', { class: 'panel' }, h('h2', {}, lang === 'kk' ? 'Бөлімдер бойынша' : 'По разделам'),
+        h('div', { style: 'display:flex;flex-direction:column;gap:14px;font-size:14px' }, ...secs.map(s => {
+          const tot = s.to - s.from + 1;
+          const d = results.filter(r => r.n >= s.from && r.n <= s.to && pct(r) >= 60).length;
+          return h('div', {}, h('div', { style: 'display:flex;justify-content:space-between;margin-bottom:6px' }, h('span', {}, s.t), h('span', { class: 'mono' }, `${d} / ${tot}`)),
+            h('div', { class: 'track', style: 'height:8px' }, h('i', { style: `width:${(d / tot) * 100}%` })));
+        })));
+
+      // Вступление в класс по коду
+      const code = h('input', { class: 'inp code', maxLength: 7, autocomplete: 'off', spellcheck: false, 'aria-label': L.code, placeholder: 'ABC234' });
+      const jm = h('p', { class: 'msg', role: 'status' });
+      const jb = h('button', { class: 'btn', type: 'submit' }, L.join);
+      const join = h('section', { class: 'panel warm' }, h('h2', {}, L.joinT), h('p', { class: 'note', style: 'margin-bottom:12px' }, L.joinP),
+        h('form', { class: 'row', onsubmit: (e: Event) => { e.preventDefault(); busy(jb, async () => {
+          try {
+            const c = await a.joinClass(u!, p!, code.value);
+            if (!c) { jm.className = 'msg err'; jm.textContent = L.badCode; return; }
+            classes = await a.joinedClasses(u!.uid); render();
+            const m = document.querySelector('#app .warm .msg')!; m.className = 'msg ok'; m.textContent = fill(L.joined, { name: c.name });
+          } catch (e) { jm.className = 'msg err'; jm.textContent = errText(e, L); }
+        }); } }, code, jb), jm);
+
+      const cl = h('section', { class: 'panel' }, h('h2', {}, L.myClasses),
+        classes.length ? h('ul', { class: 'clist' }, ...classes.map(c => h('li', {},
+          h('div', {}, h('b', {}, c.name), h('small', {}, `${L.teacherL}: ${c.teacherName}`)),
+          h('button', { class: 'mini bad', type: 'button', onclick: async () => {
+            if (!confirm(`${L.leaveQ}\n${c.name}`)) return;
+            await a.leaveClass(u!.uid, c.code); classes = classes.filter(x => x.code !== c.code); render();
+          } }, L.leave))))
+        : h('p', { class: 'note' }, L.noClasses));
+
+      const ren = h('button', { class: 'linkb', type: 'button', onclick: async () => {
+        const n = prompt(L.name, p!.name); if (!n || !n.trim()) return;
+        p!.name = await a.renameProfile(u!.uid, n); render();
+      } }, L.rename);
+
+      app.replaceChildren(head, kpis, h('div', { class: 'cols' }, h('div', { class: 'main' }, table),
+        h('aside', { class: 'side' }, join, cl, bySec, ren)));
+    }
+    function kpi(label: string, val: Node) { return h('div', { class: 'kpi' }, h('span', {}, label), val); }
+  }
+</script>

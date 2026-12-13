@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import { type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const A = at[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={A.login} altPath="login/" nav="">
+  <section class="auth">
+    <div class="auth-l">
+      <span></span>
+      <div><h1>{A.heroT}</h1><p>{A.heroP}</p></div>
+      <svg viewBox="0 0 420 120" aria-hidden="true">
+        <path d="M0 60 Q35 0 70 60 T140 60 T210 60 T280 60 T350 60 T420 60" stroke="#E8772E" stroke-width="3" fill="none"/>
+        <path d="M0 60 Q35 110 70 60 T140 60 T210 60 T280 60 T350 60 T420 60" stroke="#5B82E8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+    <div class="auth-r">
+      <div class="box" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
+        {!authEnabled && <><h2>{A.soonT}</h2><p class="sub">{A.soonP}</p><a class="btn" href={`${base}/${lang}/`}>{lang === 'kk' ? 'Тақырыптарға өту' : 'К темам'}</a></>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { h, fill, busy, errText } from '../../lib/dom';
+  const app = document.getElementById('app')!;
+  if (app.dataset.on) start();
+
+  async function start() {
+    const L = JSON.parse(app.dataset.l!);
+    const home = app.dataset.base!;
+    const a = await import('../../lib/account');
+    const go = (role: string) => location.replace(`${home}/${role === 'teacher' ? 'teacher' : 'cabinet'}/`);
+    const msg = h('p', { class: 'msg err', role: 'alert' });
+    const show = (...kids: (Node | string)[]) => { app.replaceChildren(...kids); };
+    const fail = (e: any) => { msg.className = 'msg err'; msg.textContent = errText(e, L); };
+
+    app.replaceChildren(h('p', { class: 'sub' }, L.wait));
+    const u = await a.waitUser();
+    if (u) return next(u);
+    form('in');
+
+    // Шаг после входа: подтверждение почты → выбор роли → кабинет.
+    async function next(u: any) {
+      if (!a.verified(u)) return verify(u);
+      try {
+        const p = await a.getProfile(u.uid);
+        if (p) return go(p.role);
+        roles(u);
+      } catch (e) { show(msg); fail(e); }
+    }
+
+    function form(mode: 'in' | 'up') {
+      msg.textContent = '';
+      const email = h('input', { class: 'inp', type: 'email', autocomplete: 'email', required: true, inputmode: 'email' });
+      const pass = h('input', { class: 'inp', type: 'password', autocomplete: mode === 'in' ? 'current-password' : 'new-password', required: true, minLength: 6 });
+      const name = h('input', { class: 'inp', autocomplete: 'name', placeholder: L.namePh, maxLength: 60 });
+      const submit = h('button', { class: 'btn', type: 'submit' }, mode === 'in' ? L.doLogin : L.doRegister);
+      const g = h('button', { class: 'gbtn', type: 'button', onclick: () => busy(g, async () => {
+        try { const u = await a.googleSignIn(); if (u) await next(u); } catch (e) { fail(e); }
+      }) },
+        gIcon(), L.google);
+      const f = h('form', { class: 'box', style: 'gap:14px', onsubmit: (e: Event) => { e.preventDefault(); busy(submit, async () => {
+        msg.textContent = '';
+        try {
+          if (mode === 'up') {
+            if (!name.value.trim()) { msg.textContent = L.errName; return; }
+            const u = await a.emailSignUp(email.value.trim(), pass.value, name.value.trim());
+            await next(u);
+          } else await next(await a.emailSignIn(email.value.trim(), pass.value));
+        } catch (e) { fail(e); }
+      }); } },
+        mode === 'up' ? h('label', { class: 'fld' }, L.name, name) : null,
+        h('label', { class: 'fld' }, L.email, email),
+        h('label', { class: 'fld' }, h('span', {}, L.pass, ' ', h('small', {}, `(${L.passHint})`)), pass),
+        msg, submit,
+        mode === 'in' ? h('button', { type: 'button', class: 'linkb', onclick: async () => {
+          if (!email.value.includes('@')) { msg.className = 'msg err'; msg.textContent = L.errEmail; email.focus(); return; }
+          try { await a.resetPassword(email.value.trim()); msg.className = 'msg ok'; msg.textContent = L.resetSent; } catch (e) { fail(e); }
+        } }, L.forgot) : null,
+      );
+      show(
+        h('div', { class: 'seg', role: 'tablist' },
+          h('button', { type: 'button', class: mode === 'in' ? 'on' : '', role: 'tab', 'aria-selected': String(mode === 'in'), onclick: () => form('in') }, L.login),
+          h('button', { type: 'button', class: mode === 'up' ? 'on' : '', role: 'tab', 'aria-selected': String(mode === 'up'), onclick: () => form('up') }, L.register)),
+        g, h('div', { class: 'or' }, L.orEmail), f,
+      );
+    }
+
+    function verify(u: any) {
+      msg.textContent = '';
+      const done = h('button', { class: 'btn', type: 'button', onclick: () => busy(done, async () => {
+        try { await u.reload(); if (a.verified(a.auth.currentUser!)) { await a.auth.currentUser!.getIdToken(true); return next(a.auth.currentUser); }
+          msg.className = 'msg err'; msg.textContent = L.notYet; } catch (e) { fail(e); }
+      }) }, L.verifyDone);
+      const again = h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(again, async () => {
+        try { await a.resendVerification(); msg.className = 'msg ok'; msg.textContent = L.resent; } catch (e) { fail(e); }
+      }) }, L.verifyResend);
+      show(h('h2', {}, L.verifyT), h('p', { class: 'sub' }, fill(L.verifyP, { email: u.email })), msg, done, again,
+        h('button', { type: 'button', class: 'linkb', onclick: async () => { await a.signOut(); form('in'); } }, L.logout));
+    }
+
+    function roles(u: any) {
+      msg.textContent = '';
+      let role = '';
+      const name = h('input', { class: 'inp', autocomplete: 'name', placeholder: L.namePh, maxLength: 60, value: u.displayName || '' });
+      const pick = (r: string) => { role = r; s.classList.toggle('on', r === 'student'); t.classList.toggle('on', r === 'teacher'); s.setAttribute('aria-pressed', String(r === 'student')); t.setAttribute('aria-pressed', String(r === 'teacher')); };
+      const s = h('button', { type: 'button', class: 'role', 'aria-pressed': 'false', onclick: () => pick('student') }, h('i', { 'aria-hidden': 'true' }, 'У'), h('div', {}, h('b', {}, L.student), h('span', {}, L.studentP)));
+      const t = h('button', { type: 'button', class: 'role t', 'aria-pressed': 'false', onclick: () => pick('teacher') }, h('i', { 'aria-hidden': 'true' }, 'М'), h('div', {}, h('b', {}, L.teacher), h('span', {}, L.teacherP)));
+      const ok = h('button', { class: 'btn', type: 'button', onclick: () => busy(ok, async () => {
+        if (!role) { msg.className = 'msg err'; msg.textContent = L.roleT; return; }
+        if (!name.value.trim()) { msg.className = 'msg err'; msg.textContent = L.errName; name.focus(); return; }
+        try { const p = await a.createProfile(u, role as any, name.value); go(p.role); } catch (e) { fail(e); }
+      }) }, L.cont);
+      show(h('h2', {}, L.roleT), h('p', { class: 'sub' }, L.roleP), h('div', { class: 'roles' }, s, t), h('label', { class: 'fld' }, L.name, name), msg, ok);
+    }
+  }
+
+  function gIcon() {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('width', '20'); s.setAttribute('height', '20'); s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>';
+    return s;
+  }
+</script>

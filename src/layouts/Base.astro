@@ -4,11 +4,14 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles.css';
+import '../acc.css';
+import { at } from '../lib/acc-i18n';
 import { t, type Lang } from '../lib/topics';
 interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | '' }
 const { lang, title, altPath, nav = 'topics' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
+const A = at[lang];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,6 +32,7 @@ const L = t[lang];
       <nav class="nav" aria-label="Menu">
         <a href={`${base}/${lang}/`} class={nav === 'topics' ? 'on' : ''}>{L.topics}</a>
       </nav>
+      <a class="accl" id="accl" href={`${base}/${lang}/login/`} data-home={`${base}/${lang}`} data-cab={A.cabinet} data-tch={A.teacherPanel}>{A.login}</a>
       <nav class="lang" aria-label="Тіл / Язык">
         <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk">ҚАЗ</a>
         <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru">РУС</a>
@@ -39,9 +43,18 @@ const L = t[lang];
   <main class="wrap"><slot /></main>
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
-    import { save } from '../lib/store';
+    import { load, save } from '../lib/store';
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
       a.addEventListener('click', () => save('lang', a.dataset.lang!)));
+    // Ссылка «Войти» / «Мой кабинет» в шапке (по метке входа, без загрузки Firebase).
+    const acc = document.getElementById('accl') as HTMLAnchorElement | null;
+    const who = load('fz-who');
+    if (acc && who) {
+      const tch = who.role === 'teacher';
+      acc.textContent = tch ? acc.dataset.tch! : acc.dataset.cab!;
+      acc.href = `${acc.dataset.home}/${tch ? 'teacher' : 'cabinet'}/`;
+    }
+    if (acc && /\/(login|cabinet|teacher)\/$/.test(location.pathname)) acc.classList.add('on');
   </script>
 </body>
 </html>

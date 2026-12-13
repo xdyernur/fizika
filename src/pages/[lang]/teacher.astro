@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics, type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const A = at[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
+---
+<Base lang={lang} title={A.teacherPanel} altPath="teacher/" nav="">
+  <div class="page" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-lang={lang}
+    data-topics={JSON.stringify(tps)} data-on={authEnabled ? '1' : ''}>
+    <div class="center">
+      {authEnabled ? <p>{A.wait}</p> : <><h1>{A.soonT}</h1><p class="note">{A.soonP}</p></>}
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { h, fill, busy, errText } from '../../lib/dom';
+  import { pad } from '../../lib/topics';
+  const app = document.getElementById('app')!;
+  if (app.dataset.on) start();
+
+  async function start() {
+    const L = JSON.parse(app.dataset.l!);
+    const home = app.dataset.base!;
+    const topics: { n: number; t: string; ready: boolean }[] = JSON.parse(app.dataset.topics!);
+    const a = await import('../../lib/account');
+    const u = await a.waitUser();
+    if (!u || !a.verified(u)) return location.replace(`${home}/login/`);
+    let p;
+    try { p = await a.getProfile(u.uid); } catch (e) { return app.replaceChildren(h('p', { class: 'msg err' }, errText(e, L))); }
+    if (!p) return location.replace(`${home}/login/`);
+    if (p.role !== 'teacher') return location.replace(`${home}/cabinet/`);
+    const me = p;
+    let classes = await a.myClasses(u.uid);
+    let cur = new URLSearchParams(location.search).get('c') || classes[0]?.code || '';
+    let mem: Awaited<ReturnType<typeof a.members>> = [];
+    if (cur) mem = await a.members(cur).catch(() => []);
+    render();
+
+    async function pick(code: string) {
+      cur = code; mem = code ? await a.members(code).catch(() => []) : [];
+      history.replaceState(null, '', code ? `?c=${code}` : location.pathname);
+      render();
+    }
+
+    function render() {
+      const c = classes.find(x => x.code === cur);
+      const head = h('div', { class: 'phead' },
+        h('div', { class: 'who' }, h('span', { class: 'ava', 'aria-hidden': 'true' }, (me.name[0] || '?').toUpperCase()),
+          h('div', {}, h('h1', {}, L.teacherPanel), h('div', { class: 'meta' }, me.name))),
+        h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout));
+
+      // Создание класса
+      const nm = h('input', { class: 'inp', placeholder: L.classPh, maxLength: 60, 'aria-label': L.className, required: true });
+      const cm = h('p', { class: 'msg err', role: 'alert' });
+      const cb = h('button', { class: 'btn', type: 'submit' }, L.create);
+      const create = h('form', { class: 'row', onsubmit: (e: Event) => { e.preventDefault(); busy(cb, async () => {
+        if (!nm.value.trim()) return;
+        try { const k = await a.createClass(u!.uid, me.name, nm.value); classes = await a.myClasses(u!.uid); await pick(k.code); }
+        catch (e) { cm.textContent = errText(e, L); }
+      }); } }, nm, cb);
+
+      const tabs = classes.length ? h('div', { class: 'tabsc', role: 'tablist' }, ...classes.map(x =>
+        h('button', { type: 'button', role: 'tab', class: x.code === cur ? 'on' : '', 'aria-selected': String(x.code === cur), onclick: () => pick(x.code) }, x.name))) : null;
+
+      const top = h('section', { class: 'panel' }, h('h2', {}, L.classesT), tabs || h('p', { class: 'note' }, L.noTeacherClasses),
+        h('div', { style: 'margin-top:14px' }, h('div', { class: 'fld', style: 'margin-bottom:6px' }, L.newClass), create, cm));
+
+      app.replaceChildren(head, top, ...(c ? classView(c) : []));
+    }
+
+    function classView(c: { code: string; name: string }) {
+      const cols = topics.filter(t => t.ready || mem.some(m => m.results[t.n]));
+      const pct = (r: any) => Math.round((r.best / r.total) * 100);
+      const copyB = h('button', { class: 'mini', type: 'button', onclick: async () => {
+        try { await navigator.clipboard.writeText(c.code); copyB.textContent = L.copied; setTimeout(() => (copyB.textContent = L.copy), 1500); } catch {}
+      } }, L.copy);
+      const title = h('div', { class: 'phead' },
+        h('div', { class: 'row', style: 'align-items:center;gap:12px' }, h('h2', { style: 'margin:0;font-size:26px' }, c.name),
+          h('span', { style: 'color:var(--mut);font-size:15px' }, `${L.students}: ${mem.length} · ${L.codeFor} `), h('b', { class: 'codebig' }, c.code), copyB),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn ghost', type: 'button', onclick: () => pick(c.code) }, L.refresh),
+          h('button', { class: 'btn ghost', type: 'button', onclick: () => csv(c, cols) }, L.excel)));
+
+      // Сводка
+      const all = mem.flatMap(m => Object.values(m.results).map(pct));
+      const avg = all.length ? Math.round(all.reduce((s, x) => s + x, 0) / all.length) : null;
+      const activeN = mem.filter(m => Object.keys(m.results).length).length;
+      let hard = '—'; let hv = 101;
+      cols.forEach(t => { const v = mem.map(m => m.results[t.n]).filter(Boolean).map(pct); if (v.length) { const x = Math.round(v.reduce((s, y) => s + y, 0) / v.length); if (x < hv) { hv = x; hard = `${L.topic} ${t.n} · ${x}%`; } } });
+      const kpis = h('div', { class: 'kpis' },
+        h('div', { class: 'kpi' }, h('span', {}, L.classAvg), h('b', {}, avg == null ? '—' : `${avg}%`)),
+        h('div', { class: 'kpi' }, h('span', {}, L.active), h('b', {}, `${activeN} / ${mem.length}`)),
+        h('div', { class: 'kpi' }, h('span', {}, L.hardest), h('b', { class: 'txt' }, hard)));
+
+      let body: Node;
+      if (!mem.length) body = h('p', { class: 'note' }, L.shareP);
+      else {
+        const cell = (r: any) => {
+          if (!r) return h('td', { class: 'c' }, '—');
+          const v = pct(r);
+          return h('td', { class: `c ${v >= 80 ? 'hi' : v >= 60 ? 'md' : 'lo'}`, title: `${r.best}/${r.total} · ${r.tries}×` }, String(v));
+        };
+        body = h('div', { class: 'scroll' }, h('table', { class: 'heat' },
+          h('thead', {}, h('tr', {}, h('th', { class: 'nm' }, L.student1), ...cols.map(t => h('th', { title: t.t }, pad(t.n))), h('th', {}, L.mean), h('th', {}))),
+          h('tbody', {}, ...mem.map(m => {
+            const v = Object.values(m.results).map(pct);
+            return h('tr', {}, h('td', { class: 'nm', title: m.email }, m.name), ...cols.map(t => cell(m.results[t.n])),
+              h('td', { class: 'av' }, v.length ? `${Math.round(v.reduce((s, x) => s + x, 0) / v.length)}%` : '—'),
+              h('td', { class: 'x' }, h('button', { class: 'mini bad', type: 'button', title: L.remove, 'aria-label': `${L.remove}: ${m.name}`, onclick: async () => {
+                if (!confirm(fill(L.removeQ, { name: m.name }))) return;
+                await a.removeMember(c.code, m.uid); await pick(c.code);
+              } }, '×')));
+          }))));
+      }
+      const legend = h('div', { class: 'lg' },
+        h('span', {}, h('i', { style: 'background:var(--c)' }), '80–100%'), h('span', {}, h('i', { style: 'background:#A9BEF2' }), '60–79%'),
+        h('span', {}, h('i', { style: 'background:#F7C9A5' }), L.low), h('span', {}, h('i', { style: 'background:#F1F3F7' }), L.notDone));
+      const table = h('section', { class: 'panel' },
+        h('div', { class: 'phead', style: 'margin-bottom:12px' }, h('h2', { style: 'margin:0' }, L.table), legend),
+        body, h('p', { class: 'note', style: 'margin-top:12px' }, mem.length ? L.forgeNote : ''));
+
+      const tools = h('div', { class: 'row' },
+        h('button', { class: 'linkb', type: 'button', onclick: async () => {
+          const n = prompt(L.className, c.name); if (!n || !n.trim()) return;
+          await a.renameClass(c.code, n); classes = await a.myClasses(u!.uid); render();
+        } }, L.rename),
+        h('button', { class: 'linkb', type: 'button', style: 'color:var(--bad-tx)', onclick: async () => {
+          if (!confirm(fill(L.delQ, { name: c.name }))) return;
+          await a.deleteClass(c.code); classes = await a.myClasses(u!.uid); await pick(classes[0]?.code || '');
+        } }, L.del));
+      return [title, kpis, table, h('p', { class: 'note' }, L.shareP), tools];
+    }
+
+    // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.
+    function csv(c: { name: string }, cols: { n: number }[]) {
+      const q = (s: string) => `"${String(s).replace(/"/g, '""')}"`;
+      const lines = [[L.student1, 'Email', ...cols.map(t => `${L.topic} ${t.n}`)].map(q).join(';'),
+        ...mem.map(m => [m.name, m.email, ...cols.map(t => { const r = m.results[t.n]; return r ? `${Math.round((r.best / r.total) * 100)}%` : ''; })].map(q).join(';'))];
+      const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const el = h('a', { href: URL.createObjectURL(blob), download: `${c.name.replace(/[\\/:*?"<>|]/g, '_')}.csv` });
+      document.body.append(el); el.click(); el.remove();
+    }
+  }
+</script>

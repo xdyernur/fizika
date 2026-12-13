@@ -1,10 +1,12 @@
 ---
 import { md } from '../lib/math';
 import { t, type Lang } from '../lib/topics';
+import { at } from '../lib/acc-i18n';
 interface Q { q: string; options: string[]; answer: string; fig?: string }
 interface Props { data: { questions: Q[] }; lang: Lang; storeKey: string }
 const { data, lang, storeKey } = Astro.props;
 const L = t[lang];
+const A = at[lang];
 const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const letters = ['A', 'B', 'C', 'D', 'E'];
 // Пока ключ проверяется в браузере; позже проверка уйдёт на сервер (Cloudflare Worker).
@@ -12,7 +14,7 @@ const key = data.questions.map(q => q.answer).join('');
 ---
 <div class="tlayout">
 <form class="quiz" data-key={key} data-store={storeKey}
-  data-msg-unanswered={L.unanswered} data-msg-correct={L.correctIs}>
+  data-msg-unanswered={L.unanswered} data-msg-saved={A.savedAcc} data-msg-correct={L.correctIs}>
   <div class="qbar"><span>{L.answered}: <b class="cnt">0</b><b>{L.of}{data.questions.length}</b></span><span class="last" data-label={L.lastResult}></span></div>
   {data.questions.map((q, i) => (
     <fieldset class="q" id={`q${i + 1}`}>
@@ -54,6 +56,7 @@ const key = data.questions.map(q => q.answer).join('');
 
 <script>
   import { load, save } from '../lib/store';
+  import { syncResult } from '../lib/sync';
   document.querySelectorAll<HTMLFormElement>('form.quiz').forEach(form => {
     const key = form.dataset.key!;
     const store = form.dataset.store!;
@@ -102,6 +105,9 @@ const key = data.questions.map(q => q.answer).join('');
         f.querySelector('.fb')!.textContent = ok ? '✓' : `✗ ${form.dataset.msgCorrect}: ${key[i]}`;
       });
       save(store, { score, total: qs.length, at: Date.now() });
+      const lbl = res.querySelector<HTMLElement>('.lbl')!;
+      lbl.dataset.orig ??= lbl.textContent!; lbl.textContent = lbl.dataset.orig;
+      syncResult(store, score, qs.length).then(ok => { if (ok) lbl.textContent = form.dataset.msgSaved!; });
       res.hidden = false;
       res.querySelector('.big')!.textContent = `${score}/${qs.length} (${Math.round((score / qs.length) * 100)}%)`;
       form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = true;
