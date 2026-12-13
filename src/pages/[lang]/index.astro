@@ -1,37 +1,112 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { topics, t, type Lang } from '../../lib/topics';
+import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
+const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
+const ready = topics.filter(x => x.ready).map(x => x.n);
 ---
 <Base lang={lang} title={L.topics} altPath="">
   <section class="hero">
-    <h1>{L.site}</h1>
-    <p>{L.tagline}</p>
+    <div class="hero-txt">
+      <p class="kicker">{L.heroKicker}</p>
+      <h1 set:html={L.heroTitle} />
+      <p class="lead">{L.heroLead}</p>
+      <div class="cta">
+        <a class="btn" id="cont" href={`${base}/${lang}/1/`} data-tpl={L.cont} data-ready={ready.join(',')}>
+          <span>{L.start}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="#topics">{L.allTopics}</a>
+      </div>
+    </div>
+    <div class="prog">
+      <div class="prog-h"><span>{L.progress}</span><span class="mono"><span id="pDone">0</span> / 30 {L.topicsDone}</span></div>
+      <svg viewBox="0 0 400 170" role="img" aria-label="x(t)">
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#EEF1F6" stroke-width="1"/></pattern></defs>
+        <rect width="400" height="170" fill="url(#g)"/>
+        <path d="M30 150H385M30 150V12" stroke="#0E1A2B" stroke-width="1.6"/>
+        <path d="M30 140 L370 40" stroke="#1F4FD1" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M30 145 Q220 140 370 22" stroke="#E8772E" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+        <text x="372" y="166" font-family="JetBrains Mono" font-size="12" fill="#5A6577">t</text>
+        <text x="12" y="22" font-family="JetBrains Mono" font-size="12" fill="#5A6577">x</text>
+        <text x="250" y="96" font-family="JetBrains Mono" font-size="13" fill="#1F4FD1">x = x₀ + vt</text>
+        <text x="120" y="128" font-family="JetBrains Mono" font-size="13" fill="#B4540F">x = at²/2</text>
+      </svg>
+      <div class="track"><i id="pBar"></i></div>
+      <div class="stats">
+        <div><b id="pAvg">—</b><span>{L.avg}</span></div>
+        <div><b id="pSolved">0</b><span>{L.solved}</span></div>
+        <div><b>{ready.length} / 30</b><span>{lang === 'kk' ? 'тақырып ашық' : 'тем открыто'}</span></div>
+      </div>
+    </div>
   </section>
-  <h2>{L.topics}</h2>
-  <ol class="grid">
-    {topics.map(tp => (
-      <li class={tp.ready ? 'card' : 'card off'}>
-        <span class="num">{tp.n}</span>
-        <div>
-          {tp.ready ? <a href={`${base}/${lang}/${tp.n}/`}>{tp[lang]}</a> : <span>{tp[lang]}</span>}
-          <div class="meta">
-            {tp.ready
-              ? <><a href={`${base}/${lang}/${tp.n}/`}>{L.theory}</a> · <a href={`${base}/${lang}/${tp.n}/test/`}>{L.test}</a> <span class="score" data-key={`result-${lang}-${tp.n}`}></span></>
-              : <span class="soon">{L.soon}</span>}
-          </div>
-        </div>
-      </li>
-    ))}
-  </ol>
+
+  <section class="topics" id="topics">
+    <div class="topics-h">
+      <h2>{L.count30}</h2>
+      <div class="chips" role="group">
+        <button class="chip on" data-sec="all" aria-pressed="true">{L.all}</button>
+        {sections.map(s => <button class="chip" data-sec={s.id} aria-pressed="false">{s[lang]}</button>)}
+      </div>
+    </div>
+    <ul class="grid">
+      {topics.map(tp => {
+        const sec = sectionOf(tp.n);
+        const inner = (
+          <>
+            <div class="card-top">
+              <span class="num">{pad(tp.n)}</span>
+              {tp.ready ? <span class="badge" data-key={`result-${lang}-${tp.n}`}>{L.notStarted}</span> : <span class="badge">{L.soon}</span>}
+            </div>
+            <div class="card-t">{tp[lang]}</div>
+            <div class="card-m"><span>{sec[lang]}</span><span>{L.test} · {qCount(tp.n)}</span></div>
+          </>
+        );
+        return (
+          <li data-sec={sec.id}>
+            {tp.ready ? <a class="card" href={`${base}/${lang}/${tp.n}/`}>{inner}</a> : <div class="card off">{inner}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
   <script>
     import { load } from '../../lib/store';
-    document.querySelectorAll<HTMLElement>('.score').forEach(el => {
+    // Фильтр по разделам
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+      document.querySelectorAll<HTMLElement>('.grid > li').forEach(li => {
+        li.hidden = c.dataset.sec !== 'all' && li.dataset.sec !== c.dataset.sec;
+      });
+    }));
+    // Прогресс из сохранённых результатов
+    let done = 0, sum = 0;
+    document.querySelectorAll<HTMLElement>('.badge[data-key]').forEach(el => {
       const r = load(el.dataset.key!);
-      if (r) el.textContent = `· ${r.score}/${r.total}`;
+      if (!r) return;
+      const pct = Math.round((r.score / r.total) * 100);
+      done++; sum += pct;
+      el.textContent = `✓ ${pct}%`;
+      el.classList.add(pct >= 60 ? 'done' : 'mid');
     });
+    const $ = (id: string) => document.getElementById(id)!;
+    $('pDone').textContent = String(done);
+    $('pSolved').textContent = String(done);
+    $('pAvg').textContent = done ? `${Math.round(sum / done)}%` : '—';
+    $('pBar').style.width = `${(done / 30) * 100}%`;
+    // «Продолжить»: первая открытая тема без результата
+    const cont = $('cont') as HTMLAnchorElement;
+    const lang = document.documentElement.lang;
+    const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${lang}-${n}`));
+    if (done && next) {
+      cont.href = cont.href.replace(/\/\d+\/$/, `/${next}/`);
+      cont.querySelector('span')!.textContent = cont.dataset.tpl!.replace('{n}', String(next));
+    }
   </script>
 </Base>

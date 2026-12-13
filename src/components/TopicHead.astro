@@ -1,0 +1,23 @@
+---
+import { topics, sectionOf, t, pad, type Lang } from '../lib/topics';
+const tests = import.meta.glob('../data/tests/*.json', { eager: true }) as Record<string, any>;
+interface Props { lang: Lang; n: number; tab: 'theory' | 'test' }
+const { lang, n, tab } = Astro.props;
+const qn = tests[`../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
+const tp = topics.find(x => x.n === n)!;
+const L = t[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="thead">
+  <p class="crumbs"><a href={`${base}/${lang}/`}>{L.back}</a> / {sectionOf(n)[lang]} / {L.topic} {n}</p>
+  <div class="thead-row">
+    <div class="thead-t">
+      <span class="n">{pad(n)}</span>
+      <h1>{tp[lang]}</h1>
+    </div>
+    <nav class="tabs">
+      <a href={`${base}/${lang}/${n}/`} class={tab === 'theory' ? 'on' : ''}>{L.theory}</a>
+      <a href={`${base}/${lang}/${n}/test/`} class={tab === 'test' ? 'on' : ''}>{L.test} · {qn}<span class="hide-sm"> {L.qs}</span></a>
+    </nav>
+  </div>
+</div>

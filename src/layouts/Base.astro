@@ -1,30 +1,43 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles.css';
 import { t, type Lang } from '../lib/topics';
-interface Props { lang: Lang; title: string; altPath: string }
-const { lang, title, altPath } = Astro.props;
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | '' }
+const { lang, title, altPath, nav = 'topics' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const other: Lang = lang === 'kk' ? 'ru' : 'kk';
+const L = t[lang];
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} · {t[lang].site}</title>
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>{title} · {L.site}</title>
   <link rel="icon" href={`${base}/favicon.svg`} />
 </head>
 <body>
   <header class="top">
-    <a class="brand" href={`${base}/${lang}/`}><span class="logo">⚛</span> {t[lang].site}</a>
-    <nav class="lang">
-      <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk">ҚАЗ</a>
-      <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru">РУС</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href={`${base}/${lang}/`}>
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1F4FD1"/><path d="M7 25 L13 19 L18 22 L27 10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="10" r="3" fill="#E8772E"/></svg>
+        {L.site}
+      </a>
+      <nav class="nav" aria-label="Menu">
+        <a href={`${base}/${lang}/`} class={nav === 'topics' ? 'on' : ''}>{L.topics}</a>
+      </nav>
+      <nav class="lang" aria-label="Тіл / Язык">
+        <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk">ҚАЗ</a>
+        <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru">РУС</a>
+      </nav>
+    </div>
+    <slot name="bar" />
   </header>
-  <main><slot /></main>
-  <footer class="foot">{t[lang].footer}</footer>
+  <main class="wrap"><slot /></main>
+  <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
     import { save } from '../lib/store';
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
