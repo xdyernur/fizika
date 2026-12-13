@@ -10,12 +10,13 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
 // Пока ключ проверяется в браузере; позже проверка уйдёт на сервер (Cloudflare Worker).
 const key = data.questions.map(q => q.answer).join('');
 ---
+<div class="tlayout">
 <form class="quiz" data-key={key} data-store={storeKey}
   data-msg-unanswered={L.unanswered} data-msg-correct={L.correctIs}>
-  <div class="bar"><span>{L.answered}: <b class="cnt">0</b>{L.of}{data.questions.length}</span><span class="last" data-label={L.lastResult}></span></div>
+  <div class="qbar"><span>{L.answered}: <b class="cnt">0</b><b>{L.of}{data.questions.length}</b></span><span class="last" data-label={L.lastResult}></span></div>
   {data.questions.map((q, i) => (
     <fieldset class="q" id={`q${i + 1}`}>
-      <legend><span class="qn">{i + 1}</span> <span set:html={md(q.q)} /></legend>
+      <legend><span class="qn">{i + 1} / {data.questions.length}</span><span set:html={md(q.q)} /></legend>
       {q.fig && <div class="fig" set:html={figs[`../data/figs/${q.fig}.svg`]} />}
       <div class="opts">
         {q.options.map((o, j) => (
@@ -32,6 +33,24 @@ const key = data.questions.map(q => q.answer).join('');
   </div>
   <div class="res" hidden><span class="big"></span><span class="lbl">{L.result}</span></div>
 </form>
+<aside class="qside">
+  <div class="qnav">
+    <h2>{L.questions}</h2>
+    <div class="qgrid">{data.questions.map((_, i) => <a href={`#q${i + 1}`}>{i + 1}</a>)}</div>
+    <div class="legend">
+      <span><i style="background:#1F4FD1"></i>{L.lAnswered}</span>
+      <span><i style="background:#EEF1F6"></i>{L.lEmpty}</span>
+      <span><i style="background:#1A8A52"></i>{L.lCurrent}</span>
+      <span><i style="background:#C2410C"></i>{L.lWrong}</span>
+    </div>
+  </div>
+  <div class="qcta">
+    <b>{L.finishT}</b>
+    <p>{L.finishP} <span class="last2" data-label={L.best}></span></p>
+    <button type="button" class="btn or go-check">{L.check}</button>
+  </div>
+</aside>
+</div>
 
 <script>
   import { load, save } from '../lib/store';
@@ -43,14 +62,24 @@ const key = data.questions.map(q => q.answer).join('');
     const last = form.querySelector<HTMLElement>('.last')!;
     const res = form.querySelector<HTMLElement>('.res')!;
     const retry = form.querySelector<HTMLButtonElement>('.retry')!;
+    const wrap = form.closest('.tlayout')!;
+    const nav = [...wrap.querySelectorAll<HTMLAnchorElement>('.qgrid a')];
+    const last2 = wrap.querySelector<HTMLElement>('.last2')!;
+    const bar = document.getElementById('ansBar');
+    wrap.querySelector('.go-check')!.addEventListener('click', () => form.requestSubmit());
     const showLast = () => {
       const r = load(store);
       last.textContent = r ? `${last.dataset.label}: ${r.score}/${r.total}` : '';
+      last2.textContent = r ? `${last2.dataset.label}: ${r.score}/${r.total}` : '';
+    };
+    const upd = () => {
+      let c = 0;
+      qs.forEach((f, i) => { const a = !!f.querySelector('input:checked'); if (a) c++; nav[i].classList.toggle('ans', a); });
+      cnt.textContent = String(c);
+      if (bar) bar.style.width = `${(c / qs.length) * 100}%`;
     };
     showLast();
-    form.addEventListener('change', () => {
-      cnt.textContent = String(form.querySelectorAll('input:checked').length);
-    });
+    form.addEventListener('change', upd);
     form.addEventListener('submit', e => {
       e.preventDefault();
       const missing = qs.map((f, i) => (f.querySelector('input:checked') ? 0 : i + 1)).filter(Boolean);
@@ -65,6 +94,7 @@ const key = data.questions.map(q => q.answer).join('');
         const ok = v === key[i];
         if (ok) score++;
         f.classList.add(ok ? 'right' : 'wrong');
+        nav[i].classList.add(ok ? 'ok' : 'no');
         f.querySelectorAll<HTMLInputElement>('input').forEach(inp => {
           inp.disabled = true;
           if (inp.value === key[i]) inp.parentElement!.classList.add('correct');
@@ -76,6 +106,8 @@ const key = data.questions.map(q => q.answer).join('');
       res.querySelector('.big')!.textContent = `${score}/${qs.length} (${Math.round((score / qs.length) * 100)}%)`;
       form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = true;
       retry.hidden = false;
+      form.querySelector('.warn')?.remove();
+      wrap.querySelector<HTMLElement>('.qcta')!.hidden = true;
       showLast();
       res.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -86,8 +118,11 @@ const key = data.questions.map(q => q.answer).join('');
         f.querySelector('.fb')!.textContent = '';
         f.querySelectorAll<HTMLInputElement>('input').forEach(inp => { inp.disabled = false; inp.parentElement!.classList.remove('correct'); });
       });
-      res.hidden = true; retry.hidden = true; cnt.textContent = '0';
+      nav.forEach(a => a.classList.remove('ok', 'no'));
+      form.querySelector('.warn')?.remove();
+      res.hidden = true; retry.hidden = true; upd();
       form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = false;
+      wrap.querySelector<HTMLElement>('.qcta')!.hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
