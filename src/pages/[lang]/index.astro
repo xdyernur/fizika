@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import HeroArt from '../../components/HeroArt.astro';
 import FunArt from '../../components/FunArt.astro';
 import SecIcon from '../../components/SecIcon.astro';
 import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
@@ -18,7 +17,7 @@ const CX = (n: number) => X0 + (n - 1) * SLOT;
 const CY = (v: number) => 12 + CH * (1 - v / 100);
 const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'];
 ---
-<Base lang={lang} title={L.topics} altPath="">
+<Base lang={lang} title={L.topics} altPath="" skin="a">
   <section class="hero">
     <div class="hero-txt">
       <p class="kicker">{L.heroKicker}</p>
@@ -33,7 +32,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       </div>
       <ul class="facts">{L.facts.map(([b, x]) => <li><b>{b}</b><span>{x}</span></li>)}</ul>
     </div>
-    <div class="hero-art"><HeroArt class="art-0" /><FunArt class="art-a" /></div>
+    <div class="hero-art"><FunArt /></div>
     <div class="prog" data-test={L.lgTest} data-prac={L.lgPractice}>
       <div class="prog-h"><span>{L.progress}</span><span class="mono"><span id="pDone">0</span> / 30 {L.topicsDone}</span></div>
       <div class="chart">

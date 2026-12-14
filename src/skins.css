@@ -1,5 +1,4 @@
-/* Два черновых варианта дизайна (вход, регистрация, главная). Включаются ?skin=a или ?skin=b. */
-.art-a, .art-b { display: none !important; }
+/* Оформление страниц: A «яркий» — главная (skin="a"), B «спокойный» — вход и регистрация (skin="b"). Задаётся в Base.astro. */
 
 /* ===================== Вариант A: «Яркий» ===================== */
 html[data-skin="a"] {
@@ -19,8 +18,6 @@ html[data-skin="a"][data-theme="dark"] {
   --sel-bg: #7B93FF; --sel-tx: #0D1026;
 }
 html[data-skin="a"] body { background: radial-gradient(900px 500px at 90% -10%, var(--blob1), transparent 60%), radial-gradient(700px 500px at -10% 40%, var(--blob2), transparent 60%), var(--bg); background-attachment: fixed; }
-html[data-skin="a"] .art-0 { display: none; }
-html[data-skin="a"] .art-a { display: block !important; }
 html[data-skin="a"] .top { background: var(--glass); backdrop-filter: blur(10px); }
 html[data-skin="a"] .brand { font-weight: 900; }
 html[data-skin="a"] .btn { border-radius: 999px; font-weight: 800; box-shadow: 0 4px 0 var(--c-dk); transition: transform .12s, box-shadow .12s; }
@@ -69,41 +66,6 @@ html[data-skin="a"] .card.off { border-top-style: dashed; box-shadow: none; }
 html[data-skin="a"] .chip { font-weight: 800; }
 html[data-skin="a"] .topics-h h2 { font-size: 32px; }
 
-/* Вход и регистрация A: одна большая карточка по центру, сверху цветная обложка */
-html[data-skin="a"] .auth { flex-direction: column; flex-wrap: nowrap; max-width: 600px; margin: 28px auto 56px; border: 0; border-radius: 32px; box-shadow: 0 24px 60px rgba(60,60,160,.16); min-height: 0; }
-html[data-skin="a"] .auth-l { flex: none; flex-direction: row; align-items: center; background: var(--hero); color: #fff; border: 0; padding: 30px 32px; gap: 16px; }
-html[data-skin="a"] .auth-l > div { flex: 1 1 0; min-width: 0; }
-html[data-skin="a"] .auth-l h1 { color: #fff; font-size: clamp(24px, 3.2vw, 30px); margin-bottom: 8px; }
-html[data-skin="a"] .auth-l p { color: rgba(255,255,255,.9); font-size: 15px; }
-html[data-skin="a"] .auth-l .auth-art { flex: none; width: 190px; max-width: 38%; }
-html[data-skin="a"] .perks { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 700; }
-html[data-skin="a"] .perks li { background: rgba(255,255,255,.18); padding: 5px 10px 5px 5px; border-radius: 999px; gap: 6px; }
-html[data-skin="a"] .perks i { background: #fff; color: #4A3FE0; width: 20px; height: 20px; }
-html[data-skin="a"] .auth-r { flex: none; padding: 30px 32px 36px; }
-html[data-skin="a"] .box { max-width: none; }
-html[data-skin="a"] .seg, html[data-skin="a"] .seg button { border-radius: 999px; }
-html[data-skin="a"] .seg { background: var(--soft); border: 0; padding: 5px; }
-html[data-skin="a"] .seg button { font-weight: 800; }
-html[data-skin="a"] .gbtn { border-radius: 999px; border-width: 2px; font-weight: 800; box-shadow: 0 3px 0 var(--line2); }
-html[data-skin="a"] .inp { border-radius: 16px; border-width: 2px; background: var(--inp); }
-html[data-skin="a"] .fld { font-weight: 800; }
-html[data-skin="a"] .role { border-radius: 22px; padding: 18px; }
-html[data-skin="a"] .role i { border-radius: 50%; width: 54px; height: 54px; background: #E8EEFF; }
-html[data-skin="a"] .role.t i { background: #FFEBDD; }
-html[data-skin="a"][data-theme="dark"] .role i { background: var(--c2); } html[data-skin="a"][data-theme="dark"] .role.t i { background: var(--or-soft); }
-html[data-skin="a"] .role b { font-weight: 900; font-size: 18px; }
-html[data-skin="a"] .reg-h i { border-radius: 50%; }
-html[data-skin="a"] .warn { border-radius: 18px; border-left-width: 1.5px; }
-html[data-skin="a"] .msg, html[data-skin="a"] .sub.note { border-radius: 14px; }
-@media (max-width: 600px) {
-  html[data-skin="a"] .auth { margin: 14px auto 32px; border-radius: 24px; }
-  html[data-skin="a"] .auth-l { padding: 22px 20px; }
-  html[data-skin="a"] .auth-l .auth-art { width: 110px; }
-  html[data-skin="a"] .auth-l svg.auth-art.art-a { display: block !important; }
-  html[data-skin="a"] .perks { display: none; }
-  html[data-skin="a"] .auth-r { padding: 22px 18px 28px; }
-}
-
 /* ===================== Вариант B: «Спокойный» ===================== */
 html[data-skin="b"] {
   --ink: #101318; --tx2: #474C55; --mut: #6A6F78; --tx3: #8C9099;
@@ -119,58 +81,11 @@ html[data-skin="b"][data-theme="dark"] {
   --sel-bg: #E9EBEF; --sel-tx: #0A0C10;
   --panel: #070A14;
 }
-html[data-skin="b"] .art-0 { display: none; }
-html[data-skin="b"] .art-b { display: block !important; }
 html[data-skin="b"] .top { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); }
 html[data-skin="b"] .brand { font-weight: 700; font-size: 18px; }
 html[data-skin="b"] .btn { border-radius: 8px; font-weight: 600; box-shadow: none !important; }
 html[data-skin="b"] .accl, html[data-skin="b"] .thm, html[data-skin="b"] .lang { border-radius: 8px; }
 html[data-skin="b"] h1, html[data-skin="b"] h2 { font-weight: 650; letter-spacing: -0.03em; }
-
-/* Главная B: компактная, всё важное на первом экране */
-html[data-skin="b"] .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "txt prog" "how how"; gap: 20px 28px; padding-top: 32px; }
-html[data-skin="b"] .hero-art { display: none; }
-html[data-skin="b"] .hero-txt { gap: 14px; justify-content: flex-start; }
-html[data-skin="b"] .hero h1 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 650; line-height: 1.12; }
-html[data-skin="b"] .hero p.lead { font-size: 16px; }
-html[data-skin="b"] .hero .kicker { color: var(--mut); font-weight: 500; }
-html[data-skin="b"] .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-top: 4px; }
-html[data-skin="b"] .facts li { padding: 12px 14px; border-left: 1px solid var(--line); } html[data-skin="b"] .facts li:first-child { border-left: 0; }
-html[data-skin="b"] .facts b, html[data-skin="b"] .facts li:nth-child(n) b { font-size: 22px; color: var(--ink); font-weight: 500; }
-html[data-skin="b"] .facts span { font-size: 12px; }
-html[data-skin="b"] .prog, html[data-skin="b"] .how { border-radius: 12px; box-shadow: none; }
-html[data-skin="b"] .prog { padding: 24px; }
-html[data-skin="b"] .how { padding: 18px; }
-html[data-skin="b"] .how h2 { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
-html[data-skin="b"] .how ol { gap: 0 24px; grid-auto-rows: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-html[data-skin="b"] .how li { background: none; border-radius: 0; padding: 4px 0; }
-html[data-skin="b"] .how li + li { border-left: 1px solid var(--line); padding-left: 24px; }
-@media (max-width: 760px) { html[data-skin="b"] .how ol { grid-template-columns: minmax(0, 1fr); } html[data-skin="b"] .how li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; } }
-html[data-skin="b"] .how li i, html[data-skin="b"] .how li:nth-child(n) i { width: 34px; height: 34px; border-radius: 8px; background: var(--soft); color: var(--ink); }
-html[data-skin="b"] .how li i svg { width: 18px; height: 18px; }
-html[data-skin="b"] .how li i::after { display: none; }
-html[data-skin="b"] .how b { font-size: 15px; font-weight: 600; }
-html[data-skin="b"] .prog-h { font-size: 13px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
-html[data-skin="b"] .cbar .ts { fill: var(--c); } html[data-skin="b"] .lg-ok { background: linear-gradient(90deg, var(--c) 50%, var(--or) 50%); }
-html[data-skin="b"] .stats { border-top: 1px solid var(--line); padding-top: 14px; }
-html[data-skin="b"] .stats b { font-weight: 500; }
-@media (max-width: 900px) { html[data-skin="b"] .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "prog" "how"; } }
-@media (max-width: 600px) { html[data-skin="b"] .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-skin="b"] .facts li:nth-child(3) { border-left: 0; } html[data-skin="b"] .facts li:nth-child(n+3) { border-top: 1px solid var(--line); } }
-
-/* Темы B: плотный список строками */
-html[data-skin="b"] .topics-h h2 { font-size: 24px; }
-html[data-skin="b"] .chip { border-radius: 8px; min-height: 36px; padding: 7px 12px; font-weight: 500; }
-html[data-skin="b"] .grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 28px; }
-html[data-skin="b"] .card { flex-direction: row; align-items: center; gap: 14px; min-height: 0; padding: 13px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
-html[data-skin="b"] a.card:hover { box-shadow: none; transform: none; background: var(--card); }
-html[data-skin="b"] .card-top { display: contents; }
-html[data-skin="b"] .card .num { order: 0; background: none; padding: 0; width: 26px; color: var(--mut); font-weight: 500; font-size: 13px; }
-html[data-skin="b"] .card .sec { display: none; }
-html[data-skin="b"] .card-t { order: 1; font-size: 15px; font-weight: 500; }
-html[data-skin="b"] .card .badge { order: 2; flex: none; background: none; padding: 0; font: 500 12px var(--mono); }
-html[data-skin="b"] .card .badge.done { color: var(--ok-tx); } html[data-skin="b"] .card .badge.mid { color: var(--or-tx); }
-html[data-skin="b"] .card-m { display: none; }
-html[data-skin="b"] .card.off { border-style: solid; opacity: .7; }
 
 /* Вход и регистрация B: экран пополам — тёмная анимация слева, форма справа */
 html[data-skin="b"] body:has(.auth) main.wrap { max-width: none; padding: 0; display: flex; }
@@ -205,7 +120,7 @@ html[data-skin="b"] .sub.note { background: var(--soft); }
   html[data-skin="b"] .auth { flex-direction: column; }
   html[data-skin="b"] .auth-l { flex: none; padding: 0 0 22px; gap: 12px; }
   html[data-skin="b"] .auth-l > div { padding: 0 22px; }
-  html[data-skin="b"] .auth-l svg.auth-art.art-b { display: block !important; width: 100%; max-width: none; height: 150px; }
+  html[data-skin="b"] .auth-l svg.auth-art { display: block !important; width: 100%; max-width: none; height: 150px; }
   html[data-skin="b"] .auth-l p { display: none; }
   html[data-skin="b"] .auth-l h1 { font-size: 22px; margin-bottom: 6px; }
     html[data-skin="b"] .perks { display: none; }

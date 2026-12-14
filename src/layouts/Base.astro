@@ -15,8 +15,9 @@ import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
 // gate: страница только для вошедших (все, кроме страницы входа). Без входа — сразу на /login/?next=…
 // topic: номер темы. Темы 2–30 открыты только с полным доступом (разрешение админа или класс учителя); тема 1 — всем вошедшим.
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number }
-const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0 } = Astro.props;
+// skin: оформление страницы — 'a' яркое (главная), 'b' спокойное (вход и регистрация), без него — обычное.
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number; skin?: 'a' | 'b' }
+const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0, skin } = Astro.props;
 const lock = gateProp && authEnabled && topic > 1;
 const gate = gateProp && authEnabled;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -24,7 +25,7 @@ const L = t[lang];
 const A = at[lang];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-skin={skin}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,10 +36,6 @@ const A = at[lang];
       var t = null; try { t = localStorage.getItem('fz-theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
-      // Черновик дизайна: ?skin=a|b|0 (запоминается), чтобы сравнить два варианта на настоящем сайте.
-      var k = new URLSearchParams(location.search).get('skin');
-      try { if (k) { k === '0' ? localStorage.removeItem('fz-skin') : localStorage.setItem('fz-skin', k); } k = localStorage.getItem('fz-skin'); } catch (e) {}
-      if (k === 'a' || k === 'b') document.documentElement.dataset.skin = k;
       document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#131B29' : '#FFFFFF';
     })();
   </script>
