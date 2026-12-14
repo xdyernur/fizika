@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TopicHead from '../../../components/TopicHead.astro';
+import AiChat from '../../../components/AiChat.astro';
 import { topics, t, pad, type Lang } from '../../../lib/topics';
 const files = import.meta.glob('../../../content/theory/*.md', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
@@ -38,6 +39,7 @@ const prev = ready[i - 1], next = ready[i + 1];
       {next && <p style="text-align:right;margin:12px 0 0"><a href={`${base}/${lang}/${next.n}/`}>{L.nextT} →</a></p>}
     </article>
   </div>
+  <AiChat lang={lang} n={n} />
   <script>
     // Подсветка текущего раздела и полоса «прочитано»
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];

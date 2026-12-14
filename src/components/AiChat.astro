@@ -1,0 +1,139 @@
+---
+// Окно ИИ-помощника на странице темы. Работает только для вошедших пользователей.
+import { AI_URL } from '../lib/ai-config';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang; n: number }
+const { lang, n } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const S = {
+  kk: {
+    open: 'ИИ-көмекші', title: 'ИИ-көмекші', close: 'Жабу', send: 'Жіберу', ph: 'Осы тақырып бойынша сұрағыңызды жазыңыз…',
+    hello: 'Сәлем! Мен осы тақырып бойынша көмектесемін: түсіндіремін, есепті шешуге бағыт беремін. Тест жауаптарын айтпаймын, бірақ өзіңіз табуға көмектесемін.',
+    login: 'Көмекшіні пайдалану үшін сайтқа кіріңіз.', loginBtn: 'Кіру', verify: 'Алдымен поштаңызды растаңыз (хаттағы сілтеме).',
+    limit: 'Бүгінгі сұрақтар саны бітті. Ертең қайта келіңіз.', gap: 'Сәл күте тұрыңыз, сосын қайта жіберіңіз.',
+    busy: 'Көмекші қазір бос емес немесе бүгінгі лимит бітті. Кейінірек көріңіз.', err: 'Қате шықты. Интернетті тексеріп, қайта көріңіз.',
+    left: 'Бүгін қалған сұрақ: {n}', clear: 'Тазалау', note: 'ИИ қателесуі мүмкін. Маңызды нәрсені мұғаліммен тексеріңіз.', wait: 'Ойланып жатыр…',
+  },
+  ru: {
+    open: 'ИИ-помощник', title: 'ИИ-помощник', close: 'Закрыть', send: 'Отправить', ph: 'Напишите вопрос по этой теме…',
+    hello: 'Привет! Я помогу с этой темой: объясню, подскажу, как решать задачу. Ответы теста не называю, но помогу найти их самостоятельно.',
+    login: 'Чтобы пользоваться помощником, войдите на сайт.', loginBtn: 'Войти', verify: 'Сначала подтвердите почту (ссылка в письме).',
+    limit: 'На сегодня вопросы закончились. Приходите завтра.', gap: 'Подождите пару секунд и отправьте снова.',
+    busy: 'Помощник сейчас занят или дневной лимит сайта исчерпан. Попробуйте позже.', err: 'Ошибка. Проверьте интернет и попробуйте снова.',
+    left: 'Осталось вопросов сегодня: {n}', clear: 'Очистить', note: 'ИИ может ошибаться. Важное проверяйте с учителем.', wait: 'Думает…',
+  },
+}[lang];
+---
+{AI_URL && (
+  <div class="ai" id="ai" data-url={AI_URL} data-lang={lang} data-n={n} data-s={JSON.stringify(S)}>
+    <button class="ai-fab" type="button" aria-expanded="false" aria-controls="aiBox">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="currentColor"/><circle cx="15" cy="10.5" r="1.3" fill="currentColor"/></svg>
+      <span>{S.open}</span>
+    </button>
+    <section class="ai-box" id="aiBox" hidden aria-label={S.title}>
+      <header class="ai-h">
+        <b>{S.title}</b>
+        <button type="button" class="ai-clear">{S.clear}</button>
+        <button type="button" class="ai-x" aria-label={S.close}>×</button>
+      </header>
+      <div class="ai-log" aria-live="polite"></div>
+      <div class="ai-login" hidden><p>{S.login}</p><a class="btn" href={`${base}/${lang}/login/`}>{S.loginBtn}</a></div>
+      <form class="ai-f">
+        <textarea rows="2" maxlength="1200" placeholder={S.ph} required></textarea>
+        <button class="btn" type="submit">{S.send}</button>
+      </form>
+      <p class="ai-note"><span class="ai-left"></span> {S.note}</p>
+    </section>
+  </div>
+)}
+<script>
+  import { load } from '../lib/store';
+  const root = document.getElementById('ai');
+  if (root) {
+    const S = JSON.parse(root.dataset.s!);
+    const url = root.dataset.url!.replace(/\/$/, '') + '/chat';
+    const lang = root.dataset.lang!, n = Number(root.dataset.n);
+    const key = `ai-${lang}-${n}`;
+    const fab = root.querySelector<HTMLButtonElement>('.ai-fab')!;
+    const box = root.querySelector<HTMLElement>('.ai-box')!;
+    const log = root.querySelector<HTMLElement>('.ai-log')!;
+    const form = root.querySelector<HTMLFormElement>('.ai-f')!;
+    const ta = form.querySelector('textarea')!;
+    const sendBtn = form.querySelector<HTMLButtonElement>('button')!;
+    const leftEl = root.querySelector<HTMLElement>('.ai-left')!;
+    type Msg = { role: 'user' | 'assistant'; content: string };
+    let msgs: Msg[] = [];
+    try { msgs = JSON.parse(sessionStorage.getItem(key) || '[]'); } catch {}
+    const keep = () => { try { sessionStorage.setItem(key, JSON.stringify(msgs.slice(-20))); } catch {} };
+
+    let katex: typeof import('katex').default | null = null;
+    const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+    const tex = (t: string) => { try { return katex ? katex.renderToString(t, { throwOnError: false }) : esc('$' + t + '$'); } catch { return esc(t); } };
+    // Безопасный вывод: сначала экранируем, потом формулы $...$, **жирный**, переносы строк.
+    const render = (s: string) => s.split(/(\$[^$\n]+\$)/g).map(p =>
+      /^\$[^$\n]+\$$/.test(p) ? tex(p.slice(1, -1)) :
+      esc(p).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>').replace(/^\s*[-*]\s+/gm, '• ').replace(/\n/g, '<br>')
+    ).join('');
+    const bubble = (role: string, html: string) => {
+      const d = document.createElement('div');
+      d.className = 'ai-m ' + role;
+      d.innerHTML = html;
+      log.append(d); log.scrollTop = log.scrollHeight;
+      return d;
+    };
+    const draw = () => {
+      log.textContent = '';
+      bubble('assistant', esc(S.hello));
+      msgs.forEach(m => bubble(m.role, m.role === 'user' ? esc(m.content).replace(/\n/g, '<br>') : render(m.content)));
+    };
+    const loggedIn = () => !!load('fz-who');
+    const setOpen = async (o: boolean) => {
+      box.hidden = !o; fab.setAttribute('aria-expanded', String(o)); fab.hidden = o;
+      if (!o) return;
+      if (!katex) { katex = (await import('katex')).default; }
+      const li = loggedIn();
+      root.querySelector<HTMLElement>('.ai-login')!.hidden = li;
+      form.hidden = !li;
+      draw();
+      if (li) ta.focus();
+    };
+    fab.addEventListener('click', () => setOpen(true));
+    root.querySelector('.ai-x')!.addEventListener('click', () => setOpen(false));
+    root.querySelector('.ai-clear')!.addEventListener('click', () => { msgs = []; keep(); draw(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) setOpen(false); });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const q = ta.value.trim();
+      if (!q || sendBtn.disabled) return;
+      msgs.push({ role: 'user', content: q }); keep();
+      bubble('user', esc(q).replace(/\n/g, '<br>'));
+      ta.value = ''; sendBtn.disabled = true;
+      const wait = bubble('assistant wait', esc(S.wait));
+      try {
+        const { auth } = await import('../lib/fb');
+        await auth.authStateReady();
+        const u = auth.currentUser;
+        if (!u) { wait.remove(); msgs.pop(); keep(); root.querySelector<HTMLElement>('.ai-login')!.hidden = false; form.hidden = true; return; }
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (await u.getIdToken()) },
+          body: JSON.stringify({ lang, topic: n, messages: msgs.slice(-8) }),
+        });
+        const d = await r.json().catch(() => ({ error: 'err' }));
+        if (d.reply) {
+          msgs.push({ role: 'assistant', content: d.reply }); keep();
+          wait.className = 'ai-m assistant'; wait.innerHTML = render(d.reply);
+          if (typeof d.left === 'number') leftEl.textContent = S.left.replace('{n}', d.left) + '.';
+        } else {
+          msgs.pop(); keep(); ta.value = q;
+          wait.className = 'ai-m err'; wait.textContent = S[d.error === 'auth' ? 'login' : d.error] || S.err;
+        }
+      } catch {
+        msgs.pop(); keep(); ta.value = q;
+        wait.className = 'ai-m err'; wait.textContent = S.err;
+      } finally { sendBtn.disabled = false; log.scrollTop = log.scrollHeight; }
+    });
+  }
+</script>
