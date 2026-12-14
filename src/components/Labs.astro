@@ -6,6 +6,12 @@
   const mods: Record<string, () => Promise<{ mount: (el: HTMLElement, lang: 'kk' | 'ru') => void }>> = {
     motion: () => import('../lib/labs/motion'),
     wave3d: () => import('../lib/labs/wave3d'),
+    projectile: () => import('../lib/labs/projectile'),
+    circle: () => import('../lib/labs/circle'),
+    pendulum: () => import('../lib/labs/pendulum'),
+    gas: () => import('../lib/labs/gas'),
+    charges: () => import('../lib/labs/charges'),
+    lens: () => import('../lib/labs/lens'),
   };
   const lang = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
   const io = new IntersectionObserver(es => es.forEach(e => {

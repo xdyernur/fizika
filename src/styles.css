@@ -229,3 +229,10 @@ details.ex[open] { padding-bottom: 12px; }
 .lab-hint { margin: 0; font-size: 14px; color: var(--mut); }
 .lab-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .lab-leg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.lab-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; background: var(--card); }
+.lab-seg button { font: 600 14px var(--sans); border: 0; background: transparent; color: var(--ink); padding: 8px 14px; min-height: 44px; cursor: pointer; }
+.lab-seg button.on { background: var(--c); color: #fff; }
+.lab-seg button:focus-visible, .lab-chk input:focus-visible { outline: 3px solid var(--or); outline-offset: -3px; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 15px; }
+.lab-chk { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; min-height: 44px; cursor: pointer; }
+.lab-chk input { width: 20px; height: 20px; accent-color: var(--c); }
