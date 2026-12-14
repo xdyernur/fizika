@@ -1,4 +1,4 @@
-// ИИ-помощник сайта «Физика 11»: Cloudflare Worker + Workers AI (бесплатный план).
+// ИИ-помощник сайта «Общая физика»: Cloudflare Worker + Workers AI (бесплатный план).
 // POST /chat  { lang, topic, messages: [{ role: 'user'|'assistant', content }] }
 //   Authorization: Bearer <Firebase ID token>
 // Ответ: { reply, left } или { error: 'auth'|'verify'|'limit'|'gap'|'busy'|'bad' }
@@ -156,7 +156,7 @@ export default {
     const lang: Lang = body?.lang === 'ru' ? 'ru' : 'kk';
     const n = Number(body?.topic);
     // topic 0 — общие вопросы по физике (страницы без темы).
-    const tp = n === 0 ? { n: 0, kk: 'Физика 11 сыныбы (жалпы сұрақтар)', ru: 'Физика 11 класса (общие вопросы)' } : topics.find(t => t.n === n);
+    const tp = n === 0 ? { n: 0, kk: 'Жалпы физика (жалпы сұрақтар)', ru: 'Общая физика (общие вопросы)' } : topics.find(t => t.n === n);
     const raw: Msg[] = Array.isArray(body?.messages) ? body.messages : [];
     const msgs = raw
       .filter(m => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
