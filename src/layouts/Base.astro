@@ -71,11 +71,11 @@ const A = at[lang];
       acc.textContent = tch ? acc.dataset.tch! : acc.dataset.cab!;
       acc.href = `${acc.dataset.home}/${tch ? 'teacher' : 'cabinet'}/`;
     }
-    if (acc && /\/(login|cabinet|teacher)\/$/.test(location.pathname)) acc.classList.add('on');
+    if (acc && /\/(login|cabinet|teacher|register\/\w+)\/$/.test(location.pathname)) acc.classList.add('on');
     // Не вошёл: пункт «Темы» в шапке не нужен (темы открываются только после входа).
     if (!who) { const n = document.querySelector<HTMLElement>('header .nav'); if (n) n.style.visibility = 'hidden'; }
     // На странице входа переключатель языка сохраняет, куда человек шёл (?next=…), на выбранном языке.
-    if (/\/login\/$/.test(location.pathname) && location.search)
+    if (/\/(login|register\/\w+)\/$/.test(location.pathname) && location.search)
       document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a => { a.href += location.search.replace(/%2F(kk|ru)%2F/i, `%2F${a.dataset.lang}%2F`); });
     // Метка входа есть, но в Firebase человек уже не вошёл (вышел на другом устройстве, истёк вход) —
     // стираем метку и отправляем на вход. Проверка локальная, без запросов к базе.

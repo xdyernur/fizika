@@ -115,3 +115,11 @@
 .spk { display: block; } .spk .v { fill: var(--c); } .spk .z { fill: var(--line2); }
 .heat td.tm { white-space: nowrap; font: 600 13px var(--mono); }
 .heat td.tm div { display: flex; align-items: center; gap: 8px; }
+/* Страницы регистрации (ученик / учитель) */
+.reg-h { display: flex; gap: 12px; align-items: center; } .reg-h h2 { margin: 0; font-size: 22px; }
+.reg-h i { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--c2); color: var(--c); }
+.reg-h.t i { background: #FDEBDD; color: var(--or-tx); }
+.reg-links { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+a.role { text-decoration: none; }
+.sub.note { font-size: 14px; background: var(--c2); padding: 10px 12px; border-radius: 10px; margin: 0; }
+.btn.is-busy:disabled, .gbtn.is-busy:disabled { opacity: .85; cursor: progress; }

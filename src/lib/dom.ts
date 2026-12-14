@@ -15,8 +15,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<s
 }
 export const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 export const busy = async <T>(btn: HTMLButtonElement, fn: () => Promise<T>) => {
-  const t = btn.textContent; btn.disabled = true;
-  try { return await fn(); } finally { btn.disabled = false; btn.textContent = t; }
+  // Пока идёт действие: кнопка неактивна и крутится значок загрузки (см. .is-busy в style.css).
+  btn.disabled = true; btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
+  try { return await fn(); } finally { btn.disabled = false; btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); }
 };
 export function errText(e: any, L: Record<string, string>): string {
   const c: string = e?.code || '';
