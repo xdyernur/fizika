@@ -4,19 +4,15 @@
 .accl.on { background: var(--c2); border-color: var(--c2); }
 
 .auth { display: flex; flex-wrap: wrap; margin: 28px 0 56px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); min-height: 560px; }
-.auth-l { flex: 1 1 380px; background: var(--ink); color: #fff; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
-.auth-l.v-b { background: radial-gradient(120% 90% at 0% 0%, #1B2F55 0%, var(--ink) 60%); }
-.auth-l.v-a { background: linear-gradient(160deg, var(--c2) 0%, #F6F7F9 70%); color: var(--ink); border-right: 1px solid var(--line); }
+.auth-l { flex: 1 1 380px; background: linear-gradient(160deg, var(--c2) 0%, #F6F7F9 70%); color: var(--ink); border-right: 1px solid var(--line); padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; }
 .auth-l h1 { margin: 0 0 14px; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.03em; }
-.auth-l p { margin: 0; color: #C9D2E3; font-size: 17px; line-height: 1.55; max-width: 440px; }
-.auth-l.v-a p { color: var(--tx2); }
+.auth-l p { margin: 0; color: var(--tx2); font-size: 17px; line-height: 1.55; max-width: 440px; }
 .perks { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 500; }
 .perks li { display: flex; gap: 10px; align-items: center; }
-.perks i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--or); color: var(--ink); }
-.v-a .perks i { background: var(--c); color: #fff; }
+.perks i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; }
 .auth-l .auth-art { width: 100%; max-width: 340px; height: auto; }
 .auth-r { flex: 1 1 420px; display: grid; place-items: center; padding: 40px 24px; }
-@media (max-width: 600px) { .auth-l { padding: 28px 22px; } .auth-l .auth-art { display: none; } }
+@media (max-width: 600px) { .auth-l { padding: 28px 22px; } .auth-l svg.auth-art { display: none; } }
 .box { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
 .seg { display: flex; background: var(--card); border: 1px solid var(--line2); border-radius: 12px; padding: 4px; }
 .seg button { flex: 1; border: 0; background: transparent; color: var(--tx2); font: 600 15px var(--sans); padding: 10px; border-radius: 9px; cursor: pointer; min-height: 44px; }

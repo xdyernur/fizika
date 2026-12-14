@@ -9,17 +9,16 @@ export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params:
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const V = import.meta.env.PUBLIC_HV === 'b' ? 'b' : 'a';
 ---
 <Base lang={lang} title={A.login} altPath="login/" nav="">
   <section class="auth">
-    <div class={`auth-l v-${V}`}>
+    <div class="auth-l">
       <div>
         <h1>{A.heroT}</h1>
         <p>{A.heroP}</p>
         <ul class="perks">{A.perks.map(x => <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>{x}</li>)}</ul>
       </div>
-      <HeroArt dark={V === 'b'} class="auth-art" />
+      <HeroArt class="auth-art" />
     </div>
     <div class="auth-r">
       <div class="box" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
