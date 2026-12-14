@@ -23,7 +23,7 @@ export interface Env {
 }
 
 type Msg = { role: 'user' | 'assistant'; content: string };
-const MAX_MSG = 1200, MAX_HISTORY = 8;
+const MAX_MSG = 1200, MAX_HISTORY = 6;
 
 // ---------- Лимиты: один объект на весь сайт, данные в SQLite ----------
 export class Limits extends DurableObject<Env> {
@@ -55,12 +55,18 @@ export class Limits extends DurableObject<Env> {
   stats() {
     const day = new Date().toISOString().slice(0, 10);
     const site = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'site'").toArray()[0];
-    return { day, questions: site && site.day === day ? site.n : 0, neurons: this.spent(day) };
+    return { day, questions: site && site.day === day ? site.n : 0, neurons: this.spent(day), recent: this.log };
   }
   // Нейроны Workers AI, потраченные за сутки (хранятся как строка 'neurons', n = нейроны).
   spent(day = new Date().toISOString().slice(0, 10)): number {
     const r = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'neurons'").toArray()[0];
     return r && r.day === day ? r.n : 0;
+  }
+  // Последние 30 ответов: токены и нейроны (для замера нагрузки, без текста и без пользователей).
+  log: { at: string; model: string; inp: number; out: number; neurons: number }[] = [];
+  note(model: string, usage: any, neurons: number) {
+    this.log.push({ at: new Date().toISOString().slice(11, 19), model: model.split('/').pop()!, inp: Number(usage?.prompt_tokens ?? usage?.input_tokens ?? -1), out: Number(usage?.completion_tokens ?? usage?.output_tokens ?? -1), neurons: Math.round(neurons * 10) / 10 });
+    this.log = this.log.slice(-30);
   }
   addNeurons(x: number) {
     const day = new Date().toISOString().slice(0, 10);
@@ -169,6 +175,7 @@ export default {
         const res = await env.AI.run(model as any, { messages, max_tokens: 2000, temperature: 0.3 } as any);
         const used = neurons(env, model, (res as any)?.usage);
         await lim.addNeurons(used);
+        await lim.note(model, (res as any)?.usage, used);
         console.log('ai ok', model, JSON.stringify((res as any)?.usage ?? null), 'neurons', used.toFixed(1));
         const reply = tidy(textOf(res));
         if (reply) return out({ reply, left: t.left });
