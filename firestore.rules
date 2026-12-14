@@ -37,6 +37,8 @@ service cloud.firestore {
     }
     function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
+    // Место учителя переходит ровно к этому ученику и классу (last = {code, uid}): одним местом нельзя вступить в два класса.
+    function seatIsFor(code, uid) { return getAfter(teacherPath(classDoc(code).teacherId)).data.last == {'code': code, 'uid': uid}; }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
     function goodResult(r) {
       return r.keys().hasOnly(['n', 'best', 'last', 'total', 'tries', 'lang', 'at'])
@@ -157,7 +159,7 @@ service cloud.firestore {
         allow read: if isMe(uid) || isTeacherOf(code);
         allow create: if isMe(uid) && role() == 'student'
           && exists(/databases/$(database)/documents/classes/$(code))
-          && usedDelta(classDoc(code).teacherId) == 1
+          && usedDelta(classDoc(code).teacherId) == 1 && seatIsFor(code, uid)
           && request.resource.data.keys().hasOnly(['name', 'email', 'joinedAt', 'results'])
           && goodName(request.resource.data.name)
           && request.resource.data.results is map && request.resource.data.results.size() <= 30;
@@ -168,7 +170,7 @@ service cloud.firestore {
           && (!('study' in request.resource.data)
             || (request.resource.data.study is map && request.resource.data.study.size() <= 60));
         allow delete: if isAdmin()
-          || ((isMe(uid) || isTeacherOf(code)) && usedDelta(classDoc(code).teacherId) == -1);
+          || ((isMe(uid) || isTeacherOf(code)) && usedDelta(classDoc(code).teacherId) == -1 && seatIsFor(code, uid));
       }
     }
   }
