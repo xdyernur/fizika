@@ -20,6 +20,14 @@
     wave: () => import('../lib/labs/wave'),
     circuit: () => import('../lib/labs/circuit'),
     faraday: () => import('../lib/labs/faraday'),
+    interference: () => import('../lib/labs/interference'),
+    photo: () => import('../lib/labs/photo'),
+    decay: () => import('../lib/labs/decay'),
+    chain: () => import('../lib/labs/chain'),
+    orbit3d: () => import('../lib/labs/orbit3d'),
+    gas3d: () => import('../lib/labs/gas3d'),
+    field3d: () => import('../lib/labs/field3d'),
+    atom3d: () => import('../lib/labs/atom3d'),
   };
   const lang = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
   const io = new IntersectionObserver(es => es.forEach(e => {
