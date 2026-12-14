@@ -7,6 +7,7 @@ const REG = 'fz-reg'; // что человек выбрал на страниц�
 export const loader = (text: string) => h('div', { class: 'loading', role: 'status' }, h('span', { class: 'spin', 'aria-hidden': 'true' }), h('span', {}, text));
 
 const CAP = '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>';
+const ALERT = '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>';
 const BOARD = '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 12l3-3 2 2 4-4"/><path d="M12 16v4M8 20h8"/>';
 export async function mountAuth(app: HTMLElement, mode: Mode) {
   const L = JSON.parse(app.dataset.l!);
@@ -136,7 +137,7 @@ export async function mountAuth(app: HTMLElement, mode: Mode) {
       try { await a.resendVerification(); msg.className = 'msg ok'; msg.textContent = L.resent; } catch (e) { fail(e); }
     }) }, L.verifyResend);
     show(h('h2', {}, L.verifyT), h('p', { class: 'sub' }, fill(L.verifyP, { email: u.email })),
-      h('p', { class: 'sub note' }, L.spamTip), msg, done, again,
+      h('div', { class: 'warn', role: 'note' }, ico(ALERT), h('p', {}, h('b', {}, L.spamWarnT), ' ', L.spamTip)), msg, done, again,
       h('button', { type: 'button', class: 'linkb', onclick: async () => { await a.signOut(); mode === 'login' ? login('in') : register(mode); } }, L.logout));
   }
 
