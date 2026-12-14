@@ -48,7 +48,7 @@ export const sectionOf = (n: number) => sections.find(s => n >= s.from && n <= s
 export const t = {
   kk: {
     site: 'Жалпы физика', tagline: 'Жалпы физика: 30 тақырып, теория және тест',
-    topics: 'Тақырыптар', theory: 'Теория', test: 'Тест', soon: 'Жақында',
+    topics: 'Тақырыптар', home: 'Басты бет', theory: 'Теория', test: 'Тест', soon: 'Жақында',
     topic: 'Тақырып', back: 'Барлық тақырыптар', toTest: 'Тестке өту', toTheory: 'Теорияға оралу',
     check: 'Тексеру', retry: 'Қайта бастау', result: 'Нәтиже', answered: 'Жауап берілді',
     correctIs: 'Дұрыс жауап', of: '/', lastResult: 'Соңғы нәтиже', unanswered: 'Барлық сұраққа жауап беріңіз. Жауапсыз сұрақтар:',
@@ -76,7 +76,7 @@ export const t = {
   },
   ru: {
     site: 'Общая физика', tagline: 'Общая физика: 30 тем, теория и тест',
-    topics: 'Темы', theory: 'Теория', test: 'Тест', soon: 'Скоро',
+    topics: 'Темы', home: 'На главную', theory: 'Теория', test: 'Тест', soon: 'Скоро',
     topic: 'Тема', back: 'Все темы', toTest: 'Перейти к тесту', toTheory: 'Вернуться к теории',
     check: 'Проверить', retry: 'Начать заново', result: 'Результат', answered: 'Отвечено',
     correctIs: 'Правильный ответ', of: '/', lastResult: 'Последний результат', unanswered: 'Ответьте на все вопросы. Без ответа:',
