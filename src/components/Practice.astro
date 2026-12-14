@@ -1,0 +1,133 @@
+---
+import katex from 'katex';
+import { t, type Lang } from '../lib/topics';
+interface Item { type: 'choice' | 'num'; q: string; options?: string[]; answer: number; unit?: string; tol?: number; hint?: string; why: string; fig?: string }
+interface Props { data: { items: Item[] }; lang: Lang; storeKey: string; testHref: string }
+const { data, lang, storeKey, testHref } = Astro.props;
+const L = t[lang];
+const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const letters = ['A', 'B', 'C', 'D', 'E'];
+const tex = (s: string, d: boolean) => katex.renderToString(s, { throwOnError: false, displayMode: d });
+// Строка → HTML: $$...$$ — формула отдельной строкой, $...$ — в тексте, **жирный**, пустая строка — новый абзац.
+const inline = (s: string) => s.replace(/\$([^$]+)\$/g, (_, x) => tex(x, false)).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const rich = (s: string) => s.split(/\$\$([\s\S]+?)\$\$/).map((p, i) => (i % 2 ? tex(p, true) : p.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${inline(x)}</p>`).join(''))).join('');
+const items = data.items;
+---
+<div class="tlayout">
+<div class="prac" data-store={storeKey} data-total={items.length} data-ok={L.pOk} data-no={L.pNo} data-nan={L.pNan}>
+  <div class="qbar"><span>{L.pDone}: <b class="cnt">0</b><b>{L.of}{items.length}</b></span><span class="mut">{L.pNote}</span></div>
+  {items.map((it, i) => (
+    <section class={`q pq k-${it.type}`} id={`p${i + 1}`} data-i={i} data-ans={it.answer} data-tol={it.tol ?? 0.02}>
+      <div class="pq-h"><span class="qn">{i + 1} / {items.length}</span><span class={`tag k-${it.type}`}>{it.type === 'num' ? L.pTask : L.pTheory}</span></div>
+      <div class="pq-q" set:html={rich(it.q)} />
+      {it.fig && <div class="fig" set:html={figs[`../data/figs/${it.fig}.svg`]} />}
+      {it.type === 'choice' ? (
+        <div class="opts">
+          {it.options!.map((o, j) => (
+            <label class="opt"><input type="radio" name={`p${i}`} value={j} />
+              <span class="L">{letters[j]}</span><span set:html={inline(o)} /></label>
+          ))}
+        </div>
+      ) : (
+        <form class="numf">
+          <input type="text" inputmode="decimal" autocomplete="off" aria-label={L.pAnswer} placeholder={L.pAnswer} />
+          {it.unit && <span class="unit">{it.unit}</span>}
+          <button type="submit" class="btn">{L.check}</button>
+        </form>
+      )}
+      <p class="fb"></p>
+      <div class="pq-more">
+        {it.hint && <details class="hint"><summary>{L.pHint}</summary><div set:html={rich(it.hint)} /></details>}
+        <details class="why"><summary>{L.pWhy}</summary><div set:html={rich(it.why)} /></details>
+      </div>
+    </section>
+  ))}
+  <div class="res pres" hidden><span class="big"></span><span class="lbl">{L.pAll}</span>
+    <a class="btn or" href={testHref}>{L.toTest} →</a></div>
+</div>
+<aside class="qside">
+  <div class="qnav">
+    <h2>{L.questions}</h2>
+    <div class="qgrid">{items.map((_, i) => <a href={`#p${i + 1}`}>{i + 1}</a>)}</div>
+    <div class="legend">
+      <span><i style="background:#1A8A52"></i>{L.lCurrent}</span>
+      <span><i style="background:#C2410C"></i>{L.pRetry}</span>
+      <span><i style="background:#EEF1F6"></i>{L.lEmpty}</span>
+    </div>
+  </div>
+  <div class="qcta">
+    <b>{L.pAfterT}</b>
+    <p>{L.pAfterP}</p>
+    <a class="btn or" href={testHref}>{L.toTest} →</a>
+  </div>
+</aside>
+</div>
+
+<script>
+  import { load, save } from '../lib/store';
+  document.querySelectorAll<HTMLElement>('.prac').forEach(box => {
+    const store = box.dataset.store!;
+    const total = Number(box.dataset.total);
+    const wrap = box.closest('.tlayout')!;
+    const nav = [...wrap.querySelectorAll<HTMLAnchorElement>('.qgrid a')];
+    const cnt = box.querySelector('.cnt')!;
+    const res = box.querySelector<HTMLElement>('.res')!;
+    const bar = document.getElementById('ansBar');
+    // Решённые задачи запоминаем на этом устройстве.
+    const done = new Set<number>(load(store)?.done ?? []);
+    const upd = () => {
+      cnt.textContent = String(done.size);
+      if (bar) bar.style.width = `${(done.size / total) * 100}%`;
+      save(store, { done: [...done], total, at: Date.now() });
+      if (done.size === total) { res.hidden = false; res.querySelector('.big')!.textContent = `${total}/${total}`; }
+    };
+    const mark = (q: HTMLElement, ok: boolean) => {
+      const i = Number(q.dataset.i);
+      q.classList.toggle('right', ok); q.classList.toggle('wrong', !ok);
+      nav[i].classList.toggle('ok', ok); nav[i].classList.toggle('no', !ok);
+      const fb = q.querySelector<HTMLElement>('.fb')!;
+      fb.textContent = ok ? `✓ ${box.dataset.ok}` : `✗ ${box.dataset.no}`;
+      if (ok) { done.add(i); q.querySelector<HTMLDetailsElement>('.why')!.open = true; upd(); }
+    };
+    box.querySelectorAll<HTMLElement>('.pq').forEach(q => {
+      const i = Number(q.dataset.i);
+      const ans = Number(q.dataset.ans);
+      const fb = q.querySelector<HTMLElement>('.fb')!;
+      if (q.classList.contains("k-choice")) {
+        q.addEventListener('change', e => {
+          const inp = e.target as HTMLInputElement;
+          if (q.classList.contains('right')) return;
+          const ok = Number(inp.value) === ans;
+          inp.parentElement!.classList.add(ok ? 'correct' : 'bad');
+          if (ok) {
+            q.querySelectorAll<HTMLInputElement>('input').forEach(x => (x.disabled = true));
+            mark(q, true);
+          } else mark(q, false);
+        });
+        if (done.has(i)) {
+          const inp = q.querySelectorAll<HTMLInputElement>('input')[ans];
+          inp.checked = true; inp.parentElement!.classList.add('correct');
+          q.querySelectorAll<HTMLInputElement>('input').forEach(x => (x.disabled = true));
+          q.classList.add('right'); nav[i].classList.add('ok');
+        }
+      } else {
+        const f = q.querySelector<HTMLFormElement>('form')!;
+        const inp = f.querySelector('input')!;
+        const tol = Number(q.dataset.tol);
+        f.addEventListener('submit', e => {
+          e.preventDefault();
+          const v = Number(inp.value.replace(/\s/g, '').replace(',', '.').replace('−', '-'));
+          if (!inp.value.trim() || Number.isNaN(v)) { fb.textContent = box.dataset.nan!; q.classList.remove('right', 'wrong'); return; }
+          const ok = ans === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - ans) <= Math.abs(ans) * tol;
+          mark(q, ok);
+          if (ok) { inp.disabled = true; f.querySelector('button')!.hidden = true; }
+        });
+        if (done.has(i)) {
+          inp.value = String(ans).replace('.', ','); inp.disabled = true; f.querySelector('button')!.hidden = true;
+          q.classList.add('right'); nav[i].classList.add('ok');
+        }
+      }
+    });
+    upd();
+  });
+</script>

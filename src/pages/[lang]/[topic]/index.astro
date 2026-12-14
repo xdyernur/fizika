@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import TopicHead from '../../../components/TopicHead.astro';
 import Labs from '../../../components/Labs.astro';
 import { topics, t, pad, type Lang } from '../../../lib/topics';
+const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
 const files = import.meta.glob('../../../content/theory/*.md', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
   return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).map(lang => ({ params: { lang, topic: String(x.n) } })));
@@ -17,6 +18,7 @@ const heads = (file.getHeadings() as { depth: number; slug: string; text: string
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ready = topics.filter(x => x.ready);
 const i = ready.findIndex(x => x.n === n);
+const hasP = !!sets[`../../../data/practice/${pad(n)}-${lang}.json`];
 const prev = ready[i - 1], next = ready[i + 1];
 ---
 <Base lang={lang} title={tp[lang]} altPath={`${n}/`} ai={n}>
@@ -34,7 +36,9 @@ const prev = ready[i - 1], next = ready[i + 1];
       <Content />
       <div class="pager">
         {prev ? <a class="btn ghost" href={`${base}/${lang}/${prev.n}/`}>← {L.prev}</a> : <span />}
-        <a class="btn" href={`${base}/${lang}/${n}/test/`}>{L.toTest} →</a>
+        {hasP
+          ? <a class="btn" href={`${base}/${lang}/${n}/practice/`}>{L.toPractice} →</a>
+          : <a class="btn" href={`${base}/${lang}/${n}/test/`}>{L.toTest} →</a>}
       </div>
       {next && <p style="text-align:right;margin:12px 0 0"><a href={`${base}/${lang}/${next.n}/`}>{L.nextT} →</a></p>}
     </article>
