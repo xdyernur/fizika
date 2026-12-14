@@ -2,6 +2,7 @@
    --on-c: цвет текста на синем (по умолчанию белый), тёмная тема может переопределить. */
 .calc[hidden], .calc-box[hidden], .calc-fab[hidden], .calc-copy[hidden], .calc-hclear[hidden], .calc-empty[hidden] { display: none; }
 .calc-fab { position: fixed; right: 24px; bottom: 88px; z-index: 30; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 2px solid var(--card); border-radius: 50%; background: var(--c); color: var(--on-c, #fff); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 6px 20px rgba(14,26,43,.25); }
+.calc.solo .calc-fab { right: 20px; bottom: 20px; width: 56px; height: 56px; }
 .calc-fab:hover { background: var(--c-dk); }
 .calc-fab.drag { cursor: grabbing; transform: scale(1.08); }
 .calc-fab:focus-visible, .calc button:focus-visible, .calc-in:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
@@ -48,6 +49,7 @@
 
 @media (max-width: 560px) {
   .calc-fab { right: 14px; bottom: 76px; width: 46px; height: 46px; }
+  .calc.solo .calc-fab { right: 12px; bottom: 12px; width: 52px; height: 52px; }
   .calc-box { left: 0; right: 0; bottom: 0; width: auto; max-height: 92dvh; border-radius: 16px 16px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
   .calc-hist { max-height: 76px; }
   .ck { min-height: 46px; }

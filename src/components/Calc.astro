@@ -3,8 +3,9 @@
 // Всё считается в браузере (без сервера). Показывается только вошедшим (как Aqyl AI).
 import '../calc.css';
 import type { Lang } from '../lib/topics';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+// solo: на странице нет кнопки Aqyl AI (тест) — кнопка калькулятора встаёт на её место.
+interface Props { lang: Lang; solo?: boolean }
+const { lang, solo = false } = Astro.props;
 const S = {
   kk: {
     open: 'Калькулятор', close: 'Жабу', copy: 'Көшіру', copied: 'Көшірілді', hist: 'Тарих', clear: 'Тазалау',
@@ -30,7 +31,7 @@ const K: [string, string, string, string?][] = [
   ['0', '0', 'n'], [',', ',', 'n'], ['×10ˣ', '×10^', 'f'], ['Ans', 'Ans', 'f'], ['=', '@eq', 'eq'],
 ];
 ---
-<div class="calc" id="calc" data-s={JSON.stringify(S)} hidden>
+<div class:list={["calc", { solo }]} id="calc" data-s={JSON.stringify(S)} hidden>
   <button class="calc-fab" type="button" aria-expanded="false" aria-controls="calcBox" aria-label={S.open} title={S.open}>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5.5" width="8" height="3.5" rx="1" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="15" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/></svg>
   </button>
