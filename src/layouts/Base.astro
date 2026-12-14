@@ -6,9 +6,11 @@ import 'katex/dist/katex.min.css';
 import '../styles.css';
 import '../acc.css';
 import { at } from '../lib/acc-i18n';
+import AiChat from '../components/AiChat.astro';
 import { t, type Lang } from '../lib/topics';
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | '' }
-const { lang, title, altPath, nav = 'topics' } = Astro.props;
+// ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false }
+const { lang, title, altPath, nav = 'topics', ai = 0 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
 const A = at[lang];
@@ -42,6 +44,7 @@ const A = at[lang];
     <slot name="bar" />
   </header>
   <main class="wrap"><slot /></main>
+  {ai !== false && <AiChat lang={lang} n={ai} />}
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';

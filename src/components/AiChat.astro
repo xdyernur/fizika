@@ -1,5 +1,6 @@
 ---
-// Окно ИИ-помощника на странице темы. Работает только для вошедших пользователей.
+// Aqyl AI: маленькая кнопка на всех страницах (кроме теста), её можно перетаскивать; по нажатию открывается мини-чат.
+// Отвечает только вошедшим пользователям. n — номер темы (0 — общие вопросы).
 import { AI_URL } from '../lib/ai-config';
 import type { Lang } from '../lib/topics';
 interface Props { lang: Lang; n: number }
@@ -7,16 +8,16 @@ const { lang, n } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const S = {
   kk: {
-    open: 'Aqyl AI', title: 'Aqyl AI — ИИ-көмекші', close: 'Жабу', send: 'Жіберу', ph: 'Осы тақырып бойынша сұрағыңызды жазыңыз…',
-    hello: 'Сәлем! Мен Aqyl AI, осы тақырып бойынша көмектесемін: түсіндіремін, есепті шешуге бағыт беремін. Тест жауаптарын айтпаймын, бірақ өзіңіз табуға көмектесемін.',
+    open: 'Aqyl AI', title: 'Aqyl AI — ИИ-көмекші', close: 'Жабу', send: 'Жіберу', ph: 'Физика бойынша сұрағыңызды жазыңыз…',
+    hello: 'Сәлем! Мен Aqyl AI. Физика бойынша көмектесемін: тақырыпты түсіндіремін, есепті шешуге бағыт беремін. Тест жауаптарын айтпаймын, бірақ өзіңіз табуға көмектесемін.',
     login: 'Көмекшіні пайдалану үшін сайтқа кіріңіз.', loginBtn: 'Кіру', verify: 'Алдымен поштаңызды растаңыз (хаттағы сілтеме).',
     limit: 'Бүгінгі сұрақтар саны бітті. Ертең қайта келіңіз.', gap: 'Сәл күте тұрыңыз, сосын қайта жіберіңіз.',
     busy: 'Көмекші қазір бос емес немесе бүгінгі лимит бітті. Кейінірек көріңіз.', err: 'Қате шықты. Интернетті тексеріп, қайта көріңіз.',
     left: 'Бүгін қалған сұрақ: {n}', clear: 'Тазалау', note: 'ИИ қателесуі мүмкін. Маңызды нәрсені мұғаліммен тексеріңіз.', wait: 'Ойланып жатыр…',
   },
   ru: {
-    open: 'Aqyl AI', title: 'Aqyl AI — ИИ-помощник', close: 'Закрыть', send: 'Отправить', ph: 'Напишите вопрос по этой теме…',
-    hello: 'Привет! Я Aqyl AI, помогу с этой темой: объясню, подскажу, как решать задачу. Ответы теста не называю, но помогу найти их самостоятельно.',
+    open: 'Aqyl AI', title: 'Aqyl AI — ИИ-помощник', close: 'Закрыть', send: 'Отправить', ph: 'Напишите вопрос по физике…',
+    hello: 'Привет! Я Aqyl AI. Помогу с физикой: объясню тему, подскажу, как решать задачу. Ответы теста не называю, но помогу найти их самостоятельно.',
     login: 'Чтобы пользоваться помощником, войдите на сайт.', loginBtn: 'Войти', verify: 'Сначала подтвердите почту (ссылка в письме).',
     limit: 'На сегодня вопросы закончились. Приходите завтра.', gap: 'Подождите пару секунд и отправьте снова.',
     busy: 'Помощник сейчас занят или дневной лимит сайта исчерпан. Попробуйте позже.', err: 'Ошибка. Проверьте интернет и попробуйте снова.',
@@ -26,9 +27,9 @@ const S = {
 ---
 {AI_URL && (
   <div class="ai" id="ai" data-url={AI_URL} data-lang={lang} data-n={n} data-s={JSON.stringify(S)}>
-    <button class="ai-fab" type="button" aria-expanded="false" aria-controls="aiBox">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="currentColor"/><circle cx="15" cy="10.5" r="1.3" fill="currentColor"/></svg>
-      <span>{S.open}</span>
+    <button class="ai-fab" type="button" aria-expanded="false" aria-controls="aiBox" aria-label={S.open} title={S.open}>
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.3" fill="currentColor"/><circle cx="15" cy="10.5" r="1.3" fill="currentColor"/></svg>
+      <span class="ai-tag">AI</span>
     </button>
     <section class="ai-box" id="aiBox" hidden aria-label={S.title}>
       <header class="ai-h">
@@ -47,7 +48,7 @@ const S = {
   </div>
 )}
 <script>
-  import { load } from '../lib/store';
+  import { load, save } from '../lib/store';
   const root = document.getElementById('ai');
   if (root) {
     const S = JSON.parse(root.dataset.s!);
@@ -97,7 +98,42 @@ const S = {
       draw();
       if (li) ta.focus();
     };
-    fab.addEventListener('click', () => setOpen(true));
+    // Перетаскивание кнопки (мышь и палец). Короткое нажатие без сдвига открывает чат.
+    const POS = 'ai-pos';
+    const place = (x: number, y: number) => {
+      const w = fab.offsetWidth || 56, hgt = fab.offsetHeight || 56;
+      x = Math.min(Math.max(8, x), innerWidth - w - 8); y = Math.min(Math.max(8, y), innerHeight - hgt - 8);
+      Object.assign(fab.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+      return { x, y };
+    };
+    const saved = load(POS);
+    const restore = () => { const p = load(POS); if (p) place(p.x * innerWidth, p.y * innerHeight); };
+    if (saved) restore();
+    addEventListener('resize', restore);
+    let start: { px: number; py: number; x: number; y: number } | null = null, moved = false;
+    fab.addEventListener('pointerdown', e => {
+      const r = fab.getBoundingClientRect();
+      start = { px: e.clientX, py: e.clientY, x: r.left, y: r.top }; moved = false;
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener('pointermove', e => {
+      if (!start) return;
+      const dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; fab.classList.add('drag');
+      place(start.x + dx, start.y + dy);
+    });
+    const end = () => {
+      if (!start) return;
+      if (moved) {
+        const r = fab.getBoundingClientRect();
+        save(POS, { x: r.left / innerWidth, y: r.top / innerHeight });
+      }
+      start = null; fab.classList.remove('drag');
+    };
+    fab.addEventListener('pointerup', end);
+    fab.addEventListener('pointercancel', end);
+    fab.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } setOpen(true); });
     root.querySelector('.ai-x')!.addEventListener('click', () => setOpen(false));
     root.querySelector('.ai-clear')!.addEventListener('click', () => { msgs = []; keep(); draw(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) setOpen(false); });
