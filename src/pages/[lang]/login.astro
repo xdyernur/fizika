@@ -10,7 +10,7 @@ const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base lang={lang} title={A.login} altPath="login/" nav="">
+<Base lang={lang} title={A.login} altPath="login/" nav="" gate={false} ai={false}>
   <section class="auth">
     <div class="auth-l">
       <div>
@@ -37,7 +37,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const L = JSON.parse(app.dataset.l!);
     const home = app.dataset.base!;
     const a = await import('../../lib/account');
-    const go = (role: string) => location.replace(`${home}/${role === 'teacher' ? 'teacher' : 'cabinet'}/`);
+    // После входа: туда, куда человек шёл (?next=/fizika/kk/5/), иначе в кабинет.
+    const nx = new URLSearchParams(location.search).get('next') || '';
+    const base = home.replace(/\/(kk|ru)$/, '');
+    const safe = nx.startsWith(base + '/') && !nx.startsWith('//') && !/\/login\/?$/.test(nx);
+    const go = (role: string) => location.replace(safe ? nx : `${home}/${role === 'teacher' ? 'teacher' : 'cabinet'}/`);
     const msg = h('p', { class: 'msg err', role: 'alert' });
     const show = (...kids: (Node | string)[]) => { app.replaceChildren(...kids); };
     const fail = (e: any) => { msg.className = 'msg err'; msg.textContent = errText(e, L); };
