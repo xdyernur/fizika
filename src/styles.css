@@ -55,7 +55,8 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
 .nav a.homeb:hover { border-color: var(--c); }
 .nav a.homeb.on { background: var(--c2); border-color: var(--c2); }
 /* Телефон: 1-я строка — название и язык, 2-я — «На главную» и кабинет. */
-@media (max-width: 520px) { .top .wrap { justify-content: flex-start; } .brand { flex-grow: 1; } .top .lang { order: 1; } .nav { order: 2; flex-grow: 0; } .top .accl:not(.homeb) { order: 3; } }
+@media (max-width: 520px) { .top .wrap { justify-content: flex-start; gap: 10px 8px; } .brand { flex-grow: 1; } .top .thm, .top .lang { order: 1; } .nav { order: 2; flex-grow: 0; } .top .accl:not(.homeb) { order: 3; } }
+@media (max-width: 380px) { .brand { font-size: 17px; gap: 8px; } .brand svg { width: 30px; height: 30px; } .top .thm { width: 36px; height: 36px; } .top .lang a { padding: 6px 8px; } }
 .lang { display: flex; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; }
 .lang a { padding: 6px 12px; border-radius: 7px; font: 600 13px var(--sans); color: var(--mut); text-decoration: none; }
 .lang a.on { background: var(--sel-bg); color: var(--sel-tx); }
