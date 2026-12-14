@@ -14,7 +14,7 @@ const L = t[lang];
 const data = tests[`../../../data/tests/${pad(n)}-${lang}.json`].default;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base lang={lang} title={`${L.test}: ${tp[lang]}`} altPath={`${n}/test/`} ai={false}>
+<Base lang={lang} topic={n} title={`${L.test}: ${tp[lang]}`} altPath={`${n}/test/`} ai={false}>
   <div class="pbar" slot="bar"><i id="ansBar"></i></div>
   <TopicHead lang={lang} n={n} tab="test" />
   <Quiz data={data} lang={lang} storeKey={`result-${lang}-${n}`} />

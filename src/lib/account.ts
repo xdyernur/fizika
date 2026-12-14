@@ -31,7 +31,9 @@ const flatStudy = (m: any): Record<string, number> => Object.fromEntries(Object.
 export const WHO = 'fz-who';
 const remember = (p: Profile | null) => {
   const old = load(WHO);
-  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin, uid: auth.currentUser?.uid } : null);
+  const uid = auth.currentUser?.uid;
+  // ok — есть ли полный доступ (все темы). Сохраняем прежнее значение, пока его не перепроверят.
+  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin, uid, ...(old?.uid === uid && 'ok' in old ? { ok: old.ok, okAt: old.okAt } : {}) } : null);
   if (p) isAdminEmail(auth.currentUser?.email).then(admin => { const w = load(WHO); if (w && w.admin !== admin) save(WHO, { ...w, admin }); });
 };
 
@@ -102,10 +104,12 @@ export async function createClass(uid: string, teacherName: string, name: string
   }
   throw new Error('code');
 }
+// Нет прав на чтение — считаем, что документа нет; ошибку сети пробрасываем (чтобы не закрыть доступ из-за плохой связи).
+const denied = (e: any) => { if (String(e?.code).includes('permission')) return null; throw e; };
 // Одобрение учителя администратором и его места: seats — сколько учеников можно, used — сколько занято.
 export interface TeacherInfo { seats: number; used: number }
 export async function myTeacher(uid: string): Promise<TeacherInfo | null> {
-  const s = await getDoc(doc(db, 'teachers', uid)).catch(() => null);
+  const s = await getDoc(doc(db, 'teachers', uid)).catch(denied);
   return s?.exists() ? { seats: s.data().seats ?? 0, used: s.data().used ?? 0 } : null;
 }
 export const isApproved = async (uid: string) => !!(await myTeacher(uid));
@@ -188,7 +192,7 @@ export async function leaveClass(uid: string, code: string) {
 // Ученик сохраняет результаты, если администратор разрешил самостоятельное обучение (self)
 // или если он состоит в классе учителя. Код класса хранится в access/{uid}.code.
 export async function myAccess(uid: string, classes: ClassInfo[]): Promise<boolean> {
-  const s = await getDoc(doc(db, 'access', uid)).catch(() => null);
+  const s = await getDoc(doc(db, 'access', uid)).catch(denied);
   const a = s?.exists() ? s.data() : null;
   if (a?.self) return true;
   if (a?.code && classes.some(c => c.code === a.code)) return true;
@@ -197,6 +201,17 @@ export async function myAccess(uid: string, classes: ClassInfo[]): Promise<boole
   }
   return false;
 }
+// Полный доступ ко всем темам: админ; учитель, одобренный админом; ученик с разрешением или в классе.
+// До разрешения открыта только тема 1. Итог запоминаем в fz-who.ok (по нему темы закрываются сразу, без ожидания).
+export async function fullAccess(u: User, p: Profile): Promise<boolean> {
+  let ok: boolean;
+  if (await isAdminEmail(u.email)) ok = true;
+  else if (p.role === 'teacher') ok = await isApproved(u.uid);
+  else ok = await myAccess(u.uid, await joinedClasses(u.uid));
+  setAccess(ok);
+  return ok;
+}
+export const setAccess = (ok: boolean) => { const w = load(WHO); if (w) save(WHO, { ...w, ok, okAt: Date.now() }); };
 export const mySelfReq = async (uid: string) => !!(await getDoc(doc(db, 'selfReq', uid)).catch(() => null))?.exists();
 export const requestSelf = (u: User, p: Profile) => setDoc(doc(db, 'selfReq', u.uid), { name: p.name, email: u.email || '', at: serverTimestamp() });
 

@@ -11,8 +11,10 @@ import { t, type Lang } from '../lib/topics';
 import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
 // gate: страница только для вошедших (все, кроме страницы входа). Без входа — сразу на /login/?next=…
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean }
-const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true } = Astro.props;
+// topic: номер темы. Темы 2–30 открыты только с полным доступом (разрешение админа или класс учителя); тема 1 — всем вошедшим.
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number }
+const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0 } = Astro.props;
+const lock = gateProp && authEnabled && topic > 1;
 const gate = gateProp && authEnabled;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
@@ -43,8 +45,15 @@ const A = at[lang];
       if (!who) { document.documentElement.style.visibility = 'hidden'; location.replace(login + '?next=' + encodeURIComponent(location.pathname + location.hash)); }
     })();
   </script>}
+  {lock && <script is:inline>
+    // Доступа ещё нет (ждёт разрешения) — тема закрыта сразу, до показа. Неизвестно — «Подождите…», пока проверяем.
+    (function () {
+      var who = null; try { who = JSON.parse(localStorage.getItem('fz-who') || 'null'); } catch (e) {}
+      if (who && who.ok !== true) document.documentElement.classList.add('fz-lock', who.ok === false ? 'fz-lk' : 'fz-chk');
+    })();
+  </script>}
 </head>
-<body data-gate={gate ? '1' : undefined} data-login={`${base}/${lang}/login/`}>
+<body data-gate={gate ? '1' : undefined} data-login={`${base}/${lang}/login/`} data-topic={lock ? topic : undefined}>
   <header class="top">
     <div class="wrap">
       <a class="brand" href={`${base}/${lang}/`}>
@@ -70,7 +79,22 @@ const A = at[lang];
     </div>
     <slot name="bar" />
   </header>
-  <main class="wrap"><slot /></main>
+  <main class="wrap">
+    {lock && <div id="lockbox" class="center">
+      <p class="lk-chk">{A.wait}</p>
+      <div class="lk-msg">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <p class="note">{L.topic} {topic}</p>
+        <h1>{A.lockT}</h1>
+        <p>{A.lockP}</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn" href={`${base}/${lang}/1/`}>{A.toT1} →</a>
+          <a class="btn ghost" id="lkcab" href={`${base}/${lang}/cabinet/`} data-tch={`${base}/${lang}/teacher/`}>{A.cabinet}</a>
+        </div>
+      </div>
+    </div>}
+    <slot />
+  </main>
   {ai !== false && <AiChat lang={lang} n={ai} />}
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
@@ -123,6 +147,22 @@ const A = at[lang];
         } catch {}
       };
       ('requestIdleCallback' in window) ? requestIdleCallback(() => check(), { timeout: 3000 }) : setTimeout(check, 1500);
+    }
+    // Темы 2–30: проверяем доступ (разрешение админа, класс учителя). Метку fz-who.ok обновляем не чаще раза в 10 минут,
+    // а если доступа ещё нет — при каждом открытии, чтобы после разрешения тема открылась сама.
+    if (document.body.dataset.topic && who) {
+      const root = document.documentElement;
+      const show = (ok: boolean) => { root.classList.toggle('fz-lock', !ok); root.classList.remove('fz-chk'); root.classList.toggle('fz-lk', !ok); };
+      if (who.role === 'teacher') { const c = document.getElementById('lkcab') as HTMLAnchorElement | null; if (c) { c.href = c.dataset.tch!; c.textContent = acc?.textContent || c.textContent; } }
+      if (who.ok !== true || !who.okAt || Date.now() - who.okAt > 6e5) (async () => {
+        try {
+          const a = await import('../lib/account');
+          const u = await a.waitUser();
+          if (!u) return; // нет входа — выше отправим на страницу входа
+          const p = await a.getProfile(u.uid);
+          show(p ? await a.fullAccess(u, p) : false);
+        } catch { if (who.ok !== true) show(false); }
+      })();
     }
     const adm = document.getElementById('adml');
     if (adm && who?.admin) { adm.hidden = false; if (/\/admin\/$/.test(location.pathname)) adm.classList.add('on'); }
