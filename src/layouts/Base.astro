@@ -5,6 +5,8 @@ import '@fontsource/jetbrains-mono/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles.css';
 import '../acc.css';
+import '@fontsource-variable/nunito';
+import '../skins.css';
 import { at } from '../lib/acc-i18n';
 import AiChat from '../components/AiChat.astro';
 import Calc from '../components/Calc.astro';
@@ -33,6 +35,10 @@ const A = at[lang];
       var t = null; try { t = localStorage.getItem('fz-theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
+      // Черновик дизайна: ?skin=a|b|0 (запоминается), чтобы сравнить два варианта на настоящем сайте.
+      var k = new URLSearchParams(location.search).get('skin');
+      try { if (k) { k === '0' ? localStorage.removeItem('fz-skin') : localStorage.setItem('fz-skin', k); } k = localStorage.getItem('fz-skin'); } catch (e) {}
+      if (k === 'a' || k === 'b') document.documentElement.dataset.skin = k;
       document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#131B29' : '#FFFFFF';
     })();
   </script>

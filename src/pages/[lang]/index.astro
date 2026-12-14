@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HeroArt from '../../components/HeroArt.astro';
+import FunArt from '../../components/FunArt.astro';
 import SecIcon from '../../components/SecIcon.astro';
 import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
@@ -32,7 +33,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       </div>
       <ul class="facts">{L.facts.map(([b, x]) => <li><b>{b}</b><span>{x}</span></li>)}</ul>
     </div>
-    <div class="hero-art"><HeroArt /></div>
+    <div class="hero-art"><HeroArt class="art-0" /><FunArt class="art-a" /></div>
     <div class="prog" data-test={L.lgTest} data-prac={L.lgPractice}>
       <div class="prog-h"><span>{L.progress}</span><span class="mono"><span id="pDone">0</span> / 30 {L.topicsDone}</span></div>
       <div class="chart">
