@@ -17,6 +17,8 @@ export interface Env {
   THEORY_URL: string;
   USER_DAY: string;
   SITE_DAY: string;
+  SITE_NEURONS: string;
+  PRICES: string;
   GAP_SEC: string;
 }
 
@@ -32,7 +34,7 @@ export class Limits extends DurableObject<Env> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL, last INTEGER NOT NULL)');
   }
   // Списывает один вопрос. Возвращает остаток на сегодня или причину отказа.
-  take(uid: string, userDay: number, siteDay: number, gapSec: number): { ok: true; left: number } | { ok: false; why: 'limit' | 'gap' | 'busy' } {
+  take(uid: string, userDay: number, siteDay: number, gapSec: number, siteNeurons = Infinity): { ok: true; left: number } | { ok: false; why: 'limit' | 'gap' | 'busy' } {
     const day = new Date().toISOString().slice(0, 10); // сутки по UTC, как и лимит Workers AI
     const now = Date.now();
     const get = (k: string) => {
@@ -42,13 +44,27 @@ export class Limits extends DurableObject<Env> {
     const u = get('u:' + uid), s = get('site');
     if (u.n >= userDay) return { ok: false, why: 'limit' };
     if (now - u.last < gapSec * 1000) return { ok: false, why: 'gap' };
-    if (s.n >= siteDay) return { ok: false, why: 'busy' };
+    if (s.n >= siteDay || this.spent(day) >= siteNeurons) return { ok: false, why: 'busy' };
     const put = (k: string, n: number) => this.sql.exec('INSERT OR REPLACE INTO hits (k, day, n, last) VALUES (?, ?, ?, ?)', k, day, n, now);
     put('u:' + uid, u.n + 1);
     put('site', s.n + 1);
     // Старые записи (прошлые дни) не нужны.
     this.sql.exec('DELETE FROM hits WHERE day < ?', day);
     return { ok: true, left: userDay - u.n - 1 };
+  }
+  stats() {
+    const day = new Date().toISOString().slice(0, 10);
+    const site = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'site'").toArray()[0];
+    return { day, questions: site && site.day === day ? site.n : 0, neurons: this.spent(day) };
+  }
+  // Нейроны Workers AI, потраченные за сутки (хранятся как строка 'neurons', n = нейроны).
+  spent(day = new Date().toISOString().slice(0, 10)): number {
+    const r = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'neurons'").toArray()[0];
+    return r && r.day === day ? r.n : 0;
+  }
+  addNeurons(x: number) {
+    const day = new Date().toISOString().slice(0, 10);
+    this.sql.exec("INSERT OR REPLACE INTO hits (k, day, n, last) VALUES ('neurons', ?, ?, ?)", day, this.spent(day) + Math.ceil(x), Date.now());
   }
   // Вернуть вопрос, если ИИ не ответил (ошибка не по вине ученика).
   refund(uid: string) {
@@ -81,6 +97,15 @@ function textOf(out: any): string {
 // Убираем «размышления» моделей, если они попали в текст.
 const tidy = (s: string) => s.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => `$${t.trim()}$`).trim();
 
+// Нейроны за ответ по usage модели. Если usage нет — грубая оценка 80 нейронов.
+function neurons(env: Env, model: string, usage: any): number {
+  const row = env.PRICES.split(',').map(x => x.split('=')).find(([m]) => m === model);
+  const [pin, pout] = (row?.[1] || '30000/80000').split('/').map(Number);
+  const i = Number(usage?.prompt_tokens ?? usage?.input_tokens), o = Number(usage?.completion_tokens ?? usage?.output_tokens);
+  if (!Number.isFinite(i) || !Number.isFinite(o)) return 80;
+  return (i * pin + o * pout) / 1e6;
+}
+
 function cors(env: Env, origin: string | null): Record<string, string> {
   const ok = origin && env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).includes(origin);
   return {
@@ -100,6 +125,11 @@ export default {
     const out = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...H, 'Content-Type': 'application/json; charset=utf-8' } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
     if (url.pathname === '/' && req.method === 'GET') return out({ ok: true, service: 'fizika-ai' });
+    // Сколько вопросов и нейронов потрачено сегодня (без личных данных).
+    if (url.pathname === '/stats' && req.method === 'GET') {
+      const st = await env.LIMITS.get(env.LIMITS.idFromName('global')).stats();
+      return out({ ...st, budget: Number(env.SITE_NEURONS) || 9500 });
+    }
     if (url.pathname !== '/chat' || req.method !== 'POST') return out({ error: 'bad' }, 404);
     if (H['Access-Control-Allow-Origin'] === 'null') return out({ error: 'bad' }, 403);
 
@@ -125,7 +155,7 @@ export default {
 
     // 3) Лимиты
     const lim = env.LIMITS.get(env.LIMITS.idFromName('global'));
-    const t = await lim.take(user.uid, Number(env.USER_DAY) || 30, Number(env.SITE_DAY) || 300, Number(env.GAP_SEC) || 4);
+    const t = await lim.take(user.uid, Number(env.USER_DAY) || 30, Number(env.SITE_DAY) || 1000, Number(env.GAP_SEC) || 4, Number(env.SITE_NEURONS) || 9500);
     if (!t.ok) return out({ error: t.why }, 429);
 
     // 4) Вопрос к ИИ
@@ -137,6 +167,9 @@ export default {
     for (const model of [env.MODEL, env.FALLBACK_MODEL].filter(Boolean)) {
       try {
         const res = await env.AI.run(model as any, { messages, max_tokens: 2000, temperature: 0.3 } as any);
+        const used = neurons(env, model, (res as any)?.usage);
+        await lim.addNeurons(used);
+        console.log('ai ok', model, JSON.stringify((res as any)?.usage ?? null), 'neurons', used.toFixed(1));
         const reply = tidy(textOf(res));
         if (reply) return out({ reply, left: t.left });
         console.log('ai empty', model, JSON.stringify(res).slice(0, 800));

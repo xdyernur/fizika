@@ -29,5 +29,8 @@ ALLOWED_ORIGINS = "https://xdyernur.github.io,http://localhost:4321"
 THEORY_URL = "https://raw.githubusercontent.com/xdyernur/fizika/main/src/content/theory/"
 # Лимиты: вопросов на одного пользователя в день, на весь сайт в день, пауза между вопросами (сек).
 USER_DAY = "30"
-SITE_DAY = "300"
+SITE_DAY = "1000"
+# Бюджет нейронов на сутки (бесплатно 10 000; оставляем запас). Цена моделей: нейронов за 1 млн токенов, вход/выход.
+SITE_NEURONS = "9500"
+PRICES = "@cf/google/gemma-4-26b-a4b-it=9091/27273,@cf/meta/llama-4-scout-17b-16e-instruct=24545/77273"
 GAP_SEC = "4"
