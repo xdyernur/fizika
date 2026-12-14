@@ -10,7 +10,7 @@ service cloud.firestore {
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
     function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
     function role() { return userDoc().role; }
-    // Администратор сайта: видит всё (только чтение). Почта хранится как SHA-256 (как в src/lib/admin.ts).
+    // Администратор сайта: видит всё, может блокировать и удалять аккаунты. Почта хранится как SHA-256 (как в src/lib/admin.ts).
     function isAdmin() { return signedIn() && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in ['bc80def9ea0a0ac6a9d747e32a0c1250c35ebf8adf47eadb451753dd05835bf1']; }
     function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
