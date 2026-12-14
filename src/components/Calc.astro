@@ -1,0 +1,244 @@
+---
+// Калькулятор: кнопка над кнопкой Aqyl AI, по нажатию открывается панель.
+// Всё считается в браузере (без сервера). Показывается только вошедшим (как Aqyl AI).
+import '../calc.css';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const S = {
+  kk: {
+    open: 'Калькулятор', close: 'Жабу', copy: 'Көшіру', copied: 'Көшірілді', hist: 'Тарих', clear: 'Тазалау',
+    empty: 'Есептеулер осында шығады', back: 'Соңғы таңбаны өшіру', ac: 'Бәрін өшіру', second: 'Кері функциялар (arcsin, arccos, arctg)',
+    deg: 'Бұрыштар градуспен. Радианға ауысу', rad: 'Бұрыштар радианмен. Градусқа ауысу', input: 'Өрнек', res: 'Нәтиже',
+    e_syntax: 'Өрнек толық емес', e_div0: 'Нөлге бөлуге болмайды', e_dom: 'Анықталмаған', e_inf: 'Тым үлкен сан',
+  },
+  ru: {
+    open: 'Калькулятор', close: 'Закрыть', copy: 'Копировать', copied: 'Скопировано', hist: 'История', clear: 'Очистить',
+    empty: 'Здесь появятся расчёты', back: 'Стереть последний символ', ac: 'Очистить всё', second: 'Обратные функции (arcsin, arccos, arctg)',
+    deg: 'Углы в градусах. Переключить на радианы', rad: 'Углы в радианах. Переключить на градусы', input: 'Выражение', res: 'Результат',
+    e_syntax: 'Выражение не закончено', e_div0: 'Деление на ноль', e_dom: 'Не определено', e_inf: 'Слишком большое число',
+  },
+}[lang];
+// [надпись, что вставить, класс, подсказка]. Вставка «@...» — особые действия.
+const K: [string, string, string, string?][] = [
+  ['2nd', '@2nd', 'f m', S.second], ['sin', 'sin(', 'f t'], ['cos', 'cos(', 'f t'], ['tan', 'tan(', 'f t'], ['π', 'π', 'f'],
+  ['ln', 'ln(', 'f'], ['log', 'log(', 'f'], ['√', '√(', 'f'], ['x²', '^2', 'f'], ['xʸ', '^', 'f'],
+  ['(', '(', 'f'], [')', ')', 'f'], ['e', 'e', 'f'], ['∛', '∛(', 'f'], ['n!', '!', 'f'],
+  ['7', '7', 'n'], ['8', '8', 'n'], ['9', '9', 'n'], ['⌫', '@back', 'o', S.back], ['AC', '@ac', 'o', S.ac],
+  ['4', '4', 'n'], ['5', '5', 'n'], ['6', '6', 'n'], ['×', '×', 'o'], ['÷', '÷', 'o'],
+  ['1', '1', 'n'], ['2', '2', 'n'], ['3', '3', 'n'], ['+', '+', 'o'], ['−', '−', 'o'],
+  ['0', '0', 'n'], [',', ',', 'n'], ['×10ˣ', '×10^', 'f'], ['Ans', 'Ans', 'f'], ['=', '@eq', 'eq'],
+];
+---
+<div class="calc" id="calc" data-s={JSON.stringify(S)} hidden>
+  <button class="calc-fab" type="button" aria-expanded="false" aria-controls="calcBox" aria-label={S.open} title={S.open}>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5.5" width="8" height="3.5" rx="1" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="15" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/></svg>
+  </button>
+  <section class="calc-box" id="calcBox" hidden aria-label={S.open}>
+    <header class="calc-h">
+      <b>{S.open}</b>
+      <button type="button" class="calc-ang" aria-label={S.deg} title={S.deg}>DEG</button>
+      <button type="button" class="calc-x" aria-label={S.close} title={S.close}>×</button>
+    </header>
+    <div class="calc-hist" aria-label={S.hist}>
+      <p class="calc-empty">{S.empty}</p>
+      <ol></ol>
+      <button type="button" class="calc-hclear" hidden>{S.clear}</button>
+    </div>
+    <div class="calc-scr">
+      <input class="calc-in" type="text" aria-label={S.input} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+      <div class="calc-out">
+        <output class="calc-res" aria-live="polite" aria-label={S.res}></output>
+        <button type="button" class="calc-copy" aria-label={S.copy} title={S.copy} hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="calc-keys">
+      {K.map(([l, v, c, tip]) => (
+        <button type="button" class={'ck ' + c} data-v={v} title={tip} aria-label={tip}>{l}</button>
+      ))}
+    </div>
+  </section>
+</div>
+<script>
+  import { evaluate, format, plain, type Angle } from '../lib/calc';
+  import { load, save } from '../lib/store';
+  const root = document.getElementById('calc');
+  // Только для вошедших — как у Aqyl AI.
+  if (root && load('fz-who')) {
+    root.hidden = false;
+    const S = JSON.parse(root.dataset.s!);
+    const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+    const fab = $<HTMLButtonElement>('.calc-fab'), box = $('.calc-box');
+    const inp = $<HTMLInputElement>('.calc-in'), res = $<HTMLOutputElement>('.calc-res');
+    const copyBtn = $<HTMLButtonElement>('.calc-copy'), angBtn = $<HTMLButtonElement>('.calc-ang');
+    const list = $<HTMLOListElement>('.calc-hist ol'), empty = $('.calc-empty'), hclear = $<HTMLButtonElement>('.calc-hclear');
+    const touch = matchMedia('(pointer: coarse)').matches;
+    // На телефоне не открываем экранную клавиатуру: всё вводится кнопками калькулятора.
+    if (touch) inp.inputMode = 'none';
+
+    type H = { e: string; r: number };
+    type St = { h: H[]; ans: number; ang: Angle; x: string };
+    const st: St = { h: [], ans: 0, ang: 'deg', x: '', ...(load('calc') || {}) };
+    const keep = () => save('calc', { ...st, h: st.h.slice(-12), x: inp.value });
+    let last: number | null = null; // результат текущего выражения (для копирования)
+    let shown = false;              // на экране только что посчитанный ответ (после =)
+    let inv = false;                // режим 2nd
+
+    const errText = (m: string) => S['e_' + (['div0', 'dom', 'inf'].includes(m) ? m : m === 'fact' ? 'dom' : 'syntax')];
+    const preview = () => {
+      const x = inp.value.trim();
+      res.classList.remove('err', 'fin');
+      last = null;
+      if (!x) { res.textContent = ''; copyBtn.hidden = true; return; }
+      try { last = evaluate(x, st.ang, st.ans); res.textContent = '= ' + format(last); }
+      catch { res.textContent = ''; }
+      copyBtn.hidden = last === null;
+    };
+    const drawHist = () => {
+      list.textContent = '';
+      st.h.slice(-12).forEach(h => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        const e = document.createElement('span'); e.className = 'he'; e.textContent = h.e;
+        const r = document.createElement('span'); r.className = 'hr'; r.textContent = '= ' + format(h.r);
+        b.append(e, r);
+        b.addEventListener('click', () => { put(plain(h.r), true); });
+        li.append(b); list.append(li);
+      });
+      empty.hidden = st.h.length > 0; hclear.hidden = st.h.length === 0;
+      list.parentElement!.scrollTop = list.parentElement!.scrollHeight;
+    };
+    const setAng = (a: Angle) => {
+      st.ang = a; angBtn.textContent = a === 'deg' ? 'DEG' : 'RAD';
+      const tip = a === 'deg' ? S.deg : S.rad; angBtn.title = tip; angBtn.setAttribute('aria-label', tip);
+      keep(); preview();
+    };
+    const setInv = (o: boolean) => {
+      inv = o;
+      root.querySelector('.ck.m')!.classList.toggle('on', o);
+      root.querySelectorAll<HTMLButtonElement>('.ck.t').forEach(b => {
+        const f = b.dataset.v!.replace(/^a?/, '').replace('(', '');
+        b.textContent = o ? f + '⁻¹' : f; b.dataset.v = (o ? 'a' : '') + f + '(';
+      });
+    };
+    // Вставка текста в место курсора.
+    const put = (t: string, replace = false) => {
+      const startsValue = /^[\d.,πe(√∛]|^(a?sin|a?cos|a?tan|ln|log|Ans)/.test(t);
+      if (shown && startsValue) replace = true; // после «=» новое число начинает новое выражение
+      shown = false;
+      if (replace) inp.value = '';
+      const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? inp.value.length;
+      inp.setRangeText(t, a, b, 'end');
+      if (!touch) inp.focus();
+      preview(); keep();
+    };
+    const back = () => {
+      shown = false;
+      let a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? inp.value.length;
+      if (a === b) {
+        if (a === 0) return;
+        // Функцию стираем целиком: «sin(» → «».
+        const m = /(a?sin\(|a?cos\(|a?tan\(|ln\(|log\(|Ans|×10\^)$/.exec(inp.value.slice(0, a));
+        a -= m ? m[0].length : 1;
+      }
+      inp.setRangeText('', a, b, 'end');
+      preview(); keep();
+    };
+    const eq = () => {
+      let x = inp.value.trim();
+      if (!x) return;
+      // Незакрытые скобки закрываем сами: «sin(30» → «sin(30)».
+      const open = (x.match(/[(\[]/g) || []).length - (x.match(/[)\]]/g) || []).length;
+      if (open > 0) x += ')'.repeat(open);
+      try {
+        const v = evaluate(x, st.ang, st.ans);
+        st.h.push({ e: x, r: v }); st.ans = v;
+        inp.value = plain(v); shown = true;
+        res.textContent = '= ' + format(v); res.classList.add('fin'); last = v; copyBtn.hidden = false;
+        drawHist();
+      } catch (e) {
+        res.textContent = errText((e as Error).message); res.classList.add('err'); copyBtn.hidden = true;
+      }
+      keep();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('.ck').forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.v!;
+      if (v === '@2nd') return setInv(!inv);
+      if (v === '@back') return back();
+      if (v === '@ac') { inp.value = ''; shown = false; preview(); keep(); return; }
+      if (v === '@eq') return eq();
+      put(v);
+      if (inv && b.classList.contains('t')) setInv(false);
+    }));
+    angBtn.addEventListener('click', () => setAng(st.ang === 'deg' ? 'rad' : 'deg'));
+    hclear.addEventListener('click', () => { st.h = []; keep(); drawHist(); });
+    copyBtn.addEventListener('click', async () => {
+      if (last === null) return;
+      const t = plain(last).replace('.', ',');
+      try { await navigator.clipboard.writeText(t); } catch {
+        const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select();
+        try { document.execCommand('copy'); } catch {} ta.remove();
+      }
+      copyBtn.classList.add('ok'); copyBtn.title = S.copied;
+      setTimeout(() => { copyBtn.classList.remove('ok'); copyBtn.title = S.copy; }, 1200);
+    });
+    // Клавиатура на компьютере: Enter или = — посчитать, * и / показываем как × и ÷, Esc — закрыть.
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); eq(); return; }
+      if (e.key === '*') { e.preventDefault(); put('×'); return; }
+      if (e.key === '/') { e.preventDefault(); put('÷'); return; }
+      if (e.key === '-' && !e.ctrlKey) { e.preventDefault(); put('−'); return; }
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (shown && /^[\d.,(]$/.test(e.key)) { inp.value = ''; shown = false; }
+    });
+    inp.addEventListener('input', () => { shown = false; preview(); keep(); });
+
+    const setOpen = (o: boolean) => {
+      box.hidden = !o; fab.hidden = o; fab.setAttribute('aria-expanded', String(o));
+      try { sessionStorage.setItem('calc-open', o ? '1' : ''); } catch {}
+      if (o) { drawHist(); preview(); if (!touch) inp.focus(); }
+      else fab.focus({ preventScroll: true });
+    };
+    $('.calc-x').addEventListener('click', () => setOpen(false));
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+    // Перетаскивание кнопки (мышь и палец), как у Aqyl AI. Короткое нажатие открывает калькулятор.
+    const POS = 'calc-pos';
+    const place = (x: number, y: number) => {
+      const w = fab.offsetWidth || 48, h = fab.offsetHeight || 48;
+      x = Math.min(Math.max(8, x), innerWidth - w - 8); y = Math.min(Math.max(8, y), innerHeight - h - 8);
+      Object.assign(fab.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+    };
+    const restore = () => { const p = load(POS); if (p) place(p.x * innerWidth, p.y * innerHeight); };
+    restore(); addEventListener('resize', restore);
+    let start: { px: number; py: number; x: number; y: number } | null = null, moved = false;
+    fab.addEventListener('pointerdown', e => {
+      const r = fab.getBoundingClientRect();
+      start = { px: e.clientX, py: e.clientY, x: r.left, y: r.top }; moved = false;
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener('pointermove', e => {
+      if (!start) return;
+      const dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; fab.classList.add('drag'); place(start.x + dx, start.y + dy);
+    });
+    const end = () => {
+      if (!start) return;
+      if (moved) { const r = fab.getBoundingClientRect(); save(POS, { x: r.left / innerWidth, y: r.top / innerHeight }); }
+      start = null; fab.classList.remove('drag');
+    };
+    fab.addEventListener('pointerup', end);
+    fab.addEventListener('pointercancel', end);
+    fab.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } setOpen(true); });
+
+    inp.value = st.x || '';
+    setAng(st.ang);
+    let wasOpen = false; try { wasOpen = sessionStorage.getItem('calc-open') === '1'; } catch {}
+    if (wasOpen) { box.hidden = false; fab.hidden = true; fab.setAttribute('aria-expanded', 'true'); drawHist(); preview(); }
+  }
+</script>

@@ -7,6 +7,7 @@ import '../styles.css';
 import '../acc.css';
 import { at } from '../lib/acc-i18n';
 import AiChat from '../components/AiChat.astro';
+import Calc from '../components/Calc.astro';
 import { t, type Lang } from '../lib/topics';
 import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
@@ -56,6 +57,7 @@ const A = at[lang];
   </header>
   <main class="wrap"><slot /></main>
   {ai !== false && <AiChat lang={lang} n={ai} />}
+  {ai !== false && <Calc lang={lang} />}
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';
