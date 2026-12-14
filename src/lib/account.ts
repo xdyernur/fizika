@@ -60,6 +60,11 @@ export const resetPassword = (email: string) => sendPasswordResetEmail(auth, ema
 export async function signOut() { remember(null); await fbSignOut(auth); }
 
 export async function getProfile(uid: string): Promise<Profile | null> {
+  // Аккаунт заблокирован администратором: выходим и показываем сообщение.
+  if ((await getDoc(doc(db, 'blocked', uid)).catch(() => null))?.exists()) {
+    await signOut();
+    throw Object.assign(new Error('blocked'), { code: 'blocked' });
+  }
   const s = await getDoc(doc(db, 'users', uid));
   const p = s.exists() ? (s.data() as Profile) : null;
   remember(p);
@@ -182,17 +187,20 @@ export async function importLocal(uid: string) {
 }
 
 // ---------- Админка (только чтение; доступ даёт isAdmin() в firestore.rules) ----------
-export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[] }
+export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean }
+export interface Blocked { uid: string; name: string; email: string; at: number | null; deleted: boolean }
 export interface AdminClass { code: string; name: string; teacherId: string; teacherName: string; createdAt: number | null; members: Member[] }
 const ms = (t: any): number | null => (t && typeof t.toMillis === 'function' ? t.toMillis() : typeof t === 'number' ? t : null);
 export async function adminLoad() {
   const { collectionGroup } = await import('firebase/firestore');
-  const [us, rs, cs, mem] = await Promise.all([
+  const [us, rs, cs, mem, bl] = await Promise.all([
     getDocs(collection(db, 'users')), getDocs(collectionGroup(db, 'results')),
-    getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')),
+    getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')), getDocs(collection(db, 'blocked')),
   ]);
+  const blocked: Blocked[] = bl.docs.map(d => ({ uid: d.id, name: d.data().name || '', email: d.data().email || '', at: ms(d.data().at), deleted: !!d.data().deleted }));
+  const isBl = new Set(blocked.map(b => b.uid));
   const users = new Map<string, AdminUser>();
-  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [] }); });
+  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [], blocked: isBl.has(d.id) }); });
   rs.docs.forEach(d => { const uid = d.ref.parent.parent?.id; const u = uid && users.get(uid); if (u) u.results.push(d.data() as Result); });
   users.forEach(u => u.results.sort((a, b) => a.n - b.n));
   const classes = new Map<string, AdminClass>();
@@ -206,5 +214,21 @@ export async function adminLoad() {
   return {
     users: [...users.values()].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0)),
     classes: [...classes.values()].sort((a, b) => a.name.localeCompare(b.name, 'ru', { numeric: true })),
+    blocked: blocked.filter(b => !users.has(b.uid)).sort((a, b) => (b.at ?? 0) - (a.at ?? 0)),
   };
+}
+// Блокировка: пользователь больше не может ничего читать и писать (это проверяют правила Firestore).
+export const adminBlock = (u: { uid: string; name: string; email: string }, deleted = false) =>
+  setDoc(doc(db, 'blocked', u.uid), { name: u.name, email: u.email, at: serverTimestamp(), deleted });
+export const adminUnblock = (uid: string) => deleteDoc(doc(db, 'blocked', uid));
+// Удаление: блокирует и стирает все данные пользователя на сайте (профиль, результаты, классы).
+// Сам вход (почта в Firebase Authentication) остаётся: его можно удалить в консоли Firebase.
+export async function adminDelete(u: AdminUser, own: AdminClass[]) {
+  await adminBlock(u, true);
+  const del = (p: string, ...rest: string[]) => deleteDoc(doc(db, p, ...rest));
+  await Promise.all(u.classes.map(c => del('classes', c, 'members', u.uid).catch(() => {})));
+  for (const c of own) { await Promise.all(c.members.map(m => del('classes', c.code, 'members', m.uid))); await del('classes', c.code); }
+  const sub = await Promise.all(['results', 'classes'].map(n => getDocs(collection(db, 'users', u.uid, n))));
+  await Promise.all(sub.flatMap(s => s.docs.map(d => deleteDoc(d.ref))));
+  await del('users', u.uid);
 }

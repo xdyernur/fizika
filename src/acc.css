@@ -93,3 +93,6 @@
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .filters .inp { flex: 1 1 240px; width: auto; }
 .kpis.k6 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tag.bad { background: var(--bad2); color: var(--bad-tx); }
+.btn.ghost.danger { color: var(--bad-tx); } .btn.ghost.danger:hover { border-color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
