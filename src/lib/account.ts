@@ -11,7 +11,7 @@ import {
   onAuthStateChanged, updateProfile, getRedirectResult, type User,
 } from 'firebase/auth';
 import {
-  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp,
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, writeBatch, increment,
 } from 'firebase/firestore';
 import { auth, db } from './fb';
 import { load, save } from './store';
@@ -70,9 +70,9 @@ export async function getProfile(uid: string): Promise<Profile | null> {
   remember(p);
   return p;
 }
-export async function createProfile(u: User, role: Role, name: string) {
+export async function createProfile(u: User, role: Role, name: string, seats?: number) {
   const p: Profile = { role, name: name.trim().slice(0, 60), email: u.email || '' };
-  await setDoc(doc(db, 'users', u.uid), { ...p, createdAt: serverTimestamp() });
+  await setDoc(doc(db, 'users', u.uid), { ...p, createdAt: serverTimestamp(), ...(role === 'teacher' && seats ? { seats } : {}) });
   remember(p);
   return p;
 }
@@ -100,8 +100,23 @@ export async function createClass(uid: string, teacherName: string, name: string
   }
   throw new Error('code');
 }
-// Одобрение учителя администратором.
-export const isApproved = async (uid: string) => (await getDoc(doc(db, 'teachers', uid)).catch(() => null))?.exists() ?? false;
+// Одобрение учителя администратором и его места: seats — сколько учеников можно, used — сколько занято.
+export interface TeacherInfo { seats: number; used: number }
+export async function myTeacher(uid: string): Promise<TeacherInfo | null> {
+  const s = await getDoc(doc(db, 'teachers', uid)).catch(() => null);
+  return s?.exists() ? { seats: s.data().seats ?? 0, used: s.data().used ?? 0 } : null;
+}
+export const isApproved = async (uid: string) => !!(await myTeacher(uid));
+export async function mySeatReq(uid: string): Promise<number | null> {
+  const s = await getDoc(doc(db, 'seatReq', uid)).catch(() => null);
+  return s?.exists() ? s.data().want : null;
+}
+export const requestSeats = (u: User, p: Profile, want: number) =>
+  setDoc(doc(db, 'seatReq', u.uid), { want, name: p.name, email: u.email || '', at: serverTimestamp() });
+
+// Место ученика: вступление и выход из класса меняют счётчик used у учителя одной пачкой записей (так требуют правила).
+const seat = (tid: string, code: string, uid: string, d: 1 | -1) =>
+  [doc(db, 'teachers', tid), { used: increment(d), last: { code, uid } }] as const;
 export async function myClasses(uid: string): Promise<ClassInfo[]> {
   const s = await getDocs(query(collection(db, 'classes'), where('teacherId', '==', uid)));
   return s.docs.map(d => ({ code: d.id, name: d.data().name, teacherName: d.data().teacherName }))
@@ -113,10 +128,16 @@ export async function members(code: string): Promise<Member[]> {
   return s.docs.map(d => ({ uid: d.id, name: d.data().name, email: d.data().email, results: d.data().results || {} }))
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 }
-export const removeMember = (code: string, uid: string) => deleteDoc(doc(db, 'classes', code, 'members', uid));
+export async function removeMember(code: string, uid: string) {
+  const c = await getDoc(doc(db, 'classes', code));
+  const b = writeBatch(db);
+  b.delete(doc(db, 'classes', code, 'members', uid));
+  if (c.exists()) b.update(...seat(c.data().teacherId, code, uid, -1));
+  await b.commit();
+}
 export async function deleteClass(code: string) {
   const s = await getDocs(collection(db, 'classes', code, 'members'));
-  await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
+  for (const d of s.docs) await removeMember(code, d.id); // по одному: каждое удаление освобождает одно место
   await deleteDoc(doc(db, 'classes', code));
 }
 
@@ -132,8 +153,16 @@ export async function joinClass(u: User, p: Profile, raw: string): Promise<Class
   const results: Member['results'] = {};
   mine.forEach(r => { results[r.n] = { best: r.best, total: r.total, tries: r.tries, at: r.at }; });
   const mref = doc(db, 'classes', code, 'members', u.uid);
-  if (!(await getDoc(mref)).exists())
-    await setDoc(mref, { name: p.name, email: u.email || '', joinedAt: serverTimestamp(), results });
+  if (!(await getDoc(mref)).exists()) {
+    const b = writeBatch(db);
+    b.set(mref, { name: p.name, email: u.email || '', joinedAt: serverTimestamp(), results });
+    b.update(...seat(c.data().teacherId, code, u.uid, 1));
+    b.set(doc(db, 'access', u.uid), { code }, { merge: true });
+    try { await b.commit(); } catch (e: any) {
+      if (String(e?.code).includes('permission')) throw Object.assign(new Error('full'), { code: 'class-full' });
+      throw e;
+    }
+  } else await setDoc(doc(db, 'access', u.uid), { code }, { merge: true }).catch(() => {});
   await setDoc(doc(db, 'users', u.uid, 'classes', code), { name: info.name, teacherName: info.teacherName, joinedAt: serverTimestamp() });
   return info;
 }
@@ -149,9 +178,25 @@ export async function joinedClasses(uid: string): Promise<ClassInfo[]> {
   return out.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 }
 export async function leaveClass(uid: string, code: string) {
-  await deleteDoc(doc(db, 'classes', code, 'members', uid)).catch(() => {});
+  await removeMember(code, uid).catch(() => {});
   await deleteDoc(doc(db, 'users', uid, 'classes', code));
 }
+
+// ---------- Доступ ученика ----------
+// Ученик сохраняет результаты, если администратор разрешил самостоятельное обучение (self)
+// или если он состоит в классе учителя. Код класса хранится в access/{uid}.code.
+export async function myAccess(uid: string, classes: ClassInfo[]): Promise<boolean> {
+  const s = await getDoc(doc(db, 'access', uid)).catch(() => null);
+  const a = s?.exists() ? s.data() : null;
+  if (a?.self) return true;
+  if (a?.code && classes.some(c => c.code === a.code)) return true;
+  if (classes.length) { // код устарел или его нет (вступили до этого обновления) — записываем текущий класс
+    return setDoc(doc(db, 'access', uid), { code: classes[0].code }, { merge: true }).then(() => true, () => false);
+  }
+  return false;
+}
+export const mySelfReq = async (uid: string) => !!(await getDoc(doc(db, 'selfReq', uid)).catch(() => null))?.exists();
+export const requestSelf = (u: User, p: Profile) => setDoc(doc(db, 'selfReq', u.uid), { name: p.name, email: u.email || '', at: serverTimestamp() });
 
 // ---------- Результаты ----------
 export async function myResults(uid: string): Promise<Result[]> {
@@ -189,21 +234,29 @@ export async function importLocal(uid: string) {
 }
 
 // ---------- Админка (только чтение; доступ даёт isAdmin() в firestore.rules) ----------
-export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean; approved: boolean }
+export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean; approved: boolean;
+  askSeats: number | null; seats: number; used: number; wantSeats: number | null; self: boolean; selfReq: boolean }
 export interface Blocked { uid: string; name: string; email: string; at: number | null; deleted: boolean }
 export interface AdminClass { code: string; name: string; teacherId: string; teacherName: string; createdAt: number | null; members: Member[] }
 const ms = (t: any): number | null => (t && typeof t.toMillis === 'function' ? t.toMillis() : typeof t === 'number' ? t : null);
 export async function adminLoad() {
   const { collectionGroup } = await import('firebase/firestore');
-  const [us, rs, cs, mem, bl, tc] = await Promise.all([
+  const [us, rs, cs, mem, bl, tc, sr, ac, fr] = await Promise.all([
     getDocs(collection(db, 'users')), getDocs(collectionGroup(db, 'results')),
     getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')), getDocs(collection(db, 'blocked')), getDocs(collection(db, 'teachers')),
+    getDocs(collection(db, 'seatReq')), getDocs(collection(db, 'access')), getDocs(collection(db, 'selfReq')),
   ]);
   const ok = new Set(tc.docs.map(d => d.id));
+  const tch = new Map(tc.docs.map(d => [d.id, d.data()]));
+  const want = new Map(sr.docs.map(d => [d.id, d.data().want as number]));
+  const selfOk = new Set(ac.docs.filter(d => d.data().self).map(d => d.id));
+  const selfAsk = new Set(fr.docs.map(d => d.id));
   const blocked: Blocked[] = bl.docs.map(d => ({ uid: d.id, name: d.data().name || '', email: d.data().email || '', at: ms(d.data().at), deleted: !!d.data().deleted }));
   const isBl = new Set(blocked.map(b => b.uid));
   const users = new Map<string, AdminUser>();
-  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [], blocked: isBl.has(d.id), approved: ok.has(d.id) }); });
+  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [], blocked: isBl.has(d.id), approved: ok.has(d.id),
+    askSeats: typeof x.seats === 'number' ? x.seats : null, seats: tch.get(d.id)?.seats ?? 0, used: tch.get(d.id)?.used ?? 0,
+    wantSeats: want.get(d.id) ?? null, self: selfOk.has(d.id), selfReq: selfAsk.has(d.id) }); });
   rs.docs.forEach(d => { const uid = d.ref.parent.parent?.id; const u = uid && users.get(uid); if (u) u.results.push(d.data() as Result); });
   users.forEach(u => u.results.sort((a, b) => a.n - b.n));
   const classes = new Map<string, AdminClass>();
@@ -224,18 +277,37 @@ export async function adminLoad() {
 export const adminBlock = (u: { uid: string; name: string; email: string }, deleted = false) =>
   setDoc(doc(db, 'blocked', u.uid), { name: u.name, email: u.email, at: serverTimestamp(), deleted });
 export const adminUnblock = (uid: string) => deleteDoc(doc(db, 'blocked', uid));
-export const adminApprove = (u: { uid: string; name: string; email: string }) =>
-  setDoc(doc(db, 'teachers', u.uid), { name: u.name, email: u.email, at: serverTimestamp() });
+// used = сколько учеников сейчас во всех классах учителя (пересчитываем, чтобы счётчик не расходился).
+export const adminApprove = (u: { uid: string; name: string; email: string }, seats: number, used: number) =>
+  setDoc(doc(db, 'teachers', u.uid), { name: u.name, email: u.email, at: serverTimestamp(), seats, used }, { merge: true });
+export const adminSetSeats = (uid: string, seats: number, used: number) => setDoc(doc(db, 'teachers', uid), { seats, used }, { merge: true });
+export async function adminSeatReq(uid: string, approve: boolean, want?: number, used = 0) {
+  if (approve && want) await adminSetSeats(uid, want, used);
+  await deleteDoc(doc(db, 'seatReq', uid));
+}
+export async function adminSelf(uid: string, allow: boolean) {
+  await setDoc(doc(db, 'access', uid), { self: allow }, { merge: true });
+  await deleteDoc(doc(db, 'selfReq', uid)).catch(() => {});
+}
+export const adminSelfReject = (uid: string) => deleteDoc(doc(db, 'selfReq', uid));
 export const adminUnapprove = (uid: string) => deleteDoc(doc(db, 'teachers', uid));
 // Отклонить заявку: стираем профиль, человек снова выбирает роль при входе (например, «Ученик»).
-export async function adminReject(uid: string) { await deleteDoc(doc(db, 'teachers', uid)).catch(() => {}); await deleteDoc(doc(db, 'users', uid)); }
+export async function adminReject(uid: string) {
+  await deleteDoc(doc(db, 'teachers', uid)).catch(() => {});
+  await deleteDoc(doc(db, 'seatReq', uid)).catch(() => {});
+  await deleteDoc(doc(db, 'users', uid));
+}
 // Удаление: блокирует и стирает все данные пользователя на сайте (профиль, результаты, классы).
 // Сам вход (почта в Firebase Authentication) остаётся: его можно удалить в консоли Firebase.
-export async function adminDelete(u: AdminUser, own: AdminClass[]) {
+export async function adminDelete(u: AdminUser, own: AdminClass[], all: AdminClass[]) {
   await adminBlock(u, true);
-  await deleteDoc(doc(db, 'teachers', u.uid)).catch(() => {});
+  await Promise.all(['teachers', 'seatReq', 'access', 'selfReq'].map(c => deleteDoc(doc(db, c, u.uid)).catch(() => {})));
   const del = (p: string, ...rest: string[]) => deleteDoc(doc(db, p, ...rest));
-  await Promise.all(u.classes.map(c => del('classes', c, 'members', u.uid).catch(() => {})));
+  for (const c of u.classes) { // освобождаем место у учителя
+    await del('classes', c, 'members', u.uid).catch(() => {});
+    const t = all.find(k => k.code === c)?.teacherId;
+    if (t) await updateDoc(doc(db, 'teachers', t), { used: increment(-1) }).catch(() => {});
+  }
   for (const c of own) { await Promise.all(c.members.map(m => del('classes', c.code, 'members', m.uid))); await del('classes', c.code); }
   const sub = await Promise.all(['results', 'classes'].map(n => getDocs(collection(db, 'users', u.uid, n))));
   await Promise.all(sub.flatMap(s => s.docs.map(d => deleteDoc(d.ref))));
