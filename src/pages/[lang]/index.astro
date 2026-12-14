@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import SecIcon from '../../components/SecIcon.astro';
 import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
@@ -12,9 +14,24 @@ const ready = topics.filter(x => x.ready).map(x => x.n);
 const SLOT = 12, CH = 134, X0 = 36;
 const CX = (n: number) => X0 + (n - 1) * SLOT;
 const CY = (v: number) => 12 + CH * (1 - v / 100);
+const V = import.meta.env.PUBLIC_HV === 'b' ? 'b' : 'a';
+const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'];
 ---
 <Base lang={lang} title={L.topics} altPath="">
-  <section class="hero">
+  <section class={`hero v-${V}`}>
+    {V === 'b' && (
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+          <defs><pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,.05)" /></pattern></defs>
+          <rect width="1200" height="420" fill="url(#bgGrid)" />
+          <g class="bg-w">
+            <path d={Array.from({ length: 461 }, (_, i) => `${i ? 'L' : 'M'}${i * 4} ${(398 - 14 * Math.sin(i * 4 / 160 * Math.PI * 2)).toFixed(1)}`).join(' ')} stroke="#5B82E8" stroke-width="2.5" fill="none" opacity=".7" />
+            <path d={Array.from({ length: 461 }, (_, i) => `${i ? 'L' : 'M'}${i * 4} ${(400 - 9 * Math.sin(i * 4 / 80 * Math.PI * 2)).toFixed(1)}`).join(' ')} stroke="#E8772E" stroke-width="2" fill="none" stroke-dasharray="6 6" opacity=".7" />
+          </g>
+          <text x="760" y="70" class="bg-f">F = ma</text><text x="640" y="250" class="bg-f">E = mc²</text><text x="900" y="300" class="bg-f">U = IR</text>
+        </svg>
+      </div>
+    )}
     <div class="hero-txt">
       <p class="kicker">{L.heroKicker}</p>
       <h1 set:html={L.heroTitle} />
@@ -26,7 +43,9 @@ const CY = (v: number) => 12 + CH * (1 - v / 100);
         </a>
         <a class="btn ghost" href="#topics">{L.allTopics}</a>
       </div>
+      <ul class="facts">{L.facts.map(([b, x]) => <li><b>{b}</b><span>{x}</span></li>)}</ul>
     </div>
+    {V === 'a' && <div class="hero-art"><HeroArt /></div>}
     <div class="prog" data-test={L.lgTest} data-prac={L.lgPractice}>
       <div class="prog-h"><span>{L.progress}</span><span class="mono"><span id="pDone">0</span> / 30 {L.topicsDone}</span></div>
       <div class="chart">
@@ -64,6 +83,12 @@ const CY = (v: number) => 12 + CH * (1 - v / 100);
         <div><b id="pPrac">0</b><span>{L.pracDone}</span></div>
       </div>
     </div>
+    <div class="how">
+      <h2>{L.howT}</h2>
+      <ol>{L.how.map(([b, x], i) => (
+        <li><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg></i><div><b>{b}</b><span>{x}</span></div></li>
+      ))}</ol>
+    </div>
   </section>
 
   <section class="topics" id="topics">
@@ -71,7 +96,7 @@ const CY = (v: number) => 12 + CH * (1 - v / 100);
       <h2>{L.count30}</h2>
       <div class="chips" role="group">
         <button class="chip on" data-sec="all" aria-pressed="true">{L.all}</button>
-        {sections.map(s => <button class="chip" data-sec={s.id} aria-pressed="false">{s[lang]}</button>)}
+        {sections.map(s => <button class="chip" data-sec={s.id} aria-pressed="false"><SecIcon id={s.id} size={16} />{s[lang]}</button>)}
       </div>
     </div>
     <ul class="grid">
@@ -81,6 +106,7 @@ const CY = (v: number) => 12 + CH * (1 - v / 100);
           <>
             <div class="card-top">
               <span class="num">{pad(tp.n)}</span>
+              <span class={`sec s-${sec.id}`}><SecIcon id={sec.id} size={18} /></span>
               {tp.ready ? <span class="badge" data-key={`result-${lang}-${tp.n}`}>{L.notStarted}</span> : <span class="badge">{L.soon}</span>}
             </div>
             <div class="card-t">{tp[lang]}</div>

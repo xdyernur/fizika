@@ -4,20 +4,22 @@ import { type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
+import HeroArt from '../../components/HeroArt.astro';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const V = import.meta.env.PUBLIC_HV === 'b' ? 'b' : 'a';
 ---
 <Base lang={lang} title={A.login} altPath="login/" nav="">
   <section class="auth">
-    <div class="auth-l">
-      <span></span>
-      <div><h1>{A.heroT}</h1><p>{A.heroP}</p></div>
-      <svg viewBox="0 0 420 120" aria-hidden="true">
-        <path d="M0 60 Q35 0 70 60 T140 60 T210 60 T280 60 T350 60 T420 60" stroke="#E8772E" stroke-width="3" fill="none"/>
-        <path d="M0 60 Q35 110 70 60 T140 60 T210 60 T280 60 T350 60 T420 60" stroke="#5B82E8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
-      </svg>
+    <div class={`auth-l v-${V}`}>
+      <div>
+        <h1>{A.heroT}</h1>
+        <p>{A.heroP}</p>
+        <ul class="perks">{A.perks.map(x => <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>{x}</li>)}</ul>
+      </div>
+      <HeroArt dark={V === 'b'} class="auth-art" />
     </div>
     <div class="auth-r">
       <div class="box" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
@@ -113,8 +115,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       const seats = h('input', { class: 'inp', type: 'number', min: 1, max: 1000, inputmode: 'numeric', placeholder: '25' });
       const seatsF = h('label', { class: 'fld', hidden: true }, L.seatsQ, h('small', {}, L.seatsHint), seats);
       const pick = (r: string) => { role = r; seatsF.hidden = r !== 'teacher'; s.classList.toggle('on', r === 'student'); t.classList.toggle('on', r === 'teacher'); s.setAttribute('aria-pressed', String(r === 'student')); t.setAttribute('aria-pressed', String(r === 'teacher')); };
-      const s = h('button', { type: 'button', class: 'role', 'aria-pressed': 'false', onclick: () => pick('student') }, h('i', { 'aria-hidden': 'true' }, 'У'), h('div', {}, h('b', {}, L.student), h('span', {}, L.studentP)));
-      const t = h('button', { type: 'button', class: 'role t', 'aria-pressed': 'false', onclick: () => pick('teacher') }, h('i', { 'aria-hidden': 'true' }, 'М'), h('div', {}, h('b', {}, L.teacher), h('span', {}, L.teacherP)));
+      const s = h('button', { type: 'button', class: 'role', 'aria-pressed': 'false', onclick: () => pick('student') }, ico(CAP), h('div', {}, h('b', {}, L.student), h('span', {}, L.studentP)));
+      const t = h('button', { type: 'button', class: 'role t', 'aria-pressed': 'false', onclick: () => pick('teacher') }, ico(BOARD), h('div', {}, h('b', {}, L.teacher), h('span', {}, L.teacherP)));
       const ok = h('button', { class: 'btn', type: 'button', onclick: () => busy(ok, async () => {
         if (!role) { msg.className = 'msg err'; msg.textContent = L.roleT; return; }
         if (!name.value.trim()) { msg.className = 'msg err'; msg.textContent = L.errName; name.focus(); return; }
@@ -126,6 +128,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
   }
 
+  const CAP = '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>';
+  const BOARD = '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 12l3-3 2 2 4-4"/><path d="M12 16v4M8 20h8"/>';
+  function ico(d: string) {
+    const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true');
+    i.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    return i;
+  }
   function gIcon() {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('width', '20'); s.setAttribute('height', '20'); s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('aria-hidden', 'true');
