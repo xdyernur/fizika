@@ -96,3 +96,4 @@
 .tag.bad { background: var(--bad2); color: var(--bad-tx); }
 .btn.ghost.danger { color: var(--bad-tx); } .btn.ghost.danger:hover { border-color: var(--bad); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
+.tag.wait { background: #FDEBDD; color: var(--or-tx); border: 1px dashed var(--or-tx); }
