@@ -8,9 +8,12 @@ import '../acc.css';
 import { at } from '../lib/acc-i18n';
 import AiChat from '../components/AiChat.astro';
 import { t, type Lang } from '../lib/topics';
+import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false }
-const { lang, title, altPath, nav = 'topics', ai = 0 } = Astro.props;
+// gate: страница только для вошедших (все, кроме страницы входа). Без входа — сразу на /login/?next=…
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean }
+const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true } = Astro.props;
+const gate = gateProp && authEnabled;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
 const A = at[lang];
@@ -23,8 +26,16 @@ const A = at[lang];
   <meta name="theme-color" content="#FFFFFF" />
   <title>{title} · {L.site}</title>
   <link rel="icon" href={`${base}/favicon.svg`} />
+  {gate && <script is:inline define:vars={{ login: `${base}/${lang}/login/` }}>
+    // Быстрая проверка до показа страницы: нет метки входа — сразу на страницу входа.
+    // Это защита в браузере (файлы сайта на GitHub Pages всё равно публичны).
+    (function () {
+      var who = null; try { who = JSON.parse(localStorage.getItem('fz-who') || 'null'); } catch (e) {}
+      if (!who) { document.documentElement.style.visibility = 'hidden'; location.replace(login + '?next=' + encodeURIComponent(location.pathname + location.hash)); }
+    })();
+  </script>}
 </head>
-<body>
+<body data-gate={gate ? '1' : undefined} data-login={`${base}/${lang}/login/`}>
   <header class="top">
     <div class="wrap">
       <a class="brand" href={`${base}/${lang}/`}>
@@ -61,6 +72,23 @@ const A = at[lang];
       acc.href = `${acc.dataset.home}/${tch ? 'teacher' : 'cabinet'}/`;
     }
     if (acc && /\/(login|cabinet|teacher)\/$/.test(location.pathname)) acc.classList.add('on');
+    // Не вошёл: пункт «Темы» в шапке не нужен (темы открываются только после входа).
+    if (!who) { const n = document.querySelector<HTMLElement>('header .nav'); if (n) n.style.visibility = 'hidden'; }
+    // На странице входа переключатель языка сохраняет, куда человек шёл (?next=…), на выбранном языке.
+    if (/\/login\/$/.test(location.pathname) && location.search)
+      document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a => { a.href += location.search.replace(/%2F(kk|ru)%2F/i, `%2F${a.dataset.lang}%2F`); });
+    // Метка входа есть, но в Firebase человек уже не вошёл (вышел на другом устройстве, истёк вход) —
+    // стираем метку и отправляем на вход. Проверка локальная, без запросов к базе.
+    if (document.body.dataset.gate && who) {
+      const check = async () => {
+        try {
+          const { auth } = await import('../lib/fb');
+          await auth.authStateReady();
+          if (!auth.currentUser) { save('fz-who', null); location.replace(document.body.dataset.login + '?next=' + encodeURIComponent(location.pathname + location.hash)); }
+        } catch {}
+      };
+      ('requestIdleCallback' in window) ? requestIdleCallback(() => check(), { timeout: 3000 }) : setTimeout(check, 1500);
+    }
     const adm = document.getElementById('adml');
     if (adm && who?.admin) { adm.hidden = false; if (/\/admin\/$/.test(location.pathname)) adm.classList.add('on'); }
   </script>
