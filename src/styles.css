@@ -177,8 +177,10 @@ details.ex[open] { padding-bottom: 12px; }
 @media (max-width: 600px) { .hide-sm { display: none; } .stats span { font-size: 12px; } .stats b { font-size: 19px; } }
 
 /* ИИ-помощник */
-.ai-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 12px 18px; min-height: 48px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 15px var(--sans); cursor: pointer; box-shadow: 0 6px 20px rgba(14,26,43,.22); }
+.ai-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 6px 20px rgba(14,26,43,.25); }
 .ai-fab:hover { background: var(--c); }
+.ai-fab.drag { cursor: grabbing; transform: scale(1.08); background: var(--c); }
+.ai-fab .ai-tag { position: absolute; right: -4px; top: -4px; background: var(--or); color: var(--ink); font: 800 11px var(--sans); padding: 2px 5px; border-radius: 999px; border: 2px solid #fff; }
 .ai-fab[hidden] { display: none; }
 .ai-box { position: fixed; right: 20px; bottom: 20px; z-index: 31; width: min(420px, calc(100vw - 24px)); height: min(600px, calc(100vh - 100px)); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 12px 40px rgba(14,26,43,.25); overflow: hidden; }
 .ai-box[hidden] { display: none; }
@@ -201,4 +203,4 @@ details.ex[open] { padding-bottom: 12px; }
 .ai-f textarea:focus { outline: 2px solid var(--c); border-color: transparent; }
 .ai-f .btn { padding: 10px 14px; }
 .ai-note { margin: 0; padding: 0 12px 10px; font-size: 12px; color: var(--mut); }
-@media (max-width: 560px) { .ai-box { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } .ai-fab { right: 12px; bottom: 12px; } }
+@media (max-width: 560px) { .ai-box { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } .ai-fab { right: 12px; bottom: 12px; width: 52px; height: 52px; } }
