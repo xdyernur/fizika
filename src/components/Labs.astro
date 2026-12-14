@@ -28,6 +28,15 @@
     gas3d: () => import('../lib/labs/gas3d'),
     field3d: () => import('../lib/labs/field3d'),
     atom3d: () => import('../lib/labs/atom3d'),
+    archimedes: () => import('../lib/labs/archimedes'),
+    work: () => import('../lib/labs/work'),
+    heating: () => import('../lib/labs/heating'),
+    carnot: () => import('../lib/labs/carnot'),
+    capacitor3d: () => import('../lib/labs/capacitor3d'),
+    bulbs: () => import('../lib/labs/bulbs'),
+    pn: () => import('../lib/labs/pn'),
+    generator3d: () => import('../lib/labs/generator3d'),
+    lightclock: () => import('../lib/labs/lightclock'),
   };
   const lang = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
   const io = new IntersectionObserver(es => es.forEach(e => {
