@@ -1,0 +1,128 @@
+/* Оформление страниц: A «яркий» — главная (skin="a"), B «спокойный» — вход и регистрация (skin="b"). Задаётся в Base.astro. */
+
+/* ===================== Вариант A: «Яркий» ===================== */
+html[data-skin="a"] {
+  --c: #2F5BFF; --c-dk: #1E40D6; --c2: #E8EEFF; --or: #FF7A2F; --or-tx: #B4460B;
+  --bg: #F3F5FF; --line: #E2E6F5; --line2: #CFD6EE; --soft: #ECEFFB;
+  --sans: 'Nunito Variable', Nunito, system-ui, sans-serif; --r: 20px;
+  --hero: linear-gradient(135deg, #2F5BFF 0%, #6F4BFF 55%, #FF5FA2 100%);
+  --blob1: rgba(111,75,255,.14); --blob2: rgba(255,122,47,.12);
+  --s-mech: #2F5BFF; --s-mol: #0FB57A; --s-el: #F2A100; --s-opt: #E6408A; --s-mod: #7A4DF2;
+  --sel-bg: #2F5BFF; --sel-tx: #fff;
+}
+html[data-skin="a"][data-theme="dark"] {
+  --c: #7B93FF; --c-dk: #5F7BFF; --c2: #1E2650; --or: #FF8B47;
+  --bg: #0D1026; --card: #161A38; --line: #262B55; --line2: #333A6B; --soft: #1C2146; --inp: #11142E;
+  --hero: linear-gradient(135deg, #2A3FD8 0%, #5A2FCB 55%, #B53279 100%);
+  --blob1: rgba(111,75,255,.22); --blob2: rgba(255,95,162,.12);
+  --sel-bg: #7B93FF; --sel-tx: #0D1026;
+}
+html[data-skin="a"] body { background: radial-gradient(900px 500px at 90% -10%, var(--blob1), transparent 60%), radial-gradient(700px 500px at -10% 40%, var(--blob2), transparent 60%), var(--bg); background-attachment: fixed; }
+html[data-skin="a"] .top { background: var(--glass); backdrop-filter: blur(10px); }
+html[data-skin="a"] .brand { font-weight: 900; }
+html[data-skin="a"] .btn { border-radius: 999px; font-weight: 800; box-shadow: 0 4px 0 var(--c-dk); transition: transform .12s, box-shadow .12s; }
+html[data-skin="a"] .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--c-dk); }
+html[data-skin="a"] .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-dk); }
+html[data-skin="a"] .btn.ghost { box-shadow: 0 4px 0 var(--line2); }
+html[data-skin="a"] .accl, html[data-skin="a"] .lang, html[data-skin="a"] .thm { border-radius: 999px; }
+html[data-skin="a"] .lang a { border-radius: 999px; }
+html[data-skin="a"] h1, html[data-skin="a"] h2 { font-weight: 900; letter-spacing: -0.01em; }
+
+/* Главная A: большая цветная «обложка» */
+html[data-skin="a"] .hero::before { content: ''; grid-row: 1; grid-column: 1 / -1; background: var(--hero); border-radius: 32px; box-shadow: 0 20px 50px rgba(79,70,229,.25); }
+html[data-skin="a"] .hero-txt { grid-row: 1; padding: 44px 0 44px 44px; color: #fff; z-index: 1; }
+html[data-skin="a"] .hero-art { grid-row: 1; padding: 24px 32px 24px 0; z-index: 1; }
+html[data-skin="a"] .hero .kicker { color: #fff; background: rgba(255,255,255,.18); align-self: flex-start; padding: 6px 12px; border-radius: 999px; }
+html[data-skin="a"] .hero h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.04; color: #fff; }
+html[data-skin="a"] .hero p.lead { color: rgba(255,255,255,.9); }
+html[data-skin="a"] .hero .cta .btn { background: #fff; color: #2F3BD6; border-color: #fff; box-shadow: 0 4px 0 rgba(20,20,80,.35); }
+html[data-skin="a"] .hero .cta .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); box-shadow: none; }
+html[data-skin="a"] .facts { gap: 10px; }
+html[data-skin="a"] .facts li { flex-direction: row; align-items: baseline; gap: 6px; background: rgba(255,255,255,.16); padding: 8px 14px; border-radius: 999px; }
+html[data-skin="a"] .facts b, html[data-skin="a"] .facts li:nth-child(n) b { color: #fff; font-size: 20px; }
+html[data-skin="a"] .facts span { color: rgba(255,255,255,.88); font-size: 14px; font-weight: 700; }
+html[data-skin="a"] .how, html[data-skin="a"] .prog { border-radius: 26px; border: 0; box-shadow: 0 8px 30px rgba(40,50,120,.08); }
+html[data-skin="a"] .how li { border-radius: 18px; }
+html[data-skin="a"] .how li:nth-child(1) { background: #EAF0FF; } html[data-skin="a"] .how li:nth-child(2) { background: #FFF1E6; } html[data-skin="a"] .how li:nth-child(3) { background: #F1EBFF; }
+html[data-skin="a"][data-theme="dark"] .how li:nth-child(n) { background: var(--soft); }
+html[data-skin="a"] .how li i { border-radius: 50%; }
+@media (max-width: 900px) {
+  html[data-skin="a"] .hero::before { grid-row: 1 / 3; }
+  html[data-skin="a"] .hero-txt { padding: 32px 26px 0; }
+  html[data-skin="a"] .hero-art { grid-row: 2; padding: 0 26px 28px; z-index: 1; margin: 0 auto; }
+}
+@media (max-width: 600px) { html[data-skin="a"] .hero::before { border-radius: 24px; } html[data-skin="a"] .hero-txt { padding: 26px 20px 0; } html[data-skin="a"] .hero-art { padding: 0 18px 22px; } }
+
+/* Карточки тем A: у каждого раздела свой цвет */
+html[data-skin="a"] .grid > li[data-sec="mech"] { --sc: var(--s-mech); } html[data-skin="a"] .grid > li[data-sec="mol"] { --sc: var(--s-mol); }
+html[data-skin="a"] .grid > li[data-sec="el"] { --sc: var(--s-el); } html[data-skin="a"] .grid > li[data-sec="opt"] { --sc: var(--s-opt); }
+html[data-skin="a"] .grid > li[data-sec="mod"] { --sc: var(--s-mod); }
+html[data-skin="a"] .card { border: 0; border-top: 6px solid var(--sc); box-shadow: 0 6px 20px rgba(40,50,120,.07); }
+html[data-skin="a"] a.card:hover { border-color: var(--sc); transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(40,50,120,.14); }
+html[data-skin="a"] .card .num { background: var(--sc); color: #fff; border-radius: 999px; padding: 4px 11px; }
+html[data-skin="a"] .card .sec, html[data-skin="a"] a.card:hover .sec { color: var(--sc); background: color-mix(in srgb, var(--sc) 14%, transparent); border-radius: 50%; }
+html[data-skin="a"] .card-t { font-weight: 800; font-size: 17px; }
+html[data-skin="a"] .card.off { border-top-style: dashed; box-shadow: none; }
+html[data-skin="a"] .chip { font-weight: 800; }
+html[data-skin="a"] .topics-h h2 { font-size: 32px; }
+
+/* ===================== Вариант B: «Спокойный» ===================== */
+html[data-skin="b"] {
+  --ink: #101318; --tx2: #474C55; --mut: #6A6F78; --tx3: #8C9099;
+  --bg: #F6F6F3; --card: #FFFFFF; --line: #E7E6E1; --line2: #D9D8D2; --soft: #EFEEEA;
+  --c: #2446C8; --c-dk: #1A35A0; --c2: #ECEFFA; --r: 10px;
+  --sel-bg: #101318; --sel-tx: #fff;
+  --panel: #0B1020;
+}
+html[data-skin="b"][data-theme="dark"] {
+  --ink: #E9EBEF; --tx2: #B3B8C2; --mut: #8A909B;
+  --bg: #0A0C10; --card: #111419; --line: #1F232B; --line2: #2C313B; --soft: #171A20;
+  --c: #7D97F5; --c-dk: #6A86EE; --c2: #18203A; --inp: #0D1015;
+  --sel-bg: #E9EBEF; --sel-tx: #0A0C10;
+  --panel: #070A14;
+}
+html[data-skin="b"] .top { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); }
+html[data-skin="b"] .brand { font-weight: 700; font-size: 18px; }
+html[data-skin="b"] .btn { border-radius: 8px; font-weight: 600; box-shadow: none !important; }
+html[data-skin="b"] .accl, html[data-skin="b"] .thm, html[data-skin="b"] .lang { border-radius: 8px; }
+html[data-skin="b"] h1, html[data-skin="b"] h2 { font-weight: 650; letter-spacing: -0.03em; }
+
+/* Вход и регистрация B: экран пополам — тёмная анимация слева, форма справа */
+html[data-skin="b"] body:has(.auth) main.wrap { max-width: none; padding: 0; display: flex; }
+html[data-skin="b"] body:has(.auth) .foot { display: none; }
+html[data-skin="b"] .auth { flex: 1; margin: 0; border: 0; border-radius: 0; background: var(--bg); min-height: calc(100dvh - 61px); flex-wrap: nowrap; }
+html[data-skin="b"] .auth-l { flex: 1 1 50%; background: radial-gradient(600px 400px at 30% 40%, #16224A 0%, transparent 70%), var(--panel); color: #fff; border: 0; padding: 56px clamp(28px, 5vw, 72px); justify-content: center; gap: 28px; }
+html[data-skin="b"] .auth-l > div { order: 2; }
+html[data-skin="b"] .auth-l .auth-art { order: 1; max-width: 460px; }
+html[data-skin="b"] .auth-l h1 { color: #fff; font-weight: 600; font-size: clamp(26px, 2.8vw, 34px); }
+html[data-skin="b"] .auth-l p { color: rgba(255,255,255,.66); font-size: 16px; }
+html[data-skin="b"] .perks { gap: 0; margin-top: 22px; font-size: 14px; color: rgba(255,255,255,.86); border-top: 1px solid rgba(255,255,255,.1); }
+html[data-skin="b"] .perks li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+html[data-skin="b"] .perks i { background: none; color: #8FA8FF; width: 18px; height: 18px; }
+html[data-skin="b"] .auth-r { flex: 1 1 50%; padding: 56px clamp(24px, 5vw, 72px); place-items: center; }
+html[data-skin="b"] .box { max-width: 380px; }
+html[data-skin="b"] .box h2 { font-size: 26px; font-weight: 600; }
+html[data-skin="b"] .seg { border-radius: 8px; padding: 3px; background: var(--soft); border: 0; }
+html[data-skin="b"] .seg button { border-radius: 6px; font-weight: 500; min-height: 40px; }
+html[data-skin="b"] .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+html[data-skin="b"] .gbtn { border-radius: 8px; font-weight: 500; font-size: 15px; min-height: 46px; }
+html[data-skin="b"] .inp { border-radius: 8px; min-height: 46px; background: var(--card); }
+html[data-skin="b"][data-theme="dark"] .inp { background: var(--inp); }
+html[data-skin="b"] .fld { font-weight: 500; font-size: 13px; color: var(--tx2); }
+html[data-skin="b"] .role { border-width: 1px; border-radius: 10px; }
+html[data-skin="b"] .role i, html[data-skin="b"] .role.t i, html[data-skin="b"] .reg-h i, html[data-skin="b"] .reg-h.t i { border-radius: 8px; background: var(--soft); color: var(--ink); }
+html[data-skin="b"] .role b { font-weight: 600; font-size: 16px; }
+html[data-skin="b"] .reg-h h2 { font-weight: 600; }
+html[data-skin="b"] .warn { border-radius: 8px; border-left-width: 3px; }
+html[data-skin="b"] .msg, html[data-skin="b"] .sub.note { border-radius: 8px; }
+html[data-skin="b"] .sub.note { background: var(--soft); }
+@media (max-width: 860px) {
+  html[data-skin="b"] .auth { flex-direction: column; }
+  html[data-skin="b"] .auth-l { flex: none; padding: 0 0 22px; gap: 12px; }
+  html[data-skin="b"] .auth-l > div { padding: 0 22px; }
+  html[data-skin="b"] .auth-l svg.auth-art { display: block !important; width: 100%; max-width: none; height: 150px; }
+  html[data-skin="b"] .auth-l p { display: none; }
+  html[data-skin="b"] .auth-l h1 { font-size: 22px; margin-bottom: 6px; }
+    html[data-skin="b"] .perks { display: none; }
+  html[data-skin="b"] .auth-r { flex: 1; padding: 28px 18px 40px; place-items: start center; }
+}

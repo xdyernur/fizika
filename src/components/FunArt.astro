@@ -1,0 +1,75 @@
+---
+// Вариант A: яркая картинка — планета с ракетой, магнит, лампа, призма и наклейки с формулами.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg class:list={['fun', cls]} viewBox="0 0 480 400" role="presentation" aria-hidden="true">
+  <defs>
+    <radialGradient id="fPl" cx=".35" cy=".3"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#F0457A"/></radialGradient>
+    <linearGradient id="fRb" x1="0" x2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset=".25" stop-color="#FFB020"/><stop offset=".5" stop-color="#2ED47A"/><stop offset=".75" stop-color="#3BA4FF"/><stop offset="1" stop-color="#9B5CFF"/></linearGradient>
+  </defs>
+  <!-- звёзды -->
+  <g class="f-st"><path d="M60 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M440 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M30 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  <!-- планета с кольцом и спутником -->
+  <g transform="translate(250 165)">
+    <ellipse rx="128" ry="34" class="f-ring" transform="rotate(-14)"/>
+    <circle r="78" fill="url(#fPl)"/>
+    <circle r="12" cx="-26" cy="-22" fill="#fff" opacity=".35"/><circle r="7" cx="24" cy="18" fill="#C2185B" opacity=".25"/><circle r="10" cx="-8" cy="38" fill="#C2185B" opacity=".2"/>
+    <path d="M-124 30 A128 34 0 0 0 124 -30" class="f-ring" transform="rotate(-14) translate(0 0)" style="stroke-dasharray:0"/>
+    <g class="f-moon"><circle cx="0" cy="-118" r="13" class="f-mn"/></g>
+  </g>
+  <!-- ракета -->
+  <g class="f-rk" transform="translate(70 150) rotate(-35)">
+    <path d="M0 -40 C18 -22 18 12 12 26 H-12 C-18 12 -18 -22 0 -40z" class="f-wht"/>
+    <circle cy="-8" r="8" fill="#3BA4FF" stroke="#16325C" stroke-width="3"/>
+    <path d="M-12 12 L-26 30 L-12 26z M12 12 L26 30 L12 26z" fill="#FF4D6D"/>
+    <path class="f-fl" d="M-8 28 Q0 56 8 28z" fill="#FFB020"/>
+  </g>
+  <!-- магнит и линии поля -->
+  <g transform="translate(60 300)">
+    <path d="M0 0 V40 A36 36 0 0 0 72 40 V0 H52 V40 A16 16 0 0 1 20 40 V0z" fill="#FF4D6D" stroke="#16325C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 0 H20 V14 H0z" fill="#fff" stroke="#16325C" stroke-width="3"/><path d="M52 0 H72 V14 H52z" fill="#fff" stroke="#16325C" stroke-width="3"/>
+    <g class="f-fld"><path d="M10 -6 C10 -50 62 -50 62 -6"/><path d="M10 -6 C6 -80 66 -80 62 -6"/></g>
+  </g>
+  <!-- лампа -->
+  <g transform="translate(402 128)">
+    <g class="f-ray"><path d="M0 -58v-14M-40 -40l-10 -10M40 -40l10 -10M-56 0h-14M56 0h14"/></g>
+    <path d="M-28 0 a28 28 0 1 1 56 0 c0 14 -12 20 -12 34 h-32 c0 -14 -12 -20 -12 -34z" fill="#FFE066" stroke="#16325C" stroke-width="3"/>
+    <path d="M-14 40h28M-10 50h20" stroke="#16325C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-8 10 l8 -10 l8 10" fill="none" stroke="#E8772E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- призма и радуга -->
+  <g transform="translate(300 300)">
+    <path d="M-110 26 L-28 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M10 10 L150 -10 L150 40z" fill="url(#fRb)" opacity=".9" class="f-rb"/>
+    <path d="M0 -36 L40 36 H-40z" class="f-pr"/>
+  </g>
+  <!-- наклейки с формулами -->
+  <g class="f-tag t1" transform="translate(150 40) rotate(-6)"><rect width="96" height="38" rx="19"/><text x="48" y="25">F = ma</text></g>
+  <g class="f-tag t2" transform="translate(330 250) rotate(5)"><rect width="104" height="38" rx="19"/><text x="52" y="25">E = mc²</text></g>
+  <g class="f-tag t3" transform="translate(170 270) rotate(-4)"><rect width="88" height="38" rx="19"/><text x="44" y="25">λ = c/ν</text></g>
+</svg>
+<style>
+  .fun { display: block; width: 100%; height: auto; overflow: visible; }
+  .f-st { fill: #FFE066; animation: f-tw 2.6s ease-in-out infinite alternate; }
+  .f-ring { fill: none; stroke: #fff; stroke-width: 6; opacity: .9; }
+  .f-mn { fill: #fff; stroke: #16325C; stroke-width: 3; }
+  .f-moon { animation: f-orb 9s linear infinite; }
+  .f-wht { fill: #fff; stroke: #16325C; stroke-width: 3; }
+  .f-rk { animation: f-bob 3s ease-in-out infinite alternate; }
+  .f-fl { transform-origin: 0 28px; animation: f-flm .25s ease-in-out infinite alternate; }
+  .f-fld { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 5 7; animation: f-dash 1.6s linear infinite; }
+  .f-ray { stroke: #FFE066; stroke-width: 4; stroke-linecap: round; animation: f-tw 1.4s ease-in-out infinite alternate; }
+  .f-pr { fill: rgba(255,255,255,.55); stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+  .f-rb { animation: f-tw 3s ease-in-out infinite alternate; }
+  .f-tag rect { fill: #fff; stroke: #16325C; stroke-width: 2.5; }
+  .f-tag text { font: 800 16px var(--mono); fill: #16325C; text-anchor: middle; }
+  .f-tag.t2 rect { fill: #FFE066; } .f-tag.t3 rect { fill: #B8F2D0; }
+  .f-tag { animation: f-bob 4s ease-in-out infinite alternate; } .t2 { animation-delay: -1.3s; } .t3 { animation-delay: -2.6s; }
+  @keyframes f-tw { from { opacity: .45; } to { opacity: 1; } }
+  @keyframes f-orb { to { transform: rotate(360deg); } }
+  @keyframes f-bob { to { translate: 0 -10px; } }
+  @keyframes f-flm { to { transform: scaleY(1.4); } }
+  @keyframes f-dash { to { stroke-dashoffset: -24; } }
+  @media (prefers-reduced-motion: reduce) { .fun * { animation: none !important; } }
+</style>

@@ -5,7 +5,7 @@ import { type Lang } from '../../../lib/topics';
 import { at } from '../../../lib/acc-i18n';
 import { authEnabled } from '../../../lib/firebase-config';
 import '../../../acc.css';
-import HeroArt from '../../../components/HeroArt.astro';
+import FieldArt from '../../../components/FieldArt.astro';
 export function getStaticPaths() {
   return ['kk', 'ru'].flatMap(lang => ['student', 'teacher'].map(role => ({ params: { lang, role } })));
 }
@@ -15,7 +15,7 @@ const A = at[lang];
 const T = role === 'teacher';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base lang={lang} title={T ? A.regTeacher : A.regStudent} altPath={`register/${role}/`} nav="" gate={false} ai={false}>
+<Base lang={lang} title={T ? A.regTeacher : A.regStudent} altPath={`register/${role}/`} nav="" gate={false} ai={false} skin="b">
   <section class="auth">
     <div class="auth-l">
       <div>
@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>{T ? A.tHeroP : A.sHeroP}</p>
         <ul class="perks">{(T ? A.tPerks : A.sPerks).map(x => <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>{x}</li>)}</ul>
       </div>
-      <HeroArt class="auth-art" />
+      <FieldArt class="auth-art" />
     </div>
     <div class="auth-r">
       <div class="box" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''} data-role={role}>
