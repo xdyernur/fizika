@@ -15,6 +15,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db } from './fb';
 import { load, save } from './store';
+import { isAdminEmail } from './admin';
 
 export type Role = 'teacher' | 'student';
 export interface Profile { role: Role; name: string; email: string }
@@ -26,7 +27,11 @@ export { auth };
 
 // Короткая метка в localStorage, чтобы шапка показывала «Кабинет» без загрузки Firebase.
 export const WHO = 'fz-who';
-const remember = (p: Profile | null) => save(WHO, p ? { role: p.role, name: p.name } : null);
+const remember = (p: Profile | null) => {
+  const old = load(WHO);
+  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin } : null);
+  if (p) isAdminEmail(auth.currentUser?.email).then(admin => { const w = load(WHO); if (w && w.admin !== admin) save(WHO, { ...w, admin }); });
+};
 
 export const waitUser = async () => {
   await getRedirectResult(auth).catch(() => null); // вход через redirect (если всплывающее окно было заблокировано)
@@ -174,4 +179,32 @@ export async function importLocal(uid: string) {
     const top = loc.sort((a, b) => b.r.score - a.r.score)[0];
     await recordResult(uid, n, top.l, top.r.score, top.r.total, top.r.at || Date.now()).catch(() => {});
   }
+}
+
+// ---------- Админка (только чтение; доступ даёт isAdmin() в firestore.rules) ----------
+export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[] }
+export interface AdminClass { code: string; name: string; teacherId: string; teacherName: string; createdAt: number | null; members: Member[] }
+const ms = (t: any): number | null => (t && typeof t.toMillis === 'function' ? t.toMillis() : typeof t === 'number' ? t : null);
+export async function adminLoad() {
+  const { collectionGroup } = await import('firebase/firestore');
+  const [us, rs, cs, mem] = await Promise.all([
+    getDocs(collection(db, 'users')), getDocs(collectionGroup(db, 'results')),
+    getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')),
+  ]);
+  const users = new Map<string, AdminUser>();
+  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [] }); });
+  rs.docs.forEach(d => { const uid = d.ref.parent.parent?.id; const u = uid && users.get(uid); if (u) u.results.push(d.data() as Result); });
+  users.forEach(u => u.results.sort((a, b) => a.n - b.n));
+  const classes = new Map<string, AdminClass>();
+  cs.docs.forEach(d => { const x = d.data(); classes.set(d.id, { code: d.id, name: x.name || '', teacherId: x.teacherId, teacherName: x.teacherName || '', createdAt: ms(x.createdAt), members: [] }); });
+  mem.docs.forEach(d => {
+    const code = d.ref.parent.parent?.id; const c = code && classes.get(code); if (!c) return;
+    const x = d.data(); c.members.push({ uid: d.id, name: x.name || '', email: x.email || '', results: x.results || {} });
+    users.get(d.id)?.classes.push(c.code);
+  });
+  classes.forEach(c => c.members.sort((a, b) => a.name.localeCompare(b.name, 'ru')));
+  return {
+    users: [...users.values()].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0)),
+    classes: [...classes.values()].sort((a, b) => a.name.localeCompare(b.name, 'ru', { numeric: true })),
+  };
 }

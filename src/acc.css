@@ -83,3 +83,13 @@
 .heat td.x { padding: 0 0 0 6px; }
 .lg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--mut); }
 .lg span { display: flex; gap: 6px; align-items: center; } .lg i { width: 14px; height: 14px; border-radius: 3px; }
+
+/* Админка */
+.accl[hidden] { display: none; }
+.rt tr.click { cursor: pointer; } .rt tr.click:hover td { background: var(--soft); }
+.rt td small { display: block; color: var(--mut); font-size: 12px; }
+.tag { display: inline-block; font: 600 12px var(--sans); padding: 3px 8px; border-radius: 999px; background: var(--c2); color: var(--c); }
+.tag.t { background: #FDEBDD; color: var(--or-tx); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.filters .inp { flex: 1 1 240px; width: auto; }
+.kpis.k6 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
