@@ -11,6 +11,7 @@ export interface Env {
   AI: Ai;
   LIMITS: DurableObjectNamespace<Limits>;
   MODEL: string;
+  FALLBACK_MODEL: string;
   FIREBASE_PROJECT: string;
   ALLOWED_ORIGINS: string;
   THEORY_URL: string;
@@ -132,19 +133,18 @@ export default {
     const th = n === 0
       ? 'Темы курса:\n' + topics.map(t => `${t.n}. ${t[lang]}`).join('\n')
       : pickTheory(await theory(env, lang, n), q);
-    try {
-      const res = await env.AI.run(env.MODEL as any, {
-        messages: [{ role: 'system', content: systemPrompt(lang, tp[lang], th) }, ...msgs],
-        max_tokens: 900,
-        temperature: 0.3,
-      } as any);
-      const reply = tidy(textOf(res));
-      if (!reply) throw new Error('empty');
-      return out({ reply, left: t.left });
-    } catch (e) {
-      console.log('ai error', String(e));
-      await lim.refund(user.uid);
-      return out({ error: 'busy' }, 503);
+    const messages = [{ role: 'system', content: systemPrompt(lang, tp[lang], th) }, ...msgs];
+    for (const model of [env.MODEL, env.FALLBACK_MODEL].filter(Boolean)) {
+      try {
+        const res = await env.AI.run(model as any, { messages, max_tokens: 2000, temperature: 0.3 } as any);
+        const reply = tidy(textOf(res));
+        if (reply) return out({ reply, left: t.left });
+        console.log('ai empty', model, JSON.stringify(res).slice(0, 800));
+      } catch (e) {
+        console.log('ai error', model, String(e));
+      }
     }
+    await lim.refund(user.uid);
+    return out({ error: 'busy' }, 503);
   },
 } satisfies ExportedHandler<Env>;
