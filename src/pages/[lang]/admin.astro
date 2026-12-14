@@ -260,7 +260,8 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
 
     // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.
     function csv(list: D['users']) {
-      const q2 = (s: string) => `"${String(s).replace(/"/g, '""')}"`;
+      // Защита от формул в Excel (см. teacher.astro).
+      const q2 = (s: string) => { const t = String(s); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
       const lines = [[L.name, 'Email', L.role, L.inClasses, L.regDate, ...topics.map(t => `${L.topic} ${t.n}`)].map(q2).join(';'),
         ...list.map(x => [x.name, x.email, x.role === 'teacher' ? L.teacher : L.student,
           (x.role === 'teacher' ? d.classes.filter(c => c.teacherId === x.uid).map(c => c.name) : x.classes.map(c => byCode(c)?.name || c)).join(', '),

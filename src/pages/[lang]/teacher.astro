@@ -173,7 +173,8 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
 
     // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.
     function csv(c: { name: string }, cols: { n: number }[]) {
-      const q = (s: string) => `"${String(s).replace(/"/g, '""')}"`;
+      // Ячейка CSV. Текст, который начинается с = + - @, Excel может принять за формулу: ставим перед ним апостроф.
+      const q = (s: string) => { const t = String(s); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
       const lines = [[L.student1, 'Email', ...cols.map(t => `${L.topic} ${t.n}`), ...d7].map(q).join(';'),
         ...mem.map(m => [m.name, m.email, ...cols.map(t => { const r = m.results[t.n]; return r ? `${Math.round((r.best / r.total) * 100)}%` : ''; }),
           ...d7.map(k => (m.study[k] ? String(Math.round(m.study[k] / 60)) : '0'))].map(q).join(';'))];
