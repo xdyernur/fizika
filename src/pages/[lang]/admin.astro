@@ -174,7 +174,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
             h('td', { class: 'mono' }, String(r.reduce((s, x) => s + x.tries, 0))), h('td', {}, bar(v)));
         })))));
     }
-    const bar = (v: number | null) => v == null ? '—' : h('div', { class: 'bar' }, h('div', {}, h('i', { style: `width:${v}%;background:${v >= 80 ? 'var(--c)' : v >= 60 ? '#A9BEF2' : '#F7C9A5'}` })), h('span', {}, `${v}%`));
+    const bar = (v: number | null) => v == null ? '—' : h('div', { class: 'bar' }, h('div', {}, h('i', { style: `width:${v}%;background:${v >= 80 ? 'var(--c)' : v >= 60 ? 'var(--hi-md)' : 'var(--hi-lo)'}` })), h('span', {}, `${v}%`));
     const backB = () => h('button', { class: 'linkb', type: 'button', style: 'align-self:flex-start', onclick: () => { open = null; render(); } }, L.back);
 
     function userView(uid: string) {

@@ -21,7 +21,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     const wide = W >= 520, n = alive.filter(Boolean).length;
     // ядра 20×20
     const box = wide ? Math.min(H - 20, W * 0.42) : Math.min(W - 20, H * 0.48), s = box / 20, ox = 10, oy = 10;
-    alive.forEach((a, i) => { g.fillStyle = a ? COL.OR : '#D5DBE5'; g.beginPath(); g.arc(ox + (i % 20 + 0.5) * s, oy + (Math.floor(i / 20) + 0.5) * s, s * 0.36, 0, 7); g.fill(); });
+    alive.forEach((a, i) => { g.fillStyle = a ? COL.OR : COL.LINE2; g.beginPath(); g.arc(ox + (i % 20 + 0.5) * s, oy + (Math.floor(i / 20) + 0.5) * s, s * 0.36, 0, 7); g.fill(); });
     // график
     const gl = wide ? box + 60 : 46, gr = W - 16, gt = wide ? 14 : box + 34, gb = H - 24;
     const X = (tt: number) => gl + (gr - gl) * tt / TM, Y = (v: number) => gb - (gb - gt) * v / N0;

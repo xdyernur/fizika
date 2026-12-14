@@ -1,7 +1,24 @@
 // Общие детали для 2D анимаций: холст, ползунки, переключатели, цикл анимации.
 import { reduced } from './i18n';
 
-export const COL = { INK: '#0E1A2B', MUT: '#5A6577', LINE: '#E3E7EE', SOFT: '#EEF1F6', BLUE: '#1F4FD1', OR: '#E8772E', OK: '#1A8A52', RED: '#C2410C' };
+// Цвета берутся из CSS-переменных сайта, поэтому холсты рисуются и в светлой, и в тёмной теме.
+const VARS = { INK: '--ink', MUT: '--mut', LINE: '--line', LINE2: '--line2', SOFT: '--soft', CARD: '--card', C2: '--c2', BLUE: '--c', OR: '--or', OK: '--ok', RED: '--bad' } as const;
+const FALLBACK = { INK: '#0E1A2B', MUT: '#5A6577', LINE: '#E3E7EE', LINE2: '#D5DBE5', SOFT: '#EEF1F6', CARD: '#FFFFFF', C2: '#EAF0FD', BLUE: '#1F4FD1', OR: '#E8772E', OK: '#1A8A52', RED: '#C2410C' };
+type Key = keyof typeof VARS;
+let cache: Record<Key, string> | null = null;
+const read = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const o = {} as Record<Key, string>;
+  for (const k in VARS) o[k as Key] = cs.getPropertyValue(VARS[k as Key]).trim() || FALLBACK[k as Key];
+  return o;
+};
+export const COL = Object.fromEntries(Object.keys(VARS).map(k => [k, ''])) as Record<Key, string>;
+for (const k of Object.keys(VARS) as Key[]) Object.defineProperty(COL, k, { get: () => (cache ??= read())[k] });
+export const isDark = () => document.documentElement.dataset.theme === 'dark';
+// Смена темы: сбросить цвета и перерисовать (подписчики — холсты 2D и сцены 3D).
+const themeSubs = new Set<() => void>();
+export const onTheme = (f: () => void) => { themeSubs.add(f); };
+document.addEventListener('fz-theme', () => { cache = null; themeSubs.forEach(f => f()); });
 export const fmt = (n: number, d = 1) => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d).replace('.', ',').replace('-', '−');
 
 let uid = 0;
@@ -20,6 +37,7 @@ export function canvas(stage: HTMLElement, label: string, ratio: (w: number) => 
     g.setTransform(d, 0, 0, d, 0, 0); redraw();
   };
   new ResizeObserver(size).observe(c);
+  onTheme(redraw);
   return { c, g, redraw };
 }
 

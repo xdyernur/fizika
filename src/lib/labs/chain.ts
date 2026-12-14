@@ -19,7 +19,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
   const { c, redraw } = canvas(stage, L.t, w => (w < 480 ? 0.9 : 0.5), (g, W, H) => {
     g.clearRect(0, 0, W, H);
     for (const q of nuc) {
-      if (q.split) { g.fillStyle = '#C9D1DE'; g.beginPath(); g.arc(q.x * W - 4, q.y * H, 3, 0, 7); g.arc(q.x * W + 4, q.y * H, 3, 0, 7); g.fill(); }
+      if (q.split) { g.fillStyle = COL.LINE2; g.beginPath(); g.arc(q.x * W - 4, q.y * H, 3, 0, 7); g.arc(q.x * W + 4, q.y * H, 3, 0, 7); g.fill(); }
       else { g.fillStyle = COL.OR; g.beginPath(); g.arc(q.x * W, q.y * H, 6, 0, 7); g.fill(); }
     }
     for (const f of flash) { g.fillStyle = `rgba(255,190,60,${f.a})`; g.beginPath(); g.arc(f.x * W, f.y * H, 18 * (1.4 - f.a), 0, 7); g.fill(); }

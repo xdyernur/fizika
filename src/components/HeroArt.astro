@@ -58,7 +58,7 @@ const wave = (y: number, a: number, len: number, k: number) => {
 
 <style>
   .art { display: block; width: 100%; height: auto; }
-  .a-bg { fill: #fff; stroke: var(--line); }
+  .a-bg { fill: var(--card); stroke: var(--line); }
   .a-gl { stroke: #EEF1F6; }
   .a-ink { stroke: var(--ink); fill: none; }
   .a-bob { fill: var(--c); stroke: none; }
@@ -74,16 +74,16 @@ const wave = (y: number, a: number, len: number, k: number) => {
   .a-f.f2 rect { fill: #FFF8F2; stroke: #F3D9C4; } .a-f.f2 text { fill: #A84A0C; }
   .a-f.f3 rect { fill: #EAF0FD; stroke: #C9D6F7; } .a-f.f3 text { fill: var(--c); }
 
-  .dark .a-bg { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.08); }
-  .dark .a-gl { stroke: rgba(255,255,255,.06); }
-  .dark .a-ink { stroke: #E7ECF5; }
-  .dark .a-dash, .dark .a-arc { stroke: rgba(255,255,255,.25); }
-  .dark .a-bob { fill: #5B82E8; }
-  .dark .a-el { stroke: rgba(157,181,240,.6); }
-  .dark .a-e { fill: #9DB5F0; }
-  .dark .a-scope { fill: rgba(0,0,0,.35); }
-  .dark .a-f rect { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.16); }
-  .dark .a-f text, .dark .a-f.f2 text, .dark .a-f.f3 text { fill: #fff; }
+  .dark .a-bg, :global(html[data-theme="dark"]) .a-bg { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.08); }
+  .dark .a-gl, :global(html[data-theme="dark"]) .a-gl { stroke: rgba(255,255,255,.06); }
+  .dark .a-ink, :global(html[data-theme="dark"]) .a-ink { stroke: #E7ECF5; }
+  .dark .a-dash, :global(html[data-theme="dark"]) .a-dash, .dark .a-arc, :global(html[data-theme="dark"]) .a-arc { stroke: rgba(255,255,255,.25); }
+  .dark .a-bob, :global(html[data-theme="dark"]) .a-bob { fill: #5B82E8; }
+  .dark .a-el, :global(html[data-theme="dark"]) .a-el { stroke: rgba(157,181,240,.6); }
+  .dark .a-e, :global(html[data-theme="dark"]) .a-e { fill: #9DB5F0; }
+  .dark .a-scope, :global(html[data-theme="dark"]) .a-scope { fill: rgba(0,0,0,.35); }
+  .dark .a-f rect, :global(html[data-theme="dark"]) .a-f rect { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.16); }
+  .dark .a-f text, :global(html[data-theme="dark"]) .a-f text, .dark .a-f.f2 text, :global(html[data-theme="dark"]) .a-f.f2 text, .dark .a-f.f3 text, :global(html[data-theme="dark"]) .a-f.f3 text { fill: #fff; }
 
   .a-pend { transform-origin: 120px 34px; animation: a-sw 2.4s ease-in-out infinite alternate; }
   @keyframes a-sw { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }

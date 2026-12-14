@@ -153,8 +153,8 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
           }))));
       }
       const legend = h('div', { class: 'lg' },
-        h('span', {}, h('i', { style: 'background:var(--c)' }), '80–100%'), h('span', {}, h('i', { style: 'background:#A9BEF2' }), '60–79%'),
-        h('span', {}, h('i', { style: 'background:#F7C9A5' }), L.low), h('span', {}, h('i', { style: 'background:#F1F3F7' }), L.notDone));
+        h('span', {}, h('i', { style: 'background:var(--c)' }), '80–100%'), h('span', {}, h('i', { style: 'background:var(--hi-md)' }), '60–79%'),
+        h('span', {}, h('i', { style: 'background:var(--hi-lo)' }), L.low), h('span', {}, h('i', { style: 'background:var(--chip)' }), L.notDone));
       const table = h('section', { class: 'panel' },
         h('div', { class: 'phead', style: 'margin-bottom:12px' }, h('h2', { style: 'margin:0' }, L.table), legend),
         body, h('p', { class: 'note', style: 'margin-top:12px' }, mem.length ? `${L.forgeNote} ${L.tStudyNote}` : ''));

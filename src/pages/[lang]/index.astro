@@ -38,11 +38,11 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
         <svg viewBox="0 0 400 176" role="img" aria-label={L.chartAria}>
           {[0, 50, 100].map(v => (
             <g>
-              <path d={`M30 ${CY(v)}H398`} stroke={v ? '#EEF1F6' : '#0E1A2B'} stroke-width={v ? 1 : 1.4} />
-              <text x="25" y={CY(v) + 4} text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#5A6577">{v}%</text>
+              <path d={`M30 ${CY(v)}H398`} style={`stroke:var(${v ? '--soft' : '--ink'})`} stroke-width={v ? 1 : 1.4} />
+              <text x="25" y={CY(v) + 4} text-anchor="end" font-family="JetBrains Mono" font-size="10" style="fill:var(--mut)">{v}%</text>
             </g>
           ))}
-          <path d={`M30 ${CY(60)}H398`} stroke="#1A8A52" stroke-width="1" stroke-dasharray="3 4" opacity=".6" />
+          <path d={`M30 ${CY(60)}H398`} style="stroke:var(--ok)" stroke-width="1" stroke-dasharray="3 4" opacity=".6" />
           {topics.map(tp => (
             <a href={tp.ready ? `${base}/${lang}/${tp.n}/` : undefined} class="cbar" data-n={tp.n}>
               <title>{`${tp.n}. ${tp[lang]}`}</title>
@@ -52,7 +52,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
             </a>
           ))}
           {[1, 5, 10, 15, 20, 25, 30].map(n => (
-            <text x={CX(n) + (SLOT - 3) / 2} y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#5A6577">{n}</text>
+            <text x={CX(n) + (SLOT - 3) / 2} y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="10" style="fill:var(--mut)">{n}</text>
           ))}
         </svg>
         <p class="chart-empty" id="pEmpty">{L.chartEmpty}</p>
