@@ -121,5 +121,9 @@
 .reg-h.t i { background: var(--or-soft); color: var(--or-tx); }
 .reg-links { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 a.role { text-decoration: none; }
+.warn { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--or2); border: 1.5px solid var(--or-line); border-left: 5px solid var(--or); color: var(--ink); }
+.warn i { color: var(--or); flex: none; display: flex; }
+.warn p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.warn b { color: var(--or-tx); }
 .sub.note { font-size: 14px; background: var(--c2); padding: 10px 12px; border-radius: 10px; margin: 0; }
 .btn.is-busy:disabled, .gbtn.is-busy:disabled { opacity: .85; cursor: progress; }
