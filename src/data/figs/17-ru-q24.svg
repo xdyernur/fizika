@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 175" width="300"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3;fill:none}.ln{stroke:#1f5fbf;stroke-width:2;fill:none}.g{stroke:#555;stroke-dasharray:3 3;fill:none}.th{stroke:#1c2430;stroke-width:1.5;fill:none}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker></defs>
+<polyline class="th" points="10,85 110,85"/><polyline class="th" points="110,25 110,145"/><polyline class="th" points="110,25 250,25 250,145 110,145"/><polyline class="th" points="110,85 250,85"/><polyline class="th" points="250,85 290,85"/>
+<rect x="54" y="73" width="12" height="24" style="fill:#fff;stroke:none"/><line class="th" x1="56" y1="73" x2="56" y2="97"/><line class="th" x1="64" y1="73" x2="64" y2="97"/>
+<text x="60.0" y="64.0" text-anchor="middle" font-size="14">C</text>
+<rect x="174" y="13" width="12" height="24" style="fill:#fff;stroke:none"/><line class="th" x1="176" y1="13" x2="176" y2="37"/><line class="th" x1="184" y1="13" x2="184" y2="37"/>
+<text x="180.0" y="54.0" text-anchor="middle" font-size="14">C</text>
+<rect x="174" y="73" width="12" height="24" style="fill:#fff;stroke:none"/><line class="th" x1="176" y1="73" x2="176" y2="97"/><line class="th" x1="184" y1="73" x2="184" y2="97"/>
+<text x="180.0" y="114.0" text-anchor="middle" font-size="14">C</text>
+<rect x="174" y="133" width="12" height="24" style="fill:#fff;stroke:none"/><line class="th" x1="176" y1="133" x2="176" y2="157"/><line class="th" x1="184" y1="133" x2="184" y2="157"/>
+<text x="180.0" y="168.0" text-anchor="middle" font-size="14">C</text>
+<circle cx="110.0" cy="85.0" r="3.5" fill="#1c2430"/>
+<circle cx="250.0" cy="85.0" r="3.5" fill="#1c2430"/></svg>

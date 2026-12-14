@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3}.ln{stroke:#1f5fbf;stroke-width:2;fill:none}.g{stroke:#555;stroke-dasharray:3 3;fill:none}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker></defs>
+<line class="ax" x1="40" y1="170.0" x2="295" y2="170.0" marker-end="url(#ah)"/><line class="ax" x1="40" y1="170" x2="40" y2="6" marker-end="url(#ah)"/>
+<line class="ax" x1="177.1" y1="167.0" x2="177.1" y2="173.0"/><text x="177.1" y="186.0" font-size="12" text-anchor="middle">4</text>
+<line class="ax" x1="37" y1="116.2" x2="43" y2="116.2"/><text x="34" y="120.2" font-size="12" text-anchor="end">17</text>
+<line class="ax" x1="37" y1="40.2" x2="43" y2="40.2"/><text x="34" y="44.2" font-size="12" text-anchor="end">41</text>
+<text x="34" y="184" font-size="12" text-anchor="end">0</text>
+<polyline class="g" points="40.0,116.2 177.1,116.2 177.1,170.0"/>
+<polyline class="ln" points="40.0,40.2 245.7,154.2"/>
+<text x="46" y="14">υ, м/с</text><text x="262" y="162.0">t, с</text></svg>

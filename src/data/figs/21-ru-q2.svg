@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 125" width="580"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3;fill:none}.ln{stroke:#1f5fbf;stroke-width:2;fill:none}.g{stroke:#555;stroke-dasharray:3 3;fill:none}.th{stroke:#1c2430;stroke-width:1.5;fill:none}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker></defs>
+<line class="th" x1="67.0" y1="55.0" x2="95.0" y2="55.0" marker-end="url(#ah)"/>
+<line class="th" x1="63.48528137423857" y1="63.48528137423857" x2="83.2842712474619" y2="83.2842712474619" marker-end="url(#ah)"/>
+<line class="th" x1="55.0" y1="67.0" x2="55.0" y2="95.0" marker-end="url(#ah)"/>
+<line class="th" x1="46.51471862576143" y1="63.48528137423857" x2="26.7157287525381" y2="83.2842712474619" marker-end="url(#ah)"/>
+<line class="th" x1="43.0" y1="55.0" x2="15.0" y2="55.00000000000001" marker-end="url(#ah)"/>
+<line class="th" x1="46.51471862576143" y1="46.51471862576143" x2="26.71572875253809" y2="26.7157287525381" marker-end="url(#ah)"/>
+<line class="th" x1="55.0" y1="43.0" x2="54.99999999999999" y2="15.0" marker-end="url(#ah)"/>
+<line class="th" x1="63.48528137423857" y1="46.51471862576143" x2="83.2842712474619" y2="26.71572875253809" marker-end="url(#ah)"/>
+<circle cx="55" cy="55" r="8" class="th" style="fill:#fff"/><line class="th" x1="49.4" y1="49.4" x2="60.6" y2="60.6"/><line class="th" x1="49.4" y1="60.6" x2="60.6" y2="49.4"/>
+<text x="55.0" y="117.0" text-anchor="middle" font-size="13">1</text>
+<line class="th" x1="201.0" y1="55.0" x2="172.0" y2="55.0" marker-end="url(#ah)"/>
+<line class="th" x1="188.698484809835" y1="84.698484809835" x2="168.1923881554251" y2="64.19238815542512" marker-end="url(#ah)"/>
+<line class="th" x1="159.0" y1="97.0" x2="159.0" y2="68.0" marker-end="url(#ah)"/>
+<line class="th" x1="129.301515190165" y1="84.698484809835" x2="149.8076118445749" y2="64.19238815542512" marker-end="url(#ah)"/>
+<line class="th" x1="117.0" y1="55.00000000000001" x2="146.0" y2="55.0" marker-end="url(#ah)"/>
+<line class="th" x1="129.301515190165" y1="25.301515190165006" x2="149.8076118445749" y2="45.80761184457488" marker-end="url(#ah)"/>
+<line class="th" x1="159.0" y1="13.0" x2="159.0" y2="42.0" marker-end="url(#ah)"/>
+<line class="th" x1="188.69848480983498" y1="25.301515190165" x2="168.1923881554251" y2="45.80761184457488" marker-end="url(#ah)"/>
+<circle cx="159" cy="55" r="8" class="th" style="fill:#fff"/><line class="th" x1="153.4" y1="49.4" x2="164.6" y2="60.6"/><line class="th" x1="153.4" y1="60.6" x2="164.6" y2="49.4"/>
+<text x="159.0" y="117.0" text-anchor="middle" font-size="13">2</text>
+<circle cx="263" cy="55" r="18" class="th"/>
+<path d="M257,33L269,37L257,41" class="th"/>
+<circle cx="263" cy="55" r="30" class="th"/>
+<path d="M257,21L269,25L257,29" class="th"/>
+<circle cx="263" cy="55" r="42" class="th"/>
+<path d="M257,9L269,13L257,17" class="th"/>
+<circle cx="263" cy="55" r="8" class="th" style="fill:#fff"/><line class="th" x1="257.4" y1="49.4" x2="268.6" y2="60.6"/><line class="th" x1="257.4" y1="60.6" x2="268.6" y2="49.4"/>
+<text x="263.0" y="117.0" text-anchor="middle" font-size="13">3</text>
+<circle cx="367" cy="55" r="18" class="th"/>
+<path d="M373,33L361,37L373,41" class="th"/>
+<circle cx="367" cy="55" r="30" class="th"/>
+<path d="M373,21L361,25L373,29" class="th"/>
+<circle cx="367" cy="55" r="42" class="th"/>
+<path d="M373,9L361,13L373,17" class="th"/>
+<circle cx="367" cy="55" r="8" class="th" style="fill:#fff"/><line class="th" x1="361.4" y1="49.4" x2="372.6" y2="60.6"/><line class="th" x1="361.4" y1="60.6" x2="372.6" y2="49.4"/>
+<text x="367.0" y="117.0" text-anchor="middle" font-size="13">4</text>
+<ellipse cx="469" cy="55" rx="14" ry="17.5" class="th"/><ellipse cx="497" cy="55" rx="14" ry="17.5" class="th"/>
+<ellipse cx="459" cy="55" rx="24" ry="30.0" class="th"/><ellipse cx="507" cy="55" rx="24" ry="30.0" class="th"/>
+<ellipse cx="449" cy="55" rx="34" ry="42.5" class="th"/><ellipse cx="517" cy="55" rx="34" ry="42.5" class="th"/>
+<circle cx="483" cy="55" r="8" class="th" style="fill:#fff"/><line class="th" x1="477.4" y1="49.4" x2="488.6" y2="60.6"/><line class="th" x1="477.4" y1="60.6" x2="488.6" y2="49.4"/>
+<text x="483.0" y="117.0" text-anchor="middle" font-size="13">5</text></svg>

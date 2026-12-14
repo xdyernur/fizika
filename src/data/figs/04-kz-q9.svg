@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400"><style>text{font:13px sans-serif;fill:#1c2430}</style><defs><marker id="v4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker><marker id="ax4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker></defs>
+<line x1="20" y1="150" x2="390" y2="150" stroke="#1c2430" stroke-width="1.3" marker-end="url(#ax4)"/>
+<line x1="40" y1="146" x2="40" y2="154" stroke="#1c2430"/><text x="40" y="172" text-anchor="middle">0</text>
+<line x1="85" y1="146" x2="85" y2="154" stroke="#1c2430"/><text x="85" y="172" text-anchor="middle">1</text>
+<line x1="130" y1="146" x2="130" y2="154" stroke="#1c2430"/><text x="130" y="172" text-anchor="middle">2</text>
+<line x1="175" y1="146" x2="175" y2="154" stroke="#1c2430"/><text x="175" y="172" text-anchor="middle">3</text>
+<line x1="220" y1="146" x2="220" y2="154" stroke="#1c2430"/><text x="220" y="172" text-anchor="middle">4</text>
+<line x1="265" y1="146" x2="265" y2="154" stroke="#1c2430"/><text x="265" y="172" text-anchor="middle">5</text>
+<line x1="310" y1="146" x2="310" y2="154" stroke="#1c2430"/><text x="310" y="172" text-anchor="middle">6</text>
+<line x1="355" y1="146" x2="355" y2="154" stroke="#1c2430"/><text x="355" y="172" text-anchor="middle">7</text>
+<text x="340" y="140">Fₓ, кН</text>
+<line x1="85" y1="110" x2="188.5" y2="40" stroke="#1f5fbf" stroke-width="2" marker-end="url(#v4)"/>
+<line x1="188.5" y1="40" x2="238.00000000000003" y2="118" stroke="#1f5fbf" stroke-width="2" marker-end="url(#v4)"/>
+<line x1="238.00000000000003" y1="118" x2="346.0" y2="52" stroke="#1f5fbf" stroke-width="2" marker-end="url(#v4)"/>
+<line x1="346.0" y1="52" x2="175" y2="98" stroke="#1f5fbf" stroke-width="2" marker-end="url(#v4)"/>
+<circle cx="85" cy="110" r="3.5" fill="#1c2430"/>
+<line x1="85" y1="110" x2="85" y2="150" stroke="#555" stroke-dasharray="3 3"/><line x1="175" y1="98" x2="175" y2="150" stroke="#555" stroke-dasharray="3 3"/>
+<text x="125.5" y="62" font-style="italic">F₁</text>
+<text x="224.49999999999997" y="92" font-style="italic">F₂</text>
+<text x="305.5" y="58" font-style="italic">F₃</text>
+<text x="233.5" y="76" font-style="italic">F₄</text>
+</svg>
