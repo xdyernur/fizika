@@ -23,6 +23,8 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
 <script>
   import { h, fill, busy, errText } from '../../lib/dom';
   import { pad } from '../../lib/topics';
+  import { flushStudy, lastDays, unsynced, fmtDur, dayKey } from '../../lib/studytime';
+  import { studyChart } from '../../lib/studychart';
   const app = document.getElementById('app')!;
   if (app.dataset.on) start();
 
@@ -43,7 +45,15 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
     // Доступ: через класс учителя или самостоятельно с разрешения администратора.
     let access = await a.myAccess(u.uid, classes);
     let results: Awaited<ReturnType<typeof a.myResults>> = [];
-    if (access) { await a.importLocal(u.uid).catch(() => {}); results = await a.myResults(u.uid); render(); }
+    let study: Record<string, number> = {};
+    let span = 7;
+    // Время учёбы: сначала отправляем накопленное на этом устройстве, потом читаем из аккаунта (все устройства).
+    const loadStudy = async () => {
+      await flushStudy();
+      study = await a.myStudy(u!.uid, lastDays(30)).catch(() => ({}));
+      for (const [k, v] of Object.entries(unsynced(u!.uid))) study[k] = (study[k] || 0) + v;
+    };
+    if (access) { await a.importLocal(u.uid).catch(() => {}); results = await a.myResults(u.uid); await loadStudy(); render(); }
     else gate();
 
     function joinForm(onOk: (c: { name: string }) => Promise<void>) {
@@ -77,7 +87,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
         h('section', { class: 'panel' }, h('h2', {}, L.accessT), h('p', { class: 'note', style: 'font-size:15px' }, L.accessP)),
         h('div', { class: 'cols' },
           h('div', { class: 'main' }, joinForm(async () => {
-            access = true; await a.importLocal(u!.uid).catch(() => {}); results = await a.myResults(u!.uid); render(); })),
+            access = true; await a.importLocal(u!.uid).catch(() => {}); results = await a.myResults(u!.uid); await loadStudy(); render(); })),
           h('aside', { class: 'side' }, h('section', { class: 'panel' }, h('h2', {}, L.selfT), h('p', { class: 'note', style: 'margin-bottom:12px' }, L.selfP), sb, sm))));
     }
 
@@ -144,8 +154,26 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
         p!.name = await a.renameProfile(u!.uid, n); render();
       } }, L.rename);
 
-      app.replaceChildren(head, kpis, h('div', { class: 'cols' }, h('div', { class: 'main' }, table),
+      app.replaceChildren(head, kpis, studyPanel(), h('div', { class: 'cols' }, h('div', { class: 'main' }, table),
         h('aside', { class: 'side' }, join, cl, bySec, ren)));
+    }
+    // Панель «Время учёбы»: итоги и столбчатый график за 7 или 30 дней.
+    function studyPanel() {
+      const d30 = lastDays(30), d7 = d30.slice(-7);
+      const sum = (ks: string[]) => ks.reduce((t, k) => t + (study[k] || 0), 0);
+      const total30 = sum(d30);
+      const box = h('div', { class: 'stw' });
+      const tabs = h('div', { class: 'chips', role: 'group' }, ...[7, 30].map(n => h('button', { type: 'button', class: `chip${span === n ? ' on' : ''}`,
+        'aria-pressed': String(span === n), onclick: () => { span = n; app.querySelector('.stp')!.replaceWith(studyPanel()); } }, n === 7 ? L.days7 : L.days30)));
+      const days = span === 7 ? d7 : d30;
+      box.append(studyChart(days, study, lang, L.studyAria));
+      if (!total30) box.append(h('p', { class: 'chart-empty' }, L.studyEmpty));
+      const st = (label: string, v: number) => h('div', {}, h('b', {}, fmtDur(v, lang)), h('span', {}, label));
+      return h('section', { class: 'panel stp' },
+        h('div', { class: 'phead', style: 'margin-bottom:10px' }, h('h2', { style: 'margin:0' }, L.studyT), tabs),
+        h('div', { class: 'stats', style: 'margin-bottom:12px' },
+          st(L.studyToday, study[dayKey()] || 0), st(L.study7, sum(d7)), st(L.studyAvg, Math.round(total30 / 30))),
+        box, h('p', { class: 'note', style: 'margin-top:10px' }, L.studyNote));
     }
     function kpi(label: string, val: Node) { return h('div', { class: 'kpi' }, h('span', {}, label), val); }
   }
