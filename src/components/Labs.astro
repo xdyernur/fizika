@@ -1,0 +1,18 @@
+---
+// Блоки «Лаборатория»: в тексте темы стоит <div class="lab" data-lab="имя"></div>,
+// код анимации подгружается только когда до блока долистали.
+---
+<script>
+  const mods: Record<string, () => Promise<{ mount: (el: HTMLElement, lang: 'kk' | 'ru') => void }>> = {
+    motion: () => import('../lib/labs/motion'),
+    wave3d: () => import('../lib/labs/wave3d'),
+  };
+  const lang = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target as HTMLElement;
+    mods[el.dataset.lab!]?.().then(m => m.mount(el, lang)).catch(() => el.remove());
+  }), { rootMargin: '300px' });
+  document.querySelectorAll<HTMLElement>('.lab[data-lab]').forEach(el => io.observe(el));
+</script>
