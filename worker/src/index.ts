@@ -113,7 +113,8 @@ export default {
     try { body = await req.json(); } catch { return out({ error: 'bad' }, 400); }
     const lang: Lang = body?.lang === 'ru' ? 'ru' : 'kk';
     const n = Number(body?.topic);
-    const tp = topics.find(t => t.n === n);
+    // topic 0 — общие вопросы по физике (страницы без темы).
+    const tp = n === 0 ? { n: 0, kk: 'Физика 11 сыныбы (жалпы сұрақтар)', ru: 'Физика 11 класса (общие вопросы)' } : topics.find(t => t.n === n);
     const raw: Msg[] = Array.isArray(body?.messages) ? body.messages : [];
     const msgs = raw
       .filter(m => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
@@ -128,7 +129,9 @@ export default {
 
     // 4) Вопрос к ИИ
     const q = msgs.filter(m => m.role === 'user').slice(-2).map(m => m.content).join('\n');
-    const th = pickTheory(await theory(env, lang, n), q);
+    const th = n === 0
+      ? 'Темы курса:\n' + topics.map(t => `${t.n}. ${t[lang]}`).join('\n')
+      : pickTheory(await theory(env, lang, n), q);
     try {
       const res = await env.AI.run(env.MODEL as any, {
         messages: [{ role: 'system', content: systemPrompt(lang, tp[lang], th) }, ...msgs],

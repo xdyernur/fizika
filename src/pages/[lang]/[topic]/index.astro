@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TopicHead from '../../../components/TopicHead.astro';
-import AiChat from '../../../components/AiChat.astro';
 import { topics, t, pad, type Lang } from '../../../lib/topics';
 const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
 const files = import.meta.glob('../../../content/theory/*.md', { eager: true }) as Record<string, any>;
@@ -21,7 +20,7 @@ const i = ready.findIndex(x => x.n === n);
 const hasP = !!sets[`../../../data/practice/${pad(n)}-${lang}.json`];
 const prev = ready[i - 1], next = ready[i + 1];
 ---
-<Base lang={lang} title={tp[lang]} altPath={`${n}/`}>
+<Base lang={lang} title={tp[lang]} altPath={`${n}/`} ai={n}>
   <div class="pbar" slot="bar"><i id="readBar"></i></div>
   <TopicHead lang={lang} n={n} tab="theory" />
   <div class="layout">
@@ -43,7 +42,6 @@ const prev = ready[i - 1], next = ready[i + 1];
       {next && <p style="text-align:right;margin:12px 0 0"><a href={`${base}/${lang}/${next.n}/`}>{L.nextT} →</a></p>}
     </article>
   </div>
-  <AiChat lang={lang} n={n} />
   <script>
     // Подсветка текущего раздела и полоса «прочитано»
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
