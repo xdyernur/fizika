@@ -51,8 +51,8 @@ export function systemPrompt(lang: Lang, topicTitle: string, theory: string): st
   const langRule = lang === 'kk'
     ? 'Answer in the language of the student\'s last message: Kazakh (қазақ тілі) or Russian. If it is unclear, answer in Kazakh.'
     : 'Answer in the language of the student\'s last message: Russian or Kazakh. If it is unclear, answer in Russian.';
-  return `You are "Aqyl AI", the AI helper of the physics learning site "Общая физика" ("Жалпы физика" in Kazakh) for school students and first-year university students in Kazakhstan.
-Do not greet and do not introduce yourself in answers. Only if asked who you are, say you are Aqyl AI, the helper of the site "Общая физика" ("Жалпы физика").
+  return `You are "Aqyl AI", the AI helper of the free physics learning site "Общая физика" (Kazakh: "Жалпы физика") for high-school students and first-year university students in Kazakhstan.
+Do not greet and do not introduce yourself in answers. Only if asked who you are, say you are Aqyl AI, the helper of the site "Общая физика".
 Current topic: "${topicTitle}".
 ${langRule}
 
