@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Practice from '../../../components/Practice.astro';
+import TopicHead from '../../../components/TopicHead.astro';
+import { topics, t, pad, type Lang } from '../../../lib/topics';
+const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
+export function getStaticPaths() {
+  const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
+  return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).filter(lang => !!sets[`../../../data/practice/${pad(x.n)}-${lang}.json`]).map(lang => ({ params: { lang, topic: String(x.n) } })));
+}
+const lang = Astro.params.lang as Lang;
+const n = Number(Astro.params.topic);
+const tp = topics.find(x => x.n === n)!;
+const L = t[lang];
+const data = sets[`../../../data/practice/${pad(n)}-${lang}.json`].default;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={`${L.practice}: ${tp[lang]}`} altPath={`${n}/practice/`}>
+  <div class="pbar" slot="bar"><i id="ansBar"></i></div>
+  <TopicHead lang={lang} n={n} tab="practice" />
+  <Practice data={data} lang={lang} storeKey={`practice-${lang}-${n}`} testHref={`${base}/${lang}/${n}/test/`} />
+</Base>

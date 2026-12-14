@@ -1,9 +1,11 @@
 ---
 import { topics, sectionOf, t, pad, type Lang } from '../lib/topics';
 const tests = import.meta.glob('../data/tests/*.json', { eager: true }) as Record<string, any>;
-interface Props { lang: Lang; n: number; tab: 'theory' | 'test' }
+const sets = import.meta.glob('../data/practice/*.json', { eager: true }) as Record<string, any>;
+interface Props { lang: Lang; n: number; tab: 'theory' | 'practice' | 'test' }
 const { lang, n, tab } = Astro.props;
 const qn = tests[`../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
+const pn = sets[`../data/practice/${pad(n)}-${lang}.json`]?.default.items.length ?? 0;
 const tp = topics.find(x => x.n === n)!;
 const L = t[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -17,6 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
     <nav class="tabs">
       <a href={`${base}/${lang}/${n}/`} class={tab === 'theory' ? 'on' : ''}>{L.theory}</a>
+      {pn > 0 && <a href={`${base}/${lang}/${n}/practice/`} class={tab === 'practice' ? 'on' : ''}>{L.practice}<span class="hide-sm"> · {pn}</span></a>}
       <a href={`${base}/${lang}/${n}/test/`} class={tab === 'test' ? 'on' : ''}>{L.test} · {qn}<span class="hide-sm"> {L.qs}</span></a>
     </nav>
   </div>
