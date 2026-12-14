@@ -252,7 +252,10 @@ details.ex[open] { padding-bottom: 12px; }
 @media (max-width: 860px) { .qside { display: none; } }
 
 .foot { border-top: 1px solid var(--line); background: var(--card); }
+.foot .contact a { color: var(--c); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.foot .contact a:hover { color: var(--c-dk); border-bottom-color: currentColor; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; font-size: 13px; color: var(--mut); }
+@media (max-width: 600px) { .foot .wrap { flex-direction: column; gap: 6px; padding-right: 96px; } }
 .qcta[hidden] { display: none; }
 @media (max-width: 600px) { .hide-sm { display: none; } .stats span { font-size: 12px; } .stats b { font-size: 19px; } }
 

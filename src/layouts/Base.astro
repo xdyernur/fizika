@@ -102,7 +102,7 @@ const A = at[lang];
   </main>
   {ai !== false && <AiChat lang={lang} n={ai} />}
   {calc && <Calc lang={lang} solo={ai === false} />}
-  <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
+  <footer class="foot"><div class="wrap"><span class="contact">{L.footer} Telegram <a href="https://t.me/syernurr" target="_blank" rel="noopener noreferrer">@syernurr</a></span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';
     import { startStudyTimer } from '../lib/studytime';
