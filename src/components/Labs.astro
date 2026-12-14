@@ -6,6 +6,28 @@
   const mods: Record<string, () => Promise<{ mount: (el: HTMLElement, lang: 'kk' | 'ru') => void }>> = {
     motion: () => import('../lib/labs/motion'),
     wave3d: () => import('../lib/labs/wave3d'),
+    projectile: () => import('../lib/labs/projectile'),
+    circle: () => import('../lib/labs/circle'),
+    pendulum: () => import('../lib/labs/pendulum'),
+    gas: () => import('../lib/labs/gas'),
+    charges: () => import('../lib/labs/charges'),
+    lens: () => import('../lib/labs/lens'),
+    accel: () => import('../lib/labs/accel'),
+    newton: () => import('../lib/labs/newton'),
+    lever: () => import('../lib/labs/lever'),
+    collide: () => import('../lib/labs/collide'),
+    spring: () => import('../lib/labs/spring'),
+    wave: () => import('../lib/labs/wave'),
+    circuit: () => import('../lib/labs/circuit'),
+    faraday: () => import('../lib/labs/faraday'),
+    interference: () => import('../lib/labs/interference'),
+    photo: () => import('../lib/labs/photo'),
+    decay: () => import('../lib/labs/decay'),
+    chain: () => import('../lib/labs/chain'),
+    orbit3d: () => import('../lib/labs/orbit3d'),
+    gas3d: () => import('../lib/labs/gas3d'),
+    field3d: () => import('../lib/labs/field3d'),
+    atom3d: () => import('../lib/labs/atom3d'),
   };
   const lang = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
   const io = new IntersectionObserver(es => es.forEach(e => {
