@@ -12,6 +12,9 @@ service cloud.firestore {
     function role() { return userDoc().role; }
     // Администратор сайта: видит всё, может блокировать и удалять аккаунты. Почта хранится как SHA-256 (как в src/lib/admin.ts).
     function isAdmin() { return signedIn() && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in ['bc80def9ea0a0ac6a9d747e32a0c1250c35ebf8adf47eadb451753dd05835bf1']; }
+    // Учитель одобрен администратором (документ teachers/{uid}). Без одобрения нельзя создавать классы.
+    function approvedTeacher() { return role() == 'teacher'
+      && (exists(/databases/$(database)/documents/teachers/$(request.auth.uid)) || isAdmin()); }
     function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
@@ -61,6 +64,12 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Одобренные учителя: одобряет и отзывает только администратор. Учитель может проверить свой статус.
+    match /teachers/{uid} {
+      allow get: if isMe(uid);
+      allow read, write: if isAdmin();
+    }
+
     // Админка: чтение результатов и учеников всех классов одним запросом (collection group).
     match /{path=**}/results/{n} { allow read: if isAdmin(); }
     match /{path=**}/members/{uid} { allow read: if isAdmin(); }
@@ -69,7 +78,7 @@ service cloud.firestore {
     match /classes/{code} {
       allow get: if signedIn();
       allow list: if (signedIn() && resource.data.teacherId == request.auth.uid) || isAdmin();
-      allow create: if signedIn() && role() == 'teacher'
+      allow create: if signedIn() && approvedTeacher()
         && code.matches('^[A-Z2-9]{6}$')
         && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt'])
         && request.resource.data.teacherId == request.auth.uid

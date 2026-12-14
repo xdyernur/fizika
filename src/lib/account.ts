@@ -100,6 +100,8 @@ export async function createClass(uid: string, teacherName: string, name: string
   }
   throw new Error('code');
 }
+// Одобрение учителя администратором.
+export const isApproved = async (uid: string) => (await getDoc(doc(db, 'teachers', uid)).catch(() => null))?.exists() ?? false;
 export async function myClasses(uid: string): Promise<ClassInfo[]> {
   const s = await getDocs(query(collection(db, 'classes'), where('teacherId', '==', uid)));
   return s.docs.map(d => ({ code: d.id, name: d.data().name, teacherName: d.data().teacherName }))
@@ -187,20 +189,21 @@ export async function importLocal(uid: string) {
 }
 
 // ---------- Админка (только чтение; доступ даёт isAdmin() в firestore.rules) ----------
-export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean }
+export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean; approved: boolean }
 export interface Blocked { uid: string; name: string; email: string; at: number | null; deleted: boolean }
 export interface AdminClass { code: string; name: string; teacherId: string; teacherName: string; createdAt: number | null; members: Member[] }
 const ms = (t: any): number | null => (t && typeof t.toMillis === 'function' ? t.toMillis() : typeof t === 'number' ? t : null);
 export async function adminLoad() {
   const { collectionGroup } = await import('firebase/firestore');
-  const [us, rs, cs, mem, bl] = await Promise.all([
+  const [us, rs, cs, mem, bl, tc] = await Promise.all([
     getDocs(collection(db, 'users')), getDocs(collectionGroup(db, 'results')),
-    getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')), getDocs(collection(db, 'blocked')),
+    getDocs(collection(db, 'classes')), getDocs(collectionGroup(db, 'members')), getDocs(collection(db, 'blocked')), getDocs(collection(db, 'teachers')),
   ]);
+  const ok = new Set(tc.docs.map(d => d.id));
   const blocked: Blocked[] = bl.docs.map(d => ({ uid: d.id, name: d.data().name || '', email: d.data().email || '', at: ms(d.data().at), deleted: !!d.data().deleted }));
   const isBl = new Set(blocked.map(b => b.uid));
   const users = new Map<string, AdminUser>();
-  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [], blocked: isBl.has(d.id) }); });
+  us.docs.forEach(d => { const x = d.data(); users.set(d.id, { uid: d.id, role: x.role, name: x.name || '', email: x.email || '', createdAt: ms(x.createdAt), results: [], classes: [], blocked: isBl.has(d.id), approved: ok.has(d.id) }); });
   rs.docs.forEach(d => { const uid = d.ref.parent.parent?.id; const u = uid && users.get(uid); if (u) u.results.push(d.data() as Result); });
   users.forEach(u => u.results.sort((a, b) => a.n - b.n));
   const classes = new Map<string, AdminClass>();
@@ -221,10 +224,16 @@ export async function adminLoad() {
 export const adminBlock = (u: { uid: string; name: string; email: string }, deleted = false) =>
   setDoc(doc(db, 'blocked', u.uid), { name: u.name, email: u.email, at: serverTimestamp(), deleted });
 export const adminUnblock = (uid: string) => deleteDoc(doc(db, 'blocked', uid));
+export const adminApprove = (u: { uid: string; name: string; email: string }) =>
+  setDoc(doc(db, 'teachers', u.uid), { name: u.name, email: u.email, at: serverTimestamp() });
+export const adminUnapprove = (uid: string) => deleteDoc(doc(db, 'teachers', uid));
+// Отклонить заявку: стираем профиль, человек снова выбирает роль при входе (например, «Ученик»).
+export async function adminReject(uid: string) { await deleteDoc(doc(db, 'teachers', uid)).catch(() => {}); await deleteDoc(doc(db, 'users', uid)); }
 // Удаление: блокирует и стирает все данные пользователя на сайте (профиль, результаты, классы).
 // Сам вход (почта в Firebase Authentication) остаётся: его можно удалить в консоли Firebase.
 export async function adminDelete(u: AdminUser, own: AdminClass[]) {
   await adminBlock(u, true);
+  await deleteDoc(doc(db, 'teachers', u.uid)).catch(() => {});
   const del = (p: string, ...rest: string[]) => deleteDoc(doc(db, p, ...rest));
   await Promise.all(u.classes.map(c => del('classes', c, 'members', u.uid).catch(() => {})));
   for (const c of own) { await Promise.all(c.members.map(m => del('classes', c.code, 'members', m.uid))); await del('classes', c.code); }
