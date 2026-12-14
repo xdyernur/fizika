@@ -13,11 +13,12 @@ import Calc from '../components/Calc.astro';
 import { t, type Lang } from '../lib/topics';
 import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
+// calc: калькулятор (по умолчанию там же, где Aqyl AI; на тесте включён отдельно).
 // gate: страница только для вошедших (все, кроме страницы входа). Без входа — сразу на /login/?next=…
 // topic: номер темы. Темы 2–30 открыты только с полным доступом (разрешение админа или класс учителя); тема 1 — всем вошедшим.
 // skin: оформление страницы — 'a' яркое (главная), 'b' спокойное (вход и регистрация), без него — обычное.
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number; skin?: 'a' | 'b' }
-const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0, skin } = Astro.props;
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number; calc?: boolean; skin?: 'a' | 'b' }
+const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0, calc = ai !== false, skin } = Astro.props;
 const lock = gateProp && authEnabled && topic > 1;
 const gate = gateProp && authEnabled;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -100,7 +101,7 @@ const A = at[lang];
     <slot />
   </main>
   {ai !== false && <AiChat lang={lang} n={ai} />}
-  {ai !== false && <Calc lang={lang} />}
+  {calc && <Calc lang={lang} solo={ai === false} />}
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';
