@@ -45,10 +45,13 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
     const { isAdminEmail } = await import('../../lib/admin');
     let seats = await a.myTeacher(u.uid);
     let want = seats ? await a.mySeatReq(u.uid) : null;
-    if (!seats && !(await isAdminEmail(u.email))) return app.replaceChildren(h('div', { class: 'center' },
+    const okT = !!seats || (await isAdminEmail(u.email));
+    a.setAccess(okT); // до одобрения открыта только тема 1
+    if (!okT) return app.replaceChildren(h('div', { class: 'center' },
       h('h1', {}, L.pendingT), h('p', { style: 'max-width:560px' }, L.pendingP),
       h('div', { class: 'row', style: 'justify-content:center' },
-        h('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, L.checkAgain),
+        h('a', { class: 'btn', href: `${home}/1/` }, `${L.toT1} →`),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => location.reload() }, L.checkAgain),
         h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout))));
     const me = p;
     let classes = await a.myClasses(u.uid);

@@ -15,7 +15,7 @@ const L = t[lang];
 const data = sets[`../../../data/practice/${pad(n)}-${lang}.json`].default;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base lang={lang} title={`${L.practice}: ${tp[lang]}`} altPath={`${n}/practice/`}>
+<Base lang={lang} topic={n} title={`${L.practice}: ${tp[lang]}`} altPath={`${n}/practice/`}>
   <div class="pbar" slot="bar"><i id="ansBar"></i></div>
   <TopicHead lang={lang} n={n} tab="practice" />
   <Practice data={data} lang={lang} storeKey={`practice-${lang}-${n}`} testHref={`${base}/${lang}/${n}/test/`} />

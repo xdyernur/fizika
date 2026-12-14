@@ -44,6 +44,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
     let classes = await a.joinedClasses(u.uid);
     // Доступ: через класс учителя или самостоятельно с разрешения администратора.
     let access = await a.myAccess(u.uid, classes);
+    a.setAccess(access); // темы 2–30 открываются только с доступом
     let results: Awaited<ReturnType<typeof a.myResults>> = [];
     let study: Record<string, number> = {};
     let span = 7;
@@ -84,10 +85,11 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
           h('div', {}, h('h1', {}, p!.name), h('div', { class: 'meta' }, u!.email || ''))),
         h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout));
       app.replaceChildren(head,
-        h('section', { class: 'panel' }, h('h2', {}, L.accessT), h('p', { class: 'note', style: 'font-size:15px' }, L.accessP)),
+        h('section', { class: 'panel' }, h('h2', {}, L.accessT), h('p', { class: 'note', style: 'font-size:15px;margin-bottom:12px' }, L.accessP),
+          h('a', { class: 'btn', href: `${home}/1/` }, `${L.toT1} →`)),
         h('div', { class: 'cols' },
           h('div', { class: 'main' }, joinForm(async () => {
-            access = true; await a.importLocal(u!.uid).catch(() => {}); results = await a.myResults(u!.uid); await loadStudy(); render(); })),
+            access = true; a.setAccess(true); await a.importLocal(u!.uid).catch(() => {}); results = await a.myResults(u!.uid); await loadStudy(); render(); })),
           h('aside', { class: 'side' }, h('section', { class: 'panel' }, h('h2', {}, L.selfT), h('p', { class: 'note', style: 'margin-bottom:12px' }, L.selfP), sb, sm))));
     }
 
@@ -145,7 +147,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
           h('button', { class: 'mini bad', type: 'button', onclick: async () => {
             if (!confirm(`${L.leaveQ}\n${c.name}`)) return;
             await a.leaveClass(u!.uid, c.code); classes = classes.filter(x => x.code !== c.code);
-            access = await a.myAccess(u!.uid, classes); if (access) render(); else gate();
+            access = await a.myAccess(u!.uid, classes); a.setAccess(access); if (access) render(); else gate();
           } }, L.leave))))
         : h('p', { class: 'note' }, L.noClasses));
 

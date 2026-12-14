@@ -36,6 +36,21 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 90px; }
 body { margin: 0; font: 17px/1.6 var(--sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+/* Подвал всегда внизу экрана: пока страница грузится («Подождите…»), он не поднимается под шапку. */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+body > .foot { flex-shrink: 0; }
+/* Тема закрыта до разрешения (темы 2–30): вместо содержимого — сообщение и ссылка на тему 1. */
+#lockbox { display: none; }
+.fz-lock #lockbox { display: flex; padding: 56px 0; }
+.fz-lock main > :not(#lockbox), .fz-lock header .pbar, .fz-lock .ai-fab { display: none !important; }
+.fz-chk .lk-msg, .fz-lk .lk-chk { display: none; }
+.lk-msg { max-width: 560px; margin: 0 auto; }
+.lk-msg svg { color: var(--or); }
+.lk-msg h1 { margin: 6px 0 10px; }
+.lk-msg .note { margin: 8px 0 0; }
+.lk-msg > p:not(.note) { margin: 0 0 20px; color: var(--tx2); }
+.badge.lk { background: var(--soft); color: var(--mut); }
 a { color: var(--c); } a:hover { color: var(--c-dk); }
 h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
