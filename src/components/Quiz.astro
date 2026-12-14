@@ -40,10 +40,10 @@ const key = data.questions.map(q => q.answer).join('');
     <h2>{L.questions}</h2>
     <div class="qgrid">{data.questions.map((_, i) => <a href={`#q${i + 1}`}>{i + 1}</a>)}</div>
     <div class="legend">
-      <span><i style="background:#1F4FD1"></i>{L.lAnswered}</span>
-      <span><i style="background:#EEF1F6"></i>{L.lEmpty}</span>
-      <span><i style="background:#1A8A52"></i>{L.lCurrent}</span>
-      <span><i style="background:#C2410C"></i>{L.lWrong}</span>
+      <span><i style="background:var(--c)"></i>{L.lAnswered}</span>
+      <span><i style="background:var(--soft)"></i>{L.lEmpty}</span>
+      <span><i style="background:var(--ok)"></i>{L.lCurrent}</span>
+      <span><i style="background:var(--bad)"></i>{L.lWrong}</span>
     </div>
   </div>
   <div class="qcta">

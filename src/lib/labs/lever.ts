@@ -30,7 +30,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     g.strokeStyle = '#8A6A3F'; g.lineWidth = 9; g.lineCap = 'round';
     const [ax, ay] = P(-5.4), [bx, by] = P(5.4);
     g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.lineCap = 'butt';
-    for (let d = -5; d <= 5; d++) { const [x, y] = P(d); g.fillStyle = d ? '#fff' : COL.INK; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); if (d) text(g, String(Math.abs(d)), x, y - 10, COL.MUT, 'center'); }
+    for (let d = -5; d <= 5; d++) { const [x, y] = P(d); g.fillStyle = d ? COL.CARD : COL.INK; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); if (d) text(g, String(Math.abs(d)), x, y - 10, COL.MUT, 'center'); }
     // грузы
     const wt = (d: number, mm: number, col: string) => {
       const [x, y] = P(d), s = 14 + mm * 4, hy = y + 26;

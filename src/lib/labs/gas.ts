@@ -45,7 +45,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     const cw = wide ? Math.min(200, W * 0.3) : W * 0.5, chH = wide ? H - 40 : H * 0.42 - 20;
     const cx = wide ? 20 : (W - cw) / 2, cy = 16, gh = chH * V / VMAX, gy = cy + chH - gh;
     g.fillStyle = COL.SOFT; g.fillRect(cx, cy, cw, chH);
-    g.fillStyle = '#DDE6FB'; g.fillRect(cx, gy, cw, gh);
+    g.fillStyle = COL.C2; g.fillRect(cx, gy, cw, gh);
     g.strokeStyle = COL.INK; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + chH); g.lineTo(cx + cw, cy + chH); g.lineTo(cx + cw, cy); g.stroke();
     g.fillStyle = COL.MUT; g.fillRect(cx + 2, gy - 12, cw - 4, 12); g.fillRect(cx + cw / 2 - 5, cy - 10, 10, gy - 12 - cy + 10);
     g.fillStyle = COL.BLUE;

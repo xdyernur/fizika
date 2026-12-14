@@ -24,8 +24,8 @@ export function studyChart(days: string[], sec: Record<string, number>, lang: st
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': aria, class: 'stc' });
   for (let i = 0; i <= 3; i++) {
     const v = step * i;
-    svg.append(s('path', { d: `M${X0 - 6} ${CY(v)}H${X1}`, stroke: i ? '#EEF1F6' : '#0E1A2B', 'stroke-width': i ? 1 : 1.4 }),
-      s('text', { x: X0 - 10, y: CY(v) + 4, 'text-anchor': 'end', 'font-family': 'JetBrains Mono', 'font-size': 11, fill: '#5A6577' }, axis(v, lang)));
+    svg.append(s('path', { d: `M${X0 - 6} ${CY(v)}H${X1}`, style: `stroke:var(${i ? '--soft' : '--ink'})`, 'stroke-width': i ? 1 : 1.4 }),
+      s('text', { x: X0 - 10, y: CY(v) + 4, 'text-anchor': 'end', 'font-family': 'JetBrains Mono', 'font-size': 11, style: 'fill:var(--mut)' }, axis(v, lang)));
   }
   const today = days[days.length - 1];
   days.forEach((k, i) => {
@@ -44,8 +44,8 @@ export function studyChart(days: string[], sec: Record<string, number>, lang: st
     const cx = x + bw / 2;
     const t1 = n <= 7 ? d.toLocaleDateString(loc, { weekday: 'short' }) : String(d.getDate());
     const t2 = n <= 7 ? String(d.getDate()) : '';
-    svg.append(s('text', { x: cx, y: CY(0) + 16, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 11, fill: k === today ? '#0E1A2B' : '#5A6577', 'font-weight': k === today ? 700 : 400 }, t1));
-    if (t2) svg.append(s('text', { x: cx, y: CY(0) + 30, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 10, fill: '#8A93A3' }, t2));
+    svg.append(s('text', { x: cx, y: CY(0) + 16, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 11, style: `fill:var(${k === today ? '--ink' : '--mut'})`, 'font-weight': k === today ? 700 : 400 }, t1));
+    if (t2) svg.append(s('text', { x: cx, y: CY(0) + 30, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 10, style: 'fill:var(--tx3)' }, t2));
   });
   return svg;
 }

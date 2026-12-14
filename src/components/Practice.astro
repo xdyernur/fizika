@@ -50,9 +50,9 @@ const items = data.items;
     <h2>{L.questions}</h2>
     <div class="qgrid">{items.map((_, i) => <a href={`#p${i + 1}`}>{i + 1}</a>)}</div>
     <div class="legend">
-      <span><i style="background:#1A8A52"></i>{L.lCurrent}</span>
-      <span><i style="background:#C2410C"></i>{L.pRetry}</span>
-      <span><i style="background:#EEF1F6"></i>{L.lEmpty}</span>
+      <span><i style="background:var(--ok)"></i>{L.lCurrent}</span>
+      <span><i style="background:var(--bad)"></i>{L.pRetry}</span>
+      <span><i style="background:var(--soft)"></i>{L.lEmpty}</span>
     </div>
   </div>
   <div class="qcta">

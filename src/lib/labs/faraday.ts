@@ -28,7 +28,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     g.moveTo(cx - cw / 2, cy + ch / 2); g.lineTo(cx - cw / 2, gy); g.lineTo(gx - gr, gy);
     g.moveTo(cx + cw / 2, cy + ch / 2); g.lineTo(cx + cw / 2, gy); g.lineTo(gx + gr, gy); g.stroke();
     // гальванометр
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(gx, gy, gr, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = COL.CARD; g.beginPath(); g.arc(gx, gy, gr, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
     for (let k = -4; k <= 4; k++) { const a = -Math.PI / 2 + k * 0.3; g.beginPath(); g.moveTo(gx + Math.cos(a) * gr * 0.8, gy + Math.sin(a) * gr * 0.8); g.lineTo(gx + Math.cos(a) * gr * 0.95, gy + Math.sin(a) * gr * 0.95); g.stroke(); }
     const na = -Math.PI / 2 + Math.max(-1.3, Math.min(1.3, needle));
     g.strokeStyle = COL.RED; g.lineWidth = 2.5; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(na) * gr * 0.85, gy + Math.sin(na) * gr * 0.85); g.stroke();

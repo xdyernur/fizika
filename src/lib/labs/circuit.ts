@@ -32,7 +32,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     g.strokeStyle = COL.INK; g.lineWidth = 3; g.strokeRect(l, t, r - l, b - t);
     // батарея слева
     const by = (t + b) / 2;
-    g.fillStyle = '#fff'; g.fillRect(l - 14, by - 16, 28, 32);
+    g.fillStyle = COL.CARD; g.fillRect(l - 14, by - 16, 28, 32);
     g.lineWidth = 3; g.beginPath(); g.moveTo(l - 16, by - 8); g.lineTo(l + 16, by - 8); g.stroke();
     g.lineWidth = 6; g.beginPath(); g.moveTo(l - 8, by + 8); g.lineTo(l + 8, by + 8); g.stroke();
     text(g, '+', l - 26, by - 4, COL.RED, 'center', '700 16px Inter, sans-serif');
@@ -44,13 +44,13 @@ export function mount(el: HTMLElement, lang: LabLang) {
     text(g, 'R', r + 20, by + 4, COL.INK, 'left', '700 14px Inter, sans-serif');
     // амперметр сверху
     const ax = (l + r) / 2;
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(ax, t, 18, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = COL.CARD; g.beginPath(); g.arc(ax, t, 18, 0, 7); g.fill(); g.stroke();
     text(g, 'A', ax, t + 5, COL.INK, 'center', '700 15px Inter, sans-serif');
     text(g, `${fmt(I(), 2)} A`, ax, t - 26, COL.INK, 'center', '600 13px "JetBrains Mono", monospace');
     // вольтметр параллельно резистору
     const vx = r - 60;
     g.lineWidth = 1.5; g.beginPath(); g.moveTo(r, by - 46); g.lineTo(vx, by - 46); g.lineTo(vx, by + 46); g.lineTo(r, by + 46); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(vx, by, 18, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = COL.CARD; g.beginPath(); g.arc(vx, by, 18, 0, 7); g.fill(); g.stroke();
     text(g, 'V', vx, by + 5, COL.INK, 'center', '700 15px Inter, sans-serif');
     text(g, `${fmt(U.get())} В`, vx - 26, by + 4, COL.INK, 'right', '600 13px "JetBrains Mono", monospace');
     // ток идёт по часовой стрелке (от «+»), электроны движутся против неё

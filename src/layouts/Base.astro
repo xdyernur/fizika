@@ -24,6 +24,15 @@ const A = at[lang];
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#FFFFFF" />
+  <script is:inline>
+    // Тема до первой отрисовки (без белой вспышки): сохранённый выбор, иначе настройка устройства.
+    (function () {
+      var t = null; try { t = localStorage.getItem('fz-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#131B29' : '#FFFFFF';
+    })();
+  </script>
   <title>{title} · {L.site}</title>
   <link rel="icon" href={`${base}/favicon.svg`} />
   {gate && <script is:inline define:vars={{ login: `${base}/${lang}/login/` }}>
@@ -47,6 +56,10 @@ const A = at[lang];
       </nav>
       <a class="accl" id="adml" href={`${base}/${lang}/admin/`} hidden>{A.admin}</a>
       <a class="accl" id="accl" href={`${base}/${lang}/login/`} data-home={`${base}/${lang}`} data-cab={A.cabinet} data-tch={A.teacherPanel}>{A.login}</a>
+      <button type="button" class="thm" id="thm" aria-label={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'} title={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'}>
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
       <nav class="lang" aria-label="Тіл / Язык">
         <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk">ҚАЗ</a>
         <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru">РУС</a>
@@ -61,6 +74,23 @@ const A = at[lang];
     import { load, save } from '../lib/store';
     import { startStudyTimer } from '../lib/studytime';
     startStudyTimer(); // время учёбы: только пока сайт на экране и человек им пользуется
+    // Переключатель темы: запоминаем выбор; без выбора следуем за настройкой устройства.
+    const setTheme = (t: string) => {
+      document.documentElement.dataset.theme = t;
+      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = t === 'dark' ? '#131B29' : '#FFFFFF';
+      const b = document.getElementById('thm'); if (b) b.setAttribute('aria-pressed', String(t === 'dark'));
+      document.dispatchEvent(new CustomEvent('fz-theme', { detail: t })); // холсты анимаций перерисовываются
+    };
+    setTheme(document.documentElement.dataset.theme || 'light');
+    document.getElementById('thm')?.addEventListener('click', () => {
+      const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('fz-theme', t); } catch {}
+      setTheme(t);
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      let saved = null; try { saved = localStorage.getItem('fz-theme'); } catch {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light');
+    });
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
       a.addEventListener('click', () => save('lang', a.dataset.lang!)));
     // Ссылка «Войти» / «Мой кабинет» в шапке (по метке входа, без загрузки Firebase).
