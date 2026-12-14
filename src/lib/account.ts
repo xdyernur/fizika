@@ -4,14 +4,15 @@
 //   users/{uid}/results/{n}        { n, best, last, total, tries, lang, at }   — результаты ученика по темам
 //   users/{uid}/classes/{code}     { name, teacherName, joinedAt }             — классы, в которых состоит ученик
 //   classes/{code}                 { name, teacherId, teacherName, createdAt } — код класса = id документа
-//   classes/{code}/members/{uid}   { name, email, joinedAt, results: { [n]: { best, total, tries, at } } }
+//   classes/{code}/members/{uid}   { name, email, joinedAt, results: { [n]: { best, total, tries, at } }, study: { 'YYYY-MM-DD': сек } }
+//   users/{uid}/study/{YYYY-MM}    { d: { 'DD': сек } }                       — время учёбы по дням (за месяц)
 import {
   GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut as fbSignOut,
   onAuthStateChanged, updateProfile, getRedirectResult, type User,
 } from 'firebase/auth';
 import {
-  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, writeBatch, increment,
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, writeBatch, increment, deleteField, FieldPath,
 } from 'firebase/firestore';
 import { auth, db } from './fb';
 import { load, save } from './store';
@@ -21,15 +22,16 @@ export type Role = 'teacher' | 'student';
 export interface Profile { role: Role; name: string; email: string }
 export interface Result { n: number; best: number; last: number; total: number; tries: number; lang: string; at: number }
 export interface ClassInfo { code: string; name: string; teacherName: string }
-export interface Member { uid: string; name: string; email: string; results: Record<string, { best: number; total: number; tries: number; at: number }> }
+export interface Member { uid: string; name: string; email: string; results: Record<string, { best: number; total: number; tries: number; at: number }>; study: Record<string, number> }
 
 export { auth };
+const flatStudy = (m: any): Record<string, number> => Object.fromEntries(Object.entries(m || {}).map(([k, v]) => [k, sumDev(v)]));
 
 // Короткая метка в localStorage, чтобы шапка показывала «Кабинет» без загрузки Firebase.
 export const WHO = 'fz-who';
 const remember = (p: Profile | null) => {
   const old = load(WHO);
-  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin } : null);
+  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin, uid: auth.currentUser?.uid } : null);
   if (p) isAdminEmail(auth.currentUser?.email).then(admin => { const w = load(WHO); if (w && w.admin !== admin) save(WHO, { ...w, admin }); });
 };
 
@@ -125,7 +127,7 @@ export async function myClasses(uid: string): Promise<ClassInfo[]> {
 export const renameClass = (code: string, name: string) => updateDoc(doc(db, 'classes', code), { name: name.trim().slice(0, 60) });
 export async function members(code: string): Promise<Member[]> {
   const s = await getDocs(collection(db, 'classes', code, 'members'));
-  return s.docs.map(d => ({ uid: d.id, name: d.data().name, email: d.data().email, results: d.data().results || {} }))
+  return s.docs.map(d => ({ uid: d.id, name: d.data().name, email: d.data().email, results: d.data().results || {}, study: flatStudy(d.data().study) }))
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 }
 export async function removeMember(code: string, uid: string) {
@@ -233,6 +235,49 @@ export async function importLocal(uid: string) {
   }
 }
 
+// ---------- Время учёбы ----------
+// sec: { 'YYYY-MM-DD': секунды } — полный итог этого устройства (dev) за день. Записываем как есть (не прибавляем),
+// поэтому повторная отправка безопасна. Итог дня = сумма по устройствам.
+// Копия в каждом классе ученика: study.{день}.{dev}; в классе храним только последние STUDY_KEEP дней.
+const STUDY_KEEP = 40;
+const cap = (s: number) => Math.min(Math.max(0, Math.round(s)), 86400);
+export const sumDev = (v: any): number => (typeof v === 'number' ? v : v && typeof v === 'object' ? Object.values(v).reduce((t: number, x) => t + (Number(x) || 0), 0) : 0);
+export async function putStudy(uid: string, dev: string, sec: Record<string, number>) {
+  const months: Record<string, Record<string, any>> = {};
+  for (const [k, s] of Object.entries(sec)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+    (months[k.slice(0, 7)] ||= {})[k.slice(8)] = { [dev]: cap(s) };
+  }
+  const b = writeBatch(db);
+  for (const [m, d] of Object.entries(months)) b.set(doc(db, 'users', uid, 'study', m), { d }, { merge: true });
+  await b.commit();
+  const cls = await getDocs(collection(db, 'users', uid, 'classes'));
+  const old = new Date(Date.now() - STUDY_KEEP * 864e5).toISOString().slice(0, 10);
+  const prune = load('fz-study-prune') !== new Date().toISOString().slice(0, 10);
+  await Promise.all(cls.docs.map(async c => {
+    const ref = doc(db, 'classes', c.id, 'members', uid);
+    const args: any[] = [];
+    for (const [k, s] of Object.entries(sec)) if (k >= old) args.push(new FieldPath('study', k, dev), cap(s));
+    if (prune) {
+      const cur = (await getDoc(ref).catch(() => null))?.data()?.study || {};
+      Object.keys(cur).filter(k => k < old).forEach(k => args.push(new FieldPath('study', k), deleteField()));
+    }
+    if (args.length) await (updateDoc as any)(ref, ...args).catch(() => {});
+  }));
+  if (prune) save('fz-study-prune', new Date().toISOString().slice(0, 10));
+}
+// Время учёбы ученика за последние дни: { 'YYYY-MM-DD': секунды } (все устройства).
+export async function myStudy(uid: string, days: string[]): Promise<Record<string, number>> {
+  const months = [...new Set(days.map(k => k.slice(0, 7)))];
+  const out: Record<string, number> = {};
+  await Promise.all(months.map(async m => {
+    const s = await getDoc(doc(db, 'users', uid, 'study', m));
+    const d = s.exists() ? s.data().d || {} : {};
+    for (const [dd, v] of Object.entries(d)) out[`${m}-${dd}`] = sumDev(v);
+  }));
+  return out;
+}
+
 // ---------- Админка (только чтение; доступ даёт isAdmin() в firestore.rules) ----------
 export interface AdminUser { uid: string; role: Role; name: string; email: string; createdAt: number | null; results: Result[]; classes: string[]; blocked: boolean; approved: boolean;
   askSeats: number | null; seats: number; used: number; wantSeats: number | null; self: boolean; selfReq: boolean }
@@ -263,7 +308,7 @@ export async function adminLoad() {
   cs.docs.forEach(d => { const x = d.data(); classes.set(d.id, { code: d.id, name: x.name || '', teacherId: x.teacherId, teacherName: x.teacherName || '', createdAt: ms(x.createdAt), members: [] }); });
   mem.docs.forEach(d => {
     const code = d.ref.parent.parent?.id; const c = code && classes.get(code); if (!c) return;
-    const x = d.data(); c.members.push({ uid: d.id, name: x.name || '', email: x.email || '', results: x.results || {} });
+    const x = d.data(); c.members.push({ uid: d.id, name: x.name || '', email: x.email || '', results: x.results || {}, study: flatStudy(x.study) });
     users.get(d.id)?.classes.push(c.code);
   });
   classes.forEach(c => c.members.sort((a, b) => a.name.localeCompare(b.name, 'ru')));
@@ -309,7 +354,7 @@ export async function adminDelete(u: AdminUser, own: AdminClass[], all: AdminCla
     if (t) await updateDoc(doc(db, 'teachers', t), { used: increment(-1) }).catch(() => {});
   }
   for (const c of own) { await Promise.all(c.members.map(m => del('classes', c.code, 'members', m.uid))); await del('classes', c.code); }
-  const sub = await Promise.all(['results', 'classes'].map(n => getDocs(collection(db, 'users', u.uid, n))));
+  const sub = await Promise.all(['results', 'classes', 'study'].map(n => getDocs(collection(db, 'users', u.uid, n))));
   await Promise.all(sub.flatMap(s => s.docs.map(d => deleteDoc(d.ref))));
   await del('users', u.uid);
 }

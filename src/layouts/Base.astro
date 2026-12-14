@@ -48,6 +48,8 @@ const A = at[lang];
   <footer class="foot"><div class="wrap"><span>{L.footer}</span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';
+    import { startStudyTimer } from '../lib/studytime';
+    startStudyTimer(); // время учёбы: только пока сайт на экране и человек им пользуется
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
       a.addEventListener('click', () => save('lang', a.dataset.lang!)));
     // Ссылка «Войти» / «Мой кабинет» в шапке (по метке входа, без загрузки Firebase).

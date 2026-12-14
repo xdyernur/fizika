@@ -98,3 +98,14 @@
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .tag.wait { background: #FDEBDD; color: var(--or-tx); border: 1px dashed var(--or-tx); }
 .fld[hidden], .panel[hidden] { display: none; }
+
+/* Время учёбы */
+.stp { margin-bottom: 0; }
+.stp .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stp .stats b { display: block; font: 700 22px var(--mono); } .stp .stats span { font-size: 13px; color: var(--mut); }
+.stw { position: relative; }
+.stw svg.stc { width: 100%; height: auto; display: block; }
+.stc .sb .v { fill: var(--c); } .stc .sb.now .v { fill: var(--or); } .stc .sb:hover .v { opacity: .8; }
+.spk { display: block; } .spk .v { fill: var(--c); } .spk .z { fill: var(--line2); }
+.heat td.tm { white-space: nowrap; font: 600 13px var(--mono); }
+.heat td.tm div { display: flex; align-items: center; gap: 8px; }

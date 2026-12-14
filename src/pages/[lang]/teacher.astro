@@ -22,12 +22,17 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
 <script>
   import { h, fill, busy, errText } from '../../lib/dom';
   import { pad } from '../../lib/topics';
+  import { lastDays, fmtDur } from '../../lib/studytime';
+  import { sparkline } from '../../lib/studychart';
   const app = document.getElementById('app')!;
   if (app.dataset.on) start();
 
   async function start() {
     const L = JSON.parse(app.dataset.l!);
     const home = app.dataset.base!;
+    const lang = app.dataset.lang!;
+    const d7 = lastDays(7);
+    const week = (m: { study: Record<string, number> }) => d7.reduce((t, k) => t + (m.study[k] || 0), 0);
     const topics: { n: number; t: string; ready: boolean }[] = JSON.parse(app.dataset.topics!);
     const a = await import('../../lib/account');
     const u = await a.waitUser();
@@ -123,7 +128,8 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
       const kpis = h('div', { class: 'kpis' },
         h('div', { class: 'kpi' }, h('span', {}, L.classAvg), h('b', {}, avg == null ? '—' : `${avg}%`)),
         h('div', { class: 'kpi' }, h('span', {}, L.active), h('b', {}, `${activeN} / ${mem.length}`)),
-        h('div', { class: 'kpi' }, h('span', {}, L.hardest), h('b', { class: 'txt' }, hard)));
+        h('div', { class: 'kpi' }, h('span', {}, L.hardest), h('b', { class: 'txt' }, hard)),
+        h('div', { class: 'kpi' }, h('span', {}, L.classStudy), h('b', {}, mem.length ? fmtDur(mem.reduce((t, m) => t + week(m), 0) / mem.length, lang) : '—')));
 
       let body: Node;
       if (!mem.length) body = h('p', { class: 'note' }, L.shareP);
@@ -134,10 +140,11 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
           return h('td', { class: `c ${v >= 80 ? 'hi' : v >= 60 ? 'md' : 'lo'}`, title: `${r.best}/${r.total} · ${r.tries}×` }, String(v));
         };
         body = h('div', { class: 'scroll' }, h('table', { class: 'heat' },
-          h('thead', {}, h('tr', {}, h('th', { class: 'nm' }, L.student1), ...cols.map(t => h('th', { title: t.t }, pad(t.n))), h('th', {}, L.mean), h('th', {}))),
+          h('thead', {}, h('tr', {}, h('th', { class: 'nm' }, L.student1), h('th', {}, L.studyCol), ...cols.map(t => h('th', { title: t.t }, pad(t.n))), h('th', {}, L.mean), h('th', {}))),
           h('tbody', {}, ...mem.map(m => {
             const v = Object.values(m.results).map(pct);
-            return h('tr', {}, h('td', { class: 'nm', title: m.email }, m.name), ...cols.map(t => cell(m.results[t.n])),
+            return h('tr', {}, h('td', { class: 'nm', title: m.email }, m.name),
+              h('td', { class: 'tm' }, h('div', {}, sparkline(d7, m.study, lang), week(m) ? fmtDur(week(m), lang, true) : '—')), ...cols.map(t => cell(m.results[t.n])),
               h('td', { class: 'av' }, v.length ? `${Math.round(v.reduce((s, x) => s + x, 0) / v.length)}%` : '—'),
               h('td', { class: 'x' }, h('button', { class: 'mini bad', type: 'button', title: L.remove, 'aria-label': `${L.remove}: ${m.name}`, onclick: async () => {
                 if (!confirm(fill(L.removeQ, { name: m.name }))) return;
@@ -150,7 +157,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
         h('span', {}, h('i', { style: 'background:#F7C9A5' }), L.low), h('span', {}, h('i', { style: 'background:#F1F3F7' }), L.notDone));
       const table = h('section', { class: 'panel' },
         h('div', { class: 'phead', style: 'margin-bottom:12px' }, h('h2', { style: 'margin:0' }, L.table), legend),
-        body, h('p', { class: 'note', style: 'margin-top:12px' }, mem.length ? L.forgeNote : ''));
+        body, h('p', { class: 'note', style: 'margin-top:12px' }, mem.length ? `${L.forgeNote} ${L.tStudyNote}` : ''));
 
       const tools = h('div', { class: 'row' },
         h('button', { class: 'linkb', type: 'button', onclick: async () => {
@@ -167,8 +174,9 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
     // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.
     function csv(c: { name: string }, cols: { n: number }[]) {
       const q = (s: string) => `"${String(s).replace(/"/g, '""')}"`;
-      const lines = [[L.student1, 'Email', ...cols.map(t => `${L.topic} ${t.n}`)].map(q).join(';'),
-        ...mem.map(m => [m.name, m.email, ...cols.map(t => { const r = m.results[t.n]; return r ? `${Math.round((r.best / r.total) * 100)}%` : ''; })].map(q).join(';'))];
+      const lines = [[L.student1, 'Email', ...cols.map(t => `${L.topic} ${t.n}`), ...d7].map(q).join(';'),
+        ...mem.map(m => [m.name, m.email, ...cols.map(t => { const r = m.results[t.n]; return r ? `${Math.round((r.best / r.total) * 100)}%` : ''; }),
+          ...d7.map(k => (m.study[k] ? String(Math.round(m.study[k] / 60)) : '0'))].map(q).join(';'))];
       const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const el = h('a', { href: URL.createObjectURL(blob), download: `${c.name.replace(/[\\/:*?"<>|]/g, '_')}.csv` });
       document.body.append(el); el.click(); el.remove();
