@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 135" width="420"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3;fill:none}.ln{stroke:#1f5fbf;stroke-width:2;fill:none}.g{stroke:#555;stroke-dasharray:3 3;fill:none}.th{stroke:#1c2430;stroke-width:1.5;fill:none}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker></defs>
+<line class="ax" x1="20" y1="105" x2="135" y2="105" marker-end="url(#ah)"/><line class="ax" x1="20" y1="105" x2="20" y2="15" marker-end="url(#ah)"/>
+<text x="131.0" y="121.0" text-anchor="end" font-size="13">t</text>
+<text x="26.0" y="23.0" text-anchor="start" font-size="13">R</text>
+<polyline class="ln" points="20.0,85.0 22.5,83.8 25.0,82.6 27.5,81.4 30.0,80.2 32.5,79.0 35.0,77.8 37.5,76.6 40.0,75.4 42.5,74.2 45.0,73.0 47.5,71.8 50.0,70.6 52.5,69.4 55.0,68.2 57.5,67.0 60.0,65.8 62.5,64.6 65.0,63.4 67.5,62.2 70.0,61.0 72.5,59.8 75.0,58.6 77.5,57.4 80.0,56.2 82.5,55.0 85.0,53.8 87.5,52.6 90.0,51.4 92.5,50.2 95.0,49.0 97.5,47.8 100.0,46.6 102.5,45.4 105.0,44.2 107.5,43.0 110.0,41.8 112.5,40.6 115.0,39.4 117.5,38.2 120.0,37.0"/>
+<text x="75.0" y="125.0" text-anchor="middle" font-size="13">1</text>
+<line class="ax" x1="160" y1="105" x2="275" y2="105" marker-end="url(#ah)"/><line class="ax" x1="160" y1="105" x2="160" y2="15" marker-end="url(#ah)"/>
+<text x="271.0" y="121.0" text-anchor="end" font-size="13">t</text>
+<text x="166.0" y="23.0" text-anchor="start" font-size="13">R</text>
+<polyline class="ln" points="160.0,105.0 162.5,99.5 165.0,94.4 167.5,89.7 170.0,85.3 172.5,81.2 175.0,77.5 177.5,74.0 180.0,70.7 182.5,67.7 185.0,64.9 187.5,62.3 190.0,59.9 192.5,57.7 195.0,55.6 197.5,53.7 200.0,51.9 202.5,50.2 205.0,48.7 207.5,47.3 210.0,46.0 212.5,44.7 215.0,43.6 217.5,42.5 220.0,41.6 222.5,40.7 225.0,39.8 227.5,39.0 230.0,38.3 232.5,37.6 235.0,37.0 237.5,36.4 240.0,35.9 242.5,35.4 245.0,34.9 247.5,34.5 250.0,34.1 252.5,33.7 255.0,33.4 257.5,33.1 260.0,32.8"/>
+<text x="215.0" y="125.0" text-anchor="middle" font-size="13">2</text>
+<line class="ax" x1="300" y1="105" x2="415" y2="105" marker-end="url(#ah)"/><line class="ax" x1="300" y1="105" x2="300" y2="15" marker-end="url(#ah)"/>
+<text x="411.0" y="121.0" text-anchor="end" font-size="13">t</text>
+<text x="306.0" y="23.0" text-anchor="start" font-size="13">R</text>
+<polyline class="ln" points="300.0,27.4 302.5,33.1 305.0,38.3 307.5,43.1 310.0,47.5 312.5,51.5 315.0,55.2 317.5,58.5 320.0,61.6 322.5,64.5 325.0,67.1 327.5,69.4 330.0,71.6 332.5,73.6 335.0,75.4 337.5,77.1 340.0,78.6 342.5,80.0 345.0,81.3 347.5,82.5 350.0,83.6 352.5,84.6 355.0,85.5 357.5,86.3 360.0,87.1 362.5,87.8 365.0,88.4 367.5,89.0 370.0,89.5 372.5,90.0 375.0,90.5 377.5,90.9 380.0,91.3 382.5,91.6 385.0,91.9 387.5,92.2 390.0,92.5 392.5,92.7 395.0,93.0 397.5,93.2 400.0,93.3"/>
+<text x="355.0" y="125.0" text-anchor="middle" font-size="13">3</text></svg>

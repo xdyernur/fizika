@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180"><style>text{font:italic 14px sans-serif;fill:#1c2430}</style>
+<path d="M10 110 Q 50 110 60 95" fill="none" stroke="#1c2430" stroke-width="1.5"/><path d="M170 110 Q 130 110 120 95" fill="none" stroke="#1c2430" stroke-width="1.5"/>
+<circle cx="90" cy="60" r="42" fill="none" stroke="#1c2430" stroke-width="2"/><circle cx="90" cy="60" r="2.5" fill="#1c2430"/>
+<line x1="90" y1="60" x2="122" y2="33" stroke="#1f5fbf" stroke-width="1.8"/><text x="100" y="58">r</text></svg>

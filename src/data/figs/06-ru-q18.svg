@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300"><style>text{font:12px sans-serif;fill:#1c2430}</style>
+<path d="M20 100 L20 30 M60 30 L60 70 L150 70 L150 30 M280 30 L280 100 L20 100" fill="none" stroke="#1c2430" stroke-width="1.6"/>
+<rect x="21" y="40" width="38" height="59" fill="#cfe0fb"/><rect x="61" y="71" width="88" height="28" fill="#cfe0fb"/><rect x="151" y="40" width="128" height="59" fill="#cfe0fb"/>
+<rect x="20" y="32" width="40" height="8" fill="#9aa5b4"/><rect x="150" y="32" width="130" height="8" fill="#9aa5b4"/>
+<text x="14" y="22">S₁ = 5 см²</text><text x="160" y="22">S₂ = 1000 см²</text></svg>

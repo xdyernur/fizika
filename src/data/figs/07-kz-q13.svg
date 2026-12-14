@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" width="260"><style>text{font:13px sans-serif;fill:#1c2430}</style><defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker></defs>
+<line x1="40" y1="110" x2="210" y2="25" stroke="#1c2430" stroke-width="3"/><circle cx="80" cy="90" r="4" fill="#1c2430"/>
+<line x1="40" y1="90" x2="210" y2="90" stroke="#555" stroke-dasharray="4 3"/><line x1="210" y1="25" x2="210" y2="90" stroke="#555" stroke-dasharray="4 3"/><line x1="40" y1="90" x2="40" y2="110" stroke="#555" stroke-dasharray="4 3"/>
+<line x1="210" y1="25" x2="210" y2="60" stroke="#c0392b" stroke-width="2" marker-end="url(#m7)"/><line x1="40" y1="110" x2="40" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#m7)"/>
+<text x="216" y="22">B</text><text x="216" y="56" font-style="italic" fill="#c0392b">F</text><text x="76" y="108">O</text><text x="206" y="106">D</text><text x="26" y="86">C</text><text x="24" y="116">A</text><text x="48" y="142" font-style="italic" fill="#c0392b">F</text></svg>

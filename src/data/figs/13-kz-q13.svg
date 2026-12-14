@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3;fill:none}.ln{stroke:#1f5fbf;stroke-width:2;fill:none}.g{stroke:#555;stroke-dasharray:3 3;fill:none}.th{stroke:#1c2430;stroke-width:1.5;fill:none}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker></defs>
+<line class="ax" x1="40" y1="130" x2="230" y2="130" marker-end="url(#ah)"/><line class="ax" x1="40" y1="130" x2="40" y2="10" marker-end="url(#ah)"/>
+<text x="226.0" y="146.0" text-anchor="end" font-size="13">V</text>
+<text x="46.0" y="18.0" text-anchor="start" font-size="13">p</text>
+<polyline class="g" points="40.0,40.0 170.0,40.0"/>
+<polyline class="g" points="170.0,40.0 170.0,130.0"/>
+<polyline class="g" points="70.0,130.0 70.0,100.0"/>
+<polyline class="g" points="40.0,100.0 70.0,100.0"/>
+<polyline class="ln" points="70.0,100.0 168.0,42.0" marker-end="url(#ab)"/>
+<circle cx="70.0" cy="100.0" r="3.5" fill="#1c2430"/>
+<text x="56.0" y="94.0" text-anchor="start" font-size="13">A</text>
+<circle cx="170.0" cy="40.0" r="3.5" fill="#1c2430"/>
+<text x="176.0" y="36.0" text-anchor="start" font-size="13">B</text>
+<text x="34.0" y="44.0" text-anchor="end" font-size="13">p₂</text>
+<text x="34.0" y="104.0" text-anchor="end" font-size="13">p₁</text>
+<text x="70.0" y="146.0" text-anchor="middle" font-size="13">V₁</text>
+<text x="170.0" y="146.0" text-anchor="middle" font-size="13">V₂</text></svg>
