@@ -89,7 +89,6 @@ html[data-skin="b"] h1, html[data-skin="b"] h2 { font-weight: 650; letter-spacin
 
 /* Вход и регистрация B: экран пополам — тёмная анимация слева, форма справа */
 html[data-skin="b"] body:has(.auth) main.wrap { max-width: none; padding: 0; display: flex; }
-html[data-skin="b"] body:has(.auth) .foot { display: none; }
 html[data-skin="b"] .auth { flex: 1; margin: 0; border: 0; border-radius: 0; background: var(--bg); min-height: calc(100dvh - 61px); flex-wrap: nowrap; }
 html[data-skin="b"] .auth-l { flex: 1 1 50%; background: radial-gradient(600px 400px at 30% 40%, #16224A 0%, transparent 70%), var(--panel); color: #fff; border: 0; padding: 56px clamp(28px, 5vw, 72px); justify-content: center; gap: 28px; }
 html[data-skin="b"] .auth-l > div { order: 2; }
