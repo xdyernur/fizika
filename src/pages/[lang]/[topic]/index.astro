@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TopicHead from '../../../components/TopicHead.astro';
+import Labs from '../../../components/Labs.astro';
 import { topics, t, pad, type Lang } from '../../../lib/topics';
 const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
 const files = import.meta.glob('../../../content/theory/*.md', { eager: true }) as Record<string, any>;
@@ -42,6 +43,7 @@ const prev = ready[i - 1], next = ready[i + 1];
       {next && <p style="text-align:right;margin:12px 0 0"><a href={`${base}/${lang}/${next.n}/`}>{L.nextT} →</a></p>}
     </article>
   </div>
+  <Labs />
   <script>
     // Подсветка текущего раздела и полоса «прочитано»
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];

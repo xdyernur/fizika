@@ -8,6 +8,10 @@ const L = t[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
 const ready = topics.filter(x => x.ready).map(x => x.n);
+// Столбчатый график: 30 тем по оси x, процент по оси y.
+const SLOT = 12, CH = 134, X0 = 36;
+const CX = (n: number) => X0 + (n - 1) * SLOT;
+const CY = (v: number) => 12 + CH * (1 - v / 100);
 ---
 <Base lang={lang} title={L.topics} altPath="">
   <section class="hero">
@@ -23,24 +27,41 @@ const ready = topics.filter(x => x.ready).map(x => x.n);
         <a class="btn ghost" href="#topics">{L.allTopics}</a>
       </div>
     </div>
-    <div class="prog">
+    <div class="prog" data-test={L.lgTest} data-prac={L.lgPractice}>
       <div class="prog-h"><span>{L.progress}</span><span class="mono"><span id="pDone">0</span> / 30 {L.topicsDone}</span></div>
-      <svg viewBox="0 0 400 170" role="img" aria-label="x(t)">
-        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#EEF1F6" stroke-width="1"/></pattern></defs>
-        <rect width="400" height="170" fill="url(#g)"/>
-        <path d="M30 150H385M30 150V12" stroke="#0E1A2B" stroke-width="1.6"/>
-        <path d="M30 140 L370 40" stroke="#1F4FD1" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M30 145 Q220 140 370 22" stroke="#E8772E" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
-        <text x="372" y="166" font-family="JetBrains Mono" font-size="12" fill="#5A6577">t</text>
-        <text x="12" y="22" font-family="JetBrains Mono" font-size="12" fill="#5A6577">x</text>
-        <text x="250" y="96" font-family="JetBrains Mono" font-size="13" fill="#1F4FD1">x = x₀ + vt</text>
-        <text x="120" y="128" font-family="JetBrains Mono" font-size="13" fill="#B4540F">x = at²/2</text>
-      </svg>
+      <div class="chart">
+        <svg viewBox="0 0 400 176" role="img" aria-label={L.chartAria}>
+          {[0, 50, 100].map(v => (
+            <g>
+              <path d={`M30 ${CY(v)}H398`} stroke={v ? '#EEF1F6' : '#0E1A2B'} stroke-width={v ? 1 : 1.4} />
+              <text x="25" y={CY(v) + 4} text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#5A6577">{v}%</text>
+            </g>
+          ))}
+          <path d={`M30 ${CY(60)}H398`} stroke="#1A8A52" stroke-width="1" stroke-dasharray="3 4" opacity=".6" />
+          {topics.map(tp => (
+            <a href={tp.ready ? `${base}/${lang}/${tp.n}/` : undefined} class="cbar" data-n={tp.n}>
+              <title>{`${tp.n}. ${tp[lang]}`}</title>
+              <rect x={CX(tp.n) - 1} y="12" width={SLOT - 1} height={CH} fill="transparent" />
+              <rect class="pr" x={CX(tp.n)} y={CY(0)} width={SLOT - 3} height="0" rx="1.5" />
+              <rect class="ts" x={CX(tp.n) + 1.5} y={CY(0)} width={SLOT - 6} height="0" rx="1.5" />
+            </a>
+          ))}
+          {[1, 5, 10, 15, 20, 25, 30].map(n => (
+            <text x={CX(n) + (SLOT - 3) / 2} y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#5A6577">{n}</text>
+          ))}
+        </svg>
+        <p class="chart-empty" id="pEmpty">{L.chartEmpty}</p>
+      </div>
+      <div class="legend">
+        <span><i class="lg-ok"></i>{L.lgTest}</span>
+        <span><i class="lg-pr"></i>{L.lgPractice}</span>
+        <span class="mut">{L.lgAxis}</span>
+      </div>
       <div class="track"><i id="pBar"></i></div>
       <div class="stats">
+        <div><b id="pSolved">0 / 30</b><span>{L.solved}</span></div>
         <div><b id="pAvg">—</b><span>{L.avg}</span></div>
-        <div><b id="pSolved">0</b><span>{L.solved}</span></div>
-        <div><b>{ready.length} / 30</b><span>{lang === 'kk' ? 'тақырып ашық' : 'тем открыто'}</span></div>
+        <div><b id="pPrac">0</b><span>{L.pracDone}</span></div>
       </div>
     </div>
   </section>
@@ -85,26 +106,76 @@ const ready = topics.filter(x => x.ready).map(x => x.n);
         li.hidden = c.dataset.sec !== 'all' && li.dataset.sec !== c.dataset.sec;
       });
     }));
-    // Прогресс из сохранённых результатов
-    let done = 0, sum = 0;
+    // Прогресс: лучший результат теста по каждой теме (оба языка + аккаунт) и решённые задачи тренировки.
+    const $ = (id: string) => document.getElementById(id)!;
+    const test: Record<number, number> = {};
+    const prac: Record<number, number> = {};
+    let pracDone = 0;
+    const put = (n: number, pct: number) => { if (!(test[n] >= pct)) test[n] = pct; };
+    for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru']) {
+      const r = load(`result-${l}-${n}`);
+      if (r && r.total) put(n, Math.round((r.score / r.total) * 100));
+      const p = load(`practice-${l}-${n}`);
+      if (p && p.total && Array.isArray(p.done)) {
+        const pct = Math.round((p.done.length / p.total) * 100);
+        if (!(prac[n] >= pct)) prac[n] = pct;
+      }
+    }
+    const CH = 134, CY = (v: number) => 12 + CH * (1 - v / 100);
+    const draw = () => {
+      const ns = Object.keys(test).map(Number);
+      const done = ns.length;
+      pracDone = 0;
+      document.querySelectorAll<SVGGElement>('.cbar').forEach(g => {
+        const n = Number(g.dataset.n);
+        const set = (sel: string, v: number | undefined) => {
+          const r = g.querySelector<SVGRectElement>(sel)!;
+          const h = v ? Math.max(CH * v / 100, 2) : 0;
+          r.setAttribute('y', String(CY(0) - h)); r.setAttribute('height', String(h));
+          return r;
+        };
+        const t = set('.ts', test[n]);
+        t.classList.toggle('low', test[n] !== undefined && test[n] < 60);
+        set('.pr', prac[n]);
+        if (prac[n]) pracDone++;
+        const tt = g.querySelector('title')!;
+        const name = tt.textContent!.split(' · ')[0];
+        const parts = [name];
+        if (test[n] !== undefined) parts.push(`${g.closest('.prog')!.getAttribute('data-test')}: ${test[n]}%`);
+        if (prac[n]) parts.push(`${g.closest('.prog')!.getAttribute('data-prac')}: ${prac[n]}%`);
+        tt.textContent = parts.join(' · ');
+      });
+      $('pDone').textContent = String(done);
+      $('pSolved').textContent = `${done} / 30`;
+      $('pAvg').textContent = done ? `${Math.round(ns.reduce((s, n) => s + test[n], 0) / done)}%` : '—';
+      $('pPrac').textContent = `${pracDone} / 30`;
+      $('pBar').style.width = `${(done / 30) * 100}%`;
+      $('pEmpty').hidden = done + pracDone > 0;
+    };
+    draw();
+    // Значки на карточках тем (результат на текущем языке).
     document.querySelectorAll<HTMLElement>('.badge[data-key]').forEach(el => {
       const r = load(el.dataset.key!);
       if (!r) return;
       const pct = Math.round((r.score / r.total) * 100);
-      done++; sum += pct;
       el.textContent = `✓ ${pct}%`;
       el.classList.add(pct >= 60 ? 'done' : 'mid');
     });
-    const $ = (id: string) => document.getElementById(id)!;
-    $('pDone').textContent = String(done);
-    $('pSolved').textContent = String(done);
-    $('pAvg').textContent = done ? `${Math.round(sum / done)}%` : '—';
-    $('pBar').style.width = `${(done / 30) * 100}%`;
+    // Если ученик вошёл, добавляем результаты из аккаунта (решённые на других устройствах).
+    const who = load('fz-who');
+    if (who && who.role === 'student') {
+      import('../../lib/account').then(async a => {
+        const u = await a.waitUser();
+        if (!u) return;
+        (await a.myResults(u.uid)).forEach(r => { if (r.total) put(r.n, Math.round((r.best / r.total) * 100)); });
+        draw();
+      }).catch(() => {});
+    }
     // «Продолжить»: первая открытая тема без результата
     const cont = $('cont') as HTMLAnchorElement;
     const lang = document.documentElement.lang;
     const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${lang}-${n}`));
-    if (done && next) {
+    if (Object.keys(test).length && next) {
       cont.href = cont.href.replace(/\/\d+\/$/, `/${next}/`);
       cont.querySelector('span')!.textContent = cont.dataset.tpl!.replace('{n}', String(next));
     }

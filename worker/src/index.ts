@@ -23,7 +23,7 @@ export interface Env {
 }
 
 type Msg = { role: 'user' | 'assistant'; content: string };
-const MAX_MSG = 1200, MAX_HISTORY = 8;
+const MAX_MSG = 1200, MAX_HISTORY = 6;
 
 // ---------- Лимиты: один объект на весь сайт, данные в SQLite ----------
 export class Limits extends DurableObject<Env> {
@@ -55,12 +55,23 @@ export class Limits extends DurableObject<Env> {
   stats() {
     const day = new Date().toISOString().slice(0, 10);
     const site = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'site'").toArray()[0];
-    return { day, questions: site && site.day === day ? site.n : 0, neurons: this.spent(day) };
+    return { day, questions: site && site.day === day ? site.n : 0, neurons: this.spent(day), recent: this.recent() };
   }
   // Нейроны Workers AI, потраченные за сутки (хранятся как строка 'neurons', n = нейроны).
   spent(day = new Date().toISOString().slice(0, 10)): number {
     const r = this.sql.exec<{ day: string; n: number }>("SELECT day, n FROM hits WHERE k = 'neurons'").toArray()[0];
     return r && r.day === day ? r.n : 0;
+  }
+  // Последние 30 ответов: модель, токены, нейроны, время (без текста и без пользователей).
+  note(model: string, usage: any, neurons: number, ms: number) {
+    this.sql.exec('CREATE TABLE IF NOT EXISTS usage_log (at INTEGER, model TEXT, inp INTEGER, out INTEGER, neurons REAL, ms INTEGER)');
+    this.sql.exec('INSERT INTO usage_log VALUES (?, ?, ?, ?, ?, ?)', Date.now(), model.split('/').pop()!,
+      Number(usage?.prompt_tokens ?? usage?.input_tokens ?? -1), Number(usage?.completion_tokens ?? usage?.output_tokens ?? -1), Math.round(neurons * 10) / 10, ms);
+    this.sql.exec('DELETE FROM usage_log WHERE at NOT IN (SELECT at FROM usage_log ORDER BY at DESC LIMIT 30)');
+  }
+  recent() {
+    this.sql.exec('CREATE TABLE IF NOT EXISTS usage_log (at INTEGER, model TEXT, inp INTEGER, out INTEGER, neurons REAL, ms INTEGER)');
+    return this.sql.exec('SELECT * FROM usage_log ORDER BY at DESC').toArray().map((r: any) => ({ ...r, at: new Date(r.at).toISOString().slice(11, 19) }));
   }
   addNeurons(x: number) {
     const day = new Date().toISOString().slice(0, 10);
@@ -166,9 +177,13 @@ export default {
     const messages = [{ role: 'system', content: systemPrompt(lang, tp[lang], th) }, ...msgs];
     for (const model of [env.MODEL, env.FALLBACK_MODEL].filter(Boolean)) {
       try {
-        const res = await env.AI.run(model as any, { messages, max_tokens: 2000, temperature: 0.3 } as any);
+        const t0 = Date.now();
+        // Gemma 4 по умолчанию «думает» перед ответом: это долго и дорого. Для помощника выключаем.
+        const extra = model.includes('gemma-4') ? { chat_template_kwargs: { enable_thinking: false } } : {};
+        const res = await env.AI.run(model as any, { messages, max_tokens: 1200, temperature: 0.3, ...extra } as any);
         const used = neurons(env, model, (res as any)?.usage);
         await lim.addNeurons(used);
+        await lim.note(model, (res as any)?.usage, used, Date.now() - t0);
         console.log('ai ok', model, JSON.stringify((res as any)?.usage ?? null), 'neurons', used.toFixed(1));
         const reply = tidy(textOf(res));
         if (reply) return out({ reply, left: t.left });

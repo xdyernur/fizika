@@ -23,7 +23,7 @@ export function sections(md: string): { title: string; text: string }[] {
 const stems = (s: string) => new Set((s.toLowerCase().match(/[\p{L}]{4,}/gu) || []).map(w => w.slice(0, 5)));
 
 // Разделы, ближе всего к вопросу, в пределах budget символов (в исходном порядке).
-export function pickTheory(secs: { title: string; text: string }[], question: string, budget = 6000): string {
+export function pickTheory(secs: { title: string; text: string }[], question: string, budget = 3500): string {
   const q = stems(question);
   const scored = secs.map((s, i) => {
     let score = 0;
@@ -49,15 +49,15 @@ export function pickTheory(secs: { title: string; text: string }[], question: st
 
 export function systemPrompt(lang: Lang, topicTitle: string, theory: string): string {
   const langRule = lang === 'kk'
-    ? 'Always answer in Kazakh (қазақ тілі), even if the question mixes languages, unless the student explicitly asks for Russian.'
-    : 'Always answer in Russian, unless the student explicitly asks for Kazakh.';
+    ? 'Answer in the language of the student\'s last message: Kazakh (қазақ тілі) or Russian. If it is unclear, answer in Kazakh.'
+    : 'Answer in the language of the student\'s last message: Russian or Kazakh. If it is unclear, answer in Russian.';
   return `You are "Aqyl AI", the AI helper of the free physics learning site "Физика 11" for 11th-grade school students and first-year university students in Kazakhstan.
-If asked who you are, say you are Aqyl AI, the helper of the site "Физика 11".
+Do not greet and do not introduce yourself in answers. Only if asked who you are, say you are Aqyl AI, the helper of the site "Физика 11".
 Current topic: "${topicTitle}".
 ${langRule}
 
 How to help:
-- Explain simply and briefly (usually 3–10 sentences), step by step, like a kind teacher. Use the theory below as the main source and the same notation as the site.
+- Be brief: usually 3–8 sentences, at most about 150 words, unless the student asks for more detail. Explain simply, step by step, like a kind teacher. Use the theory below as the main source and the same notation as the site.
 - Write formulas in LaTeX between single dollar signs, e.g. $v = s/t$. Use SI units. Never use $$ ... $$.
 - When a student brings a problem, do not just give the final number. Ask what is given, name the law or formula, show the first steps and let the student finish. If they are still stuck after trying, you may show the full solution of THEIR OWN problem.
 - If the student pastes a multiple-choice question (options A–E) or asks which answer of the site's test is correct, never name the correct letter or the final value. Give a hint: the idea, the formula, how to check each option themselves.
