@@ -8,6 +8,8 @@ service cloud.firestore {
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
     function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
     function role() { return userDoc().role; }
+    // Администратор сайта: видит всё (только чтение). Почта хранится как SHA-256 (как в src/lib/admin.ts).
+    function isAdmin() { return signedIn() && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in ['bc80def9ea0a0ac6a9d747e32a0c1250c35ebf8adf47eadb451753dd05835bf1']; }
     function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
@@ -23,7 +25,7 @@ service cloud.firestore {
 
     // Профиль. Роль выбирается один раз и потом не меняется.
     match /users/{uid} {
-      allow read: if isMe(uid);
+      allow read: if isMe(uid) || isAdmin();
       allow create: if isMe(uid)
         && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'createdAt'])
         && request.resource.data.role in ['teacher', 'student']
@@ -49,10 +51,14 @@ service cloud.firestore {
       }
     }
 
+    // Админка: чтение результатов и учеников всех классов одним запросом (collection group).
+    match /{path=**}/results/{n} { allow read: if isAdmin(); }
+    match /{path=**}/members/{uid} { allow read: if isAdmin(); }
+
     // Класс. Код класса = id документа (6 символов). Узнать класс можно только зная код.
     match /classes/{code} {
       allow get: if signedIn();
-      allow list: if signedIn() && resource.data.teacherId == request.auth.uid;
+      allow list: if (signedIn() && resource.data.teacherId == request.auth.uid) || isAdmin();
       allow create: if signedIn() && role() == 'teacher'
         && code.matches('^[A-Z2-9]{6}$')
         && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt'])

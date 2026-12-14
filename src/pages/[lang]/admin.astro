@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics, type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const A = at[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
+---
+<Base lang={lang} title={A.adminT} altPath="admin/" nav="">
+  <div class="page" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-lang={lang}
+    data-topics={JSON.stringify(tps)} data-on={authEnabled ? '1' : ''}>
+    <div class="center"><p>{A.wait}</p></div>
+  </div>
+</Base>
+
+<script>
+  import { h, errText } from '../../lib/dom';
+  import { pad } from '../../lib/topics';
+  import { load, save } from '../../lib/store';
+  const app = document.getElementById('app')!;
+  if (app.dataset.on) start();
+
+  async function start() {
+    const L = JSON.parse(app.dataset.l!);
+    const home = app.dataset.base!;
+    const loc = app.dataset.lang === 'kk' ? 'kk-KZ' : 'ru-RU';
+    const topics: { n: number; t: string }[] = JSON.parse(app.dataset.topics!);
+    const a = await import('../../lib/account');
+    const { isAdminEmail } = await import('../../lib/admin');
+    const u = await a.waitUser();
+    if (!u) return location.replace(`${home}/login/`);
+    const deny = () => app.replaceChildren(h('div', { class: 'center' }, h('h1', {}, L.adminT), h('p', {}, L.noAccess),
+      h('a', { class: 'btn', href: `${home}/` }, L.back.replace('← ', ''))));
+    if (!a.verified(u) || !(await isAdminEmail(u.email))) return deny();
+    const who = load(a.WHO); if (who && !who.admin) save(a.WHO, { ...who, admin: true });
+
+    type D = Awaited<ReturnType<typeof a.adminLoad>>;
+    let d: D;
+    let tab: 'users' | 'classes' | 'topics' = (new URLSearchParams(location.search).get('t') as any) || 'users';
+    let q = ''; let roleF: '' | 'teacher' | 'student' = '';
+    let open: { kind: 'user' | 'class'; id: string } | null = null;
+
+    async function reload() {
+      app.replaceChildren(h('div', { class: 'center' }, h('p', {}, L.wait)));
+      try { d = await a.adminLoad(); } catch (e: any) {
+        if (String(e?.code).includes('permission')) return deny();
+        return app.replaceChildren(h('p', { class: 'msg err' }, errText(e, L)));
+      }
+      render();
+    }
+
+    const pct = (r: { best: number; total: number }) => Math.round((r.best / r.total) * 100);
+    const mean = (v: number[]) => (v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length) : null);
+    const date = (t: number | null) => (t ? new Date(t).toLocaleDateString(loc, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—');
+    const roleTag = (r: string) => h('span', { class: `tag ${r === 'teacher' ? 't' : ''}` }, r === 'teacher' ? L.teacher : L.student);
+    const userAvg = (x: D['users'][0]) => mean(x.results.map(pct));
+    const lastAt = (x: D['users'][0]) => Math.max(0, ...x.results.map(r => r.at)) || null;
+    const byCode = (c: string) => d.classes.find(k => k.code === c);
+    const heatCell = (r: any) => {
+      if (!r) return h('td', { class: 'c' }, '—');
+      const v = pct(r);
+      return h('td', { class: `c ${v >= 80 ? 'hi' : v >= 60 ? 'md' : 'lo'}`, title: `${r.best}/${r.total} · ${r.tries}×` }, String(v));
+    };
+    const go = (kind: 'user' | 'class', id: string) => { open = { kind, id }; render(); scrollTo(0, 0); };
+
+    function render() {
+      const st = d.users.filter(x => x.role === 'student');
+      const allR = d.users.flatMap(x => x.results);
+      const avg = mean(allR.map(pct));
+      const head = h('div', { class: 'phead' },
+        h('div', { class: 'who' }, h('span', { class: 'ava', 'aria-hidden': 'true' }, 'A'),
+          h('div', {}, h('h1', {}, L.adminT), h('div', { class: 'meta' }, u!.email || ''))),
+        h('div', { class: 'row' }, h('button', { class: 'btn ghost', type: 'button', onclick: reload }, L.refresh),
+          h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout)));
+      const kpis = h('div', { class: 'kpis k6' },
+        h('div', { class: 'kpi' }, h('span', {}, L.tUsers), h('b', {}, String(d.users.length))),
+        h('div', { class: 'kpi' }, h('span', {}, L.teachers), h('b', {}, String(d.users.length - st.length))),
+        h('div', { class: 'kpi' }, h('span', {}, L.studentsN), h('b', {}, String(st.length))),
+        h('div', { class: 'kpi' }, h('span', {}, L.tClasses), h('b', {}, String(d.classes.length))),
+        h('div', { class: 'kpi' }, h('span', {}, L.testsDone), h('b', {}, String(allR.reduce((s, r) => s + r.tries, 0)))),
+        h('div', { class: 'kpi' }, h('span', {}, L.avgAll), h('b', {}, avg == null ? '—' : `${avg}%`)));
+      if (open) return app.replaceChildren(head, ...(open.kind === 'user' ? userView(open.id) : classView(open.id)));
+      const tabs = h('div', { class: 'tabsc', role: 'tablist' }, ...(['users', 'classes', 'topics'] as const).map(t =>
+        h('button', { type: 'button', role: 'tab', class: tab === t ? 'on' : '', 'aria-selected': String(tab === t),
+          onclick: () => { tab = t; history.replaceState(null, '', `?t=${t}`); render(); } },
+          t === 'users' ? L.tUsers : t === 'classes' ? L.tClasses : L.tTopics)));
+      const body = tab === 'users' ? usersPanel() : tab === 'classes' ? classesPanel() : topicsPanel();
+      app.replaceChildren(head, kpis, tabs, body);
+    }
+
+    function usersPanel() {
+      const s = q.trim().toLowerCase();
+      const list = d.users.filter(x => (!roleF || x.role === roleF) && (!s || x.name.toLowerCase().includes(s) || x.email.toLowerCase().includes(s)));
+      const inp = h('input', { class: 'inp', type: 'search', placeholder: L.search, value: q, 'aria-label': L.search,
+        oninput: () => { q = inp.value; const p = usersPanel(); panel.replaceWith(p); (p.querySelector('input') as HTMLInputElement).focus(); } });
+      const sel = h('select', { class: 'inp', style: 'flex:0 1 180px', 'aria-label': L.role, onchange: () => { roleF = sel.value as any; render(); } },
+        h('option', { value: '' }, L.all), h('option', { value: 'teacher', selected: roleF === 'teacher' }, L.teacher), h('option', { value: 'student', selected: roleF === 'student' }, L.student));
+      const filters = h('div', { class: 'filters' }, inp, sel, h('button', { class: 'btn ghost', type: 'button', onclick: () => csv(list) }, L.csvUsers));
+      const table = list.length ? h('div', { class: 'scroll' }, h('table', { class: 'rt' },
+        h('thead', {}, h('tr', {}, ...[L.name, L.role, L.inClasses, L.topicsN, L.avgAll, L.regDate, L.lastAct].map(t => h('th', {}, t)))),
+        h('tbody', {}, ...list.map(x => {
+          const v = userAvg(x);
+          const cls = x.role === 'teacher' ? d.classes.filter(c => c.teacherId === x.uid).map(c => c.name) : x.classes.map(c => byCode(c)?.name || c);
+          return h('tr', { class: 'click', tabIndex: 0, onclick: () => go('user', x.uid), onkeydown: (e: KeyboardEvent) => e.key === 'Enter' && go('user', x.uid) },
+            h('td', {}, h('b', {}, x.name || '—'), h('small', {}, x.email)), h('td', {}, roleTag(x.role)),
+            h('td', {}, cls.join(', ') || '—'), h('td', { class: 'mono' }, x.role === 'student' ? String(x.results.length) : '—'),
+            h('td', { class: 'mono' }, v == null ? '—' : `${v}%`), h('td', { class: 'dt' }, date(x.createdAt)), h('td', { class: 'dt' }, date(lastAt(x))));
+        })))) : h('p', { class: 'note' }, L.nothing);
+      const panel = h('section', { class: 'panel' }, filters, table, h('p', { class: 'note', style: 'margin-top:12px' }, L.adminNote));
+      return panel;
+    }
+
+    function classesPanel() {
+      if (!d.classes.length) return h('section', { class: 'panel' }, h('p', { class: 'note' }, L.nothing));
+      return h('section', { class: 'panel' }, h('div', { class: 'scroll' }, h('table', { class: 'rt' },
+        h('thead', {}, h('tr', {}, ...[L.className, L.code, L.teacherCol, L.membersN, L.avgAll, L.regDate].map(t => h('th', {}, t)))),
+        h('tbody', {}, ...d.classes.map(c => {
+          const t = d.users.find(x => x.uid === c.teacherId);
+          const v = mean(c.members.flatMap(m => Object.values(m.results).map(pct)));
+          return h('tr', { class: 'click', tabIndex: 0, onclick: () => go('class', c.code), onkeydown: (e: KeyboardEvent) => e.key === 'Enter' && go('class', c.code) },
+            h('td', {}, h('b', {}, c.name)), h('td', {}, h('span', { class: 'codebig' }, c.code)),
+            h('td', {}, c.teacherName, h('small', {}, t?.email || '')), h('td', { class: 'mono' }, String(c.members.length)),
+            h('td', { class: 'mono' }, v == null ? '—' : `${v}%`), h('td', { class: 'dt' }, date(c.createdAt)));
+        })))));
+    }
+
+    function topicsPanel() {
+      const rs = d.users.flatMap(x => x.results);
+      return h('section', { class: 'panel' }, h('div', { class: 'scroll' }, h('table', { class: 'rt' },
+        h('thead', {}, h('tr', {}, ...[L.topic, L.attempted, L.tries, L.avgAll].map(t => h('th', {}, t)))),
+        h('tbody', {}, ...topics.map(t => {
+          const r = rs.filter(x => x.n === t.n); const v = mean(r.map(pct));
+          return h('tr', {}, h('td', {}, h('span', { class: 'tn' }, pad(t.n)), t.t), h('td', { class: 'mono' }, String(r.length)),
+            h('td', { class: 'mono' }, String(r.reduce((s, x) => s + x.tries, 0))), h('td', {}, bar(v)));
+        })))));
+    }
+    const bar = (v: number | null) => v == null ? '—' : h('div', { class: 'bar' }, h('div', {}, h('i', { style: `width:${v}%;background:${v >= 80 ? 'var(--c)' : v >= 60 ? '#A9BEF2' : '#F7C9A5'}` })), h('span', {}, `${v}%`));
+    const backB = () => h('button', { class: 'linkb', type: 'button', style: 'align-self:flex-start', onclick: () => { open = null; render(); } }, L.back);
+
+    function userView(uid: string) {
+      const x = d.users.find(k => k.uid === uid)!;
+      const v = userAvg(x);
+      const info = h('section', { class: 'panel' },
+        h('div', { class: 'phead' }, h('div', {}, h('h2', { style: 'margin:0 0 4px' }, x.name || '—'), h('div', { class: 'note' }, x.email)), roleTag(x.role)),
+        h('div', { class: 'kpis', style: 'margin-top:14px' },
+          h('div', { class: 'kpi' }, h('span', {}, L.regDate), h('b', { class: 'txt' }, date(x.createdAt))),
+          h('div', { class: 'kpi' }, h('span', {}, L.lastAct), h('b', { class: 'txt' }, date(lastAt(x)))),
+          h('div', { class: 'kpi' }, h('span', {}, L.topicsDone), h('b', {}, String(x.results.length))),
+          h('div', { class: 'kpi' }, h('span', {}, L.avg), h('b', {}, v == null ? '—' : `${v}%`))));
+      const own = d.classes.filter(c => c.teacherId === uid);
+      const inC = x.classes.map(byCode).filter(Boolean) as D['classes'];
+      const cl = [...own, ...inC];
+      const clP = h('section', { class: 'panel' }, h('h2', {}, x.role === 'teacher' ? L.ownClasses : L.classesOf),
+        cl.length ? h('ul', { class: 'clist' }, ...cl.map(c => h('li', {}, h('div', {}, h('b', {}, c.name), h('small', {}, `${c.teacherName} · ${c.members.length} ${L.membersN.toLowerCase()}`)),
+          h('button', { class: 'mini', type: 'button', onclick: () => go('class', c.code) }, c.code)))) : h('p', { class: 'note' }, '—'));
+      const res = h('section', { class: 'panel' }, h('h2', {}, L.results), x.results.length ? h('div', { class: 'scroll' }, h('table', { class: 'rt' },
+        h('thead', {}, h('tr', {}, ...[L.topic, L.best, L.tries, L.date].map(t => h('th', {}, t)))),
+        h('tbody', {}, ...x.results.map(r => h('tr', {},
+          h('td', {}, h('span', { class: 'tn' }, pad(r.n)), topics.find(t => t.n === r.n)?.t || '', h('small', {}, r.lang.toUpperCase())),
+          h('td', {}, bar(pct(r)), h('small', {}, `${r.best}/${r.total}`)), h('td', { class: 'mono' }, String(r.tries)), h('td', { class: 'dt' }, date(r.at))))))) : h('p', { class: 'note' }, L.noResults));
+      return [backB(), info, ...(x.role === 'student' ? [res] : []), clP];
+    }
+
+    function classView(code: string) {
+      const c = byCode(code)!;
+      const mem = c.members;
+      const cols = topics.filter(t => mem.some(m => m.results[t.n]));
+      const title = h('section', { class: 'panel' }, h('div', { class: 'phead' },
+        h('div', {}, h('h2', { style: 'margin:0 0 4px' }, c.name), h('div', { class: 'note' }, `${L.teacherCol}: ${c.teacherName} · ${L.membersN}: ${mem.length}`)),
+        h('b', { class: 'codebig' }, c.code)));
+      const table = h('section', { class: 'panel' }, h('h2', {}, L.table), !mem.length ? h('p', { class: 'note' }, L.empty) :
+        h('div', { class: 'scroll' }, h('table', { class: 'heat' },
+          h('thead', {}, h('tr', {}, h('th', { class: 'nm' }, L.student1), ...cols.map(t => h('th', { title: t.t }, pad(t.n))), h('th', {}, L.mean))),
+          h('tbody', {}, ...mem.map(m => {
+            const v = mean(Object.values(m.results).map(pct));
+            return h('tr', {}, h('td', { class: 'nm', title: m.email },
+              d.users.some(x => x.uid === m.uid) ? h('button', { class: 'linkb', type: 'button', onclick: () => go('user', m.uid) }, m.name) : m.name),
+              ...cols.map(t => heatCell(m.results[t.n])), h('td', { class: 'av' }, v == null ? '—' : `${v}%`));
+          })))));
+      return [backB(), title, table];
+    }
+
+    // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.
+    function csv(list: D['users']) {
+      const q2 = (s: string) => `"${String(s).replace(/"/g, '""')}"`;
+      const lines = [[L.name, 'Email', L.role, L.inClasses, L.regDate, ...topics.map(t => `${L.topic} ${t.n}`)].map(q2).join(';'),
+        ...list.map(x => [x.name, x.email, x.role === 'teacher' ? L.teacher : L.student,
+          (x.role === 'teacher' ? d.classes.filter(c => c.teacherId === x.uid).map(c => c.name) : x.classes.map(c => byCode(c)?.name || c)).join(', '),
+          date(x.createdAt), ...topics.map(t => { const r = x.results.find(k => k.n === t.n); return r ? `${pct(r)}%` : ''; })].map(q2).join(';'))];
+      const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const el = h('a', { href: URL.createObjectURL(blob), download: 'users.csv' });
+      document.body.append(el); el.click(); el.remove();
+    }
+
+    reload();
+  }
+</script>
