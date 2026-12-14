@@ -20,6 +20,7 @@ export const busy = async <T>(btn: HTMLButtonElement, fn: () => Promise<T>) => {
 };
 export function errText(e: any, L: Record<string, string>): string {
   const c: string = e?.code || '';
+  if (c === 'blocked') return L.errBlocked;
   if (c.includes('invalid-email')) return L.errEmail;
   if (c.includes('weak-password')) return L.errPass;
   if (c.includes('email-already-in-use')) return L.errExists;

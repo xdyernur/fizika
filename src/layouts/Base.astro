@@ -57,7 +57,7 @@ const A = at[lang];
     }
     if (acc && /\/(login|cabinet|teacher)\/$/.test(location.pathname)) acc.classList.add('on');
     const adm = document.getElementById('adml');
-    if (adm && (who?.admin || /\/admin\/$/.test(location.pathname))) { adm.hidden = false; if (/\/admin\/$/.test(location.pathname)) adm.classList.add('on'); }
+    if (adm && who?.admin) { adm.hidden = false; if (/\/admin\/$/.test(location.pathname)) adm.classList.add('on'); }
   </script>
 </body>
 </html>
