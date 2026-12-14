@@ -36,6 +36,15 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
     try { p = await a.getProfile(u.uid); } catch (e) { return app.replaceChildren(h('p', { class: 'msg err' }, errText(e, L))); }
     if (!p) return location.replace(`${home}/login/`);
     if (p.role !== 'teacher') return location.replace(`${home}/cabinet/`);
+    // Учитель работает только после одобрения администратором сайта.
+    const { isAdminEmail } = await import('../../lib/admin');
+    let seats = await a.myTeacher(u.uid);
+    let want = seats ? await a.mySeatReq(u.uid) : null;
+    if (!seats && !(await isAdminEmail(u.email))) return app.replaceChildren(h('div', { class: 'center' },
+      h('h1', {}, L.pendingT), h('p', { style: 'max-width:560px' }, L.pendingP),
+      h('div', { class: 'row', style: 'justify-content:center' },
+        h('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, L.checkAgain),
+        h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout))));
     const me = p;
     let classes = await a.myClasses(u.uid);
     let cur = new URLSearchParams(location.search).get('c') || classes[0]?.code || '';
@@ -45,6 +54,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
 
     async function pick(code: string) {
       cur = code; mem = code ? await a.members(code).catch(() => []) : [];
+      seats = await a.myTeacher(u!.uid) ?? seats;
       history.replaceState(null, '', code ? `?c=${code}` : location.pathname);
       render();
     }
@@ -72,7 +82,23 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
       const top = h('section', { class: 'panel' }, h('h2', {}, L.classesT), tabs || h('p', { class: 'note' }, L.noTeacherClasses),
         h('div', { style: 'margin-top:14px' }, h('div', { class: 'fld', style: 'margin-bottom:6px' }, L.newClass), create, cm));
 
-      app.replaceChildren(head, top, ...(c ? classView(c) : []));
+      app.replaceChildren(head, seatsPanel(), top, ...(c ? classView(c) : []));
+    }
+
+    // Места для учеников: сколько занято и запрос на увеличение у администратора.
+    function seatsPanel() {
+      const sm = h('p', { class: 'msg ok', role: 'status' }, want ? fill(L.seatReqSent, { n: want }) : '');
+      const full = !!seats && seats.used >= seats.seats;
+      const mb = h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(mb, async () => {
+        const n = Math.round(Number(prompt(L.moreSeatsQ, String((seats?.seats || 0) + 5))));
+        if (!(n >= 1 && n <= 1000)) return;
+        try { await a.requestSeats(u!, me, n); want = n; sm.className = 'msg ok'; sm.textContent = fill(L.seatReqSent, { n }); }
+        catch (e) { sm.className = 'msg err'; sm.textContent = errText(e, L); }
+      }) }, L.moreSeats);
+      return h('section', { class: `panel ${full ? 'warm' : ''}`, hidden: !seats },
+        h('div', { class: 'phead' }, h('div', {}, h('h2', { style: 'margin:0 0 4px' }, L.seatsT),
+          h('div', { style: 'font:700 22px var(--mono)' }, seats ? fill(L.seatsOf, { used: seats.used, seats: seats.seats }) : ''),
+          full ? h('p', { class: 'note', style: 'margin-top:4px;color:var(--or-tx)' }, L.seatsFull) : null), mb), sm);
     }
 
     function classView(c: { code: string; name: string }) {
@@ -115,7 +141,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
               h('td', { class: 'av' }, v.length ? `${Math.round(v.reduce((s, x) => s + x, 0) / v.length)}%` : '—'),
               h('td', { class: 'x' }, h('button', { class: 'mini bad', type: 'button', title: L.remove, 'aria-label': `${L.remove}: ${m.name}`, onclick: async () => {
                 if (!confirm(fill(L.removeQ, { name: m.name }))) return;
-                await a.removeMember(c.code, m.uid); await pick(c.code);
+                await a.removeMember(c.code, m.uid); seats = await a.myTeacher(u!.uid); await pick(c.code);
               } }, '×')));
           }))));
       }
@@ -133,7 +159,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
         } }, L.rename),
         h('button', { class: 'linkb', type: 'button', style: 'color:var(--bad-tx)', onclick: async () => {
           if (!confirm(fill(L.delQ, { name: c.name }))) return;
-          await a.deleteClass(c.code); classes = await a.myClasses(u!.uid); await pick(classes[0]?.code || '');
+          await a.deleteClass(c.code); seats = await a.myTeacher(u!.uid); classes = await a.myClasses(u!.uid); await pick(classes[0]?.code || '');
         } }, L.del));
       return [title, kpis, table, h('p', { class: 'note' }, L.shareP), tools];
     }

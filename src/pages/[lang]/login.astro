@@ -110,15 +110,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       msg.textContent = '';
       let role = '';
       const name = h('input', { class: 'inp', autocomplete: 'name', placeholder: L.namePh, maxLength: 60, value: u.displayName || '' });
-      const pick = (r: string) => { role = r; s.classList.toggle('on', r === 'student'); t.classList.toggle('on', r === 'teacher'); s.setAttribute('aria-pressed', String(r === 'student')); t.setAttribute('aria-pressed', String(r === 'teacher')); };
+      const seats = h('input', { class: 'inp', type: 'number', min: 1, max: 1000, inputmode: 'numeric', placeholder: '25' });
+      const seatsF = h('label', { class: 'fld', hidden: true }, L.seatsQ, h('small', {}, L.seatsHint), seats);
+      const pick = (r: string) => { role = r; seatsF.hidden = r !== 'teacher'; s.classList.toggle('on', r === 'student'); t.classList.toggle('on', r === 'teacher'); s.setAttribute('aria-pressed', String(r === 'student')); t.setAttribute('aria-pressed', String(r === 'teacher')); };
       const s = h('button', { type: 'button', class: 'role', 'aria-pressed': 'false', onclick: () => pick('student') }, h('i', { 'aria-hidden': 'true' }, 'У'), h('div', {}, h('b', {}, L.student), h('span', {}, L.studentP)));
       const t = h('button', { type: 'button', class: 'role t', 'aria-pressed': 'false', onclick: () => pick('teacher') }, h('i', { 'aria-hidden': 'true' }, 'М'), h('div', {}, h('b', {}, L.teacher), h('span', {}, L.teacherP)));
       const ok = h('button', { class: 'btn', type: 'button', onclick: () => busy(ok, async () => {
         if (!role) { msg.className = 'msg err'; msg.textContent = L.roleT; return; }
         if (!name.value.trim()) { msg.className = 'msg err'; msg.textContent = L.errName; name.focus(); return; }
-        try { const p = await a.createProfile(u, role as any, name.value); go(p.role); } catch (e) { fail(e); }
+        const n = Math.round(Number(seats.value));
+        if (role === 'teacher' && !(n >= 1 && n <= 1000)) { msg.className = 'msg err'; msg.textContent = L.errSeats; seats.focus(); return; }
+        try { const p = await a.createProfile(u, role as any, name.value, role === 'teacher' ? n : undefined); go(p.role); } catch (e) { fail(e); }
       }) }, L.cont);
-      show(h('h2', {}, L.roleT), h('p', { class: 'sub' }, L.roleP), h('div', { class: 'roles' }, s, t), h('label', { class: 'fld' }, L.name, name), msg, ok);
+      show(h('h2', {}, L.roleT), h('p', { class: 'sub' }, L.roleP), h('div', { class: 'roles' }, s, t), h('label', { class: 'fld' }, L.name, name), seatsF, msg, ok);
     }
   }
 

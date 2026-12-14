@@ -12,6 +12,29 @@ service cloud.firestore {
     function role() { return userDoc().role; }
     // Администратор сайта: видит всё, может блокировать и удалять аккаунты. Почта хранится как SHA-256 (как в src/lib/admin.ts).
     function isAdmin() { return signedIn() && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in ['bc80def9ea0a0ac6a9d747e32a0c1250c35ebf8adf47eadb451753dd05835bf1']; }
+    // Учитель одобрен администратором (документ teachers/{uid}). Без одобрения нельзя создавать классы.
+    function approvedTeacher() { return role() == 'teacher'
+      && (exists(/databases/$(database)/documents/teachers/$(request.auth.uid)) || isAdmin()); }
+    // Доступ ученика к кабинету: самостоятельный (разрешил администратор) или через класс учителя.
+    function accessDoc() { return get(/databases/$(database)/documents/access/$(request.auth.uid)).data; }
+    function hasAccess() { return exists(/databases/$(database)/documents/access/$(request.auth.uid))
+      && (accessDoc().get('self', false) == true
+        || exists(/databases/$(database)/documents/classes/$(accessDoc().get('code', '-'))/members/$(request.auth.uid))); }
+    // Места учителя: teachers/{tid}.seats (даёт администратор) и .used (занято). Ученик занимает место при вступлении в класс.
+    function memberPath(code, uid) { return /databases/$(database)/documents/classes/$(code)/members/$(uid); }
+    function teacherPath(tid) { return /databases/$(database)/documents/teachers/$(tid); }
+    function usedDelta(tid) { return getAfter(teacherPath(tid)).data.used - get(teacherPath(tid)).data.used; }
+    function seatMove(tid) {
+      let n = request.resource.data;
+      return n.diff(resource.data).affectedKeys().hasOnly(['used', 'last'])
+        && n.last.keys().hasOnly(['code', 'uid'])
+        && getAfter(/databases/$(database)/documents/classes/$(n.last.code)).data.teacherId == tid
+        && ((n.used == resource.data.used + 1 && n.used <= resource.data.seats && n.last.uid == request.auth.uid
+              && !exists(memberPath(n.last.code, n.last.uid)) && existsAfter(memberPath(n.last.code, n.last.uid)))
+          || (n.used == resource.data.used - 1
+              && exists(memberPath(n.last.code, n.last.uid)) && !existsAfter(memberPath(n.last.code, n.last.uid))
+              && (n.last.uid == request.auth.uid || classDoc(n.last.code).teacherId == request.auth.uid)));
+    }
     function goodName(n) { return n is string && n.size() > 0 && n.size() <= 60; }
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
@@ -29,8 +52,10 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if isMe(uid) || isAdmin();
       allow create: if isMe(uid)
-        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'createdAt', 'seats'])
         && request.resource.data.role in ['teacher', 'student']
+        && (!('seats' in request.resource.data) || (request.resource.data.seats is int
+          && request.resource.data.seats >= 1 && request.resource.data.seats <= 1000))
         && goodName(request.resource.data.name)
         && request.resource.data.email == request.auth.token.email;
       allow update: if isMe(uid)
@@ -41,7 +66,7 @@ service cloud.firestore {
       // Результаты ученика по темам (id = номер темы).
       match /results/{n} {
         allow read: if isMe(uid);
-        allow write: if isMe(uid) && role() == 'student'
+        allow write: if isMe(uid) && role() == 'student' && hasAccess()
           && goodResult(request.resource.data) && n == string(request.resource.data.n);
         allow delete: if isAdmin();
       }
@@ -61,6 +86,42 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Одобренные учителя: одобряет и отзывает только администратор. Учитель может проверить свой статус.
+    match /teachers/{uid} {
+      allow get: if isMe(uid);
+      allow read, write: if isAdmin();
+      allow update: if signedIn() && seatMove(uid);
+    }
+
+    // Запрос учителя на увеличение мест.
+    match /seatReq/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && role() == 'teacher'
+        && request.resource.data.keys().hasOnly(['want', 'at', 'name', 'email'])
+        && request.resource.data.want is int && request.resource.data.want >= 1 && request.resource.data.want <= 1000;
+      allow read, write: if isAdmin();
+    }
+
+    // Доступ ученика. Ученик сам записывает только код класса, в котором состоит; self ставит администратор.
+    match /access/{uid} {
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && role() == 'student'
+        && request.resource.data.keys().hasOnly(['code'])
+        && existsAfter(memberPath(request.resource.data.code, uid));
+      allow update: if isMe(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['code'])
+        && existsAfter(memberPath(request.resource.data.code, uid));
+      allow read, write: if isAdmin();
+    }
+
+    // Заявка ученика на самостоятельное обучение (без класса).
+    match /selfReq/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create: if isMe(uid) && role() == 'student'
+        && request.resource.data.keys().hasOnly(['name', 'email', 'at']);
+      allow read, write: if isAdmin();
+    }
+
     // Админка: чтение результатов и учеников всех классов одним запросом (collection group).
     match /{path=**}/results/{n} { allow read: if isAdmin(); }
     match /{path=**}/members/{uid} { allow read: if isAdmin(); }
@@ -69,7 +130,7 @@ service cloud.firestore {
     match /classes/{code} {
       allow get: if signedIn();
       allow list: if (signedIn() && resource.data.teacherId == request.auth.uid) || isAdmin();
-      allow create: if signedIn() && role() == 'teacher'
+      allow create: if signedIn() && approvedTeacher()
         && code.matches('^[A-Z2-9]{6}$')
         && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt'])
         && request.resource.data.teacherId == request.auth.uid
@@ -85,6 +146,7 @@ service cloud.firestore {
         allow read: if isMe(uid) || isTeacherOf(code);
         allow create: if isMe(uid) && role() == 'student'
           && exists(/databases/$(database)/documents/classes/$(code))
+          && usedDelta(classDoc(code).teacherId) == 1
           && request.resource.data.keys().hasOnly(['name', 'email', 'joinedAt', 'results'])
           && goodName(request.resource.data.name)
           && request.resource.data.results is map && request.resource.data.results.size() <= 30;
@@ -92,7 +154,8 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'results'])
           && goodName(request.resource.data.name)
           && request.resource.data.results is map && request.resource.data.results.size() <= 30;
-        allow delete: if isMe(uid) || isTeacherOf(code) || isAdmin();
+        allow delete: if isAdmin()
+          || ((isMe(uid) || isTeacherOf(code)) && usedDelta(classDoc(code).teacherId) == -1);
       }
     }
   }

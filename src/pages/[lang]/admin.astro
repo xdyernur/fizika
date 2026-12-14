@@ -58,6 +58,13 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
     const date = (t: number | null) => (t ? new Date(t).toLocaleDateString(loc, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—');
     const roleTag = (r: string) => h('span', { class: `tag ${r === 'teacher' ? 't' : ''}` }, r === 'teacher' ? L.teacher : L.student);
     const blTag = (deleted = false) => h('span', { class: 'tag bad' }, deleted ? L.deletedTag : L.blockedTag);
+    const pendTag = () => h('span', { class: 'tag wait' }, L.pendingTag);
+    const pending = (x: D['users'][0]) => x.role === 'teacher' && !x.approved && !x.blocked;
+    const noAcc = (x: D['users'][0]) => x.role === 'student' && !x.self && !x.classes.length && !x.blocked;
+    const askN = (q: string, def: number) => { const n = Math.round(Number(prompt(q, String(def)))); return n >= 1 && n <= 1000 ? n : null; };
+    const usedOf = (uid: string) => d.classes.filter(c => c.teacherId === uid).reduce((s, c) => s + c.members.length, 0);
+    const approve = async (x: D['users'][0]) => { const n = askN(L.setSeatsQ, x.askSeats || x.seats || 30); if (!n) return false;
+      x.used = usedOf(x.uid); await a.adminApprove(x, n, x.used); x.approved = true; x.seats = n; return true; };
     const userAvg = (x: D['users'][0]) => mean(x.results.map(pct));
     const lastAt = (x: D['users'][0]) => Math.max(0, ...x.results.map(r => r.at)) || null;
     const byCode = (c: string) => d.classes.find(k => k.code === c);
@@ -107,7 +114,10 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
           const v = userAvg(x);
           const cls = x.role === 'teacher' ? d.classes.filter(c => c.teacherId === x.uid).map(c => c.name) : x.classes.map(c => byCode(c)?.name || c);
           return h('tr', { class: 'click', tabIndex: 0, onclick: () => go('user', x.uid), onkeydown: (e: KeyboardEvent) => e.key === 'Enter' && go('user', x.uid) },
-            h('td', {}, h('b', {}, x.name || '—'), h('small', {}, x.email)), h('td', {}, roleTag(x.role), x.blocked ? ' ' : '', x.blocked ? blTag() : ''),
+            h('td', {}, h('b', {}, x.name || '—'), h('small', {}, x.email)), h('td', {}, roleTag(x.role), x.blocked ? ' ' : '', x.blocked ? blTag() : '', pending(x) ? ' ' : '', pending(x) ? pendTag() : '',
+              noAcc(x) ? ' ' : '', noAcc(x) ? h('span', { class: 'tag wait' }, x.selfReq ? L.selfAskTag : L.noAccessTag) : '',
+              x.self ? ' ' : '', x.self ? h('span', { class: 'tag' }, L.selfTag) : '',
+              x.approved ? h('small', {}, `${L.seatsCol}: ${x.used} / ${x.seats}`) : ''),
             h('td', {}, cls.join(', ') || '—'), h('td', { class: 'mono' }, x.role === 'student' ? String(x.results.length) : '—'),
             h('td', { class: 'mono' }, v == null ? '—' : `${v}%`), h('td', { class: 'dt' }, date(x.createdAt)), h('td', { class: 'dt' }, date(lastAt(x))));
         })))) : h('p', { class: 'note' }, L.nothing);
@@ -116,7 +126,27 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
           const ub = h('button', { class: 'mini', type: 'button', onclick: () => busy(ub, async () => { await a.adminUnblock(b.uid); await reload(); }) }, L.unblock);
           return h('li', {}, h('div', {}, h('b', {}, b.name || '—'), ' ', blTag(b.deleted), h('small', {}, `${b.email} · ${date(b.at)}`)), ub);
         }))) : null;
-      const panel = h('section', { class: 'panel' }, filters, table, h('p', { class: 'note', style: 'margin-top:12px' }, L.adminNote), bl);
+      const reqs = d.users.filter(pending);
+      const rq = reqs.length ? h('div', { class: 'panel warm', style: 'margin-bottom:16px' }, h('h2', {}, `${L.requests} · ${reqs.length}`),
+        h('ul', { class: 'clist' }, ...reqs.map(x => {
+          const ab = h('button', { class: 'mini', type: 'button', onclick: () => busy(ab, async () => { if (await approve(x)) render(); }) }, L.approve);
+          const rb = h('button', { class: 'mini bad', type: 'button', onclick: () => busy(rb, async () => {
+            if (!confirm(fill(L.rejectQ, { name: x.name }))) return; await a.adminReject(x.uid); await reload(); }) }, L.reject);
+          return h('li', { style: 'background:var(--card)' }, h('div', {}, h('b', {}, x.name || '—'),
+            h('small', {}, `${x.email} · ${date(x.createdAt)}${x.askSeats ? ' · ' + fill(L.askedSeats, { n: x.askSeats }) : ''}`)), h('div', { class: 'row' }, ab, rb));
+        }))) : null;
+      const reqList = (title: string, list: D['users'], sub: (x: D['users'][0]) => string, yes: (x: D['users'][0]) => Promise<any>, no: (x: D['users'][0]) => Promise<any>) =>
+        list.length ? h('div', { class: 'panel warm', style: 'margin-bottom:16px' }, h('h2', {}, `${title} · ${list.length}`),
+          h('ul', { class: 'clist' }, ...list.map(x => {
+            const ab = h('button', { class: 'mini', type: 'button', onclick: () => busy(ab, async () => { await yes(x); await reload(); }) }, L.approve);
+            const rb = h('button', { class: 'mini bad', type: 'button', onclick: () => busy(rb, async () => { await no(x); await reload(); }) }, L.reject);
+            return h('li', { style: 'background:var(--card)' }, h('div', {}, h('b', {}, x.name || '—'), h('small', {}, `${x.email} · ${sub(x)}`)), h('div', { class: 'row' }, ab, rb));
+          }))) : null;
+      const sq = reqList(L.selfRequests, d.users.filter(x => x.selfReq && !x.self && !x.blocked), x => date(x.createdAt),
+        x => a.adminSelf(x.uid, true), x => a.adminSelfReject(x.uid));
+      const tq = reqList(L.seatRequests, d.users.filter(x => x.wantSeats != null && !x.blocked),
+        x => `${x.used} / ${x.seats} → ${x.wantSeats}`, x => a.adminSeatReq(x.uid, true, x.wantSeats!, usedOf(x.uid)), x => a.adminSeatReq(x.uid, false));
+      const panel = h('section', { class: 'panel' }, rq, sq, tq, filters, table, h('p', { class: 'note', style: 'margin-top:12px' }, L.adminNote), bl);
       return panel;
     }
 
@@ -152,12 +182,15 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
       const v = userAvg(x);
       const info = h('section', { class: 'panel' },
         h('div', { class: 'phead' }, h('div', {}, h('h2', { style: 'margin:0 0 4px' }, x.name || '—'), h('div', { class: 'note' }, x.email)),
-          h('div', { class: 'row' }, roleTag(x.role), x.blocked ? blTag() : '')),
+          h('div', { class: 'row' }, roleTag(x.role), x.blocked ? blTag() : '', pending(x) ? pendTag() : '',
+            noAcc(x) ? h('span', { class: 'tag wait' }, L.noAccessTag) : '', x.self ? h('span', { class: 'tag' }, L.selfTag) : '')),
         h('div', { class: 'kpis', style: 'margin-top:14px' },
           h('div', { class: 'kpi' }, h('span', {}, L.regDate), h('b', { class: 'txt' }, date(x.createdAt))),
           h('div', { class: 'kpi' }, h('span', {}, L.lastAct), h('b', { class: 'txt' }, date(lastAt(x)))),
           h('div', { class: 'kpi' }, h('span', {}, L.topicsDone), h('b', {}, String(x.results.length))),
-          h('div', { class: 'kpi' }, h('span', {}, L.avg), h('b', {}, v == null ? '—' : `${v}%`))));
+          x.role === 'teacher'
+            ? h('div', { class: 'kpi' }, h('span', {}, L.seatsT), h('b', {}, x.approved ? `${x.used} / ${x.seats}` : '—'))
+            : h('div', { class: 'kpi' }, h('span', {}, L.avg), h('b', {}, v == null ? '—' : `${v}%`))));
       const own = d.classes.filter(c => c.teacherId === uid);
       const inC = x.classes.map(byCode).filter(Boolean) as D['classes'];
       const cl = [...own, ...inC];
@@ -191,9 +224,19 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
       }) }, x.blocked ? L.unblock : L.block);
       const db = h('button', { class: 'btn ghost danger', type: 'button', disabled: self, onclick: () => busy(db, async () => {
         if (!confirm(fill(L.delUserQ, { name: x.name, own: own.length ? L.delOwn : '' }))) return;
-        try { await a.adminDelete(x, own); open = null; await reload(); alert(L.delDone); } catch (e) { err(e); }
+        try { await a.adminDelete(x, own, d.classes); open = null; await reload(); alert(L.delDone); } catch (e) { err(e); }
       }) }, L.delUser);
-      return h('section', { class: 'panel' }, h('div', { class: 'row' }, rb, bb, db), self ? h('p', { class: 'note', style: 'margin-top:10px' }, L.selfNote) : null, msg);
+      const ap = x.role === 'teacher' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(ap, async () => {
+        try { if (x.approved) { await a.adminUnapprove(x.uid); x.approved = false; render(); } else if (await approve(x)) render(); } catch (e) { err(e); }
+      }) }, x.approved ? L.unapprove : L.approve) : null;
+      const sb2 = x.role === 'teacher' && x.approved ? h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(sb2!, async () => {
+        const n = askN(L.setSeatsQ, x.wantSeats || x.seats); if (!n) return;
+        try { x.used = usedOf(x.uid); await a.adminSetSeats(x.uid, n, x.used); x.seats = n; render(); } catch (e) { err(e); }
+      }) }, L.setSeats) : null;
+      const sf = x.role === 'student' ? h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(sf, async () => {
+        try { await a.adminSelf(x.uid, !x.self); x.self = !x.self; x.selfReq = false; render(); } catch (e) { err(e); }
+      }) }, x.self ? L.revokeSelf : L.allowSelf) : null;
+      return h('section', { class: 'panel' }, h('div', { class: 'row' }, ap, sb2, sf, rb, bb, db), self ? h('p', { class: 'note', style: 'margin-top:10px' }, L.selfNote) : null, msg);
     }
 
     function classView(code: string) {
