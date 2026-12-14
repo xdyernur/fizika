@@ -34,3 +34,22 @@ test('pickTheory picks relevant sections within budget', () => {
   assert.match(th, /Гук/);
   assert.ok(th.length < 3000 + 600);
 });
+
+test('canUseAi: blocked, no profile, student access, teacher approval', async () => {
+  const { canUseAi } = await import('../src/access.ts');
+  const db: Record<string, { status: number; data?: any }> = {
+    'users/blk': { status: 403 },
+    'users/s1': { status: 200, data: { fields: { role: { stringValue: 'student' } } } },
+    'access/s1': { status: 200, data: { fields: { code: { stringValue: 'ABC234' } } } },
+    'classes/ABC234/members/s1': { status: 200 },
+    'users/s2': { status: 200, data: { fields: { role: { stringValue: 'student' } } } },
+    'users/s3': { status: 200, data: { fields: { role: { stringValue: 'student' } } } },
+    'access/s3': { status: 200, data: { fields: { self: { booleanValue: true } } } },
+    'users/t1': { status: 200, data: { fields: { role: { stringValue: 'teacher' } } } },
+    'users/t2': { status: 200, data: { fields: { role: { stringValue: 'teacher' } } } },
+    'teachers/t2': { status: 200 },
+  };
+  const get = async (p: string) => db[p] ?? { status: 404 };
+  const r = async (u: string) => canUseAi(u, get);
+  assert.deepEqual(await Promise.all(['blk', 'none', 's1', 's2', 's3', 't1', 't2'].map(r)), [false, false, true, false, true, false, true]);
+});

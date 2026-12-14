@@ -1,9 +1,10 @@
 // ИИ-помощник сайта «Физика 11»: Cloudflare Worker + Workers AI (бесплатный план).
 // POST /chat  { lang, topic, messages: [{ role: 'user'|'assistant', content }] }
 //   Authorization: Bearer <Firebase ID token>
-// Ответ: { reply, left } или { error: 'auth'|'verify'|'limit'|'gap'|'busy'|'bad' }
+// Ответ: { reply, left } или { error: 'auth'|'verify'|'access'|'limit'|'gap'|'busy'|'bad' }
 import { DurableObject } from 'cloudflare:workers';
 import { verifyIdToken } from './auth';
+import { canUseAi, restGet } from './access';
 import { sections, pickTheory, systemPrompt, type Lang } from './prompt';
 import { topics } from '../../src/lib/topics';
 
@@ -149,6 +150,8 @@ export default {
     const user = token ? await verifyIdToken(token, env.FIREBASE_PROJECT).catch(() => null) : null;
     if (!user) return out({ error: 'auth' }, 401);
     if (!user.verified) return out({ error: 'verify' }, 403);
+    // Заблокированные, без профиля, ученики без доступа и неодобренные учителя — не тратят общий лимит.
+    if (!(await canUseAi(user.uid, restGet(env.FIREBASE_PROJECT, token)).catch(() => false))) return out({ error: 'access' }, 403);
 
     // 2) Что спрашивает
     let body: any;
