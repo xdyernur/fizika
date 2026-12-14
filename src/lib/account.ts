@@ -1,0 +1,177 @@
+// Аккаунты, классы и результаты (Firebase Auth + Firestore).
+// Схема данных (см. firestore.rules):
+//   users/{uid}                    { role: 'teacher'|'student', name, email, createdAt }
+//   users/{uid}/results/{n}        { n, best, last, total, tries, lang, at }   — результаты ученика по темам
+//   users/{uid}/classes/{code}     { name, teacherName, joinedAt }             — классы, в которых состоит ученик
+//   classes/{code}                 { name, teacherId, teacherName, createdAt } — код класса = id документа
+//   classes/{code}/members/{uid}   { name, email, joinedAt, results: { [n]: { best, total, tries, at } } }
+import {
+  GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut as fbSignOut,
+  onAuthStateChanged, updateProfile, getRedirectResult, type User,
+} from 'firebase/auth';
+import {
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp,
+} from 'firebase/firestore';
+import { auth, db } from './fb';
+import { load, save } from './store';
+
+export type Role = 'teacher' | 'student';
+export interface Profile { role: Role; name: string; email: string }
+export interface Result { n: number; best: number; last: number; total: number; tries: number; lang: string; at: number }
+export interface ClassInfo { code: string; name: string; teacherName: string }
+export interface Member { uid: string; name: string; email: string; results: Record<string, { best: number; total: number; tries: number; at: number }> }
+
+export { auth };
+
+// Короткая метка в localStorage, чтобы шапка показывала «Кабинет» без загрузки Firebase.
+export const WHO = 'fz-who';
+const remember = (p: Profile | null) => save(WHO, p ? { role: p.role, name: p.name } : null);
+
+export const waitUser = async () => {
+  await getRedirectResult(auth).catch(() => null); // вход через redirect (если всплывающее окно было заблокировано)
+  return new Promise<User | null>(res => { const off = onAuthStateChanged(auth, u => { off(); res(u); }); });
+};
+export const verified = (u: User) => u.emailVerified || u.providerData.some(p => p.providerId === 'google.com');
+
+export async function googleSignIn() {
+  const p = new GoogleAuthProvider();
+  p.setCustomParameters({ prompt: 'select_account' });
+  try { return (await signInWithPopup(auth, p)).user; }
+  catch (e: any) {
+    if (e?.code === 'auth/popup-blocked' || e?.code === 'auth/operation-not-supported-in-this-environment') { await signInWithRedirect(auth, p); return null; }
+    throw e;
+  }
+}
+export async function emailSignUp(email: string, pass: string, name: string) {
+  const { user } = await createUserWithEmailAndPassword(auth, email, pass);
+  if (name) await updateProfile(user, { displayName: name });
+  await sendEmailVerification(user, { url: location.href });
+  return user;
+}
+export const emailSignIn = async (email: string, pass: string) => (await signInWithEmailAndPassword(auth, email, pass)).user;
+export const resendVerification = () => auth.currentUser && sendEmailVerification(auth.currentUser, { url: location.href });
+export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email);
+export async function signOut() { remember(null); await fbSignOut(auth); }
+
+export async function getProfile(uid: string): Promise<Profile | null> {
+  const s = await getDoc(doc(db, 'users', uid));
+  const p = s.exists() ? (s.data() as Profile) : null;
+  remember(p);
+  return p;
+}
+export async function createProfile(u: User, role: Role, name: string) {
+  const p: Profile = { role, name: name.trim().slice(0, 60), email: u.email || '' };
+  await setDoc(doc(db, 'users', u.uid), { ...p, createdAt: serverTimestamp() });
+  remember(p);
+  return p;
+}
+export async function renameProfile(uid: string, name: string) {
+  name = name.trim().slice(0, 60);
+  await updateDoc(doc(db, 'users', uid), { name });
+  const cls = await getDocs(collection(db, 'users', uid, 'classes'));
+  await Promise.all(cls.docs.map(c => updateDoc(doc(db, 'classes', c.id, 'members', uid), { name }).catch(() => {})));
+  const who = load(WHO); if (who) save(WHO, { ...who, name });
+  return name;
+}
+
+// ---------- Классы (учитель) ----------
+const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // без похожих символов 0/O, 1/I
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ALPH[b % ALPH.length]).join('');
+
+export async function createClass(uid: string, teacherName: string, name: string): Promise<ClassInfo> {
+  for (let i = 0; i < 5; i++) {
+    const code = newCode();
+    const ref = doc(db, 'classes', code);
+    if ((await getDoc(ref).catch(() => null))?.exists()) continue;
+    const c = { name: name.trim().slice(0, 60), teacherId: uid, teacherName };
+    await setDoc(ref, { ...c, createdAt: serverTimestamp() });
+    return { code, name: c.name, teacherName };
+  }
+  throw new Error('code');
+}
+export async function myClasses(uid: string): Promise<ClassInfo[]> {
+  const s = await getDocs(query(collection(db, 'classes'), where('teacherId', '==', uid)));
+  return s.docs.map(d => ({ code: d.id, name: d.data().name, teacherName: d.data().teacherName }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru', { numeric: true }));
+}
+export const renameClass = (code: string, name: string) => updateDoc(doc(db, 'classes', code), { name: name.trim().slice(0, 60) });
+export async function members(code: string): Promise<Member[]> {
+  const s = await getDocs(collection(db, 'classes', code, 'members'));
+  return s.docs.map(d => ({ uid: d.id, name: d.data().name, email: d.data().email, results: d.data().results || {} }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+}
+export const removeMember = (code: string, uid: string) => deleteDoc(doc(db, 'classes', code, 'members', uid));
+export async function deleteClass(code: string) {
+  const s = await getDocs(collection(db, 'classes', code, 'members'));
+  await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
+  await deleteDoc(doc(db, 'classes', code));
+}
+
+// ---------- Классы (ученик) ----------
+export const normCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+export async function joinClass(u: User, p: Profile, raw: string): Promise<ClassInfo | null> {
+  const code = normCode(raw);
+  if (code.length !== 6) return null;
+  const c = await getDoc(doc(db, 'classes', code));
+  if (!c.exists()) return null;
+  const info = { code, name: c.data().name as string, teacherName: c.data().teacherName as string };
+  const mine = await myResults(u.uid);
+  const results: Member['results'] = {};
+  mine.forEach(r => { results[r.n] = { best: r.best, total: r.total, tries: r.tries, at: r.at }; });
+  const mref = doc(db, 'classes', code, 'members', u.uid);
+  if (!(await getDoc(mref)).exists())
+    await setDoc(mref, { name: p.name, email: u.email || '', joinedAt: serverTimestamp(), results });
+  await setDoc(doc(db, 'users', u.uid, 'classes', code), { name: info.name, teacherName: info.teacherName, joinedAt: serverTimestamp() });
+  return info;
+}
+// Классы ученика. Если учитель удалил ученика или класс — убираем ссылку.
+export async function joinedClasses(uid: string): Promise<ClassInfo[]> {
+  const s = await getDocs(collection(db, 'users', uid, 'classes'));
+  const out: ClassInfo[] = [];
+  await Promise.all(s.docs.map(async d => {
+    const ok = await getDoc(doc(db, 'classes', d.id, 'members', uid)).then(x => x.exists()).catch(() => true);
+    if (ok) out.push({ code: d.id, name: d.data().name, teacherName: d.data().teacherName });
+    else await deleteDoc(d.ref).catch(() => {});
+  }));
+  return out.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+}
+export async function leaveClass(uid: string, code: string) {
+  await deleteDoc(doc(db, 'classes', code, 'members', uid)).catch(() => {});
+  await deleteDoc(doc(db, 'users', uid, 'classes', code));
+}
+
+// ---------- Результаты ----------
+export async function myResults(uid: string): Promise<Result[]> {
+  const s = await getDocs(collection(db, 'users', uid, 'results'));
+  return s.docs.map(d => d.data() as Result).sort((a, b) => a.n - b.n);
+}
+
+// Сохраняет попытку: лучший и последний балл в профиле ученика и копию в каждом его классе.
+export async function recordResult(uid: string, n: number, lang: string, score: number, total: number, at = Date.now()) {
+  const ref = doc(db, 'users', uid, 'results', String(n));
+  const old = (await getDoc(ref)).data() as Result | undefined;
+  const r: Result = {
+    n, lang, total, at,
+    last: score,
+    best: Math.max(score, old?.best ?? 0),
+    tries: (old?.tries ?? 0) + 1,
+  };
+  await setDoc(ref, r);
+  const cls = await getDocs(collection(db, 'users', uid, 'classes'));
+  await Promise.all(cls.docs.map(c =>
+    updateDoc(doc(db, 'classes', c.id, 'members', uid), { [`results.${n}`]: { best: r.best, total, tries: r.tries, at } }).catch(() => {})));
+  return r;
+}
+
+// Переносит в аккаунт результаты, решённые до входа (из localStorage этого устройства).
+export async function importLocal(uid: string) {
+  const have = new Set((await myResults(uid)).map(r => r.n));
+  for (let n = 1; n <= 30; n++) {
+    if (have.has(n)) continue;
+    const loc = (['kk', 'ru'] as const).map(l => ({ l, r: load(`result-${l}-${n}`) })).filter(x => x.r && typeof x.r.score === 'number');
+    if (!loc.length) continue;
+    const top = loc.sort((a, b) => b.r.score - a.r.score)[0];
+    await recordResult(uid, n, top.l, top.r.score, top.r.total, top.r.at || Date.now()).catch(() => {});
+  }
+}
