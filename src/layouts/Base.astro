@@ -11,6 +11,8 @@ import { at } from '../lib/acc-i18n';
 import { st } from '../lib/set-i18n';
 import AiChat from '../components/AiChat.astro';
 import Calc from '../components/Calc.astro';
+import Search from '../components/Search.astro';
+import { yt } from '../lib/y-i18n';
 import { t, type Lang } from '../lib/topics';
 import { authEnabled } from '../lib/firebase-config';
 // ai: номер темы для Aqyl AI (0 — общие вопросы), false — без помощника (страница теста).
@@ -86,6 +88,9 @@ const S = st[lang];
       </nav>
       <a class="accl" id="adml" href={`${base}/${lang}/admin/`} hidden>{A.admin}</a>
       <a class="accl" id="accl" href={`${base}/${lang}/login/`} data-home={`${base}/${lang}`} data-cab={A.cabinet} data-tch={A.teacherPanel}>{A.login}</a>
+      <button type="button" class="thm icb" id="srl" title={yt[lang].sr} aria-label={yt[lang].sr} hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
       <a class="thm icb" id="helpl" href={`${base}/${lang}/help/`} title={S.help} aria-label={S.help}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg>
       </a>
@@ -121,6 +126,7 @@ const S = st[lang];
   </main>
   {ai !== false && <AiChat lang={lang} n={ai} />}
   {calc && <Calc lang={lang} solo={ai === false} />}
+  {gate && <Search lang={lang} />}
   <footer class="foot"><div class="wrap"><span class="contact">{L.footer} Telegram <a href="https://t.me/syernurr" target="_blank" rel="noopener noreferrer">@syernurr</a></span><span>{L.free}</span></div></footer>
   <script>
     import { load, save } from '../lib/store';
@@ -187,6 +193,9 @@ const S = st[lang];
     // «Настройки» — только вошедшим; кнопка текущей страницы подсвечена.
     const setl = document.getElementById('setl');
     if (setl && who) setl.hidden = false;
+    // Поиск — тоже только вошедшим (и не на странице теста: там он ни к чему).
+    const srl = document.getElementById('srl');
+    if (srl && who && document.getElementById('srch') && !/\/test\/$/.test(location.pathname)) srl.hidden = false;
     for (const [id, re] of [['setl', /\/settings\/$/], ['helpl', /\/help\/$/]] as const)
       if (re.test(location.pathname)) document.getElementById(id)?.classList.add('on');
     const adm = document.getElementById('adml');

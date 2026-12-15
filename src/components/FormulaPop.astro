@@ -1,0 +1,70 @@
+---
+// Нажатие на формулу в теории → окошко «Создать карточку?» (формула крупно, подпись можно поправить). См. lib/cards.ts.
+import { yt } from '../lib/y-i18n';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang; cl: Lang; n: number }
+const { lang, cl, n } = Astro.props;
+const Y = yt[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="fpop" id="fpop" role="dialog" aria-modal="true" aria-labelledby="fpopT" hidden data-n={n} data-cl={cl} data-x={JSON.stringify({ made: Y.fcMade, has: Y.fcHas, full: Y.fcFull })}>
+  <div class="fpop-b">
+    <h2 id="fpopT">{Y.fcAsk}</h2>
+    <div class="fpop-f" id="fpopF"></div>
+    <label class="fpop-l">{Y.fcCap}<input id="fpopC" type="text" maxlength="120" autocomplete="off" /></label>
+    <p class="fpop-m" id="fpopM" role="status"></p>
+    <div class="row">
+      <button type="button" class="btn" id="fpopOk">{Y.fcMake}</button>
+      <button type="button" class="btn ghost" id="fpopNo">{Y.fcCancel}</button>
+      <a class="lnk" id="fpopGo" href={`${base}/${lang}/cards/`}>{Y.fcMine} →</a>
+    </div>
+  </div>
+</div>
+<script>
+  import { addCard, cardId, deck, live, MAX } from '../lib/cards';
+  import { fill } from '../lib/dom';
+  const pop = document.getElementById('fpop')!;
+  const art = document.querySelector<HTMLElement>('.theory');
+  const X = JSON.parse(pop.dataset.x!);
+  const n = Number(pop.dataset.n), cl = pop.dataset.cl!;
+  const F = document.getElementById('fpopF')!, C = document.getElementById('fpopC') as HTMLInputElement, M = document.getElementById('fpopM')!;
+  const ok = document.getElementById('fpopOk') as HTMLButtonElement;
+  const tex = (el: Element) => el.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim() || '';
+  // Нажимаются формулы отдельной строкой и формулы в тексте со знаком «=» (простые обозначения вроде «m» — нет).
+  art?.querySelectorAll('.katex').forEach(k => {
+    const d = k.closest('.katex-display');
+    if (d) d.classList.add('fz-f');
+    else if (/=|\\approx|\\sim/.test(tex(k))) k.classList.add('fz-f');
+  });
+  art?.querySelectorAll<HTMLElement>('.fz-f').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'button'); });
+  let cur = '', last: HTMLElement | null = null;
+  const caption = (el: Element) => {
+    // Подпись по умолчанию — ближайший заголовок раздела выше формулы.
+    let p: Element | null = el.closest('p, li, .katex-display') || el;
+    while (p && p.parentElement !== art) p = p.parentElement;
+    for (let s = p?.previousElementSibling; s; s = s.previousElementSibling) if (/^H[23]$/.test(s.tagName)) return s.textContent!.replace(/#$/, '').trim();
+    return '';
+  };
+  const close = () => { pop.hidden = true; last?.focus(); };
+  const open = (el: HTMLElement) => {
+    cur = tex(el); if (!cur) return; last = el;
+    const k = el.classList.contains('katex') ? el : el.querySelector('.katex');
+    F.replaceChildren(k!.cloneNode(true));
+    const has = deck()[cardId(cur, n)];
+    C.value = has && !has.del ? has.cap : caption(el);
+    const exists = !!has && !has.del;
+    M.textContent = exists ? X.has : ''; ok.hidden = exists; C.disabled = exists;
+    pop.hidden = false; (exists ? document.getElementById('fpopNo')! : ok).focus();
+  };
+  art?.addEventListener('click', e => { const f = (e.target as Element).closest<HTMLElement>('.fz-f'); if (f && !getSelection()?.toString()) open(f); });
+  art?.addEventListener('keydown', e => { const f = (e.target as Element).closest<HTMLElement>('.fz-f'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(f); } });
+  ok.addEventListener('click', () => {
+    const id = addCard(cur, C.value, n, cl);
+    if (!id) { M.textContent = fill(X.full, { n: MAX }); return; }
+    M.textContent = fill(X.made, { n: live().length }); ok.hidden = true; C.disabled = true;
+  });
+  C.addEventListener('keydown', e => { if (e.key === 'Enter') ok.click(); });
+  document.getElementById('fpopNo')!.addEventListener('click', close);
+  pop.addEventListener('click', e => { if (e.target === pop) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
+</script>

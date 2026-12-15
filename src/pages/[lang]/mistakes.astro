@@ -4,19 +4,22 @@
 import Base from '../../layouts/Base.astro';
 import { topics, t, type Lang } from '../../lib/topics';
 import { xt } from '../../lib/x-i18n';
+import { yt } from '../../lib/y-i18n';
 import '../../acc.css';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
 const X = xt[lang];
+const Y = yt[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const strings = { ...X, check: L.check, pHint: L.pHint, pWhy: L.pWhy, pAnswer: L.pAnswer, pNan: L.pNan, kTest: X.kTest, kPractice: X.kPractice };
+const strings = { ...X, ...Y, okMsg: X.mistOk, noMsg: X.mistNo, noMsgNum: X.mistNoNum, check: L.check, pHint: L.pHint, pWhy: L.pWhy, pAnswer: L.pAnswer, pNan: L.pNan, kTest: X.kTest, kPractice: X.kPractice };
 const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
 ---
 <Base lang={lang} title={X.mist} altPath="mistakes/" ai={false}>
   <div class="page mistp" id="mist" data-x={JSON.stringify(strings)} data-base={`${base}/${lang}`} data-data={`${base}/data`} data-names={JSON.stringify(names)}>
     <h1>{X.mist}</h1>
     <p class="mlead">{X.mistLead}</p>
+    <a class="btn or wkgo" href={`${base}/${lang}/weak/`}>🎯 {Y.wk} →</a>
     <div class="chips" role="group">
       <button class="chip on" data-f="" aria-pressed="true">{X.mistAll} <b class="mc" data-c=""></b></button>
       <button class="chip" data-f="t" aria-pressed="false">{X.mistT} <b class="mc" data-c="t"></b></button>
@@ -27,13 +30,13 @@ const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]))
 </Base>
 
 <script>
-  import { h, fill } from '../../lib/dom';
+  import { h } from '../../lib/dom';
   import { get, pull, parseKey, delMist } from '../../lib/mine';
+  import { card } from '../../lib/qcard';
   const app = document.getElementById('mist')!;
   const X = JSON.parse(app.dataset.x!);
   const names = JSON.parse(app.dataset.names!);
   const list = document.getElementById('mlist')!;
-  const letters = 'ABCDE';
   let filter = '';
   const chips = [...app.querySelectorAll<HTMLButtonElement>('.chip')];
   chips.forEach(c => c.addEventListener('click', () => {
@@ -46,57 +49,8 @@ const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]))
     app.querySelectorAll<HTMLElement>('.mc').forEach(b => { const n = keys.filter(k => !b.dataset.c || k.startsWith(b.dataset.c + '-')).length; b.textContent = n ? String(n) : ''; });
     if (!keys.length) list.replaceChildren(h('div', { class: 'panel mnone' }, h('p', {}, X.mistNone)));
   };
-  const html = (tag: 'div' | 'span', cls: string, s: string) => { const e = h(tag, { class: cls }); e.innerHTML = s; return e; };
   const cache: Record<string, Promise<any>> = {};
   const data = (cl: string, n: number) => (cache[`${cl}${n}`] ??= fetch(`${app.dataset.data}/${cl}/${n}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }));
-
-  function card(key: string, it: any, k: 't' | 'p', cl: string, n: number, i: number) {
-    const fb = h('p', { class: 'fb', role: 'status' });
-    const q = h('section', { class: `q pq k-${it.type || 'choice'}`, 'data-k': k, lang: cl },
-      h('div', { class: 'pq-h' }, h('span', { class: 'qn' }, fill(X.mistFrom, { n, k: k === 't' ? X.kTest : X.kPractice, i: i + 1 })),
-        h('a', { class: 'mtopic', href: `${app.dataset.base}/${n}/${k === 'p' ? 'practice/' : ''}`, title: names[n]?.[cl] }, X.mistTopic + ' →')),
-      html('div', 'pq-q', it.q));
-    if (it.fig) q.append(html('div', 'fig', it.fig));
-    const solved = () => { delMist(key); q.classList.add('right'); q.classList.remove('wrong'); fb.textContent = X.mistOk; if (why) why.open = true; counts(); };
-    const wrong = (a: string) => { q.classList.add('wrong'); fb.textContent = a ? fill(X.mistNo, { a }) : X.mistNoNum; };
-    if (it.type !== 'num') {
-      const opts = h('div', { class: 'opts' }, ...it.o.map((o: string, j: number) =>
-        h('label', { class: 'opt' }, h('input', { type: 'radio', name: key, value: j }), h('span', { class: 'L' }, letters[j]), html('span', '', o))));
-      opts.addEventListener('change', e => {
-        if (q.classList.contains('right')) return;
-        const inp = e.target as HTMLInputElement;
-        const ok = Number(inp.value) === it.a;
-        inp.parentElement!.classList.add(ok ? 'correct' : 'bad');
-        if (ok) { opts.querySelectorAll('input').forEach(x => (x.disabled = true)); solved(); }
-        else {
-          // В вопросах из тестов показываем верный ответ сразу; в тренировке — можно подумать ещё раз.
-          if (k === 't') { opts.querySelectorAll('input').forEach(x => (x.disabled = true)); opts.children[it.a]?.classList.add('correct'); }
-          wrong(k === 't' ? letters[it.a] : '');
-        }
-      });
-      q.append(opts);
-    } else {
-      const inp = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: X.pAnswer, 'aria-label': X.pAnswer });
-      const f = h('form', { class: 'numf' }, inp, it.unit ? h('span', { class: 'unit' }, it.unit) : null, h('button', { type: 'submit', class: 'btn' }, X.check));
-      f.addEventListener('submit', e => {
-        e.preventDefault();
-        const v = Number(inp.value.replace(/\s/g, '').replace(',', '.').replace('−', '-'));
-        if (!inp.value.trim() || Number.isNaN(v)) { fb.textContent = X.pNan; return; }
-        const ok = it.a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - it.a) <= Math.abs(it.a) * it.tol;
-        if (ok) { inp.disabled = true; f.querySelector('button')!.hidden = true; solved(); } else wrong('');
-      });
-      q.append(f);
-    }
-    q.append(fb);
-    let why: HTMLDetailsElement | null = null;
-    if (k === 'p') {
-      const more = h('div', { class: 'pq-more' });
-      if (it.hint) { const d = h('details', { class: 'hint' }, h('summary', {}, X.pHint)); d.append(html('div', '', it.hint)); more.append(d); }
-      why = h('details', { class: 'why' }, h('summary', {}, X.pWhy)); why.append(html('div', '', it.why)); more.append(why);
-      q.append(more);
-    }
-    return q;
-  }
 
   async function render() {
     const items = Object.entries(get().mist).map(([key, at]) => ({ key, at, ...parseKey(key)! })).filter(x => x.k)
@@ -107,7 +61,7 @@ const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]))
         const d = await data(x.cl, x.n);
         const it = d[x.k][x.i];
         if (!it) { delMist(x.key); return null; }
-        return card(x.key, it, x.k, x.cl, x.n, x.i);
+        return card({ key: x.key, it, k: x.k, cl: x.cl, n: x.n, i: x.i, X, base: app.dataset.base!, title: names[x.n]?.[x.cl], onOk: () => { delMist(x.key); counts(); }, onNo: () => {} });
       }));
       list.replaceChildren(...cards.filter(Boolean) as HTMLElement[]);
       counts();

@@ -98,6 +98,18 @@ service cloud.firestore {
           && request.resource.data.marks is list && request.resource.data.marks.size() <= 30
           && request.resource.data.mist is map && request.resource.data.mist.size() <= 500
           && request.resource.data.ma is int && request.resource.data.xa is int;
+        // Карточки формул (src/lib/cards.ts): одна колода, не больше 400 записей.
+        allow create, update: if isMe(uid) && d == 'cards'
+          && request.resource.data.keys().hasOnly(['c', 'at'])
+          && request.resource.data.c is map && request.resource.data.c.size() <= 400
+          && request.resource.data.at is int;
+        // Цель на неделю (минуты), значки и недельные снимки «я раньше» (src/lib/streak.ts).
+        allow create, update: if isMe(uid) && d == 'goal'
+          && request.resource.data.keys().hasOnly(['min', 'at', 'b', 'h'])
+          && request.resource.data.min is int && request.resource.data.min >= 0 && request.resource.data.min <= 3000
+          && request.resource.data.at is int
+          && request.resource.data.b is map && request.resource.data.b.size() <= 50
+          && request.resource.data.h is map && request.resource.data.h.size() <= 60;
       }
 
       // Список классов ученика (ссылки). Создать можно только после вступления в класс.

@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import AskTeacher from '../AskTeacher.astro';
 import TopicHead from '../TopicHead.astro';
 import Labs from '../Labs.astro';
+import FormulaPop from '../FormulaPop.astro';
+import { yt } from '../../lib/y-i18n';
 import { topics, t, pad, type Lang } from '../../lib/topics';
 import { tHref } from '../../lib/langs';
 const sets = import.meta.glob('../../data/practice/*.json', { eager: true }) as Record<string, any>;
@@ -34,6 +36,7 @@ const H = (m: number, k = '') => tHref(base, lang, cl, m, k);
       <div class="rd">{L.readPct} <span id="readPct">0</span>%</div>
     </details>
     <article class="theory" lang={cl}>
+      <p class="fz-tip">🃏 {yt[lang].fcTip}</p>
       <Content />
       <AskTeacher lang={lang} n={n} />
       <div class="pager">
@@ -46,6 +49,7 @@ const H = (m: number, k = '') => tHref(base, lang, cl, m, k);
     </article>
   </div>
   <Labs />
+  <FormulaPop lang={lang} cl={cl} n={n} />
   <script>
     // Подсветка текущего раздела и полоса «прочитано»
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
