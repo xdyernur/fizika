@@ -1,0 +1,103 @@
+---
+// «Тренировка по слабым местам»: темы и вопросы, где ученик чаще ошибается (данные «Работы над ошибками» и результаты тестов).
+// Только режим тренировки: ответ проверяется сразу, есть подсказки, результат никуда не записывается как оценка.
+import Base from '../../layouts/Base.astro';
+import { topics, t, type Lang } from '../../lib/topics';
+import { xt } from '../../lib/x-i18n';
+import { yt } from '../../lib/y-i18n';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const L = t[lang];
+const X = xt[lang];
+const Y = yt[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const strings = { ...X, ...Y, okMsg: Y.wkOk, noMsg: Y.wkNo, noMsgNum: Y.wkNoNum, check: L.check, pHint: L.pHint, pWhy: L.pWhy, pAnswer: L.pAnswer, pNan: L.pNan };
+const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
+const ready = topics.filter(x => x.ready).map(x => x.n);
+---
+<Base lang={lang} title={Y.wk} altPath="weak/" ai={false}>
+  <div class="page mistp wkp" id="wk" data-x={JSON.stringify(strings)} data-base={`${base}/${lang}`} data-data={`${base}/data`} data-names={JSON.stringify(names)} data-ui={lang} data-ready={JSON.stringify(ready)}>
+    <h1>🎯 {Y.wk}</h1>
+    <p class="mlead">{Y.wkLead}</p>
+    <div class="wkwhy" id="wkwhy"></div>
+    <div class="wkbar"><b id="wkcnt"></b><button type="button" class="btn ghost" id="wknew">↻ {Y.wkNew}</button></div>
+    <div id="wklist" class="mlist"><p class="note">{X.mistLoad}</p></div>
+  </div>
+</Base>
+
+<script>
+  import { h, fill } from '../../lib/dom';
+  import { load, save } from '../../lib/store';
+  import { get, pull, parseKey, delMist, addMist, mKey } from '../../lib/mine';
+  import { getLangs } from '../../lib/langs';
+  import { card } from '../../lib/qcard';
+  const app = document.getElementById('wk')!;
+  const X = JSON.parse(app.dataset.x!);
+  const names = JSON.parse(app.dataset.names!);
+  const ready: number[] = JSON.parse(app.dataset.ready!);
+  const list = document.getElementById('wklist')!;
+  const why = document.getElementById('wkwhy')!;
+  const cnt = document.getElementById('wkcnt')!;
+  const SIZE = 10, TOPICS = 3;
+  const cache: Record<string, Promise<any>> = {};
+  const data = (cl: string, n: number) => (cache[`${cl}${n}`] ??= fetch(`${app.dataset.data}/${cl}/${n}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }));
+  const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // Вес темы: число вопросов с ошибкой (тест и тренировка) + штраф за слабый тест (<60% и <40%).
+  function weakTopics() {
+    const cl = getLangs().th || (app.dataset.ui as string);
+    const w = new Map<number, { n: number; m: number; p: number | null; keys: string[] }>();
+    const at = (n: number) => w.get(n) ?? (w.set(n, { n, m: 0, p: null, keys: [] }), w.get(n)!);
+    for (const key of Object.keys(get().mist)) { const x = parseKey(key); if (x && ready.includes(x.n)) { const e = at(x.n); e.m++; e.keys.push(key); } }
+    for (const n of ready) {
+      const r = load(`result-kk-${n}`) || load(`result-ru-${n}`);
+      if (r && r.total) { const p = Math.round((r.score / r.total) * 100); if (p < 60 || w.has(n)) at(n).p = p; }
+    }
+    const score = (e: { m: number; p: number | null }) => e.m + (e.p != null && e.p < 60 ? 2 : 0) + (e.p != null && e.p < 40 ? 1 : 0);
+    return { cl, top: [...w.values()].filter(e => score(e) > 0).sort((a, b) => score(b) - score(a) || a.n - b.n).slice(0, TOPICS) };
+  }
+
+  async function build() {
+    const { cl, top } = weakTopics();
+    why.replaceChildren(...top.map(e => h('span', { title: names[e.n]?.[cl] }, fill(X.wkWhy, { n: e.n, m: e.m }) + (e.p != null ? fill(X.wkWhyT, { p: e.p }) : ''))));
+    if (!top.length) { list.replaceChildren(h('div', { class: 'panel mnone' }, h('p', {}, X.wkNone))); cnt.textContent = ''; return; }
+    try {
+      // Сначала сами ошибки, потом нерешённые задачи тренировки этих тем, потом остальные задачи.
+      const picks: { key: string; k: 't' | 'p'; cl: string; n: number; i: number; it: any; mist: boolean; tot: number }[] = [];
+      const seen = new Set<string>();
+      const mistKeys = shuffle(top.flatMap(e => e.keys));
+      for (const key of mistKeys) {
+        if (picks.length >= SIZE) break;
+        const x = parseKey(key)!; const d = await data(x.cl, x.n); const it = d[x.k][x.i];
+        if (!it) { delMist(key); continue; }
+        picks.push({ key, ...x, it, mist: true, tot: d.p.length }); seen.add(key);
+      }
+      for (const pass of [0, 1]) for (const e of top) {
+        if (picks.length >= SIZE) break;
+        const d = await data(cl, e.n);
+        const done = new Set<number>(load(`practice-${cl}-${e.n}`)?.done ?? []);
+        const free = shuffle(d.p.map((_: any, i: number) => i).filter((i: number) => !seen.has(mKey('p', cl, e.n, i)) && (pass || !done.has(i))));
+        // Первый проход — нерешённые, поровну из каждой слабой темы; второй — добираем любыми задачами этих тем.
+        for (const i of free.slice(0, pass ? SIZE : Math.ceil((SIZE - picks.length) / top.length))) {
+          if (picks.length >= SIZE) break;
+          const key = mKey('p', cl, e.n, i); seen.add(key);
+          picks.push({ key, k: 'p', cl, n: e.n, i, it: d.p[i], mist: false, tot: d.p.length });
+        }
+      }
+      let ok = 0;
+      const upd = () => (cnt.textContent = fill(X.wkDone, { k: ok, n: picks.length }));
+      list.replaceChildren(...shuffle(picks).map(x => card({ key: x.key, it: x.it, k: x.k, cl: x.cl, n: x.n, i: x.i, X, base: app.dataset.base!, title: names[x.n]?.[x.cl],
+        onOk: () => {
+          ok++; upd();
+          if (x.mist) delMist(x.key);
+          if (x.k === 'p') { const s = `practice-${x.cl}-${x.n}`; const v = load(s) || { done: [], total: x.tot }; if (!v.done.includes(x.i)) { v.done.push(x.i); v.at = Date.now(); save(s, v); } }
+        },
+        onNo: () => addMist([x.key]) })));
+      upd();
+    } catch { list.replaceChildren(h('p', { class: 'msg err' }, X.mistErr)); }
+  }
+  document.getElementById('wknew')!.addEventListener('click', () => { build(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  build();
+  pull().then(ch => { if (ch) build(); });
+</script>

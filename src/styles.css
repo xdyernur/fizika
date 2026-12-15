@@ -497,3 +497,13 @@ details.askbox > summary { cursor: pointer; padding: 14px 18px; font-weight: 700
 .ask-t, .ask-a p { margin: 0; white-space: pre-wrap; line-height: 1.5; overflow-wrap: anywhere; }
 .ask-a { background: var(--ok2); border-radius: 10px; padding: 8px 12px; } .ask-a b { font-size: 13px; color: var(--ok-tx); }
 .ask-wait { font-size: 13px; color: var(--or-tx); }
+/* Проверка единиц: неверная размерность — подсвечиваем поле и показанную единицу */
+.numf.udim input { border-color: var(--or); background: var(--or2); }
+.numf.udim .unit { background: var(--or); color: #fff; border-radius: 6px; padding: 2px 8px; }
+/* Тренировка по слабым местам */
+.wkgo { margin: 0 0 18px; }
+.wkwhy { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.wkwhy span { background: var(--bad2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+.wkbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+.wkp .pq { margin-bottom: 14px; }
+.qcta .wkl { color: var(--inv-tx); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
