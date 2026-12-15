@@ -1,0 +1,287 @@
+{
+ "title": "Branched circuit. Joule–Lenz law. Faraday's law of electrolysis",
+ "source": "Translated from the RU test No. 20",
+ "questions": [
+  {
+   "q": "An acceptor impurity in a semiconductor increases the number of",
+   "options": [
+    "free protons",
+    "holes",
+    "free neutrons",
+    "free positrons",
+    "free electrons"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Find the mass of copper released if a voltage of 6 V was applied to the bath during electrolysis of a copper sulphate solution and 720 MJ of energy was used ($k=0.33 \\cdot 10^{-6}$ kg/C)",
+   "options": [
+    "39.6 kg",
+    "0.18 kg",
+    "18 kg",
+    "42 kg",
+    "36.5 kg"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A current $I$ was passed through an electrolyte at a voltage $U$ for a time $\\Delta t$. To find the mass $m$ of the substance released at the electrode you need to know",
+   "options": [
+    "only $I$ and $U$",
+    "only $U$ and $\\Delta t$",
+    "only the electrochemical equivalent of the substance",
+    "$I$, $\\Delta t$ and the electrochemical equivalent of the substance",
+    "$I$, $U$ and $\\Delta t$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The current in an aqueous salt solution is carried by",
+   "options": [
+    "ions and holes",
+    "ions only",
+    "electrons and ions",
+    "electrons only",
+    "electrons and holes"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "At a current of 1.6 A, 0.316 g of copper was deposited on the cathode of an electrolytic bath in 10 min. The electrochemical equivalent of copper is",
+   "options": [
+    "$6.3 \\cdot 10^{-7}$ kg/C",
+    "$5.3 \\cdot 10^{-7}$ kg/C",
+    "$3.3 \\cdot 10^{-7}$ kg/C",
+    "$2.3 \\cdot 10^{-7}$ kg/C",
+    "$4.3 \\cdot 10^{-7}$ kg/C"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "If the current through an electrolyte is increased 4 times, the mass of substance released by electrolysis in the same time $t$",
+   "options": [
+    "increases 8 times",
+    "increases 2 times",
+    "increases 4 times",
+    "does not change",
+    "increases 16 times"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "While a part was being nickel-plated for 2 h, the current through the bath was 25 A. The electrochemical equivalent of nickel is $k=3 \\cdot 10^{-7}$ kg/C. The mass of nickel released is",
+   "options": [
+    "0.55 kg",
+    "5 g",
+    "560 g",
+    "54 g",
+    "5.8 kg"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Electric current in gases is carried by",
+   "options": [
+    "negative ions",
+    "electrons",
+    "positive and negative ions",
+    "ions and electrons",
+    "positive ions"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "How much heat is released in 1 min in an electric furnace with a resistance of 30 Ω at a current of 4 A?",
+   "options": [
+    "31.6 kJ",
+    "22.7 kJ",
+    "28.8 kJ",
+    "34.5 kJ",
+    "20.4 kJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The total resistance of the circuit between points A and B is",
+   "options": [
+    "$R/5$",
+    "$1.2R$",
+    "$6R/7$",
+    "$4R/5$",
+    "$R$"
+   ],
+   "answer": "E",
+   "fig": "20-ru-q10"
+  },
+  {
+   "q": "In electrolysis two baths are connected in series. 39 g of zinc was released in the first, 22.4 g of iron in the second. The valency of zinc is 2. The valency of iron is",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The main property of a p-n junction is",
+   "options": [
+    "a decrease in resistance when lit",
+    "one-way conduction",
+    "an increase in resistance when heated",
+    "a decrease in resistance when heated",
+    "an increase in resistance when lit"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The ammeter reading in a circuit where $\\varepsilon=4$ V, $r=1$ Ω, $R=2$ Ω is",
+   "options": [
+    "2 A",
+    "4 A",
+    "1 A",
+    "3 A",
+    "5 A"
+   ],
+   "answer": "C",
+   "fig": "20-ru-q13"
+  },
+  {
+   "q": "The conduction of semiconductor materials without impurities is",
+   "options": [
+    "hole conduction",
+    "electron and hole conduction",
+    "electron conduction",
+    "ionic conduction",
+    "ionic and hole conduction"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The free charge carriers in a metal are",
+   "options": [
+    "positive ions",
+    "positive ions and electrons",
+    "negative ions",
+    "negative ions and electrons",
+    "electrons"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "In the diagram $\\varepsilon_1=1.5$ V, $\\varepsilon_2=2.5$ V, $\\varepsilon_3=3.5$ V. Find the total emf of the circuit.",
+   "options": [
+    "3.5 V",
+    "6.5 V",
+    "2.5 V",
+    "7.5 V",
+    "1.5 V"
+   ],
+   "answer": "C",
+   "fig": "20-ru-q16"
+  },
+  {
+   "q": "When the temperature is lowered, the electrical resistance of metals and semiconductors",
+   "options": [
+    "decreases for metals and increases for semiconductors",
+    "decreases for both metals and semiconductors",
+    "does not change for either metals or semiconductors",
+    "increases for both metals and semiconductors",
+    "increases for metals and decreases for semiconductors"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The dominant type of conduction in semiconductors with acceptor impurities is",
+   "options": [
+    "electron",
+    "ionic and electron",
+    "ionic",
+    "electron and hole",
+    "hole"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Semiconductors whose majority charge carriers are electrons are called",
+   "options": [
+    "n-type semiconductors",
+    "n-type and p-type semiconductors connected in series",
+    "n-type and p-type semiconductors connected in parallel",
+    "p-type semiconductors",
+    "a semiconductor p-n junction"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In electrolysis, in 2 s the positive ions carry a charge of 4 C to the cathode, and the negative ions carry a negative charge of the same magnitude to the anode. The current in the circuit is",
+   "options": [
+    "2 A",
+    "4 A",
+    "10 A",
+    "8 A",
+    "0 A"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The unit of the electrochemical equivalent is",
+   "options": [
+    "kg/A",
+    "C·A",
+    "kg·A",
+    "kg·C",
+    "kg/C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "What charge carriers make up the electric current in electrolytes?",
+   "options": [
+    "negative ions",
+    "positive and negative ions and electrons",
+    "electrons and positive ions",
+    "positive and negative ions",
+    "electrons only"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Electric current is accompanied by transfer of matter",
+   "options": [
+    "in semiconductors and metals",
+    "only in semiconductors",
+    "only in metals",
+    "in all media",
+    "in electrolytes and gases"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When current is passed through an electrolyte solution, the effects that can be observed are",
+   "options": [
+    "magnetic; no thermal or chemical",
+    "thermal, chemical and magnetic",
+    "thermal; no chemical or magnetic",
+    "chemical; no thermal or magnetic",
+    "thermal and chemical; no magnetic"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 33 g copper anode is immersed in a bath of aqueous copper sulphate. Electrolysis runs at a current of 2 A. The anode will dissolve completely after ($k=0.33 \\cdot 10^{-6}$ kg/C)",
+   "options": [
+    "$2 \\cdot 10^5$ s",
+    "$0.05 \\cdot 10^4$ s",
+    "$5 \\cdot 10^4$ s",
+    "$5 \\cdot 10^3$ s",
+    "$2 \\cdot 10^4$ s"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "20": "The key gives A (2 A). Here the \"charge carried\" is the charge that passed through a cross-section of the electrolyte: positive ions carry +4 C one way, negative ions −4 C the other way, and both flows give current in the same direction: $I = (4+4)/2 = 4$ A (B). Problem 21 in the Kazakh test is built the same way (18 C and 6 C in 6 s, key 4 A; different charges are possible only with this reading). The site uses B."
+ }
+}

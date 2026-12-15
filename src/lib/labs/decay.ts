@@ -7,6 +7,8 @@ const T = {
     hint: 'Әр ядро кездейсоқ ыдырайды, бірақ көп ядро болса, әр T уақыт сайын олардың жартысы қалады. Көк сызық — теория N = N₀·2^(−t/T), қызғылт сары сызық — тәжірибе.' },
   ru: { t: 'Период полураспада', T: 'Период полураспада T', left: 'осталось',
     hint: 'Каждое ядро распадается случайно, но когда ядер много, за каждый период T остаётся половина. Синяя линия это теория N = N₀·2^(−t/T), оранжевая это опыт.' },
+  en: { t: 'Half-life', T: 'Half-life T', left: 'left',
+    hint: 'Each nucleus decays randomly, but when there are many nuclei, half of them remain after every period T. The blue line is the theory N = N₀·2^(−t/T), the orange one is the experiment.' },
 };
 const N0 = 400, TM = 12;
 
@@ -37,7 +39,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     for (let i = 0; i <= 100; i++) { const tt = TM * i / 100, v = N0 * 2 ** (-tt / Th.get()); i ? g.lineTo(X(tt), Y(v)) : g.moveTo(X(tt), Y(v)); } g.stroke();
     g.strokeStyle = COL.OR; g.lineWidth = 2.5; g.beginPath();
     hist.forEach(([tt, v], i) => (i ? g.lineTo(X(tt), Y(v)) : g.moveTo(X(tt), Y(v)))); g.stroke();
-    out.textContent = `t = ${fmt(t)} ${L.s} · N = ${n} ${L.left} · ${lang === 'ru' ? 'теория' : 'теория'} N₀·2^(−t/T) = ${Math.round(N0 * 2 ** (-t / Th.get()))}`;
+    out.textContent = `t = ${fmt(t)} ${L.s} · N = ${n} ${L.left} · ${lang !== 'kk' ? 'теория' : 'теория'} N₀·2^(−t/T) = ${Math.round(N0 * 2 ** (-t / Th.get()))}`;
   });
   const anim = animator(c, dt => {
     const p = 1 - 2 ** (-dt / Th.get());

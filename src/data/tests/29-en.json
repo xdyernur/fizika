@@ -1,0 +1,290 @@
+{
+ "title": "Atomic physics",
+ "source": "Translated from the RU test No. 29 (itself translated from Kazakh)",
+ "questions": [
+  {
+   "q": "Properties typical of laser light: 1) high monochromaticity; 2) coherence; 3) directionality; 4) high radiation power.",
+   "options": [
+    "only 1",
+    "2 and 3",
+    "3 and 4",
+    "1 and 4",
+    "1, 2, 3, 4"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "In which of the transitions shown in the figure is radiation emitted?",
+   "options": [
+    "4",
+    "1",
+    "5",
+    "2",
+    "3"
+   ],
+   "answer": "B",
+   "fig": "29-kz-q2"
+  },
+  {
+   "q": "The formula for the frequency of radiation is",
+   "options": [
+    "$\\nu_{kn} = \\dfrac{E_k - E_n}{h}$",
+    "$\\nu = \\dfrac{A}{h}$",
+    "$\\nu = \\dfrac{\\upsilon}{\\lambda}$",
+    "$\\nu_{kn} = E_k - E_n$",
+    "$\\nu = \\dfrac{1}{T}$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In which of the transitions shown in the figure is radiation absorbed?",
+   "options": [
+    "1",
+    "5",
+    "2",
+    "4",
+    "3"
+   ],
+   "answer": "B",
+   "fig": "29-kz-q4"
+  },
+  {
+   "q": "What was the thin foil in Rutherford's experiment made of?",
+   "options": [
+    "gold",
+    "aluminium",
+    "silver",
+    "uranium",
+    "beryllium"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The figure shows an energy level diagram of an atom. Give the transition accompanied by the emission of a photon of maximum frequency.",
+   "options": [
+    "$2 \\to 3$",
+    "$3 \\to 2$",
+    "$1 \\to 3$",
+    "$2 \\to 1$",
+    "$3 \\to 1$"
+   ],
+   "answer": "E",
+   "fig": "29-kz-q6"
+  },
+  {
+   "q": "The figure shows three energy levels of an optical quantum generator (laser) and the transitions between them. The transition that gives coherent laser light is",
+   "options": [
+    "$2 \\to 1$",
+    "$1 \\to 2$",
+    "$1 \\to 3$",
+    "$3 \\to 1$",
+    "$2 \\to 2$"
+   ],
+   "answer": "A",
+   "fig": "29-kz-q7"
+  },
+  {
+   "q": "Give the property that is NOT typical of a laser.",
+   "options": [
+    "a very small divergence angle",
+    "high monochromaticity",
+    "coherence",
+    "it shines like an electric lamp",
+    "a strictly directed beam"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "What is called an optical quantum generator?",
+   "options": [
+    "a laser",
+    "an electric lamp",
+    "tourmaline",
+    "a scintillation counter",
+    "a rotor"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "How does the wave emitted by an atom in stimulated emission differ from the wave it emits spontaneously?",
+   "options": [
+    "only in frequency",
+    "only in phase",
+    "in frequency, phase, polarisation",
+    "only in polarisation",
+    "in phase and polarisation"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The scientist who discovered radioactivity is",
+   "options": [
+    "the English chemist F. Soddy",
+    "the Polish-French scientist M. Curie",
+    "the English physicist E. Rutherford",
+    "the American biologist T. Morgan",
+    "the French researcher H. Becquerel"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Inside an atomic nucleus a neutron spontaneously turns into a proton. The process occurring in the nucleus as a result is",
+   "options": [
+    "nuclear fusion",
+    "a nuclear fission reaction",
+    "electron beta decay",
+    "positron gamma decay",
+    "electron gamma decay"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "What is the mass of a $\\beta$-particle?",
+   "options": [
+    "$m = 6.67 \\cdot 10^{-27}$ kg",
+    "$m = 9.1 \\cdot 10^{-31}$ kg",
+    "$m = 1.37 \\cdot 10^{-27}$ kg",
+    "$m = 26.8 \\cdot 10^{-27}$ kg",
+    "$m = 36.4 \\cdot 10^{-27}$ kg"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Of $\\alpha$-, $\\beta$- and $\\gamma$-radiation, the lowest penetrating power belongs to",
+   "options": [
+    "$\\beta$-radiation",
+    "$\\alpha$- and $\\beta$-radiation",
+    "$\\alpha$-radiation",
+    "$\\gamma$-radiation",
+    "it is the same for all three"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The nature of the forces that deflect $\\alpha$-particles from a straight path in Rutherford's experiment is",
+   "options": [
+    "gravitational",
+    "electromagnetic",
+    "nuclear",
+    "gravitational and nuclear",
+    "nuclear and electromagnetic"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Why does a line absorption spectrum consist of a set of discrete frequencies $\\nu_1, \\nu_2, \\nu_3, \\ldots$?",
+   "options": [
+    "when an electron moves from one energy level to another, a photon of a definite frequency is emitted",
+    "because monochromatic radiation is used",
+    "to move from the lower ground level to a higher one, the electron absorbs a photon of a definite frequency",
+    "an accelerating electron constantly emits light",
+    "there is no correct answer"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Which of Faraday's experiments was one of the first to show that atoms contain electrically charged particles?",
+   "options": [
+    "electrolysis",
+    "the simple pendulum",
+    "the photoelectric effect",
+    "interference",
+    "diffraction"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Lead is most often used for protection against which radiation?",
+   "options": [
+    "$\\alpha$-radiation",
+    "$\\gamma$-radiation",
+    "$\\beta$-radiation",
+    "$\\alpha$- and $\\beta$-radiation",
+    "all equally"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The activity of a radioactive element decreased 4 times in 16 days. What is the half-life?",
+   "options": [
+    "8 days",
+    "4 days",
+    "2 days",
+    "1 day",
+    "6 days"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The mass number of the nucleus formed in the radioactive decay of uranium ${}^{238}_{92}\\mathrm{U}$ by emission of 3 $\\alpha$-particles and $\\beta$-particles is",
+   "options": [
+    "228",
+    "238",
+    "230",
+    "226",
+    "224"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A thorium nucleus ${}^{230}_{90}\\mathrm{Th}$ turns into a radium nucleus ${}^{226}_{88}\\mathrm{Ra}$. What particle did the thorium nucleus emit?",
+   "options": [
+    "an electron",
+    "a proton",
+    "a neutron",
+    "an $\\alpha$-particle",
+    "2 protons"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the nitrogen isotope ${}^{14}_{7}\\mathrm{N}$ is bombarded with neutrons, the boron isotope ${}^{11}_{5}\\mathrm{B}$ is formed. What other particle is formed in this reaction?",
+   "options": [
+    "a proton",
+    "an $\\alpha$-particle",
+    "a neutron",
+    "2 neutrons",
+    "2 protons"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "What mass of atoms will remain after 200 years from 16 kg of radioactive caesium? Take the half-life to be 25 years.",
+   "options": [
+    "0.0625 kg",
+    "1.5 kg",
+    "1.6 kg",
+    "2 kg",
+    "1 kg"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "There are $10^6$ atoms of a radioactive isotope with a half-life of 10 min. How many of them will remain undecayed after 20 min?",
+   "options": [
+    "0",
+    "$7.5 \\cdot 10^5$",
+    "$10^6$",
+    "$2.5 \\cdot 10^5$",
+    "$1.25 \\cdot 10^5$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The atomic number of the element formed in the radioactive decay of uranium ${}^{238}_{92}\\mathrm{U}$ by emission of 3 $\\alpha$-particles and 2 $\\beta$-particles is",
+   "options": [
+    "90",
+    "92",
+    "88",
+    "87",
+    "94"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "7": "The key gives D ($3 \\to 1$). In a three-level laser ($1 \\to 3$ is pumping) the atom moves without radiation from level 3 to the long-lived level 2, and laser light appears on the transition $2 \\to 1$. The site uses A.",
+  "10": "The original question was worded unclearly. A stimulated wave coincides with the wave that caused it in frequency, phase, polarisation and direction, while spontaneous emission has random phase and polarisation. The frequency is the same (same transition), so the difference is in phase and polarisation (E). The key gives B (\"only in phase\"), an incomplete answer; the site uses E.",
+  "22": "The original gave ${}^{10}_{5}\\mathrm{B}$; then the mass number is not conserved ($14 + 1 \\ne 10 + 4$). The real reaction is ${}^{14}_{7}\\mathrm{N} + {}^{1}_{0}n \\to {}^{11}_{5}\\mathrm{B} + {}^{4}_{2}\\mathrm{He}$, so the boron isotope was corrected. The answer matches the key."
+ }
+}

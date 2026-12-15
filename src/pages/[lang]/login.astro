@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { type Lang } from '../../lib/topics';
+import { type Lang, LANGS } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 import FieldArt from '../../components/FieldArt.astro';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
     <div class="auth-r">
       <div class="box" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
-        {!authEnabled && <><h2>{A.soonT}</h2><p class="sub">{A.soonP}</p><a class="btn" href={`${base}/${lang}/`}>{lang === 'kk' ? 'Тақырыптарға өту' : 'К темам'}</a></>}
+        {!authEnabled && <><h2>{A.soonT}</h2><p class="sub">{A.soonP}</p><a class="btn" href={`${base}/${lang}/`}>{({ kk: 'Тақырыптарға өту', ru: 'К темам', en: 'To the topics' })[lang]}</a></>}
       </div>
     </div>
   </section>

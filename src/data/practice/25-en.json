@@ -1,0 +1,99 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Why does a **shadow** form behind an opaque object?",
+   "options": [
+    "In a uniform medium light travels in straight lines",
+    "Light is reflected from the object",
+    "Light is refracted in the object",
+    "The object absorbs the air"
+   ],
+   "answer": 0,
+   "why": "In a uniform medium light travels along straight lines. Rays that hit an opaque object are stopped, and behind it there is a region the light does not reach: the shadow. Solar and lunar eclipses are explained the same way."
+  },
+  {
+   "type": "choice",
+   "q": "A ray falls on a plane mirror so that the angle between the ray and the **mirror surface** is 30°. What is the angle of reflection?",
+   "options": [
+    "30°",
+    "120°",
+    "60°",
+    "90°"
+   ],
+   "answer": 2,
+   "why": "The angles of incidence and reflection are measured from the **normal** to the mirror, not from its surface. The angle of incidence is $\\alpha = 90° - 30° = 60°$; by the law of reflection $\\beta = \\alpha = 60°$."
+  },
+  {
+   "type": "num",
+   "q": "The refractive index of glass is 1.5. Find the speed of light in glass. Give the answer in units of $10^8$ m/s. ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 2,
+   "unit": "· 10⁸ m/s",
+   "hint": "$n = \\dfrac{c}{v}$.",
+   "why": "$$\nv = \\frac{c}{n} = \\frac{3 \\cdot 10^8}{1.5} = 2 \\cdot 10^8\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The refractive index of a substance is 2. Find the critical angle of total internal reflection at the boundary of this substance with air.",
+   "answer": 30,
+   "unit": "°",
+   "hint": "$\\sin\\alpha_0 = \\dfrac1n$.",
+   "why": "$$\n\\sin\\alpha_0 = \\frac1n = \\frac12 \\;\\Rightarrow\\; \\alpha_0 = 30°.\n$$\n\nIf light from inside falls at an angle greater than 30°, it is completely reflected back."
+  },
+  {
+   "type": "num",
+   "q": "A ray passes from air into a substance with a refractive index of 1.6. The sine of the angle of incidence is 0.8. Find the angle of refraction.",
+   "answer": 30,
+   "unit": "°",
+   "hint": "$\\dfrac{\\sin\\alpha}{\\sin\\gamma} = n$.",
+   "why": "$$\n\\sin\\gamma = \\frac{\\sin\\alpha}{n} = \\frac{0.8}{1.6} = 0.5 \\;\\Rightarrow\\; \\gamma = 30°.\n$$\n\nWhen passing into an optically denser medium, the ray bends towards the normal."
+  },
+  {
+   "type": "num",
+   "q": "The focal length of a converging lens is 25 cm. Find its optical power.",
+   "answer": 4,
+   "unit": "D",
+   "hint": "$D = \\dfrac1F$, with $F$ in metres.",
+   "why": "$$\nD = \\frac1F = \\frac{1}{0.25} = 4\\ \\text{D}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "An object is 15 cm from a converging lens with a focal length of 10 cm. At what distance from the lens is the image formed?",
+   "answer": 30,
+   "unit": "cm",
+   "hint": "Thin lens formula: $\\dfrac1F = \\dfrac1d + \\dfrac1f$.",
+   "why": "$$\n\\frac1f = \\frac1F - \\frac1d = \\frac1{10} - \\frac1{15} = \\frac{3 - 2}{30} = \\frac1{30} \\;\\Rightarrow\\; f = 30\\ \\text{cm}.\n$$\n\nThe image is real, on the other side of the lens."
+  },
+  {
+   "type": "num",
+   "q": "An object stands 30 cm from a converging lens with a focal length of 20 cm. Find the magnification of the lens.",
+   "answer": 2,
+   "hint": "Find $f$ from the lens formula, then $\\Gamma = \\dfrac{f}{d}$.",
+   "why": "$$\n\\frac1f = \\frac1{20} - \\frac1{30} = \\frac{1}{60} \\;\\Rightarrow\\; f = 60\\ \\text{cm}, \\qquad \\Gamma = \\frac{f}{d} = \\frac{60}{30} = 2.\n$$\n\nThe image is 2 times larger than the object."
+  },
+  {
+   "type": "choice",
+   "q": "An object is between a converging lens and its focus ($d < F$). What image is formed?",
+   "options": [
+    "Real, inverted, diminished",
+    "Virtual, upright, magnified",
+    "Real, inverted, magnified",
+    "There is no image"
+   ],
+   "answer": 1,
+   "why": "For $d < F$ the rays diverge after the lens, and only their extensions on the object side intersect. The image is virtual, upright and magnified. This is how a magnifying glass works."
+  },
+  {
+   "type": "choice",
+   "q": "Which lenses correct **short-sightedness** (myopia)?",
+   "options": [
+    "Converging",
+    "Cylindrical",
+    "Any",
+    "Diverging"
+   ],
+   "answer": 3,
+   "why": "In a short-sighted eye the image of distant objects forms **in front of** the retina: the eye refracts too strongly. A diverging lens weakens the refraction and moves the image onto the retina. Long-sightedness is corrected with converging lenses."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Which particles carry electric current in **metals**?",
+   "options": [
+    "Positive ions",
+    "Free electrons",
+    "Ions of both signs",
+    "Protons"
+   ],
+   "answer": 1,
+   "why": "In a metal the ions are fixed at the sites of the crystal lattice, while the outer electrons move freely throughout the volume. Their directed motion is the current. This was confirmed by the experiments of Tolman and Stewart."
+  },
+  {
+   "type": "choice",
+   "q": "How does the resistance of a **metal** conductor change when it is heated?",
+   "options": [
+    "It increases",
+    "It decreases",
+    "It does not change",
+    "It first decreases, then grows"
+   ],
+   "answer": 0,
+   "why": "When heated, the lattice ions vibrate more strongly and get in the way of electrons more often: $R = R_0(1 + \\alpha t)$, $\\alpha > 0$. For semiconductors it is the opposite."
+  },
+  {
+   "type": "num",
+   "q": "The resistance of a metal coil at 0 °C is 10 Ω. Find its resistance at 100 °C. The temperature coefficient is $\\alpha = 0.004$ K⁻¹.",
+   "answer": 14,
+   "unit": "Ω",
+   "hint": "$R = R_0(1 + \\alpha t)$.",
+   "why": "$$\nR = R_0(1 + \\alpha t) = 10 \\cdot (1 + 0.004 \\cdot 100) = 10 \\cdot 1.4 = 14\\ \\Omega.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Which particles carry current in **electrolytes** (solutions of salts, acids, alkalis)?",
+   "options": [
+    "Only electrons",
+    "Only positive ions",
+    "Positive and negative ions",
+    "Electrons and holes"
+   ],
+   "answer": 2,
+   "why": "In a solution molecules break up into ions (electrolytic dissociation). Positive ions go to the cathode, negative ions to the anode. Matter is carried together with the ions, so it is released at the electrodes (electrolysis)."
+  },
+  {
+   "type": "num",
+   "q": "A current of 2 A was passed through a copper sulphate solution for 30 minutes. How much copper was released at the cathode? The electrochemical equivalent of copper is $k = 0.33$ mg/C.",
+   "answer": 1.19,
+   "unit": "g",
+   "hint": "Faraday's law: $m = kIt$, with the time in seconds.",
+   "why": "$$\nm = kIt = 0.33\\ \\text{mg/C} \\cdot 2 \\cdot 1800 = 1188\\ \\text{mg} \\approx 1.19\\ \\text{g}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Find the electrochemical equivalent of silver. The molar mass of silver is 0.108 kg/mol, valency 1, $F = 9.65 \\cdot 10^4$ C/mol.",
+   "answer": 1.12,
+   "unit": "mg/C",
+   "hint": "$k = \\dfrac{M}{nF}$.",
+   "why": "$$\nk = \\frac{M}{nF} = \\frac{0.108}{1 \\cdot 9.65 \\cdot 10^4} \\approx 1.12 \\cdot 10^{-6}\\ \\text{kg/C} = 1.12\\ \\text{mg/C}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How does the resistance of a **pure semiconductor** change when it is heated?",
+   "options": [
+    "It increases",
+    "It decreases",
+    "It does not change",
+    "It becomes zero"
+   ],
+   "answer": 1,
+   "why": "When a semiconductor is heated, more covalent bonds break and more free electrons and holes appear. There are more carriers, so the resistance decreases. Thermistors work on this principle."
+  },
+  {
+   "type": "choice",
+   "q": "A little arsenic (group V) was added to silicon (group IV). What kind of semiconductor results?",
+   "options": [
+    "n-type, the majority carriers are electrons",
+    "p-type, the majority carriers are holes",
+    "An insulator",
+    "A metal"
+   ],
+   "answer": 0,
+   "why": "Arsenic has 5 valence electrons, but bonds with silicon need only 4. The fifth electron becomes free. Such an impurity is a **donor**, and the semiconductor is n-type (from negative). A group III impurity (for example, indium) gives p-type with holes."
+  },
+  {
+   "type": "choice",
+   "q": "The main property of a semiconductor **diode** (p-n junction) is that it",
+   "options": [
+    "Amplifies current",
+    "Stores charge",
+    "Has a resistance that does not depend on the direction of current",
+    "Passes current mainly in one direction"
+   ],
+   "answer": 3,
+   "why": "If plus is connected to the p-region and minus to the n-region (forward bias), current flows easily. In reverse bias the junction hardly passes any current. That is why a diode is used to rectify alternating current. A transistor (two junctions) amplifies signals."
+  },
+  {
+   "type": "num",
+   "q": "For how long must a current of 1 A be passed through a copper sulphate solution to release 0.66 g of copper? ($k = 0.33$ mg/C)",
+   "answer": 2000,
+   "unit": "s",
+   "hint": "$m = kIt$, hence $t = \\dfrac{m}{kI}$. Convert grams into milligrams.",
+   "why": "$m = 660$ mg.\n\n$$\nt = \\frac{m}{kI} = \\frac{660}{0.33 \\cdot 1} = 2000\\ \\text{s} \\approx 33\\ \\text{min}.\n$$"
+  }
+ ]
+}

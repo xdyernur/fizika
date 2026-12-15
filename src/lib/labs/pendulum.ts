@@ -7,6 +7,8 @@ const T = {
     Ek: 'Eк', Ep: 'Eп', E: 'E', hint: 'Жүкті жоғарыдан жібереміз. Төменгі нүктеде Eп нөлге тең, бар энергия кинетикалық. Кедергі жоқ кезде толық энергия E тұрақты. «Ауа кедергісін» қоссаңыз, E азаяды: энергия жылуға айналады.' },
   ru: { t: 'Маятник: потенциальная и кинетическая энергия', A: 'Начальный угол', len: 'Длина нити', fr: 'Сопротивление воздуха',
     Ek: 'Eк', Ep: 'Eп', E: 'E', hint: 'Груз отпускают с высоты. В нижней точке Eп равна нулю, вся энергия кинетическая. Без сопротивления полная энергия E постоянна. Включите «Сопротивление воздуха», и E будет уменьшаться: энергия переходит в тепло.' },
+  en: { t: 'Pendulum: potential and kinetic energy', A: 'Initial angle', len: 'String length', fr: 'Air resistance',
+    Ek: 'Eₖ', Ep: 'Eₚ', E: 'E', hint: 'The weight is released from a height. At the lowest point Eₚ is zero and all the energy is kinetic. Without resistance the total energy E is constant. Turn on “Air resistance” and E will decrease: the energy turns into heat.' },
 };
 const G = 9.8, M = 1;
 
@@ -48,7 +50,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
       text(g, n as string, x + cw / 2, bb + 16, COL.INK, 'center', '600 13px Inter, sans-serif');
       text(g, fmt(v as number, 1), x + cw / 2, bt - 8, COL.MUT, 'center', (cw < 40 ? '9px' : '11px') + ' "JetBrains Mono", monospace');
     });
-    out.textContent = `Eп = mgh = ${fmt(Ep, 2)} ${lang === 'ru' ? 'Дж' : 'Дж'} · Eк = mυ²/2 = ${fmt(Ek, 2)} ${lang === 'ru' ? 'Дж' : 'Дж'} · E = ${fmt(E, 2)} ${lang === 'ru' ? 'Дж' : 'Дж'}   (m = 1 ${lang === 'ru' ? 'кг' : 'кг'})`;
+    out.textContent = `Eп = mgh = ${fmt(Ep, 2)} ${lang !== 'kk' ? 'Дж' : 'Дж'} · Eк = mυ²/2 = ${fmt(Ek, 2)} ${lang !== 'kk' ? 'Дж' : 'Дж'} · E = ${fmt(E, 2)} ${lang !== 'kk' ? 'Дж' : 'Дж'}   (m = 1 ${lang !== 'kk' ? 'кг' : 'кг'})`;
   });
 
   const anim = animator(c, dt => {

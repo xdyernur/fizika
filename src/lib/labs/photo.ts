@@ -8,6 +8,8 @@ const T = {
     hint: 'Жиілік аз болса, жарық қаншалықты жарқын болса да электрон ұшып шықпайды. Жиілікті арттырсаңыз, электрондар жылдамырақ ұшады. Қарқындылық тек электрон санын өзгертеді. Эйнштейн теңдеуі: hν = A + Eк.' },
   ru: { t: 'Фотоэффект', nu: 'Частота ν', I: 'Яркость света', none: 'Фотоэффекта нет: hν < A', uv: 'ультрафиолет', metal: 'натрий, A = 2,3 эВ',
     hint: 'При малой частоте электроны не вылетают, как ни увеличивай яркость. С ростом частоты электроны летят быстрее. Яркость меняет только число электронов. Уравнение Эйнштейна: hν = A + Eк.' },
+  en: { t: 'Photoelectric effect', nu: 'Frequency ν', I: 'Light brightness', none: 'No photoelectric effect: hν < A', uv: 'ultraviolet', metal: 'sodium, A = 2.3 eV',
+    hint: 'At a low frequency no electrons fly out, however bright the light. As the frequency grows, the electrons fly faster. Brightness changes only the number of electrons. Einstein’s equation: hν = A + Eₖ.' },
 };
 const A = 2.3, H_EV = 4.136e-15;
 

@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "How will the gravitational force between two bodies change if the distance between them is increased **2 times**?",
+   "options": [
+    "It will decrease 2 times",
+    "It will increase 2 times",
+    "It will decrease 4 times",
+    "It will not change"
+   ],
+   "answer": 2,
+   "why": "$F = G\\dfrac{m_1 m_2}{r^2}$: the force is inversely proportional to the **square** of the distance. When $r \\to 2r$ the denominator grows $2^2 = 4$ times, so the force decreases 4 times."
+  },
+  {
+   "type": "num",
+   "q": "At the Earth's surface $g = 10$ m/s². Find the free-fall acceleration at a height **equal to the Earth's radius**.",
+   "answer": 2.5,
+   "unit": "m/s²",
+   "hint": "$g = G\\dfrac{M}{r^2}$, where $r$ is the distance to the Earth's **centre**. At a height $h = R$ this distance is $2R$.",
+   "why": "$$\n\\frac{g_h}{g_0} = \\frac{R^2}{(R + h)^2} = \\frac{R^2}{(2R)^2} = \\frac14 \\;\\Rightarrow\\; g_h = \\frac{10}{4} = 2.5\\ \\text{m/s}^2.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A spring of stiffness 200 N/m was stretched by 5 cm. Find the elastic force.",
+   "answer": 10,
+   "unit": "N",
+   "hint": "Hooke's law $F = k|\\Delta l|$; convert the extension into metres.",
+   "why": "$$\nF = k|\\Delta l| = 200 \\cdot 0.05 = 10\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "When a 0.4 kg load was hung on a spring, it stretched by 2 cm. Find the stiffness of the spring. ($g = 10$ m/s²)",
+   "answer": 200,
+   "unit": "N/m",
+   "hint": "At equilibrium the elastic force equals the force of gravity: $k\\Delta l = mg$.",
+   "why": "$$\nk = \\frac{mg}{\\Delta l} = \\frac{0.4 \\cdot 10}{0.02} = 200\\ \\text{N/m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A lift starts moving upwards with acceleration. How does the weight of a person in the lift change?",
+   "options": [
+    "The weight is greater than $mg$ (overload)",
+    "The weight is less than $mg$",
+    "The weight is zero (weightlessness)",
+    "The weight equals $mg$"
+   ],
+   "answer": 0,
+   "why": "With upward acceleration $P = m(g + a) > mg$: this is overload. The floor must not only hold the person but also accelerate them upwards, so it presses on them harder."
+  },
+  {
+   "type": "num",
+   "q": "A 60 kg person stands in a lift moving with an acceleration of 2 m/s² directed **upwards**. Find the person's weight. ($g = 10$ m/s²)",
+   "answer": 720,
+   "unit": "N",
+   "hint": "$P = m(g + a)$ for upward acceleration.",
+   "why": "$$\nP = m(g + a) = 60 \\cdot (10 + 2) = 720\\ \\text{N}.\n$$\n\nAt rest the weight would be $600$ N."
+  },
+  {
+   "type": "choice",
+   "q": "In which case is a body **weightless**?",
+   "options": [
+    "The body is far from the Earth, where gravity is zero",
+    "The body stands on scales in a lift at rest",
+    "The lift rises uniformly",
+    "The body moves under gravity alone"
+   ],
+   "answer": 3,
+   "why": "Weightlessness means the weight is zero: the body does not press on a support. This happens when the body moves under gravity alone, with acceleration $g$: $P = m(g - g) = 0$. This is how astronauts in orbit \"fall\": gravity there is almost as strong as on the Earth."
+  },
+  {
+   "type": "num",
+   "q": "A 5 kg block is pulled uniformly along a horizontal table. The coefficient of friction is 0.3. What horizontal force is applied? ($g = 10$ m/s²)",
+   "answer": 15,
+   "unit": "N",
+   "hint": "In uniform motion the pulling force equals the friction force $F = \\mu N$, and $N = mg$.",
+   "why": "$$\nF = \\mu mg = 0.3 \\cdot 5 \\cdot 10 = 15\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A car moving at 20 m/s brakes sharply (wheels locked). The coefficient of friction between tyres and road is 0.5. Find the braking distance. ($g = 10$ m/s²)",
+   "answer": 40,
+   "unit": "m",
+   "hint": "Only friction slows the car: $\\mu mg = ma$, hence $a = \\mu g$. Then $S = \\dfrac{\\upsilon_0^2}{2a}$.",
+   "why": "$a = \\mu g = 0.5 \\cdot 10 = 5$ m/s².\n\n$$\nS = \\frac{\\upsilon_0^2}{2a} = \\frac{20^2}{2 \\cdot 5} = 40\\ \\text{m}.\n$$\n\nThe car's mass cancelled out: the braking distance does not depend on it."
+  },
+  {
+   "type": "num",
+   "q": "The radius of a planet is 4000 km, and the free-fall acceleration at its surface is 4 m/s². Find the first cosmic velocity for this planet.",
+   "answer": 4,
+   "unit": "km/s",
+   "hint": "$\\upsilon_1 = \\sqrt{gR}$, with the radius in metres.",
+   "why": "$$\n\\upsilon_1 = \\sqrt{gR} = \\sqrt{4 \\cdot 4 \\cdot 10^6} = 4000\\ \\text{m/s} = 4\\ \\text{km/s}.\n$$"
+  }
+ ]
+}

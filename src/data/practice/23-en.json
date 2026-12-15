@@ -1,0 +1,97 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "The amplitude of the alternating voltage in the mains is 311 V. Find the effective (rms) voltage.",
+   "answer": 220,
+   "unit": "V",
+   "tol": 0.01,
+   "hint": "$U = \\dfrac{U_m}{\\sqrt2}$, $\\sqrt2 \\approx 1.41$.",
+   "why": "$$\nU = \\frac{U_m}{\\sqrt2} = \\frac{311}{1.414} \\approx 220\\ \\text{V}.\n$$\n\nIt is the effective value, 220 V, that is written on sockets and appliances."
+  },
+  {
+   "type": "choice",
+   "q": "How does the **inductive** reactance of a coil change when the frequency of the alternating current increases?",
+   "options": [
+    "It grows in proportion to the frequency",
+    "It decreases in inverse proportion to the frequency",
+    "It does not depend on the frequency",
+    "It first grows, then falls"
+   ],
+   "answer": 0,
+   "why": "$X_L = \\omega L$: the faster the current changes, the more the self-induced emf opposes it. For a capacitor it is the opposite: $X_C = \\dfrac{1}{\\omega C}$ decreases as the frequency grows."
+  },
+  {
+   "type": "num",
+   "q": "Find the inductive reactance of a 0.1 H coil in a 50 Hz circuit. ($\\pi \\approx 3.14$)",
+   "answer": 31.4,
+   "unit": "Ω",
+   "hint": "$X_L = \\omega L = 2\\pi\\nu L$.",
+   "why": "$$\nX_L = 2\\pi\\nu L = 2 \\cdot 3.14 \\cdot 50 \\cdot 0.1 = 31.4\\ \\Omega.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Find the capacitive reactance of a 100 μF capacitor at an angular frequency of 100 rad/s.",
+   "answer": 100,
+   "unit": "Ω",
+   "hint": "$X_C = \\dfrac{1}{\\omega C}$.",
+   "why": "$$\nX_C = \\frac{1}{\\omega C} = \\frac{1}{100 \\cdot 10^{-4}} = 100\\ \\Omega.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "In a series RLC circuit $R = 30$ Ω, $X_L = 60$ Ω, $X_C = 20$ Ω. Find the impedance of the circuit.",
+   "answer": 50,
+   "unit": "Ω",
+   "hint": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$.",
+   "why": "$$\nZ = \\sqrt{30^2 + (60 - 20)^2} = \\sqrt{900 + 1600} = \\sqrt{2500} = 50\\ \\Omega.\n$$\n\nThe resistances do not simply add up: $30 + 60 + 20 = 110$ is wrong."
+  },
+  {
+   "type": "num",
+   "q": "In a series circuit $R = 40$ Ω, $X_L = 50$ Ω, $X_C = 20$ Ω. The effective voltage is 100 V. Find the effective current.",
+   "answer": 2,
+   "unit": "A",
+   "hint": "First find $Z$, then use Ohm's law $I = \\dfrac{U}{Z}$.",
+   "why": "$Z = \\sqrt{40^2 + (50 - 20)^2} = \\sqrt{1600 + 900} = 50$ Ω.\n\n$$\nI = \\frac{U}{Z} = \\frac{100}{50} = 2\\ \\text{A}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A circuit contains a 0.4 H coil and a 10 μF capacitor. At what angular frequency does resonance occur?",
+   "answer": 500,
+   "unit": "rad/s",
+   "hint": "$\\omega_0 = \\dfrac{1}{\\sqrt{LC}}$.",
+   "why": "$$\n\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{0.4 \\cdot 10^{-5}}} = \\frac{1}{\\sqrt{4 \\cdot 10^{-6}}} = \\frac{1}{2 \\cdot 10^{-3}} = 500\\ \\text{rad/s}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What happens at **resonance** in a series RLC circuit?",
+   "options": [
+    "The impedance becomes largest and the current smallest",
+    "$X_L = X_C$, the impedance equals $R$, the current is largest",
+    "The current becomes zero",
+    "The resistance disappears"
+   ],
+   "answer": 1,
+   "why": "At $\\omega = \\omega_0$ the inductive and capacitive reactances are equal and cancel each other: $Z = \\sqrt{R^2 + 0} = R$. This is the smallest possible $Z$, so the current is maximal."
+  },
+  {
+   "type": "num",
+   "q": "The primary winding of a transformer has 1100 turns, the secondary has 50 turns. 220 V is applied to the primary. Find the voltage across the secondary.",
+   "answer": 10,
+   "unit": "V",
+   "hint": "$\\dfrac{U_1}{U_2} = \\dfrac{N_1}{N_2}$.",
+   "why": "$$\nU_2 = U_1\\frac{N_2}{N_1} = 220 \\cdot \\frac{50}{1100} = 10\\ \\text{V}.\n$$\n\nThis is a step-down transformer with a turns ratio of 22."
+  },
+  {
+   "type": "choice",
+   "q": "A transformer **raises** the voltage 10 times. How does the current in the secondary winding change (no losses)?",
+   "options": [
+    "It also increases 10 times",
+    "It does not change",
+    "It decreases 10 times",
+    "It decreases 100 times"
+   ],
+   "answer": 2,
+   "why": "Without losses the power is conserved: $U_1I_1 = U_2I_2$. The voltage rose 10 times, so the current fell 10 times. That is why electricity is transmitted over long distances at high voltage: less current means less heating of the wires."
+  }
+ ]
+}

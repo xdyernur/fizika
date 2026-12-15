@@ -1,0 +1,287 @@
+{
+ "title": "Newton's first, second and third laws. Types of forces",
+ "source": "Translated from the RU test No. 4",
+ "questions": [
+  {
+   "q": "A jet plane of mass 60 t under a thrust of 90 kN gets an acceleration of",
+   "options": [
+    "15 m/s²",
+    "0.15 m/s²",
+    "150 m/s²",
+    "1.5 m/s²",
+    "0.7 m/s²"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A disc rotates with angular velocity $\\omega = 10$ rad/s. The radius of the disc is 20 cm. The force acting on a 30 g beetle sitting on the rim of the disc is",
+   "options": [
+    "0.3 N",
+    "0.6 N",
+    "0.2 N",
+    "1.5 N",
+    "15 N"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "You push off the Earth with a force $F = 50$ N. The Earth pushes you with a force of",
+   "options": [
+    "0",
+    "25 N",
+    "5000 N",
+    "50 N",
+    "100 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A body of mass $m$ under a constant force made a displacement $s$ and increased its speed from $\\upsilon_1$ to $\\upsilon_2$. The magnitude of the force acting on the body is",
+   "options": [
+    "$F = As$",
+    "$F = m\\dfrac{\\upsilon_2^2 - \\upsilon_1^2}{2s}$",
+    "$F = m\\dfrac{2s}{\\upsilon_2^2 - \\upsilon_1^2}$",
+    "$F = mg$",
+    "$F = ms$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Find the projection on the $OX$ axis of the resultant of the forces $\\vec F_1$, $\\vec F_2$, $\\vec F_3$, $\\vec F_4$ (figure).",
+   "options": [
+    "2 kN",
+    "1 kN",
+    "3 kN",
+    "4 kN",
+    "5 kN"
+   ],
+   "answer": "A",
+   "fig": "04-kz-q9-en"
+  },
+  {
+   "q": "Two forces $F_1 = 2$ N and $F_2 = 3$ N are applied to one point of a body. The angle between them is 90°. Find the magnitude of the resultant.",
+   "options": [
+    "1 N",
+    "$\\sqrt{13}$ N",
+    "5 N",
+    "1.5 N",
+    "13 N"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Measured in newtons:",
+   "options": [
+    "energy",
+    "force",
+    "mass",
+    "power",
+    "work"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body of mass 3 g moving under a force of 6 mN will get an acceleration of",
+   "options": [
+    "0.05 m/s²",
+    "0.4 m/s²",
+    "2 m/s²",
+    "0.25 m/s²",
+    "0.1 m/s²"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A kick with a force of 420 N gives a football an acceleration of 500 m/s². The mass of the ball is",
+   "options": [
+    "1.2 kg",
+    "0.12 kg",
+    "8.4 kg",
+    "0.84 kg",
+    "12 kg"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A body of mass 2 kg moves with an acceleration of 4 m/s². The resultant of all forces is",
+   "options": [
+    "0.5 N",
+    "4 N",
+    "8 N",
+    "2 N",
+    "16 N"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The speed of a body moving in a straight line changes with time as shown in Fig. 1. The graph of the resultant of all forces acting on the body versus time is shown in Fig. 2",
+   "options": [
+    "d",
+    "a",
+    "b",
+    "e",
+    "c"
+   ],
+   "answer": "B",
+   "fig": "04-en-q11"
+  },
+  {
+   "q": "A big ship tows a light boat on a cable. The ship acts on the boat with a force $\\vec F_1$, the boat on the ship with a force $\\vec F_2$. Compare these forces.",
+   "options": [
+    "$F_2 \\ge F_1$",
+    "$F_2 = 0$",
+    "$\\vec F_2 = -\\vec F_1$",
+    "$F_2 \\gg F_1$",
+    "$F_1 = 0$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Two boys of equal mass hold hands. The first pushed the second with a force of 105 N. The second boy pushed the first with a force of (projection on the direction of the first force)",
+   "options": [
+    "–105 N",
+    "210 N",
+    "105 N",
+    "50 N",
+    "0"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A force of 60 N gives a body an acceleration of 0.8 m/s². For the same body to move with an acceleration of 2 m/s², the force must be",
+   "options": [
+    "130 N",
+    "110 N",
+    "120 N",
+    "150 N",
+    "140 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 5 kg shell leaves a gun barrel 3.2 m long at 800 m/s. The force of the powder gases on the shell is",
+   "options": [
+    "500 kN",
+    "350 kN",
+    "600 kN",
+    "200 kN",
+    "400 kN"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The motion of a 1.5 kg body is described by $x = 2t + 0.4t^2$. The force acting on the body is",
+   "options": [
+    "2.2 N",
+    "5.1 N",
+    "3.9 N",
+    "1.2 N",
+    "2.5 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "After being hit with a force of 2 kN, a 400 g ball that was at rest gets a speed of 1.5 m/s. The impact lasts",
+   "options": [
+    "0.7 ms",
+    "0.3 ms",
+    "0.5 ms",
+    "0.2 ms",
+    "0.4 ms"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 60 kg body moves under two forces: the first, 60 N, acts against the displacement, and the second, 150 N, acts at 60° to the displacement. The acceleration of the body is",
+   "options": [
+    "0.33 m/s²",
+    "0.15 m/s²",
+    "0.30 m/s²",
+    "0.25 m/s²",
+    "0.45 m/s²"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 2 kg body gets an acceleration of 2 m/s² under some force. Under the same force a 5 kg body will move with an acceleration of",
+   "options": [
+    "0.4 m/s²",
+    "0.8 m/s²",
+    "0.5 m/s²",
+    "0.2 m/s²",
+    "0.7 m/s²"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The speed of a car changes as $\\upsilon_x = 10 + 0.5t$. The mass of the car is 1.5 t. The resultant force acting on it is",
+   "options": [
+    "250 N",
+    "500 N",
+    "350 N",
+    "400 N",
+    "750 N"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A rope can withstand a tension of 5 kN. When lifting a 400 kg load, so that the rope does not break, the acceleration must be no more than ($g = 10$ m/s²)",
+   "options": [
+    "1.8 m/s²",
+    "2.0 m/s²",
+    "2.5 m/s²",
+    "3.5 m/s²",
+    "4.5 m/s²"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The formula of Newton's second law is",
+   "options": [
+    "$F = mg$",
+    "$\\vec F = m\\vec a$",
+    "$\\vec F_1 = -\\vec F_2$",
+    "$\\vec F = -k\\vec x$",
+    "$F = G\\dfrac{m_1 m_2}{r^2}$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Two forces $F_1 = 4$ N and $F_2 = 3$ N are applied to one point of a body. The angle between them is 90°. Find the magnitude of the resultant.",
+   "options": [
+    "7 N",
+    "1 N",
+    "5 N",
+    "4 N",
+    "3 N"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Two equal forces of 120 N each act on one point at the same time and are balanced by a third force of magnitude 207.6 N. Find the angle between the first two forces.",
+   "options": [
+    "45°",
+    "90°",
+    "60°",
+    "30°",
+    "0°"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A pile of books with masses 100 g, 200 g and 300 g lies on a table. With what force does the pile act on the table? ($g = 10$ m/s²)",
+   "options": [
+    "6 N",
+    "5 N",
+    "3 N",
+    "1 N",
+    "0"
+   ],
+   "answer": "A",
+   "fig": "04-en-q25"
+  }
+ ],
+ "review": {
+  "13": "The key gives A (−105 N). Option C (105 N) is also correct in magnitude, so \"projection on the direction of the first force\" was added to the question. A teacher should check."
+ }
+}

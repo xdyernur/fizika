@@ -135,7 +135,7 @@ export function evaluate(src: string, angle: Angle = 'deg', ans = 0): number {
 
 // Вывод числа: до 10 значащих цифр; очень большие и малые — в виде 6,67·10⁻¹¹.
 const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
-export function format(v: number, comma = true): string {
+export function format(v: number, comma = typeof document === 'undefined' || document.documentElement.lang !== 'en'): string {
   if (v === 0) return '0';
   const a = Math.abs(v);
   let s: string;

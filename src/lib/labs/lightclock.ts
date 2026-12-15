@@ -8,6 +8,8 @@ const T = {
     hint: 'Жарық сағатында жарық екі айна арасында шағылысады, бір барып-келу бір «соғу» болады. Платформадағы бақылаушы үшін пойыздағы жарық қиғаш жолмен жүреді: жол ұзын, ал жарық жылдамдығы c бірдей, сондықтан сағат баяу соғады. Вагон қозғалыс бағытында қысқарады. Жылдамдықты c-ға жақындатып көріңіз.' },
   ru: { t: 'Световые часы: замедление времени', v: 'Скорость поезда v', still: 'Часы на платформе (покоятся)', moving: 'Часы в поезде (движутся)', ticks: 'тики',
     hint: 'В световых часах свет бегает между двумя зеркалами, один «туда и обратно» это один тик. Для наблюдателя на платформе свет в поезде идёт по диагонали: путь длиннее, а скорость света c та же, поэтому часы тикают медленнее. Вагон сокращается в направлении движения. Попробуйте приблизить скорость к c.' },
+  en: { t: 'Light clock: time dilation', v: 'Train speed v', still: 'Clock on the platform (at rest)', moving: 'Clock on the train (moving)', ticks: 'ticks',
+    hint: 'In a light clock, light bounces between two mirrors; one round trip is one tick. For an observer on the platform, the light in the train travels along a diagonal: the path is longer, but the speed of light c is the same, so the clock ticks slower. The carriage is contracted in the direction of motion. Try bringing the speed close to c.' },
 };
 const TAU0 = 1.2; // с на один тик
 

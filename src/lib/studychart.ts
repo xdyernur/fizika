@@ -20,7 +20,7 @@ export function studyChart(days: string[], sec: Record<string, number>, lang: st
   const CY = (v: number) => Y0 + CH * (1 - v / top);
   const slot = (X1 - X0) / days.length;
   const bw = Math.min(slot * 0.7, 46);
-  const loc = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
+  const loc = (({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[lang] || 'ru-RU');
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': aria, class: 'stc' });
   for (let i = 0; i <= 3; i++) {
     const v = step * i;

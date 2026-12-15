@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "How do two **like** charges (for example, both positive) interact?",
+   "options": [
+    "They attract",
+    "They repel",
+    "They do not interact",
+    "They attract only if they touch"
+   ],
+   "answer": 1,
+   "why": "Like charges repel, unlike charges attract. The force of interaction is described by Coulomb's law."
+  },
+  {
+   "type": "num",
+   "q": "The charge of a body is $-3.2 \\cdot 10^{-18}$ C. How many extra electrons does it have? ($e = 1.6 \\cdot 10^{-19}$ C)",
+   "answer": 20,
+   "unit": "electrons",
+   "hint": "Charge is quantised: $|q| = Ne$.",
+   "why": "$$\nN = \\frac{|q|}{e} = \\frac{3.2 \\cdot 10^{-18}}{1.6 \\cdot 10^{-19}} = 20.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Two point charges of 2 μC each are 3 m apart in vacuum. Find the force between them. ($k = 9 \\cdot 10^9$ N·m²/C²)",
+   "answer": 4,
+   "unit": "mN",
+   "hint": "$F = k\\dfrac{|q_1||q_2|}{r^2}$, 1 μC = $10^{-6}$ C.",
+   "why": "$$\nF = k\\frac{q_1 q_2}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{(2 \\cdot 10^{-6})^2}{3^2} = 9 \\cdot 10^9 \\cdot \\frac{4 \\cdot 10^{-12}}{9} = 4 \\cdot 10^{-3}\\ \\text{N} = 4\\ \\text{mN}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Each of two charges was doubled, and the distance between them was also doubled. How did the Coulomb force change?",
+   "options": [
+    "It increased 4 times",
+    "It decreased 2 times",
+    "It did not change",
+    "It increased 2 times"
+   ],
+   "answer": 2,
+   "why": "$F \\sim \\dfrac{q_1 q_2}{r^2}$. The numerator grew $2 \\cdot 2 = 4$ times, and the denominator also $2^2 = 4$ times. The force did not change."
+  },
+  {
+   "type": "num",
+   "q": "Find the field strength of a 5 nC point charge 3 cm from it (in vacuum). ($k = 9 \\cdot 10^9$ N·m²/C²)",
+   "answer": 50,
+   "unit": "kV/m",
+   "hint": "$E = k\\dfrac{|q|}{r^2}$, 1 nC = $10^{-9}$ C, $r = 0.03$ m.",
+   "why": "$$\nE = k\\frac{q}{r^2} = \\frac{9 \\cdot 10^9 \\cdot 5 \\cdot 10^{-9}}{(0.03)^2} = \\frac{45}{9 \\cdot 10^{-4}} = 5 \\cdot 10^4\\ \\text{V/m} = 50\\ \\text{kV/m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A charge of 2 μC is in an electric field of 3000 V/m. With what force does the field act on the charge?",
+   "answer": 6,
+   "unit": "mN",
+   "hint": "$F = qE$.",
+   "why": "$$\nF = qE = 2 \\cdot 10^{-6} \\cdot 3000 = 6 \\cdot 10^{-3}\\ \\text{N} = 6\\ \\text{mN}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "What work does an electric field do in moving a 5 μC charge between points with a potential difference of 200 V?",
+   "answer": 1,
+   "unit": "mJ",
+   "hint": "$A = qU$.",
+   "why": "$$\nA = qU = 5 \\cdot 10^{-6} \\cdot 200 = 10^{-3}\\ \\text{J} = 1\\ \\text{mJ}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The voltage between two parallel plates 4 mm apart is 120 V. Find the strength of the uniform field between them.",
+   "answer": 30,
+   "unit": "kV/m",
+   "hint": "$E = \\dfrac{U}{d}$, with $d$ in metres.",
+   "why": "$$\nE = \\frac{U}{d} = \\frac{120}{0.004} = 30\\,000\\ \\text{V/m} = 30\\ \\text{kV/m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A metal ball was placed in an electrostatic field. What is the field strength **inside** the metal?",
+   "options": [
+    "Zero",
+    "The strength of the external field",
+    "Twice the strength of the external field",
+    "Infinitely large"
+   ],
+   "answer": 0,
+   "why": "The free electrons in a conductor move until their own field fully cancels the external one. So inside a conductor $E = 0$, and the charges sit on the surface. Electrostatic shielding (the Faraday cage) is based on this."
+  },
+  {
+   "type": "choice",
+   "q": "Two charges were moved from vacuum into water ($\\varepsilon = 81$) without changing the distance. How did the force between them change?",
+   "options": [
+    "It increased 81 times",
+    "It did not change",
+    "It decreased 9 times",
+    "It decreased 81 times"
+   ],
+   "answer": 3,
+   "why": "$F = k\\dfrac{|q_1||q_2|}{\\varepsilon r^2}$: a dielectric weakens the interaction $\\varepsilon$ times. Water molecules turn in the field and partly cancel it."
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "title": "Acceleration. Uniformly accelerated motion",
+ "source": "Translated from the RU test No. 2",
+ "questions": [
+  {
+   "q": "A train reached a speed of 25 m/s in 20 s, moving with an acceleration of 0.2 m/s². In this time it travelled",
+   "options": [
+    "460 m",
+    "810 m",
+    "1440 m",
+    "1960 m",
+    "2000 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The acceleration of a body is 5 m/s². This number means that",
+   "options": [
+    "the body travels 5 m every second",
+    "the speed changes by 5 m/s every second",
+    "the speed cannot be greater than 5 m/s",
+    "the speed cannot be less than 5 m/s",
+    "the speed is 5 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The coordinate equation is $x = 100 + 4t - 3t^2$. The projection of the car's acceleration is",
+   "options": [
+    "4 m/s²",
+    "–6 m/s²",
+    "100 m/s²",
+    "–3 m/s²",
+    "3 m/s²"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The velocity vector of a body and its acceleration vector point in opposite directions if",
+   "options": [
+    "the body moves along an ellipse",
+    "the body moves in a circle",
+    "the body speeds up",
+    "the body slows down",
+    "the body moves at constant speed"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A skier covered a 100 m part of a slope in 20 s, moving with an acceleration of 0.3 m/s². The skier's speed at the start of the slope is",
+   "options": [
+    "1.5 m/s",
+    "2 m/s",
+    "2.5 m/s",
+    "3 m/s",
+    "3.5 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "While braking to a full stop a car travelled 100 m. If the initial speed was 72 km/h, its acceleration was",
+   "options": [
+    "2 m/s²",
+    "–2 m/s²",
+    "1 m/s²",
+    "–1 m/s²",
+    "0.8 m/s²"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The coordinate depends on time as $x = 8t - t^2$. The body will stop after",
+   "options": [
+    "8 s",
+    "4 s",
+    "2 s",
+    "6 s",
+    "10 s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The motion of a material point is given by $x = 2t + 5t^2$. The initial speed of the point is",
+   "options": [
+    "0",
+    "6 m/s",
+    "2 m/s",
+    "5 m/s",
+    "10 m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A cyclist moving at 18 km/h starts going down a hill. If the cyclist's acceleration is 0.8 m/s², after 6 s the speed will be",
+   "options": [
+    "9.8 m/s",
+    "130 m/s",
+    "24 m/s",
+    "2.4 m/s",
+    "86.4 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The coordinate equation is $x = 100 + 4t - 3t^2$. The coordinate of the car at the initial moment is",
+   "options": [
+    "4 m",
+    "3 m",
+    "–6 m",
+    "100 m",
+    "–3 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Moving with an acceleration of 0.2 m/s², a car increases its speed from 54 km/h to 72 km/h in",
+   "options": [
+    "25 s",
+    "0.04 s",
+    "0.4 s",
+    "0.01 s",
+    "90 s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Starting from a stop with uniform acceleration, a tram covered 30 m in 10 s. At the end of this distance its speed was",
+   "options": [
+    "3 m/s",
+    "7.5 m/s",
+    "9 m/s",
+    "6 m/s",
+    "4.5 m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "From the graph in the figure, the equation $\\upsilon_x = \\upsilon_x(t)$ is",
+   "options": [
+    "$\\upsilon_x = 10 + 8t$",
+    "$\\upsilon_x = -1.25t$",
+    "$\\upsilon_x = 1.25t$",
+    "$\\upsilon_x = 10 - 8t$",
+    "$\\upsilon_x = 8t$"
+   ],
+   "answer": "C",
+   "fig": "02-en-q13"
+  },
+  {
+   "q": "A rocket moves with an acceleration of 45 m/s² and at some moment reaches a speed of 900 m/s. The distance covered in the next 2 s is",
+   "options": [
+    "2000 m",
+    "2100 m",
+    "1890 m",
+    "2070 m",
+    "1000 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "In straight-line motion the directions of velocity and acceleration do not coincide. This means that",
+   "options": [
+    "the body is at rest",
+    "the body has started moving",
+    "the body moves uniformly",
+    "the body moves with uniform deceleration",
+    "the body is speeding up"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A material point moves with an acceleration of 0.3 m/s². The initial speed is 4 m/s. The speed will increase by 30 % after",
+   "options": [
+    "5 s",
+    "10 s",
+    "3 s",
+    "4 s",
+    "6 s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The magnitude of the displacement of a material point whose speed changes as $\\upsilon = 2 - 2t$ (m/s), 4 s after the start of motion, is",
+   "options": [
+    "10 m",
+    "1 m",
+    "10 cm",
+    "8 m",
+    "8 cm"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The formula $\\upsilon = at$ corresponds to the graph",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "5",
+    "3"
+   ],
+   "answer": "C",
+   "fig": "02-en-q18"
+  },
+  {
+   "q": "A car approaching a slope had a speed of 15 m/s. Going down, it began to move with an acceleration of 0.5 m/s². The speed the car will have 0.5 min after the start of the descent is",
+   "options": [
+    "30 m/s",
+    "15 m/s",
+    "60 m/s",
+    "25 m/s",
+    "45 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A car was moving at 4 m/s, then switched off the engine and began braking with an acceleration of 1 m/s². In 5 s from the start of braking it will travel",
+   "options": [
+    "8 m",
+    "7.5 m",
+    "6 m",
+    "3.5 m",
+    "5 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A skier covered a 300 m slope in 30 s, moving with an acceleration of 0.5 m/s². The skier's speed at the start of the slope is",
+   "options": [
+    "2 m/s",
+    "3 m/s",
+    "1.5 m/s",
+    "2.5 m/s",
+    "3.5 m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Two points move along the $OX$ axis: the first as $x_1 = 10 + 2t$, the second as $x_2 = 4 + 5t$. They will meet at the moment",
+   "options": [
+    "$t = 1$ s",
+    "$t = 5$ s",
+    "$t = 3$ s",
+    "$t = 4$ s",
+    "$t = 2$ s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The velocity projection depends on time as $\\upsilon_x = 2 + 3t$. The equation for the displacement projection is",
+   "options": [
+    "$S_x = 3t + t^2$",
+    "$S_x = 3t + 2t^2$",
+    "$S_x = 1.5t^2$",
+    "$S_x = 2t + 3t^2$",
+    "$S_x = 2t + 1.5t^2$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A ball starts from rest with uniform acceleration. The displacement projection is 0.6 m in time $t = 1$ s. The acceleration projection is",
+   "options": [
+    "–1.2 m/s²",
+    "0.6 m/s²",
+    "1.2 m/s²",
+    "1.44 m/s²",
+    "–0.6 m/s²"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Two cars leave the same point in the same direction. The second leaves 10 s after the first. How long after the second car starts will the distance between them be 70 m, if both cars have the same acceleration of 0.2 m/s²?",
+   "options": [
+    "35 s",
+    "10 s",
+    "40 s",
+    "45 s",
+    "30 s"
+   ],
+   "answer": "E"
+  }
+ ],
+ "review": {
+  "17": "The key gives B (1 m). From υ = 2 − 2t the coordinate is x = 2t − t², at t = 4 s x = −8 m, so the displacement magnitude is 8 m (answer D). The site uses D; a teacher should check."
+ }
+}

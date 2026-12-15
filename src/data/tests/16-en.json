@@ -1,0 +1,285 @@
+{
+ "title": "Electrostatics",
+ "source": "Translated from the RU test No. 16",
+ "questions": [
+  {
+   "q": "Two point charges $q$ and $2q$ at a distance $r$ from each other interact with a force $F$. Charges $2q$ and $2q$ at a distance $2r$ will interact with a force of",
+   "options": [
+    "$F$",
+    "$2F$",
+    "$0.2F$",
+    "$0.5F$",
+    "$3F$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "One of two interacting charges was doubled. For the force of interaction to stay the same, the distance between them must be",
+   "options": [
+    "decreased 2 times",
+    "decreased 4 times",
+    "increased 2 times",
+    "increased $\\sqrt{2}$ times",
+    "decreased $\\sqrt{2}$ times"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A water drop with charge $q_1 = 2$ nC merged with another drop with charge $q_2 = -4$ nC. The charge of the resulting drop is",
+   "options": [
+    "2 nC",
+    "−2 nC",
+    "6 nC",
+    "1 nC",
+    "4 nC"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Identical metal balls with charges $q_1 = 4q$, $q_2 = -8q$ and $q_3 = -2q$ were brought into contact and then separated. Each ball will have a charge of",
+   "options": [
+    "$q_1 = -2q$, $q_2 = 4q$, $q_3 = 2q$",
+    "$q_1 = 2q$, $q_2 = 2q$, $q_3 = -6q$",
+    "$q_1 = -3q$, $q_2 = -3q$, $q_3 = -3q$",
+    "$q_1 = -2q$, $q_2 = -2q$, $q_3 = -2q$",
+    "$q_1 = -4q$, $q_2 = -4q$, $q_3 = -2q$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "There are four identical metal balls with charges $q_1 = 5q$, $q_2 = 7q$, $q_3 = -3q$, $q_4 = -q$. First $q_1$ and $q_2$ were brought into contact and separated (system 1), then $q_3$ and $q_4$ (system 2). Then one ball from each system was taken, brought into contact and separated. These two balls will have charges of",
+   "options": [
+    "$3q$ and $3q$",
+    "$4q$ and $4q$",
+    "$2q$ and $2q$",
+    "$6q$ and $6q$",
+    "$5q$ and $5q$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "By friction, $5 \\cdot 10^{10}$ electrons were removed from the surface of a glass rod. The charge of the rod ($e = -1.6 \\cdot 10^{-19}$ C) is",
+   "options": [
+    "$10 \\cdot 10^{-9}$ C",
+    "$16 \\cdot 10^{-9}$ C",
+    "$8 \\cdot 10^{-7}$ C",
+    "$6 \\cdot 10^{-9}$ C",
+    "$8 \\cdot 10^{-9}$ C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When the distance between two point charges is halved, the Coulomb force between them",
+   "options": [
+    "increases 2 times",
+    "increases 4 times",
+    "decreases 2 times",
+    "decreases 4 times",
+    "decreases 6 times"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The force between two point charges is 25 N. If the distance between them is decreased 5 times, the force becomes",
+   "options": [
+    "25 N",
+    "125 N",
+    "500 N",
+    "625 N",
+    "5 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the distance between two point charges is doubled and each charge is doubled, the Coulomb force",
+   "options": [
+    "increases 2 times",
+    "increases 4 times",
+    "decreases 2 times",
+    "decreases 4 times",
+    "does not change"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Two identical metal balls with charges $+q$ and $+q$ were brought into contact and moved back to the same distance. The magnitude of the force of interaction",
+   "options": [
+    "increases 2 times",
+    "increases 4 times",
+    "decreases 4 times",
+    "decreases 2 times",
+    "does not change"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Charges of 1 μC and 10 nC interact in air with a force of 9 mN at a distance of ($k = 9 \\cdot 10^9$ N·m²/C²)",
+   "options": [
+    "5 cm",
+    "10 cm",
+    "20 cm",
+    "35 cm",
+    "40 cm"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Two electrons $3 \\cdot 10^{-8}$ cm apart repel with a force of ($k = 9 \\cdot 10^9$ N·m²/C², $e = -1.6 \\cdot 10^{-19}$ C)",
+   "options": [
+    "$7.18 \\cdot 10^{-9}$ N",
+    "$4.09 \\cdot 10^{-9}$ N",
+    "$1.08 \\cdot 10^{-9}$ N",
+    "$2.56 \\cdot 10^{-9}$ N",
+    "$9.01 \\cdot 10^{-9}$ N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A charge of $4\\pi \\cdot 10^{-8}$ C is spread over the surface of a metal ball of radius 0.2 m. The surface charge density is",
+   "options": [
+    "$2.5 \\cdot 10^{-9}$ C/m²",
+    "$2 \\cdot 10^{-7}$ C/m²",
+    "$2.5 \\cdot 10^{-7}$ C/m²",
+    "$2.5 \\cdot 10^{-8}$ C/m²",
+    "$0.5 \\cdot 10^{-7}$ C/m²"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Two identical point charges interact in vacuum with a force of 0.1 N. The distance between the charges is 6 cm. The magnitude of the charges is",
+   "options": [
+    "0.2 μC",
+    "0.5 μC",
+    "0.3 μC",
+    "0.7 μC",
+    "0.6 μC"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Two charges of $3.3 \\cdot 10^{-8}$ C each, separated by a layer of mica, interact with a force of $5 \\cdot 10^{-2}$ N. The thickness of the mica layer if its dielectric constant is 8 is",
+   "options": [
+    "$7 \\cdot 10^{-3}$ m",
+    "$4 \\cdot 10^{-3}$ m",
+    "$1 \\cdot 10^{-3}$ m",
+    "$5 \\cdot 10^{-3}$ m",
+    "$9 \\cdot 10^{-3}$ m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A charge of $1.3 \\cdot 10^{-9}$ C in kerosene at a distance of 0.005 m attracts a second charge with a force of $2 \\cdot 10^{-4}$ N. The magnitude of the second charge (dielectric constant of kerosene 2) is",
+   "options": [
+    "$0.4 \\cdot 10^{-9}$ C",
+    "$0.2 \\cdot 10^{-9}$ C",
+    "$0.8 \\cdot 10^{-9}$ C",
+    "$0.5 \\cdot 10^{-9}$ C",
+    "$0.7 \\cdot 10^{-9}$ C"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Charged balls 2 m apart repel with a force of 1 N. The total charge of the balls is $5 \\cdot 10^{-5}$ C. How is the charge divided between the balls?",
+   "options": [
+    "$2.4 \\cdot 10^{-5}$ C and $2.6 \\cdot 10^{-5}$ C",
+    "$4.5 \\cdot 10^{-5}$ C and $0.5 \\cdot 10^{-5}$ C",
+    "$0.9 \\cdot 10^{-5}$ C and $4.1 \\cdot 10^{-5}$ C",
+    "$2.5 \\cdot 10^{-5}$ C and $2.5 \\cdot 10^{-5}$ C",
+    "$3.8 \\cdot 10^{-5}$ C and $1.2 \\cdot 10^{-5}$ C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Two charges of $4 \\cdot 10^{-8}$ C each, separated by a layer of mica 1 cm thick, interact with a force of $1.8 \\cdot 10^{-2}$ N. The dielectric constant of mica is",
+   "options": [
+    "5",
+    "8",
+    "3",
+    "1",
+    "9"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Two charges in air 0.05 m apart act on each other with a force of $1.2 \\cdot 10^{-4}$ N, and in a non-conducting liquid 0.12 m apart with a force of $1.5 \\cdot 10^{-5}$ N. The dielectric constant of the liquid is",
+   "options": [
+    "2.9",
+    "1.8",
+    "1.1",
+    "1.4",
+    "2.1"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Two point charges were moved from vacuum into water ($\\varepsilon = 81$) and the distance between them was decreased 3 times. The force of interaction",
+   "options": [
+    "decreased 3 times",
+    "decreased 9 times",
+    "decreased 27 times",
+    "decreased 81 times",
+    "decreased 243 times"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Charges of 90 nC and 10 nC are 4 cm apart. Where must a third charge be placed so that the forces acting on it from the other two are equal in magnitude and opposite in direction?",
+   "options": [
+    "1 cm from the smaller and 3 cm from the larger charge",
+    "0.5 cm from the smaller and 3.5 cm from the larger charge",
+    "3.5 cm from the smaller and 0.5 cm from the larger charge",
+    "3 cm from the smaller and 1 cm from the larger charge",
+    "2 cm from the smaller and 2 cm from the larger charge"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A 2 g ball with a charge of $3 \\cdot 10^{-8}$ C hangs on a silk thread in air. A ball with a like charge of $2.4 \\cdot 10^{-7}$ C was placed 10 cm below it. The tension of the thread is",
+   "options": [
+    "$2.47 \\cdot 10^{-2}$ N",
+    "$5.39 \\cdot 10^{-2}$ N",
+    "$1.31 \\cdot 10^{-2}$ N",
+    "$9.14 \\cdot 10^{-2}$ N",
+    "$3.08 \\cdot 10^{-2}$ N"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A conducting ball with a charge of $1.8 \\cdot 10^{-8}$ C was brought into contact with two identical balls: one with a charge of $-0.3 \\cdot 10^{-8}$ C, the other uncharged. The charge of each ball afterwards is",
+   "options": [
+    "$0.3 \\cdot 10^{-8}$ C",
+    "$1.8 \\cdot 10^{-8}$ C",
+    "$0.5 \\cdot 10^{-8}$ C",
+    "$0.6 \\cdot 10^{-8}$ C",
+    "$1.2 \\cdot 10^{-8}$ C"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A thin silk thread can withstand a tension of 10 mN. A 0.6 g ball with a charge of +110 nC hangs on the thread. A ball with a charge of −13 nC is brought up to it from below along the line of the thread. At what distance between the balls will the thread break?",
+   "options": [
+    "3.1 cm",
+    "5.8 cm",
+    "0.5 cm",
+    "4.9 cm",
+    "5.1 cm"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Three identical point charges of 20 nC each are at the vertices of an equilateral triangle. A force of 10 mN acts on each charge. The side of the triangle is",
+   "options": [
+    "3.1 cm",
+    "1.8 cm",
+    "0.5 cm",
+    "4.9 cm",
+    "2.5 cm"
+   ],
+   "answer": "E"
+  }
+ ],
+ "review": {
+  "14": "In the original the distance was \"6 m\"; then the charge would be 20 μC, and there is no such option. The key answer A (0.2 μC) comes out at 6 cm, so the problem was corrected.",
+  "23": "In the original, options A and D were the same ($0.3 \\cdot 10^{-8}$ C); D was replaced by $0.6 \\cdot 10^{-8}$ C. The answer C follows the key."
+ }
+}

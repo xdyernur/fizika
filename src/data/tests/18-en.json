@@ -1,0 +1,289 @@
+{
+ "title": "Direct current. Ohm's law",
+ "source": "Translated from the RU test No. 18",
+ "questions": [
+  {
+   "q": "The resistivity of an aluminium wire 100 m long with a cross-section of 2 mm² is 0.028 μΩ·m. Its resistance is",
+   "options": [
+    "2.2 Ω",
+    "1.9 Ω",
+    "1.4 Ω",
+    "2.5 Ω",
+    "2.7 Ω"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A current of 5 A flows in a conductor with a cross-section of 10 mm²; the concentration of free electrons is $9 \\cdot 10^{28}$ m⁻³. The drift speed of the electrons is",
+   "options": [
+    "0.015 mm/s",
+    "0.014 mm/s",
+    "0.061 mm/s",
+    "0.024 mm/s",
+    "0.035 mm/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "An electric hotplate is connected to a 220 V mains. The resistance of the coil in operation is 55 Ω. The current in the coil is",
+   "options": [
+    "4 A",
+    "2 A",
+    "1 A",
+    "5 A",
+    "3 A"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The voltage drop across a resistance $R = 6$ Ω if a charge of 3 C passes through it in 10 s is",
+   "options": [
+    "2.1 V",
+    "1.9 V",
+    "2.2 V",
+    "1.8 V",
+    "1.4 V"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the resistance was halved, the current increased 3 times. The voltage across the section",
+   "options": [
+    "increased 1.5 times",
+    "decreased 1.5 times",
+    "increased 3 times",
+    "decreased 3 times",
+    "did not change"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In a series connection of conductors the quantity that is the same for all of them is",
+   "options": [
+    "voltage",
+    "resistance",
+    "current",
+    "power",
+    "all of the above"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A wire of resistance $R$ was cut into $n$ equal parts and the pieces were connected in parallel. The total resistance",
+   "options": [
+    "decreased $n^2$ times",
+    "increased $n^2$ times",
+    "decreased $n^2 - 1$ times",
+    "increased $n^2 + 1$ times",
+    "did not change"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Four lamps are connected in a circuit (see figure). Connected in series with the source are",
+   "options": [
+    "lamps 1 and 3",
+    "lamps 1 and 4",
+    "lamps 2 and 3",
+    "lamps 1 and 2",
+    "lamps 2 and 4"
+   ],
+   "answer": "B",
+   "fig": "18-kz-q4"
+  },
+  {
+   "q": "The ratio of currents $I_1/I_2$ if $R_1 = 12$ Ω, $R_2 = 4$ Ω is",
+   "options": [
+    "1/4",
+    "1/5",
+    "1/3",
+    "1/6",
+    "2/3"
+   ],
+   "answer": "C",
+   "fig": "18-kz-q16"
+  },
+  {
+   "q": "Resistors are connected in parallel. A current of 6 A flows through the 120 Ω resistor. The current through the 80 Ω resistor is",
+   "options": [
+    "9 A",
+    "4 A",
+    "8 A",
+    "11 A",
+    "7 A"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A wire of resistance 36 Ω was cut into equal parts, which were connected in parallel. The resistance of the combination is 1 Ω. The wire was cut into",
+   "options": [
+    "6 parts",
+    "8 parts",
+    "9 parts",
+    "5 parts",
+    "7 parts"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Three equal resistances of 12 Ω each are connected in parallel. The total resistance is",
+   "options": [
+    "1 Ω",
+    "5 Ω",
+    "3 Ω",
+    "4 Ω",
+    "2 Ω"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A copper conductor is at 0 °C. To triple its resistance, the temperature must be raised by ($\\alpha = 0.0033$ K⁻¹)",
+   "options": [
+    "≈ 900 °C",
+    "≈ 1600 °C",
+    "≈ 1200 °C",
+    "≈ 400 °C",
+    "≈ 600 °C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "540 C passes through the filament of a lamp every 5 min. The current in the lamp is",
+   "options": [
+    "1.8 A",
+    "1.2 A",
+    "2.4 A",
+    "3.2 A",
+    "1.1 A"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The resistance of an aluminium wire 0.9 km long with a cross-section of 10 mm² is 2.5 Ω. The resistivity is",
+   "options": [
+    "0.067 Ω·mm²/m",
+    "0.045 Ω·mm²/m",
+    "0.028 Ω·mm²/m",
+    "0.031 Ω·mm²/m",
+    "0.054 Ω·mm²/m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The current through a light bulb is 0.22 A. What charge passes through it in 10 s?",
+   "options": [
+    "2.2 C",
+    "1.9 C",
+    "1.2 C",
+    "3.4 C",
+    "2.5 C"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What voltage must be applied to a conductor with a resistance of 0.25 Ω for the current to be 30 A?",
+   "options": [
+    "5.4 V",
+    "4.9 V",
+    "7.1 V",
+    "7.5 V",
+    "4.2 V"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A current of 4 A flows through a conductor 120 m long with a cross-section of 0.1 mm² at a voltage of 220 V. The resistivity of the conductor is",
+   "options": [
+    "0.046 Ω·mm²/m",
+    "0.102 Ω·mm²/m",
+    "0.034 Ω·mm²/m",
+    "0.098 Ω·mm²/m",
+    "0.074 Ω·mm²/m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The ammeter shows 2 A. $R_1 = 2$ Ω, $R_2 = 10$ Ω, $R_3 = 15$ Ω, $R_4 = 4$ Ω. The current in the circuit is",
+   "options": [
+    "5 A",
+    "4 A",
+    "2 A",
+    "6 A",
+    "3 A"
+   ],
+   "answer": "A",
+   "fig": "18-ru-q19"
+  },
+  {
+   "q": "Calculate the resistance of the circuit shown in the figure if $R = 1$ Ω",
+   "options": [
+    "1 Ω",
+    "2 Ω",
+    "3 Ω",
+    "4 Ω",
+    "5 Ω"
+   ],
+   "answer": "A",
+   "fig": "18-ru-q20"
+  },
+  {
+   "q": "All the resistors are identical, $R = 2$ Ω. Find the current in the circuit if a voltage $U = 55$ V is applied",
+   "options": [
+    "30 A",
+    "10 A",
+    "40 A",
+    "50 A",
+    "20 A"
+   ],
+   "answer": "B",
+   "fig": "18-ru-q21"
+  },
+  {
+   "q": "The emf of a source is 220 V, its internal resistance 1.5 Ω. For the current to be 2 A, the resistance of the external circuit must be",
+   "options": [
+    "10 Ω",
+    "2 Ω",
+    "8 Ω",
+    "1.5 Ω",
+    "108.5 Ω"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A light bulb is powered by a cell with an emf of 1.5 V; the current is 0.2 A. The work of the external forces in the cell in 1 min is",
+   "options": [
+    "162 J",
+    "54 J",
+    "27 J",
+    "9 J",
+    "18 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The resistance of a metal wire is 25 Ω at 20 °C and 20 Ω at 60 °C. The temperature coefficient of resistance (taking $\\alpha \\approx \\dfrac{R_2 - R_1}{R_1\\Delta t}$) is",
+   "options": [
+    "$-0.5 \\cdot 10^{-3}$ K⁻¹",
+    "$-1.5 \\cdot 10^{-3}$ K⁻¹",
+    "$-2.5 \\cdot 10^{-3}$ K⁻¹",
+    "$-3.5 \\cdot 10^{-3}$ K⁻¹",
+    "$-5 \\cdot 10^{-3}$ K⁻¹"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A conductor 6 m long has a resistance of 3 Ω. A conductor of the same metal and cross-section 10 m long has a resistance of",
+   "options": [
+    "1.2 Ω",
+    "20 Ω",
+    "5 Ω",
+    "1.8 Ω",
+    "0.5 Ω"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "24": "The key answer E ($-5 \\cdot 10^{-3}$ K⁻¹) is the approximation $\\alpha = \\Delta R/(R_1\\Delta t)$. An exact calculation with $R = R_0(1 + \\alpha t)$ gives ≈ $-4.5 \\cdot 10^{-3}$ K⁻¹. The approximation to be used was added to the question."
+ }
+}

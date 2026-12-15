@@ -265,7 +265,7 @@ export async function importLocal(uid: string) {
   const have = new Set((await myResults(uid)).map(r => r.n));
   for (let n = 1; n <= 30; n++) {
     if (have.has(n)) continue;
-    const loc = (['kk', 'ru'] as const).map(l => ({ l, r: load(`result-${l}-${n}`) })).filter(x => x.r && typeof x.r.score === 'number');
+    const loc = (['kk', 'ru', 'en'] as const).map(l => ({ l, r: load(`result-${l}-${n}`) })).filter(x => x.r && typeof x.r.score === 'number');
     if (!loc.length) continue;
     const top = loc.sort((a, b) => b.r.score - a.r.score)[0];
     await recordResult(uid, n, top.l, top.r.score, top.r.total, top.r.at || Date.now()).catch(() => {});

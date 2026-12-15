@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Which quantity stays constant in an **isothermal** process (the mass of gas does not change)?",
+   "options": [
+    "Temperature; $pV = \\text{const}$ holds",
+    "Pressure; $V/T = \\text{const}$ holds",
+    "Volume; $p/T = \\text{const}$ holds",
+    "All quantities change"
+   ],
+   "answer": 0,
+   "why": "\"Iso-thermal\" means the same temperature. This is the Boyle–Mariotte law: $pV = \\text{const}$. An isobaric process is at constant pressure, an isochoric one at constant volume."
+  },
+  {
+   "type": "num",
+   "q": "A gas was compressed isothermally from 6 L to 2 L. The initial pressure is 100 kPa. Find the final pressure.",
+   "answer": 300,
+   "unit": "kPa",
+   "hint": "$p_1V_1 = p_2V_2$.",
+   "why": "$$\np_2 = \\frac{p_1V_1}{V_2} = \\frac{100 \\cdot 6}{2} = 300\\ \\text{kPa}.\n$$\n\nThe volume decreased 3 times, so the pressure increased 3 times."
+  },
+  {
+   "type": "num",
+   "q": "A gas was heated isobarically from 300 K to 450 K. The initial volume is 4 L. Find the final volume.",
+   "answer": 6,
+   "unit": "L",
+   "hint": "$\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$.",
+   "why": "$$\nV_2 = V_1 \\frac{T_2}{T_1} = 4 \\cdot \\frac{450}{300} = 6\\ \\text{L}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "In a closed cylinder a gas at 27 °C has a pressure of 3 MPa. What will the pressure be if the cylinder is heated to 127 °C?",
+   "answer": 4,
+   "unit": "MPa",
+   "hint": "The volume does not change: $\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}$. Be sure to convert the temperatures to kelvins!",
+   "why": "$T_1 = 300$ K, $T_2 = 400$ K.\n\n$$\np_2 = p_1 \\frac{T_2}{T_1} = 3 \\cdot \\frac{400}{300} = 4\\ \\text{MPa}.\n$$\n\nIf degrees Celsius are substituted by mistake, the wrong answer 14.1 MPa comes out."
+  },
+  {
+   "type": "choice",
+   "q": "What does the graph of an **isochoric** process look like in $p$ and $T$ (absolute temperature) axes?",
+   "options": [
+    "A straight line parallel to the $T$ axis",
+    "A hyperbola",
+    "A straight line whose extension passes through the origin",
+    "A straight line parallel to the $p$ axis"
+   ],
+   "answer": 2,
+   "why": "At $V = \\text{const}$ the pressure is proportional to the temperature: $p = \\text{const} \\cdot T$. This is a straight line through the origin. A hyperbola is an isotherm in $p$, $V$ axes."
+  },
+  {
+   "type": "choice",
+   "q": "The absolute temperature of a gas was doubled and its volume halved. How did the pressure change?",
+   "options": [
+    "It did not change",
+    "It increased 2 times",
+    "It decreased 4 times",
+    "It increased 4 times"
+   ],
+   "answer": 3,
+   "why": "From $\\dfrac{pV}{T} = \\text{const}$: $p = \\text{const} \\cdot \\dfrac{T}{V}$. The numerator doubled and the denominator halved, so the pressure increased $2 \\cdot 2 = 4$ times."
+  },
+  {
+   "type": "num",
+   "q": "A gas at a pressure of 100 kPa and a temperature of 300 K occupies 3 L. What will the pressure be if the volume is reduced to 1 L and the temperature raised to 400 K?",
+   "answer": 400,
+   "unit": "kPa",
+   "hint": "The combined gas law: $\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2}$.",
+   "why": "$$\np_2 = \\frac{p_1V_1T_2}{T_1V_2} = \\frac{100 \\cdot 3 \\cdot 400}{300 \\cdot 1} = 400\\ \\text{kPa}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What is true for **saturated** vapour at constant temperature?",
+   "options": [
+    "Its pressure rises on compression, as for an ideal gas",
+    "Its pressure does not depend on volume: on compression part of the vapour condenses",
+    "It cannot exist next to the liquid",
+    "Its pressure always equals atmospheric pressure"
+   ],
+   "answer": 1,
+   "why": "Saturated vapour is in dynamic equilibrium with the liquid: as many molecules leave as return. On compression the extra vapour turns into liquid and the pressure stays the same. It depends only on temperature."
+  },
+  {
+   "type": "num",
+   "q": "The partial pressure of water vapour in the air is 1.2 kPa, and the saturated vapour pressure at this temperature is 2.4 kPa. Find the relative humidity.",
+   "answer": 50,
+   "unit": "%",
+   "hint": "$\\varphi = \\dfrac{p}{p_{s}} \\cdot 100\\%$.",
+   "why": "$$\n\\varphi = \\frac{1.2}{2.4} \\cdot 100\\% = 50\\%.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Why does **dew** form on the grass on a summer morning?",
+   "options": [
+    "At night the air cools to the dew point, the vapour becomes saturated and condenses",
+    "During the day plants give off water",
+    "At night the atmospheric pressure rises",
+    "Water rises from the soil"
+   ],
+   "answer": 0,
+   "why": "The amount of vapour in the air hardly changes, but the saturated vapour pressure falls as the air cools. When the temperature drops to the **dew point**, the relative humidity reaches 100 %, and the extra vapour condenses on the cold grass."
+  }
+ ]
+}

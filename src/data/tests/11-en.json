@@ -1,0 +1,285 @@
+{
+ "title": "Mechanical oscillations and waves",
+ "source": "Translated from the RU test No. 11",
+ "questions": [
+  {
+   "q": "Give the equation of harmonic oscillations of a simple pendulum 2.5 m long if the amplitude is 0.1 m ($g = 10$ m/s²).",
+   "options": [
+    "$x = 2.5\\sin 0.1t$",
+    "$x = 0.1\\sin 2t$",
+    "$x = 0.5\\sin 0.1t$",
+    "$x = 10\\sin 0.1t$",
+    "$x = 0.1\\sin 10t$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The equation of oscillation is $x = 0.4\\sin 5\\pi t$. Find the amplitude and the displacement at $t = 0.1$ s.",
+   "options": [
+    "0.3 m; 0.4 m",
+    "0.2 m; 0.9 m",
+    "0.1 m; 1.4 m",
+    "0.2 m; 0.2 m",
+    "0.4 m; 0.4 m"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The number of oscillations of a material point in 5 s at a frequency of 440 Hz is",
+   "options": [
+    "1100",
+    "2200",
+    "88",
+    "1000",
+    "3600"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Find the wavelength of sound waves with a frequency of 17 Hz (speed of sound 340 m/s).",
+   "options": [
+    "20 m",
+    "35 m",
+    "40 m",
+    "10 m",
+    "15 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "From the graph choose the equation of harmonic oscillations ($x$ in metres).",
+   "options": [
+    "$x = 0.5\\cos 3\\pi t$",
+    "$x = 0.4\\cos \\pi t$",
+    "$x = 0.6\\cos 2\\pi t$",
+    "$x = 0.2\\cos 5\\pi t$",
+    "$x = 0$"
+   ],
+   "answer": "D",
+   "fig": "11-kz-q1-en"
+  },
+  {
+   "q": "A spring with a 5 kg load attached makes 45 oscillations per minute. Find the stiffness of the spring.",
+   "options": [
+    "≈ 210 N/m",
+    "≈ 100 N/m",
+    "≈ 110 N/m",
+    "≈ 330 N/m",
+    "≈ 310 N/m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "An 8 kg load hanging on a spring oscillates harmonically with period $T$. To reduce the period to $T/2$, the mass to be removed is",
+   "options": [
+    "4 kg",
+    "3 kg",
+    "6 kg",
+    "1 kg",
+    "2 kg"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The amplitude of a simple pendulum is 10 cm, the maximum speed of the bob 0.5 m/s. The length of the pendulum is ($g = 10$ m/s²)",
+   "options": [
+    "0.2 m",
+    "0.04 m",
+    "0.02 m",
+    "0.4 m",
+    "0.5 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A simple pendulum was taken from the Earth to a planet where the free-fall acceleration is twice as large. Its period of free oscillations",
+   "options": [
+    "decreases $\\sqrt{2}$ times",
+    "decreases 2 times",
+    "increases $\\sqrt{2}$ times",
+    "increases 2 times",
+    "decreases 4 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A simple pendulum 30 cm long oscillates with an amplitude of 0.09 m. When the amplitude is reduced to 0.01 m, its period",
+   "options": [
+    "decreases 3 times",
+    "increases 9 times",
+    "increases 3 times",
+    "decreases 9 times",
+    "does not change"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When the mass of a load hanging on a spring is increased 9 times, the frequency of this spring pendulum",
+   "options": [
+    "decreases 9 times",
+    "increases 9 times",
+    "increases 3 times",
+    "does not change",
+    "decreases 3 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A load hanging on a spring of stiffness 200 N/m oscillates as $x = 0.1\\sin 5t$. The mass of the load is",
+   "options": [
+    "4 kg",
+    "2 kg",
+    "1 kg",
+    "8 kg",
+    "6 kg"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 50 g load hanging on a spring of stiffness 20 N/m makes 20 oscillations in",
+   "options": [
+    "2 s",
+    "$4\\pi$ s",
+    "4 s",
+    "$0.5\\pi$ s",
+    "$2\\pi$ s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A simple pendulum 160 cm long makes 10 oscillations in ($g = 10$ m/s²)",
+   "options": [
+    "$12\\pi$ s",
+    "$5\\pi$ s",
+    "$7\\pi$ s",
+    "$8\\pi$ s",
+    "$4\\pi$ s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A load on a thread oscillates as $x = 0.25\\cos 2t$. The magnitude of the acceleration amplitude of the load is",
+   "options": [
+    "1 m/s²",
+    "4 m/s²",
+    "0.7 m/s²",
+    "6 m/s²",
+    "2.5 m/s²"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "If a body is hung on a spring, the spring stretches by $x$. The period of such a spring pendulum can be found by the formula",
+   "options": [
+    "$T = 2\\pi\\sqrt{\\dfrac{x + 1}{g}}$",
+    "$T = 2\\pi\\sqrt{\\dfrac{x}{g - 1}}$",
+    "$T = 2\\pi\\sqrt{\\dfrac{g}{x}}$",
+    "$T = 2\\pi\\sqrt{\\dfrac{x}{g}}$",
+    "$T = 2\\pi\\sqrt{\\dfrac{d}{g}}$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A load hanging on a spring oscillates with frequency $\\nu$. The extension of the spring at equilibrium is",
+   "options": [
+    "$x = \\dfrac{g}{(2\\pi\\nu)^2}$",
+    "$x = \\dfrac{g}{(2\\pi + \\nu)^2}$",
+    "$x = \\dfrac{2g}{(2\\pi\\nu)^2}$",
+    "$x = \\dfrac{3g}{(2\\pi\\nu)^2}$",
+    "$x = \\dfrac{g}{(2\\pi - \\nu)^2}$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "If the length of a simple pendulum's thread is reduced by 32 cm, the period decreases by 40 %. The original length of the thread is",
+   "options": [
+    "20 cm",
+    "10 cm",
+    "50 cm",
+    "15 cm",
+    "40 cm"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Find the distance between the second and fifth crests of a wave if the wavelength of the travelling wave is 0.6 m.",
+   "options": [
+    "2.5 m",
+    "3.4 m",
+    "1.2 m",
+    "0.6 m",
+    "1.8 m"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A wave with a frequency of 5 Hz travels at 3 m/s. The phase difference between two points 20 cm apart on a line along the direction of propagation is",
+   "options": [
+    "$5\\pi/4$",
+    "$2\\pi/5$",
+    "$2\\pi/3$",
+    "$3\\pi/7$",
+    "$\\pi/3$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The equation of oscillation of a wave source is $x = 2\\sin 100\\pi t$, the speed of propagation in the medium is 200 m/s. The wavelength is",
+   "options": [
+    "1 m",
+    "3 m",
+    "4 m",
+    "5 m",
+    "7 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "When the frequency of the source is doubled, the wavelength of sound in air",
+   "options": [
+    "decreases 4 times",
+    "increases 2 times",
+    "decreases 2 times",
+    "increases 4 times",
+    "does not change"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A bullet and the sound of the shot reached a height of 680 m at the same time. Find the initial speed of the bullet if the speed of sound is 340 m/s. The shot was fired vertically upwards (ignore resistance to the bullet's motion, $g = 10$ m/s²).",
+   "options": [
+    "140 m/s",
+    "300 m/s",
+    "420 m/s",
+    "350 m/s",
+    "450 m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A sound wave with a period of 0.01 s travels in air (speed of sound 340 m/s). The phase difference between two points on one line with the source, 1.7 m apart, is",
+   "options": [
+    "$2\\pi$",
+    "$\\pi/2$",
+    "$\\pi/3$",
+    "$\\pi$",
+    "$4\\pi$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "An observer heard a sound signal 4 s after the source started. If the sound frequency is 1 kHz and the wavelength 32 cm, the observer is at a distance from the source of",
+   "options": [
+    "2430 m",
+    "1540 m",
+    "1280 m",
+    "2640 m",
+    "1410 m"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "17": "The original said \"the maximum extension of the spring\". The key answer A is the extension at equilibrium (mg = kx), so the wording was clarified."
+ }
+}

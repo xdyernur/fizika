@@ -7,6 +7,8 @@ const T = {
     hint: 'Зарядтарды саусақпен немесе тінтуірмен жылжытыңыз. Күш сызықтары оң зарядтан басталып, теріс зарядта аяқталады. Сызықтар жиі жерде өріс күштірек.' },
   ru: { t: 'Силовые линии двух зарядов', q2: 'Второй заряд q₂:', rep: 'отталкиваются', att: 'притягиваются',
     hint: 'Перетаскивайте заряды пальцем или мышью. Силовые линии начинаются на положительном заряде и заканчиваются на отрицательном. Где линии гуще, там поле сильнее.' },
+  en: { t: 'Field lines of two charges', q2: 'Second charge q₂:', rep: 'repel', att: 'attract',
+    hint: 'Drag the charges with your finger or mouse. Field lines start on the positive charge and end on the negative one. Where the lines are denser, the field is stronger.' },
 };
 const QS = [1, -1, 2, -2], WCM = 20;
 
@@ -59,7 +61,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
       if (p.q > 0) { g.moveTo(p.x, p.y - 6); g.lineTo(p.x, p.y + 6); } g.stroke();
     }
     const rcm = Math.hypot(P[0].x - P[1].x, P[0].y - P[1].y) / W * WCM;
-    text(g, `r = ${fmt(rcm)} ${lang === 'ru' ? 'см' : 'см'}`, 10, H - 10, COL.MUT);
+    text(g, `r = ${fmt(rcm)} ${lang !== 'kk' ? 'см' : 'см'}`, 10, H - 10, COL.MUT);
     out.textContent = `F = k·|q₁q₂|/r² · ${ch[1].q > 0 ? L.rep : L.att}`;
   });
 

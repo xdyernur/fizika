@@ -7,6 +7,8 @@ const T = {
     hint: 'Иінтірек тепе-теңдікте болуы үшін M₁ = M₂ болуы керек, яғни m₁d₁ = m₂d₂. Мысалы, 2 кг жүкті 3 бөлікке, 3 кг жүкті 2 бөлікке іліп көріңіз.' },
   ru: { t: 'Рычаг: правило моментов', m1: 'Слева m₁', d1: 'Плечо d₁', m2: 'Справа m₂', d2: 'Плечо d₂', eq: 'Равновесие', l: 'перевешивает левая сторона', r: 'перевешивает правая сторона',
     hint: 'Рычаг в равновесии, когда M₁ = M₂, то есть m₁d₁ = m₂d₂. Например, повесьте 2 кг на 3 деление, а 3 кг на 2 деление.' },
+  en: { t: 'Lever: the law of moments', m1: 'Left m₁', d1: 'Arm d₁', m2: 'Right m₂', d2: 'Arm d₂', eq: 'Balance', l: 'the left side is heavier', r: 'the right side is heavier',
+    hint: 'A lever is in balance when M₁ = M₂, that is m₁d₁ = m₂d₂. For example, hang 2 kg on mark 3 and 3 kg on mark 2.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {

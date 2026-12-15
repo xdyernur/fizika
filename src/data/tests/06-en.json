@@ -1,0 +1,284 @@
+{
+ "title": "Hydrodynamics. Pascal's law. Archimedes' force. Bernoulli's equation",
+ "source": "Translated from the RU test No. 6",
+ "questions": [
+  {
+   "q": "Water flows in a pipe of varying cross-section. In a section of area 15 cm² the flow speed is 2 m/s; the flow speed in a section of area 10 cm² is",
+   "options": [
+    "3 m/s",
+    "4 m/s",
+    "1.5 m/s",
+    "1.3 m/s",
+    "2 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The wind exerts a pressure of 80 Pa on a yacht sail of area 60 m². The force acting on the sail is",
+   "options": [
+    "480 N",
+    "13 500 N",
+    "19 200 N",
+    "135 N",
+    "4800 N"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The pressure on the floor from a carpet weighing 200 N with an area of 4 m² is",
+   "options": [
+    "80 Pa",
+    "800 Pa",
+    "5 Pa",
+    "$2 \\cdot 10^{-2}$ Pa",
+    "50 Pa"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "At the foot of a mountain a barometer shows 760 mmHg, and at the top 722 mmHg. Find the height of the mountain (the pressure changes by 1 mmHg for every 12 m of height).",
+   "options": [
+    "456 m",
+    "435 m",
+    "380 m",
+    "124 m",
+    "480 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "To calculate the pressure of a liquid on the bottom of a vessel you need to know",
+   "options": [
+    "the volume of the vessel",
+    "the weight and volume of the vessel",
+    "the density and height of the liquid column",
+    "the area of the vessel's bottom",
+    "the weight and height of the liquid column"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Find the atmospheric pressure in a mine at a depth of 360 m if the pressure at the Earth's surface is 760 mmHg (the pressure changes by 1 mmHg for every 12 m of height)",
+   "options": [
+    "780 mmHg",
+    "730 mmHg",
+    "790 mmHg",
+    "760 mmHg",
+    "720 mmHg"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "In a hydraulic press a force of 100 N acts on the small piston of area 10 cm². The force acting on the large piston of area 1 m² is",
+   "options": [
+    "100 N",
+    "1000 N",
+    "10 N",
+    "100 000 N",
+    "10 000 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "If a carpet of area 14 m² exerts a pressure of 50 Pa on the floor, its weight is",
+   "options": [
+    "250 N",
+    "200 N",
+    "300 N",
+    "500 N",
+    "700 N"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A substance transmits the pressure applied to it only in the direction of the force when it is",
+   "options": [
+    "liquid",
+    "liquid and solid",
+    "solid and gaseous",
+    "only gaseous",
+    "only solid"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 45 kg boy stands on skis. Each ski is 1.5 m long and 10 cm wide. The boy's pressure on the snow ($g = 10$ m/s²) is",
+   "options": [
+    "3.4 kPa",
+    "0.5 kPa",
+    "1.5 kPa",
+    "4.5 kPa",
+    "1.2 kPa"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A 5 kg cube with a base area of 100 cm² moves uniformly upwards together with its support. The pressure it exerts on the support is ($g = 10$ m/s²)",
+   "options": [
+    "15 kPa",
+    "7 kPa",
+    "12 kPa",
+    "9 kPa",
+    "5 kPa"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 5 kg cube with a base area of 100 cm² moves downwards together with its support with a uniform acceleration of 2 m/s². The pressure of the cube on the support ($g = 10$ m/s²) is",
+   "options": [
+    "4 kPa",
+    "9 kPa",
+    "2 kPa",
+    "6 kPa",
+    "3 kPa"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The hydrostatic pressure of sea water is 412 kPa at a depth of ($\\rho = 1030$ kg/m³, $g = 10$ m/s²)",
+   "options": [
+    "30 m",
+    "40 m",
+    "60 m",
+    "50 m",
+    "20 m"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A cubic vessel is filled with liquid of weight $P$. Find the total pressure force of the liquid on the bottom and walls of the vessel.",
+   "options": [
+    "$2P$",
+    "$3P$",
+    "$4P$",
+    "$5P$",
+    "$6P$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The pressure inside a liquid of density 1200 kg/m³ at a depth of 50 cm is ($g = 10$ m/s²)",
+   "options": [
+    "2000 Pa",
+    "5000 Pa",
+    "3000 Pa",
+    "7000 Pa",
+    "6000 Pa"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Air was pumped out of a bottle and it was closed with a stopper. Then the neck of the bottle was put into water. When the stopper was opened, water rose and partly filled the bottle. The water rises because",
+   "options": [
+    "the atmospheric pressure was greater than the pressure of the rarefied air in the bottle",
+    "the atmospheric pressure was less than the pressure of the rarefied air in the bottle",
+    "the liquid pressure is less than the pressure of the rarefied air in the bottle",
+    "the liquid pressure is greater than the pressure of the rarefied air in the bottle",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A rubber balloon was blown up and tied. How will the volume of the balloon and the pressure inside it change when the atmospheric pressure rises?",
+   "options": [
+    "the volume decreases, the pressure increases",
+    "the volume increases, the pressure decreases",
+    "the volume increases, the pressure increases",
+    "they do not change",
+    "the volume decreases, the pressure decreases"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A force of 50 N acts on the small piston of the hydraulic machine shown in the figure. With what force does the liquid act on the larger piston?",
+   "options": [
+    "20 000 N",
+    "15 000 N",
+    "10 500 N",
+    "18 000 N",
+    "10 000 N"
+   ],
+   "answer": "E",
+   "fig": "06-en-q18"
+  },
+  {
+   "q": "The principle of a hydraulic machine is based on",
+   "options": [
+    "Newton's law",
+    "Pascal's law",
+    "Galileo's principle",
+    "Hooke's law",
+    "the Joule–Lenz law"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Under a force of 500 N the small piston of a hydraulic press went down 15 cm, while the large piston rose 5 cm. The force acting on the large piston is",
+   "options": [
+    "2.5 kN",
+    "3 kN",
+    "1 kN",
+    "0.8 kN",
+    "1.5 kN"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The buoyant force acting on a body immersed in a liquid or gas can be found by the formula",
+   "options": [
+    "$F = mg$",
+    "$F = ma$",
+    "$F = kN$",
+    "$F = \\rho g / V_t$",
+    "$F = \\rho g V_t$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "What minimum volume must an inflatable raft of mass 7 kg have to keep a young angler weighing 380 N afloat? ($\\rho_{\\text{water}} = 1000$ kg/m³, $g = 10$ m/s²)",
+   "options": [
+    "0.055 m³",
+    "0.025 m³",
+    "0.045 m³",
+    "0.035 m³",
+    "0.015 m³"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A ship immersed in water up to the waterline displaces 15 000 m³ of water. The weight of the ship is $5 \\cdot 10^7$ N. The weight of the cargo is ($\\rho_{\\text{water}} = 1000$ kg/m³, $g = 10$ m/s²)",
+   "options": [
+    "$10^8$ N",
+    "$10^6$ N",
+    "$10^9$ N",
+    "$10^7$ N",
+    "$10^5$ N"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A liquid flows through a pipe of varying cross-section. The pressure in the liquid is lowest in section",
+   "options": [
+    "1",
+    "2",
+    "1, 3",
+    "3, 4",
+    "2, 4"
+   ],
+   "answer": "B",
+   "fig": "06-ru-q24"
+  },
+  {
+   "q": "Water is poured into four vessels of different shapes (figure) to the same level. The pressure on the bottom is",
+   "options": [
+    "the same in 1, 2, 3, the smallest in 4",
+    "the largest in 2, the same in 1, 3, 4",
+    "the same in all four vessels",
+    "the largest in 4, the same in 1, 2, 3",
+    "the largest in 1, the same in 2, 3, the smallest in 4"
+   ],
+   "answer": "C",
+   "fig": "06-ru-q25"
+  }
+ ]
+}

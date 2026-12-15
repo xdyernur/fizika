@@ -1,10 +1,10 @@
 ---
 // «Мои успехи»: серия дней, цель на неделю, значки, рост «я сейчас и я раньше» (lib/streak.ts).
 import Base from '../../layouts/Base.astro';
-import { sections, type Lang } from '../../lib/topics';
+import { sections, type Lang, LANGS } from '../../lib/topics';
 import { yt } from '../../lib/y-i18n';
 import '../../acc.css';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const Y = yt[lang];
 const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
@@ -36,7 +36,7 @@ const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
   const secs = JSON.parse(app.dataset.secs!);
   const ui = app.dataset.ui!;
   const $ = (id: string) => document.getElementById(id)!;
-  const loc = ui === 'kk' ? 'kk-KZ' : 'ru-RU';
+  const loc = (({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[ui] || 'ru-RU');
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag: string, a: Record<string, any>, ...k: (Node | string)[]) => { const e = document.createElementNS(NS, tag); for (const [x, v] of Object.entries(a)) e.setAttribute(x, String(v)); e.append(...k); return e; };
   const bname = (id: string) => id.startsWith('sec-') ? Y.bdT.sec.map((x: string) => fill(x, { s: secs[id.slice(4)] })) : Y.bdT[id];

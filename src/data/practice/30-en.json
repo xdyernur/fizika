@@ -1,0 +1,103 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "How many neutrons are there in the uranium nucleus $^{238}_{\\;92}\\text{U}$?",
+   "answer": 146,
+   "hint": "$N = A - Z$: the mass number minus the number of protons.",
+   "why": "$$\nN = A - Z = 238 - 92 = 146.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Which property is characteristic of **nuclear forces**?",
+   "options": [
+    "They act over large distances, like gravity",
+    "They act only between protons",
+    "They are very large, but act only at distances of the order of the nucleus size ($\\sim 10^{-15}$ m)",
+    "They are electric repulsive forces"
+   ],
+   "answer": 2,
+   "why": "Nuclear forces hold protons together despite their Coulomb repulsion, so they are much stronger. But they are short-range and act equally between protons and neutrons."
+  },
+  {
+   "type": "num",
+   "q": "The mass defect of a nucleus is 0.03 u. Find the binding energy of the nucleus. (1 u corresponds to 931.5 MeV)",
+   "answer": 27.9,
+   "unit": "MeV",
+   "hint": "$E_{\\text{b}} = \\Delta m \\cdot 931.5$ MeV/u.",
+   "why": "$$\nE_{\\text{b}} = 0.03 \\cdot 931.5 \\approx 27.9\\ \\text{MeV}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Which particle $X$ is produced in the reaction $^7_3\\text{Li} + {^1_1\\text{H}} \\to 2X$?",
+   "options": [
+    "$^4_2\\text{He}$ (α-particle)",
+    "$^1_0n$ (neutron)",
+    "$^2_1\\text{H}$ (deuteron)",
+    "$^{\\;0}_{-1}e$ (electron)"
+   ],
+   "answer": 0,
+   "why": "The mass and charge numbers are conserved. On the left $A = 7 + 1 = 8$, $Z = 3 + 1 = 4$. For two identical particles $A = 4$, $Z = 2$: a helium nucleus."
+  },
+  {
+   "type": "num",
+   "q": "The binding energy of the helium nucleus $^4_2\\text{He}$ is 28 MeV. Find the binding energy per nucleon.",
+   "answer": 7,
+   "unit": "MeV/nucleon",
+   "hint": "Divide the binding energy by the number of nucleons $A$.",
+   "why": "$$\n\\varepsilon = \\frac{E_{\\text{b}}}{A} = \\frac{28}{4} = 7\\ \\text{MeV/nucleon}.\n$$\n\nThe greater the binding energy per nucleon, the more stable the nucleus."
+  },
+  {
+   "type": "choice",
+   "q": "What makes it possible for uranium fission to proceed as a **chain** reaction?",
+   "options": [
+    "α-particles are released in fission",
+    "Each fission releases 2–3 neutrons that can split other nuclei",
+    "Uranium heats up and decays by itself",
+    "Electrons are formed in fission"
+   ],
+   "answer": 1,
+   "why": "A uranium nucleus splits after capturing a neutron and itself releases 2–3 new neutrons. If at least one of them causes the next fission, the reaction sustains itself. This requires a uranium mass no less than the critical mass."
+  },
+  {
+   "type": "choice",
+   "q": "What is a **moderator** (water, graphite) needed for in a nuclear reactor?",
+   "options": [
+    "To cool the reactor",
+    "To absorb excess neutrons and stop the reaction",
+    "To protect people from radiation",
+    "To slow down fast neutrons: slow neutrons split uranium-235 nuclei much better"
+   ],
+   "answer": 3,
+   "why": "Fission neutrons are very fast, and uranium-235 splits more efficiently with slow (thermal) neutrons. The moderator takes energy from them in collisions. Neutrons are absorbed, and the reaction is controlled, by **control rods** (boron, cadmium)."
+  },
+  {
+   "type": "choice",
+   "q": "Why does **nuclear fusion** need a temperature of hundreds of millions of degrees?",
+   "options": [
+    "To melt the nuclei",
+    "To break the nuclei into nucleons",
+    "So that the nuclei gain enough energy to overcome electric repulsion and come close enough for nuclear forces to act",
+    "To evaporate the electrons"
+   ],
+   "answer": 2,
+   "why": "Light nuclei (hydrogen isotopes) are positively charged and repel each other. To come as close as $\\sim 10^{-15}$ m, where nuclear forces start to act, they need a huge kinetic energy. Such conditions exist in the interior of the Sun."
+  },
+  {
+   "type": "num",
+   "q": "Uranium $^{238}_{\\;92}\\text{U}$ turns into lead $^{206}_{\\;82}\\text{Pb}$ through a chain of decays. How many α-decays occurred?",
+   "answer": 8,
+   "unit": "α-decays",
+   "hint": "The mass number changes only in α-decay (by 4).",
+   "why": "$$\nn_\\alpha = \\frac{238 - 206}{4} = \\frac{32}{4} = 8.\n$$\n\nCheck the charge: 8 α-decays would reduce $Z$ by 16, to 76. But lead has $Z = 82$, so there were also $82 - 76 = 6$ β⁻-decays."
+  },
+  {
+   "type": "num",
+   "q": "About 200 MeV is released in the fission of one uranium nucleus. Express this energy in joules. Give the answer in units of $10^{-11}$ J. (1 eV $= 1.6 \\cdot 10^{-19}$ J)",
+   "answer": 3.2,
+   "unit": "· 10⁻¹¹ J",
+   "hint": "1 MeV $= 10^6$ eV $= 1.6 \\cdot 10^{-13}$ J.",
+   "why": "$$\nE = 200 \\cdot 10^6 \\cdot 1.6 \\cdot 10^{-19} = 3.2 \\cdot 10^{-11}\\ \\text{J}.\n$$\n\nIt seems small, but 1 g of uranium contains about $2.6 \\cdot 10^{21}$ nuclei, and together they give about as much energy as burning 2–3 tonnes of coal."
+  }
+ ]
+}

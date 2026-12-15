@@ -7,6 +7,8 @@ const T = {
     hint: 'Соқтығысуға дейінгі және кейінгі импульсті салыстырыңыз: p₁ + p₂ өзгермейді. Серпімсіз соқтығысуда арбашалар бірге жүреді, кинетикалық энергияның бір бөлігі жылуға айналады.' },
   ru: { t: 'Столкновение тележек', kinds: ['Упругий удар', 'Неупругий удар'], m1: 'm₁', v1: 'υ₁', m2: 'm₂', v2: 'υ₂', before: 'До', after: 'После',
     hint: 'Сравните импульс до и после удара: сумма p₁ + p₂ не меняется. При неупругом ударе тележки едут вместе, и часть кинетической энергии уходит в тепло.' },
+  en: { t: 'Collision of carts', kinds: ['Elastic collision', 'Inelastic collision'], m1: 'm₁', v1: 'υ₁', m2: 'm₂', v2: 'υ₂', before: 'Before', after: 'After',
+    hint: 'Compare the momentum before and after the collision: the sum p₁ + p₂ does not change. In an inelastic collision the carts move together, and part of the kinetic energy turns into heat.' },
 };
 const LEN = 10, CW = 1;
 

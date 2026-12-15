@@ -1,0 +1,285 @@
+{
+ "title": "Magnetic flux. Law of electromagnetic induction. Self-induction. Energy of the magnetic field",
+ "source": "Translated from the RU test No. 22",
+ "questions": [
+  {
+   "q": "The rate of change of magnetic flux is 4 Wb/s. The induced emf in a coil of 100 turns is",
+   "options": [
+    "2 V",
+    "400 V",
+    "4 V",
+    "25 V",
+    "200 V"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Induced currents arising in massive conductors are called",
+   "options": [
+    "Ampère currents",
+    "sinusoidal currents",
+    "direct currents",
+    "eddy (Foucault) currents",
+    "elementary currents"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The magnetic flux through a loop with a resistance of $3 \\cdot 10^{-2}$ Ω changed by $1.2 \\cdot 10^{-2}$ Wb in 2 s. The induced current is",
+   "options": [
+    "4 A",
+    "2 A",
+    "1 A",
+    "0.1 A",
+    "0.2 A"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Electromagnetic induction was discovered by",
+   "options": [
+    "Maxwell",
+    "Ampère",
+    "Coulomb",
+    "Cavendish",
+    "Faraday"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "An induced current does NOT appear in a closed conducting loop if",
+   "options": [
+    "the loop is at rest in a constant magnetic field",
+    "the loop rotates in a magnetic field",
+    "the loop is brought into a magnetic field",
+    "the loop moves in a non-uniform magnetic field",
+    "the number of field lines passing through the loop changes"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In a closed turn with a resistance of $2 \\cdot 10^{-2}$ Ω the instantaneous induced current is 5 A. The induced emf is",
+   "options": [
+    "2 V",
+    "0.2 V",
+    "0.1 V",
+    "1 V",
+    "10 V"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "When the magnetic flux through a loop changed uniformly by 0.6 Wb, the induced emf was 1.2 V. The time of the flux change is",
+   "options": [
+    "0.8 s",
+    "0.3 s",
+    "0.1 s",
+    "0.9 s",
+    "0.5 s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "In a solenoid of 80 turns the magnetic flux changed uniformly from $3 \\cdot 10^{-3}$ to $1.5 \\cdot 10^{-3}$ Wb in 5 ms. The induced emf is",
+   "options": [
+    "100 V",
+    "2 V",
+    "10 V",
+    "1 V",
+    "24 V"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A conductor 1.8 m long moves perpendicular to the field lines at 6 m/s. The induced emf is 1.44 V. The magnetic induction of the field is",
+   "options": [
+    "≈ 0.13 T",
+    "≈ 13 T",
+    "≈ 1 T",
+    "≈ 5 T",
+    "≈ 10 T"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "When the current in a coil changed uniformly from 0 to 10 A in 0.1 s, a self-induced emf of 60 V appeared. The inductance of the coil is",
+   "options": [
+    "0.9 H",
+    "0.6 H",
+    "6 H",
+    "0.8 H",
+    "9 H"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The energy of the magnetic field of a 0.20 H coil at a current of 12 A is",
+   "options": [
+    "10 J",
+    "0.4 J",
+    "4 J",
+    "1.4 J",
+    "14.4 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The current in a coil is 10 A and the energy of its magnetic field 6 J. The inductance of the coil is",
+   "options": [
+    "12 H",
+    "1 H",
+    "1.2 H",
+    "0.12 H",
+    "0.1 H"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The inductance of a coil is 0.1 mH and the energy of its magnetic field $10^{-4}$ J. The current in it is",
+   "options": [
+    "1.1 A",
+    "2 A",
+    "1.4 A",
+    "1 A",
+    "2.1 A"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The current in a coil decreased from 12 to 3 A. The energy of the magnetic field decreased",
+   "options": [
+    "81 times",
+    "it did not change",
+    "4 times",
+    "3 times",
+    "16 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A magnetic flux of 4 Wb is created by a loop with an inductance of 2 H at a current of",
+   "options": [
+    "0.5 A",
+    "8 A",
+    "10 A",
+    "2 A",
+    "4 A"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A loop of area 100 cm² is in a uniform field of 2 T, with the plane of the loop perpendicular to the induction vector. The magnetic flux is",
+   "options": [
+    "$2 \\cdot 10^{-2}$ Wb",
+    "2 Wb",
+    "20 Wb",
+    "0 Wb",
+    "200 Wb"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A magnetic induction vector of 2 T is perpendicular to a conductor 1 m long moving at 20 m/s (perpendicular to the field). The induced emf is",
+   "options": [
+    "40 V",
+    "0.1 V",
+    "10 V",
+    "0",
+    "1 V"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A conductor 2 m long moves at 10 m/s in a 2 T field parallel to the field lines. The induced emf is",
+   "options": [
+    "10 V",
+    "0.4 V",
+    "0",
+    "2.5 V",
+    "40 V"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The formula for the energy of a magnetic field is",
+   "options": [
+    "$E = \\dfrac{CU^2}{2}$",
+    "$E = mgh$",
+    "$E = \\dfrac{q^2}{2C}$",
+    "$E = \\dfrac{mv^2}{2}$",
+    "$E = \\dfrac{LI^2}{2}$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The current in a coil is 7 A, the magnetic flux $2 \\cdot 10^{-3}$ Wb, the number of turns 120. The energy of the coil's magnetic field is",
+   "options": [
+    "27.2 J",
+    "3.91 J",
+    "0.94 J",
+    "0.84 J",
+    "2.07 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A transformer can be used to: 1) change the power of alternating current; 2) convert alternating current into direct current; 3) transmit energy unchanged; 4) convert direct current into alternating current; 5) change the voltage of alternating current.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A self-induced emf of 105 V is produced in a 3.5 H coil. The rate of change of current is",
+   "options": [
+    "367.5 A/s",
+    "45 A/s",
+    "15 A/s",
+    "30 A/s",
+    "0.03 A/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The law of electromagnetic induction is",
+   "options": [
+    "$\\varepsilon_i = IR$",
+    "$\\varepsilon_i = -L\\dfrac{\\Delta I}{\\Delta t}$",
+    "$\\varepsilon_i = -\\dfrac{\\Delta \\Phi}{\\Delta t}$",
+    "$\\varepsilon = I(R + r)$",
+    "$\\varepsilon_i = BS\\omega\\sin\\omega t$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "When the current in a coil changed uniformly from 0 to 1 A in 1 s, a self-induced emf of 6 V appeared. The inductance of the coil is",
+   "options": [
+    "0.8 H",
+    "6 H",
+    "0.6 H",
+    "0.2 H",
+    "0.9 H"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The direction of the induced current in conductor CD when the switch is closed and opened is",
+   "options": [
+    "on closing from D to C, on opening from C to D",
+    "no current appears in conductor CD",
+    "no current on closing, on opening from C to D",
+    "on closing from C to D, on opening from D to C",
+    "on closing from D to C, no current on opening"
+   ],
+   "answer": "D",
+   "fig": "22-en-q25"
+  }
+ ],
+ "review": {
+  "5": "Options B–D were changed: the original spoke of an \"electric field\", and then there would be no current either, so several answers would be correct. The answer matches the key."
+ }
+}

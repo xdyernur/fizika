@@ -10,6 +10,8 @@ const T = {
     hint: 'Деңгейді таңдаңыз. Электрон төменгі деңгейге көшкенде фотон шығарады, жоғарыға көшу үшін фотонды жұтуы керек. Фотон энергиясы hν = Eₙ − Eₖ. Балмер сериясы (2-деңгейге көшу) көрінетін жарық береді.' },
   ru: { t: 'Атом водорода по Бору (3D)', lvl: 'Уровень электрона n:', emit: 'излучён', abs: 'поглощён', uv: 'ультрафиолет (Лайман)', ir: 'инфракрасный (Пашен)',
     hint: 'Выберите уровень. При переходе вниз электрон излучает фотон, а чтобы подняться, должен поглотить фотон. Энергия фотона hν = Eₙ − Eₖ. Серия Бальмера (переходы на 2-й уровень) даёт видимый свет.' },
+  en: { t: 'Bohr model of the hydrogen atom (3D)', lvl: 'Electron level n:', emit: 'emitted', abs: 'absorbed', uv: 'ultraviolet (Lyman)', ir: 'infrared (Paschen)',
+    hint: 'Choose a level. When the electron moves down it emits a photon; to move up it must absorb a photon. Photon energy hν = Eₙ − Eₖ. The Balmer series (transitions to level 2) gives visible light.' },
 };
 const E = (n: number) => -13.6 / (n * n), RAD = (n: number) => 0.7 * n * n * 0.55 + 0.4;
 

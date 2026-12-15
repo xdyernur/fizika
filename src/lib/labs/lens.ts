@@ -9,6 +9,9 @@ const T = {
   ru: { t: 'Изображение в линзе', kinds: ['Собирающая', 'Рассеивающая'], d: 'Расстояние d', F: 'Фокус F', cm: 'см',
     real: 'действительное', virt: 'мнимое', inv: 'перевёрнутое', up: 'прямое', big: 'увеличенное', small: 'уменьшенное', same: 'того же размера', none: 'Изображения нет: лучи идут параллельно (d = F)',
     img: 'Изображение', hint: 'Приближайте предмет к линзе и смотрите, как меняется изображение. При d > 2F оно уменьшенное, при F < d < 2F увеличенное, при d < F мнимое (пунктир).' },
+  en: { t: 'Image in a lens', kinds: ['Converging', 'Diverging'], d: 'Distance d', F: 'Focus F', cm: 'cm',
+    real: 'real', virt: 'virtual', inv: 'inverted', up: 'upright', big: 'magnified', small: 'reduced', same: 'same size', none: 'No image: the rays go parallel (d = F)',
+    img: 'Image', hint: 'Move the object closer to the lens and watch how the image changes. For d > 2F it is reduced, for F < d < 2F magnified, for d < F virtual (dashed).' },
 };
 const XW = 70;
 

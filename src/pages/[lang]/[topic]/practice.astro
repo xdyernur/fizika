@@ -1,10 +1,10 @@
 ---
 // Тренировка темы. Язык содержимого = языку интерфейса; другой язык содержимого — в папке [cl]/.
 import Page from '../../../components/pages/PracticePage.astro';
-import { topics, type Lang } from '../../../lib/topics';
+import { topics, pad, LANGS, type Lang } from '../../../lib/topics';
 export function getStaticPaths() {
-  const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
-  return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).filter(lang => !!sets[`../../../data/practice/${String(x.n).padStart(2, '0')}-${lang}.json`]).map(lang => ({ params: { lang, topic: String(x.n) } })));
+  const has = import.meta.glob('../../../data/practice/*.json');
+  return topics.filter(x => x.ready).flatMap(x => LANGS.filter(lang => !!has[`../../../data/practice/${pad(x.n)}-${lang}.json`]).map(lang => ({ params: { lang, topic: String(x.n) } })));
 }
 const lang = Astro.params.lang as Lang;
 ---

@@ -1,0 +1,286 @@
+{
+ "title": "Law of conservation of energy. Efficiency",
+ "source": "Translated from the RU test No. 9",
+ "questions": [
+  {
+   "q": "State the relation between the work $A$ of a force and the change in the kinetic energy of a body.",
+   "options": [
+    "$A = m\\upsilon_2^2 + m\\upsilon_1^2$",
+    "$A = \\dfrac{m\\upsilon_1^2}{2} - \\dfrac{m\\upsilon_2^2}{2}$",
+    "$A = m\\upsilon_2^2 - m\\upsilon_1^2$",
+    "$A = \\dfrac{m\\upsilon_2^2}{2} - \\dfrac{m\\upsilon_1^2}{2}$",
+    "$A = \\dfrac{m\\upsilon_2^2}{2} + \\dfrac{m\\upsilon_1^2}{2}$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A body was thrown vertically upwards and fell back 4 s after the start of motion. Find the kinetic energy of the body at the moment of the throw and the potential energy at the highest point if its mass is 0.5 kg. Ignore air resistance ($g = 10$ m/s²).",
+   "options": [
+    "200 J; 200 J",
+    "400 J; 0 J",
+    "0; 400 J",
+    "100 J; 100 J",
+    "400 J; 400 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "How does the efficiency of an inclined plane depend on its angle $\\alpha$ to the horizontal and on the mass $m$ of the body when there is friction?",
+   "options": [
+    "it depends on neither $\\alpha$ nor $m$",
+    "it increases as $\\alpha$ increases and does not depend on $m$",
+    "it decreases as $\\alpha$ and $m$ increase",
+    "it decreases as $\\alpha$ increases and does not depend on $m$",
+    "it increases as $\\alpha$ and $m$ increase"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "An electric locomotive moving at 54 km/h consumes a power of 600 kW. Find the traction force of the locomotive if its efficiency is 75 %.",
+   "options": [
+    "$F = 19 \\cdot 10^5$ N",
+    "$F = 30$ kN",
+    "$F = 3 \\cdot 10^3$ N",
+    "$F = 19 \\cdot 10^{-5}$ N",
+    "$F = 3 \\cdot 10^2$ N"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "In a collision of two bodies the total mechanical energy of the system is conserved. After the collision $E_1' = 15$ J, $E_2' = 25$ J. Before the collision the energy of the first body was $E_1 = 5$ J, and the energy of the second body $E_2$ was",
+   "options": [
+    "15 J",
+    "5 J",
+    "25 J",
+    "35 J",
+    "45 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Find the cutting resistance force of a planing machine at a cutting speed of 0.75 m/s if the power of the machine is 10 kW and its efficiency 75 %.",
+   "options": [
+    "5 kN",
+    "10 N",
+    "100 N",
+    "10 kN",
+    "50 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The efficiency can be",
+   "options": [
+    "$\\eta > 1$",
+    "$\\eta < 1$",
+    "$\\eta = 0$",
+    "$\\eta = 1$",
+    "$\\eta \\le 0$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A load was lifted with an inclined plane; the useful work was 800 J and the total work 1000 J. The efficiency of the inclined plane is",
+   "options": [
+    "1.25 %",
+    "80 %",
+    "98 %",
+    "75 %",
+    "8 %"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The figure shows the path of a body thrown at an angle to the horizontal. At which point of the path is the sum of kinetic and potential energy minimal? (Ignore air resistance.)",
+   "options": [
+    "it is the same at all points",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": "A",
+   "fig": "09-ru-q9"
+  },
+  {
+   "q": "A 0.2 kg stone was thrown vertically upwards at 10 m/s and fell at the same place at 8 m/s. Find the work of air resistance during the stone's motion.",
+   "options": [
+    "1.8 J",
+    "–3.6 J",
+    "–18 J",
+    "36 J",
+    "24 J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 50 kg load falls freely from rest for 10 s. What work does gravity do in this time? ($g = 10$ m/s²)",
+   "options": [
+    "$2 \\cdot 10^6$ J",
+    "$2.5 \\cdot 10^5$ J",
+    "$1.5 \\cdot 10^4$ J",
+    "$2 \\cdot 10^4$ J",
+    "$1.5 \\cdot 10^6$ J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 0.4 kg football falls freely to the ground from a height of 6 m and bounces to a height of 2.4 m. How much energy does the ball lose on hitting the ground? (Ignore air resistance, $g = 10$ m/s².)",
+   "options": [
+    "42.4 J",
+    "7.4 J",
+    "14.4 J",
+    "28.2 J",
+    "25.4 J"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A crane with a 10 kW engine lifts 5 t of sand to a height of 15 m in 94 s. What is the efficiency of the crane? ($g = 10$ m/s²)",
+   "options": [
+    "81 %",
+    "70 %",
+    "69 %",
+    "50 %",
+    "14 %"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A 500 g stone falling from a height of 10 m had a speed of 12 m/s on landing. Find the work of air resistance along this path (magnitude, $g = 10$ m/s²).",
+   "options": [
+    "11 J",
+    "14 J",
+    "18 J",
+    "21 J",
+    "24 J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 2 kg stone is thrown vertically upwards with an initial kinetic energy of 400 J. The speed of the stone will be 10 m/s at a height of ($g = 10$ m/s²)",
+   "options": [
+    "5 m",
+    "10 m",
+    "15 m",
+    "19 m",
+    "20 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A 300 g stone fell from some height with no initial speed for 2 s. The potential energy of the stone at the midpoint of its path (relative to the ground) is (ignore air resistance, $g = 10$ m/s²)",
+   "options": [
+    "6 kJ",
+    "300 J",
+    "120 J",
+    "30 J",
+    "60 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A stone is thrown vertically upwards. If over 1 m of its path its kinetic energy decreased by 16 J, the work done by gravity over this path is",
+   "options": [
+    "–16 J",
+    "0",
+    "16 J",
+    "–4 J",
+    "4 J"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A body falling from a height of 8 m has a kinetic energy of 800 J at the moment it hits the Earth. Find the mass of the body ($g = 10$ m/s²).",
+   "options": [
+    "22.5 kg",
+    "8 kg",
+    "56 kg",
+    "10 kg",
+    "80 kg"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A stone is thrown vertically upwards at 10 m/s. At what height is the kinetic energy of the stone three times its potential energy? ($g = 10$ m/s²)",
+   "options": [
+    "2.5 m",
+    "2 m",
+    "1.5 m",
+    "1.75 m",
+    "1.25 m"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A satellite of mass $m$ moves in a circular orbit of radius $R$ around the Earth. The mass of the Earth is $M$, the gravitational constant $G$. Find the work of the Earth's gravitational force over half a revolution.",
+   "options": [
+    "$G\\dfrac{mM}{R}$",
+    "$\\pi G\\dfrac{mM}{R}$",
+    "$-\\pi G\\dfrac{mM}{R^2}$",
+    "0",
+    "14 MJ"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Find the work done in lifting a body weighing 40 N to a height of 120 cm.",
+   "options": [
+    "33 J",
+    "480 J",
+    "300 J",
+    "3 J",
+    "48 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "If a 9 kg body receives 100 J of heat and is raised 10 m above the Earth's surface, its internal energy changes by",
+   "options": [
+    "90 J",
+    "1000 J",
+    "200 J",
+    "1100 J",
+    "100 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 0.5 kg ball thrown vertically upwards at 10 m/s rose to a height of 4 m. The mechanical energy of the ball changed by ($g = 10$ m/s²)",
+   "options": [
+    "–10 J",
+    "10 J",
+    "0",
+    "5 J",
+    "–5 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 10 kg body slid down an inclined plane 1.4 m long. The angle of the plane to the horizontal is 30°. The work of gravity is ($g = 10$ m/s²)",
+   "options": [
+    "64 J",
+    "61 J",
+    "67 J",
+    "73 J",
+    "70 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 200 g body is thrown horizontally at a height of 10 m at 1 m/s. The potential energy of this body 1 s after the throw is (ignore air resistance, $g = 10$ m/s²)",
+   "options": [
+    "3 J",
+    "120 J",
+    "10 J",
+    "6 kJ",
+    "60 J"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "13": "The calculation gives η = 750 kJ / 940 kJ ≈ 80 %. The nearest option is A (81 %), which matches the key.",
+  "23": "The key gives C (0). The original said \"ignore air resistance\", but then the ball would rise to 5 m, not 4 m, so the problem was contradictory. From the data: ΔE = mgh − mυ²/2 = 20 − 25 = −5 J (answer E). The contradictory phrase was removed; the site uses E, a teacher should check."
+ }
+}

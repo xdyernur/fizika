@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What is the **period** of oscillation?",
+   "options": [
+    "The time of one complete oscillation",
+    "The number of oscillations per second",
+    "The greatest displacement from equilibrium",
+    "The distance between two crests of a wave"
+   ],
+   "answer": 0,
+   "why": "The period $T$ is the time of one complete oscillation, $[T] = \\text{s}$. The number of oscillations per second is the frequency $\\nu = \\dfrac1T$. The greatest displacement is the amplitude."
+  },
+  {
+   "type": "num",
+   "q": "A pendulum makes 30 complete oscillations in 1 minute. Find the period.",
+   "answer": 2,
+   "unit": "s",
+   "hint": "$T = \\dfrac{t}{N}$.",
+   "why": "$$\nT = \\frac{t}{N} = \\frac{60}{30} = 2\\ \\text{s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The coordinate of an oscillating body changes as $x = 0.05\\cos(4\\pi t)$ (m). Find the frequency of oscillation.",
+   "answer": 2,
+   "unit": "Hz",
+   "hint": "The factor in front of $t$ is the angular frequency $\\omega$. The frequency is $\\nu = \\dfrac{\\omega}{2\\pi}$.",
+   "why": "$\\omega = 4\\pi$ rad/s.\n\n$$\n\\nu = \\frac{\\omega}{2\\pi} = \\frac{4\\pi}{2\\pi} = 2\\ \\text{Hz}.\n$$\n\nThe amplitude here is 0.05 m, the period $T = 0.5$ s."
+  },
+  {
+   "type": "num",
+   "q": "A 0.4 kg load oscillates on a spring of stiffness 40 N/m. Find the period. ($\\pi \\approx 3.14$)",
+   "answer": 0.628,
+   "unit": "s",
+   "hint": "$T = 2\\pi\\sqrt{\\dfrac{m}{k}}$.",
+   "why": "$$\nT = 2\\pi\\sqrt{\\frac{m}{k}} = 2 \\cdot 3.14 \\cdot \\sqrt{\\frac{0.4}{40}} = 6.28 \\cdot 0.1 = 0.628\\ \\text{s}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How will the period of a simple pendulum change if the length of the thread is increased **4 times**?",
+   "options": [
+    "It will increase 4 times",
+    "It will increase 2 times",
+    "It will decrease 2 times",
+    "It will not change"
+   ],
+   "answer": 1,
+   "why": "$T = 2\\pi\\sqrt{\\dfrac{l}{g}}$: the period is proportional to the square root of the length, $\\sqrt4 = 2$. The period of a simple pendulum does not depend on the mass of the bob."
+  },
+  {
+   "type": "num",
+   "q": "Find the period of a simple pendulum 2.5 m long. ($g = 10$ m/s², $\\pi \\approx 3.14$)",
+   "answer": 3.14,
+   "unit": "s",
+   "hint": "$T = 2\\pi\\sqrt{\\dfrac{l}{g}}$.",
+   "why": "$$\nT = 2\\pi\\sqrt{\\frac{l}{g}} = 2 \\cdot 3.14 \\cdot \\sqrt{\\frac{2.5}{10}} = 6.28 \\cdot 0.5 = 3.14\\ \\text{s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A body oscillates harmonically with an amplitude of 10 cm and an angular frequency of 5 rad/s. Find the greatest speed of the body.",
+   "answer": 0.5,
+   "unit": "m/s",
+   "hint": "$\\upsilon_{\\max} = A\\omega$, with the amplitude in metres.",
+   "why": "$$\n\\upsilon_{\\max} = A\\omega = 0.1 \\cdot 5 = 0.5\\ \\text{m/s}.\n$$\n\nThe speed is greatest when the body passes the equilibrium position."
+  },
+  {
+   "type": "choice",
+   "q": "What is **resonance**?",
+   "options": [
+    "Damping of oscillations due to friction",
+    "Reflection of sound from an obstacle",
+    "A sharp rise in amplitude when the frequency of the external force matches the natural frequency of the system",
+    "Oscillations without external action"
+   ],
+   "answer": 2,
+   "why": "At resonance the external force \"pushes\" the system in time with its natural oscillations, and the amplitude grows strongly. This is how a swing is pushed higher. Resonance can destroy a bridge, which is why soldiers are not allowed to march in step across a bridge."
+  },
+  {
+   "type": "num",
+   "q": "A sound wave with a frequency of 680 Hz travels in air at 340 m/s. Find the wavelength.",
+   "answer": 0.5,
+   "unit": "m",
+   "hint": "$\\lambda = \\dfrac{\\upsilon}{\\nu}$.",
+   "why": "$$\n\\lambda = \\frac{\\upsilon}{\\nu} = \\frac{340}{680} = 0.5\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Why can't astronauts on the Moon hear each other without radio?",
+   "options": [
+    "It is too cold on the Moon",
+    "Gravity there is too strong",
+    "Sound travels too fast there",
+    "Sound is a mechanical wave and needs a medium, but there is no air on the Moon"
+   ],
+   "answer": 3,
+   "why": "Sound is a longitudinal mechanical wave: oscillations of particles of a medium pass from one to the next. In vacuum there are no particles, so sound does not travel. Radio waves are electromagnetic and need no medium."
+  }
+ ]
+}

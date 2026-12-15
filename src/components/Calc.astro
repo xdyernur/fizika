@@ -4,6 +4,7 @@
 import '../calc.css';
 import type { Lang } from '../lib/topics';
 import { CONSTS, UNITS, sci } from '../lib/consts';
+import { enUnits } from '../lib/enunits';
 // solo: на странице нет кнопки Aqyl AI (тест) — кнопка калькулятора встаёт на её место.
 interface Props { lang: Lang; solo?: boolean }
 const { lang, solo = false } = Astro.props;
@@ -24,8 +25,17 @@ const S = {
     cHint: 'Нажмите на константу, и она подставится в калькулятор.',
     e_syntax: 'Выражение не закончено', e_div0: 'Деление на ноль', e_dom: 'Не определено', e_inf: 'Слишком большое число',
   },
+  en: {
+    open: 'Calculator', close: 'Close', copy: 'Copy', copied: 'Copied', hist: 'History', clear: 'Clear',
+    empty: 'Calculations will appear here', back: 'Delete the last character', ac: 'Clear all', second: 'Inverse functions (arcsin, arccos, arctan)',
+    deg: 'Angles in degrees. Switch to radians', rad: 'Angles in radians. Switch to degrees', input: 'Expression', res: 'Result',
+    tCalc: 'Calculator', tConst: 'Constants', tUnits: 'Units', insert: 'Insert into the calculator', from: 'From', to: 'To', val: 'Value', swap: 'Swap', kind: 'Quantity',
+    cHint: 'Tap a constant and it will be inserted into the calculator.',
+    e_syntax: 'The expression is incomplete', e_div0: 'Division by zero', e_dom: 'Undefined', e_inf: 'The number is too large',
+  },
 }[lang];
 // [надпись, что вставить, класс, подсказка]. Вставка «@...» — особые действия.
+const EN = lang === 'en', DOT = EN ? '.' : ',', U = (x: string) => (EN ? enUnits(x) : x);
 const K: [string, string, string, string?][] = [
   ['2nd', '@2nd', 'f m', S.second], ['sin', 'sin(', 'f t'], ['cos', 'cos(', 'f t'], ['tan', 'tan(', 'f t'], ['π', 'π', 'f'],
   ['ln', 'ln(', 'f'], ['log', 'log(', 'f'], ['√', '√(', 'f'], ['x²', '^2', 'f'], ['xʸ', '^', 'f'],
@@ -33,7 +43,7 @@ const K: [string, string, string, string?][] = [
   ['7', '7', 'n'], ['8', '8', 'n'], ['9', '9', 'n'], ['⌫', '@back', 'o', S.back], ['AC', '@ac', 'o', S.ac],
   ['4', '4', 'n'], ['5', '5', 'n'], ['6', '6', 'n'], ['×', '×', 'o'], ['÷', '÷', 'o'],
   ['1', '1', 'n'], ['2', '2', 'n'], ['3', '3', 'n'], ['+', '+', 'o'], ['−', '−', 'o'],
-  ['0', '0', 'n'], [',', ',', 'n'], ['×10ˣ', '×10^', 'f'], ['Ans', 'Ans', 'f'], ['=', '@eq', 'eq'],
+  ['0', '0', 'n'], [DOT, DOT, 'n'], ['×10ˣ', '×10^', 'f'], ['Ans', 'Ans', 'f'], ['=', '@eq', 'eq'],
 ];
 ---
 <div class:list={["calc", { solo }]} id="calc" data-s={JSON.stringify(S)} data-units={JSON.stringify(UNITS.map(g => ({ id: g.id, u: g.items.map(x => x.u[lang]) })))} hidden>
@@ -78,9 +88,9 @@ const K: [string, string, string, string?][] = [
         <h3>{g.g[lang]}</h3>
         <ul>{g.items.map(c => (
           <li><button type="button" class="cst" data-v={String(c.v)} title={S.insert}>
-            <span class="cs" set:html={c.s} />
+            <span class="cs" set:html={U(c.s)} />
             <span class="cn">{c.n[lang]}{c.note && <small>{c.note[lang]}</small>}</span>
-            <span class="cv">{sci(c.v)} <i>{c.u}</i></span>
+            <span class="cv">{sci(c.v, EN)} <i>{U(c.u)}</i></span>
           </button></li>))}</ul>
       </>)}
     </div>
@@ -199,7 +209,7 @@ const K: [string, string, string, string?][] = [
         const v = evaluate(x, st.ang, st.ans);
         st.h.push({ e: x, r: v }); st.ans = v;
         inp.value = plain(v); shown = true;
-        res.textContent = '= ' + format(v); res.classList.add('fin'); last = v; copyBtn.hidden = false;
+        res.textContent = '= ' + format(v, document.documentElement.lang !== 'en'); res.classList.add('fin'); last = v; copyBtn.hidden = false;
         drawHist();
       } catch (e) {
         res.textContent = errText((e as Error).message); res.classList.add('err'); copyBtn.hidden = true;
@@ -220,7 +230,7 @@ const K: [string, string, string, string?][] = [
     hclear.addEventListener('click', () => { st.h = []; keep(); drawHist(); });
     copyBtn.addEventListener('click', async () => {
       if (last === null) return;
-      const t = plain(last).replace('.', ',');
+      const t = document.documentElement.lang === 'en' ? plain(last) : plain(last).replace('.', ',');
       try { await navigator.clipboard.writeText(t); } catch {
         const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select();
         try { document.execCommand('copy'); } catch {} ta.remove();

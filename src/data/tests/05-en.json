@@ -1,0 +1,286 @@
+{
+ "title": "Types of forces. Cosmic velocities",
+ "source": "Translated from the RU test No. 5",
+ "questions": [
+  {
+   "q": "A block moves on a horizontal surface. If the normal force is halved, the sliding friction force",
+   "options": [
+    "decreases 4 times",
+    "increases 2 times",
+    "increases 4 times",
+    "decreases 2 times",
+    "does not change"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "On some section near the Earth's surface a spaceship moves vertically upwards with an acceleration of 40 m/s². If the astronaut's mass is 70 kg, his weight and the force of gravity acting on him are ($g = 10$ m/s²)",
+   "options": [
+    "700 N; 3500 N",
+    "0 N; 700 N",
+    "700 N; 0 N",
+    "3500 N; 700 N",
+    "700 N; 700 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Find the free-fall acceleration on a planet whose mass and radius are each 2 times greater than those of the Earth.",
+   "options": [
+    "≈ 7.5 m/s²",
+    "≈ 20 m/s²",
+    "≈ 10 m/s²",
+    "≈ 2.5 m/s²",
+    "≈ 5 m/s²"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "How will the gravitational attraction of a spaceship to the Earth change when it moves away from the Earth's surface by a distance equal to five Earth radii?",
+   "options": [
+    "decreases 25 times",
+    "increases 25 times",
+    "increases 5 times",
+    "decreases 36 times",
+    "decreases 6 times"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 1 kg load was hung on a spring. The spring became 12 cm long. If one more 1 kg load is hung on it, the spring of stiffness 500 N/m will stretch to ($g = 10$ m/s²)",
+   "options": [
+    "0.24 m",
+    "0.2 m",
+    "0.16 m",
+    "0.14 m",
+    "0.18 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 0.1 kg block moves on a horizontal table. A force $F_1 = 2$ N and a friction force $F_2 = 0.5$ N act on it. What is the projection of the block's acceleration on the $OX$ axis?",
+   "options": [
+    "14 m/s²",
+    "15 m/s²",
+    "20 m/s²",
+    "25 m/s²",
+    "18 m/s²"
+   ],
+   "answer": "B",
+   "fig": "05-en-q6"
+  },
+  {
+   "q": "A guitar string being played undergoes",
+   "options": [
+    "harmonic deformation",
+    "plastic deformation",
+    "elastic deformation",
+    "flow deformation",
+    "periodic deformation"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The force of gravity acting on an astronaut on the Earth is $F_0$. Find the force of gravity $F$ on the Moon if the Moon's mass is 81 times less than the Earth's and the Moon's radius is 3.7 times less than the Earth's.",
+   "options": [
+    "$F = \\dfrac{3.7^2}{81}F_0$",
+    "$F = \\dfrac{81}{3.7}F_0$",
+    "$F = \\dfrac{3.7}{81}F_0$",
+    "$F = \\dfrac{81^2}{3.7}F_0$",
+    "$F = \\dfrac{81}{3.7^2}F_0$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Find the force with which a body of mass $m$ must be pulled along an inclined plane so that it moves uniformly upwards. Ignore friction. The angle of the plane to the horizontal is $\\alpha$.",
+   "options": [
+    "$F = mg\\,\\text{ctg}\\,\\alpha$",
+    "$F = mg$",
+    "$F = mg\\,\\text{tg}\\,\\alpha$",
+    "$F = mg\\sin\\alpha$",
+    "$F = mg\\cos\\alpha$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At launch from the Earth's surface a space rocket moves vertically with an acceleration of 20 m/s². If the astronaut's mass is 90 kg, his weight is ($g = 10$ m/s²)",
+   "options": [
+    "0 N",
+    "900 N",
+    "270 N",
+    "2.7 kN",
+    "1800 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A spring balance at the Earth's pole shows 10 N. The reading of the same spring balance at a height equal to the Earth's radius is",
+   "options": [
+    "15 N",
+    "5 N",
+    "2.5 N",
+    "20 N",
+    "10 N"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Compare the forces of gravity acting on two blocks of the same size made of paraffin ($\\rho_1 = 0.9$ g/cm³) and aluminium ($\\rho_2 = 2.7$ g/cm³).",
+   "options": [
+    "$F_2 = F_1$",
+    "$F_2 > F_1$ by 1.5 times",
+    "$F_2 < F_1$ by 3 times",
+    "$F_2 < F_1$ by 1.5 times",
+    "$F_2 > F_1$ by 3 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The coefficient of friction",
+   "options": [
+    "is measured in kg",
+    "is measured in s",
+    "is a dimensionless quantity",
+    "is measured in N",
+    "is measured in m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A 2 kg body falls freely. Its weight is then ($g = 10$ m/s²)",
+   "options": [
+    "0 N",
+    "10 N",
+    "5 N",
+    "40 N",
+    "20 N"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The mass of the Earth is $m$, the mass of the Sun $M$, the distance between their centres $R$, the gravitational constant $G$. The orbital speed of the Earth around the Sun is calculated by the formula",
+   "options": [
+    "$\\sqrt{\\dfrac{GM}{2R}}$",
+    "$\\sqrt{\\dfrac{Gm}{2R}}$",
+    "$\\sqrt{\\dfrac{2Gm}{R}}$",
+    "$\\sqrt{\\dfrac{GM}{R}}$",
+    "$\\sqrt{\\dfrac{2GM}{R}}$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 10 kg block was placed on an inclined plane at 60° to the horizontal. The coefficient of sliding friction is 0.1. The friction force acting on the block is ($g = 10$ m/s²)",
+   "options": [
+    "10 N",
+    "5 N",
+    "17 N",
+    "8.7 N",
+    "0.5 N"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A rocket rises vertically with an acceleration of $3g$. A 10 kg body then has a weight of ($g = 10$ m/s²)",
+   "options": [
+    "0",
+    "200 N",
+    "100 N",
+    "400 N",
+    "1 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A lift goes up with an acceleration of 1 m/s². Find the weight of a 1 kg body in the lift ($g = 10$ m/s²).",
+   "options": [
+    "11 N",
+    "10 N",
+    "1 N",
+    "9 N",
+    "0"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Stretching a rubber band with a force of 45 N, a student lengthened it by 9 cm. What extension would a force of 110 N give?",
+   "options": [
+    "9 cm",
+    "20 cm",
+    "22 cm",
+    "18 cm",
+    "30 cm"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The coefficient of friction between an iron axle and a bronze bearing shell without lubrication is 0.18. The force pressing the shell is 10 kN. The friction force is",
+   "options": [
+    "1.8 N",
+    "18 N",
+    "18 000 N",
+    "1800 N",
+    "180 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A weightless thread is passed over a pulley. Bodies of 3 kg and 7 kg are attached to its ends. Find the acceleration of the bodies (ignore friction in the pulley, $g = 10$ m/s²).",
+   "options": [
+    "25 m/s²",
+    "30 m/s²",
+    "10 m/s²",
+    "70 m/s²",
+    "4 m/s²"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A load of mass $m$ hangs on two springs of stiffness $k$ and $2k$ connected in parallel. At equilibrium the load will go down by (the springs are weightless)",
+   "options": [
+    "$\\dfrac{mg}{3k}$",
+    "$\\dfrac{3mg}{4k}$",
+    "$\\dfrac{mg}{k}$",
+    "$\\dfrac{3mg}{k}$",
+    "$\\dfrac{3mg}{2k}$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What is the maximum allowed speed of a motorcyclist on a bend of radius 100 m with a coefficient of sliding friction of 0.4? ($g = 10$ m/s²)",
+   "options": [
+    "10 m/s",
+    "20 m/s",
+    "30 m/s",
+    "40 m/s",
+    "50 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The gravitational attraction to the Earth will be 81 % of its value at the surface at a height of ($R_E$ is the Earth's radius)",
+   "options": [
+    "$\\dfrac{1}{3}R_E$",
+    "$\\dfrac{1}{8}R_E$",
+    "$0.9R_E$",
+    "$\\dfrac{1}{9}R_E$",
+    "$0.81R_E$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A block slides down an inclined plane at $\\alpha = 30°$ to the horizontal. The coefficient of friction is $\\mu = 0.1$. Find the acceleration of the block ($g = 10$ m/s²).",
+   "options": [
+    "2 m/s²",
+    "4 m/s²",
+    "5 m/s²",
+    "6 m/s²",
+    "8 m/s²"
+   ],
+   "answer": "B"
+  }
+ ],
+ "review": {
+  "4": "In the original, options D and E were the same (\"decreases 36 times\"). Option E was replaced by \"decreases 6 times\"; the key answer is D.",
+  "14": "The key gives E (20 N), which is the force of gravity, not the weight. In free fall a body is weightless, so the weight is 0 (answer A). The site uses A; a teacher should check."
+ }
+}

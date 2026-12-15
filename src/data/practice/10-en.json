@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Which way does the **momentum** of a body point?",
+   "options": [
+    "Always down",
+    "The same way as the body's velocity",
+    "The same way as the body's acceleration",
+    "Momentum has no direction"
+   ],
+   "answer": 1,
+   "why": "$\\vec p = m\\vec\\upsilon$. Mass is positive, so momentum is a vector pointing the same way as the velocity. The acceleration may point differently (for example, when braking)."
+  },
+  {
+   "type": "num",
+   "q": "Find the momentum of a 1000 kg car moving at 72 km/h.",
+   "answer": 20000,
+   "unit": "kg·m/s",
+   "hint": "$p = m\\upsilon$, with the speed in m/s.",
+   "why": "$$\np = m\\upsilon = 1000 \\cdot 20 = 20\\,000\\ \\text{kg·m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A 0.5 kg ball flies at 10 m/s perpendicular to a wall and bounces back at the same speed. Find the magnitude of the change in the ball's momentum.",
+   "answer": 10,
+   "unit": "kg·m/s",
+   "hint": "The velocity changed sign: $\\Delta p = m\\upsilon - (-m\\upsilon)$.",
+   "why": "Take the axis pointing away from the wall. Before the impact $p_1 = -0.5 \\cdot 10 = -5$, after it $p_2 = +5$ kg·m/s.\n\n$$\n|\\Delta p| = |p_2 - p_1| = 2m\\upsilon = 10\\ \\text{kg·m/s}.\n$$\n\nA common mistake is to answer \"0\", forgetting that momentum is a vector."
+  },
+  {
+   "type": "num",
+   "q": "A footballer kicks a stationary 0.4 kg ball, and the ball gets a speed of 25 m/s. The kick lasted 0.02 s. Find the average force of the kick.",
+   "answer": 500,
+   "unit": "N",
+   "hint": "The impulse of the force equals the change in the body's momentum: $F\\Delta t = \\Delta p$.",
+   "why": "$$\nF = \\frac{\\Delta p}{\\Delta t} = \\frac{0.4 \\cdot 25}{0.02} = \\frac{10}{0.02} = 500\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "For what system of bodies does the **law of conservation of momentum** hold?",
+   "options": [
+    "For any system",
+    "Only for bodies at rest",
+    "For a closed system where external forces balance",
+    "Only for elastic balls"
+   ],
+   "answer": 2,
+   "why": "The total momentum is conserved if no external forces act on the system (or their sum is zero). Internal forces between the bodies of the system redistribute momentum but do not change the total."
+  },
+  {
+   "type": "num",
+   "q": "A 20 t wagon moving at 1 m/s couples with a stationary 30 t wagon. At what speed do they move after coupling?",
+   "answer": 0.4,
+   "unit": "m/s",
+   "hint": "This is an inelastic collision: $m_1\\upsilon_1 = (m_1 + m_2)\\upsilon$.",
+   "why": "$$\n\\upsilon = \\frac{m_1\\upsilon_1}{m_1 + m_2} = \\frac{20 \\cdot 1}{20 + 30} = 0.4\\ \\text{m/s}.\n$$\n\nTonnes need not be converted to kg: they cancel."
+  },
+  {
+   "type": "num",
+   "q": "A 50 kg boy jumps from a stationary 100 kg boat onto the shore with a horizontal speed of 2 m/s. At what speed will the boat start moving?",
+   "answer": 1,
+   "unit": "m/s",
+   "hint": "Before the jump the momentum of the system is zero. After it: $m_1\\upsilon_1 = m_2\\upsilon_2$, the velocities are opposite.",
+   "why": "$$\n0 = m_1\\upsilon_1 - m_2\\upsilon_2 \\;\\Rightarrow\\; \\upsilon_2 = \\frac{50 \\cdot 2}{100} = 1\\ \\text{m/s}.\n$$\n\nThe boat moves off in the direction opposite to the jump."
+  },
+  {
+   "type": "choice",
+   "q": "What is true for a **perfectly inelastic** collision?",
+   "options": [
+    "The bodies bounce off each other, and mechanical energy is conserved",
+    "The momentum of the system is not conserved",
+    "The bodies always stop",
+    "The bodies move on together, and part of the mechanical energy turns into internal energy"
+   ],
+   "answer": 3,
+   "why": "In a perfectly inelastic collision the bodies \"stick together\" and move with a common velocity. Momentum is conserved, but mechanical energy is not: part of it goes into deformation and heating."
+  },
+  {
+   "type": "num",
+   "q": "A 10 g bullet leaves a 4 kg rifle at 600 m/s. Find the recoil speed of the rifle.",
+   "answer": 1.5,
+   "unit": "m/s",
+   "hint": "Before the shot the momentum is zero: $m_{\\text{b}}\\upsilon_{\\text{b}} = M\\upsilon$.",
+   "why": "$$\n\\upsilon = \\frac{m_{\\text{b}}\\upsilon_{\\text{b}}}{M} = \\frac{0.01 \\cdot 600}{4} = 1.5\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A 10 kg shell flies horizontally at 200 m/s and bursts into two parts. A 6 kg fragment flies on in the same direction at 300 m/s. Find the speed of the second fragment (4 kg).",
+   "answer": 50,
+   "unit": "m/s",
+   "hint": "The momentum before the burst equals the sum of the fragments' momenta: $M\\upsilon = m_1\\upsilon_1 + m_2\\upsilon_2$.",
+   "why": "$$\n10 \\cdot 200 = 6 \\cdot 300 + 4\\upsilon_2 \\;\\Rightarrow\\; 4\\upsilon_2 = 2000 - 1800 = 200 \\;\\Rightarrow\\; \\upsilon_2 = 50\\ \\text{m/s}.\n$$\n\nThe plus sign means the second fragment flies the same way, but more slowly."
+  }
+ ]
+}

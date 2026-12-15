@@ -1,0 +1,285 @@
+{
+ "title": "Momentum of a body and impulse of a force. Law of conservation of momentum",
+ "source": "Translated from the RU test No. 10",
+ "questions": [
+  {
+   "q": "The momentum of a 2 kg body moving at 2 m/s is",
+   "options": [
+    "5 kg·m/s",
+    "2 kg·m/s",
+    "6 kg·m/s",
+    "3 kg·m/s",
+    "4 kg·m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A force of 15 N acted on a body for 0.5 min. The impulse of the force is",
+   "options": [
+    "460 N·s",
+    "670 N·s",
+    "520 N·s",
+    "450 N·s",
+    "250 N·s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The motion of a material point is described by $x = 5 + 8t + 4t^2$. If its mass is 2 kg, the momentum of the body after 2 s is",
+   "options": [
+    "48 kg·m/s",
+    "64 kg·m/s",
+    "50 kg·m/s",
+    "30 kg·m/s",
+    "72 kg·m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The motion of a material point is described by $x = 5 + 8t + 4t^2$. If its mass is 2 kg, the momentum of the body after 1 s is",
+   "options": [
+    "18 kg·m/s",
+    "35 kg·m/s",
+    "32 kg·m/s",
+    "41 kg·m/s",
+    "27 kg·m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A 2 kg trolley moving at 3 m/s collides with a stationary 4 kg trolley and couples with it. The speed of the trolleys after the interaction is",
+   "options": [
+    "4 m/s",
+    "2 m/s",
+    "1 m/s",
+    "5 m/s",
+    "6 m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A 2 kg trolley moving at 3 m/s collides with a stationary 2 kg trolley and couples with it. The speed of the trolleys after the interaction is",
+   "options": [
+    "1.5 m/s",
+    "2.1 m/s",
+    "2.5 m/s",
+    "3.9 m/s",
+    "0.5 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A 5 kg brick is lowered from a small height onto a 20 kg trolley moving horizontally at 0.2 m/s. The speed of the trolley becomes",
+   "options": [
+    "0.16 m/s",
+    "0.12 m/s",
+    "2.05 m/s",
+    "3.01 m/s",
+    "3.5 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A 5 kg brick is lowered from a small height onto a 20 kg trolley moving horizontally at 1 m/s. The speed of the trolley becomes",
+   "options": [
+    "0.1 m/s",
+    "0.3 m/s",
+    "0.4 m/s",
+    "0.9 m/s",
+    "0.8 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A shell moving horizontally at speed $\\upsilon$ hits a stationary sand wagon and gets stuck in it. The mass of the shell is 0.5 of the mass of the wagon with sand. The speed of the wagon with sand and shell is",
+   "options": [
+    "$5\\upsilon/3$",
+    "$2\\upsilon/3$",
+    "$\\upsilon/3$",
+    "$2\\upsilon/5$",
+    "$3\\upsilon/5$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A shell moving horizontally at speed $\\upsilon$ hits a stationary sand wagon and gets stuck in it. The mass of the shell is 1/3 of the mass of the wagon with sand. The speed of the wagon with sand and shell is",
+   "options": [
+    "$\\upsilon/3$",
+    "$\\upsilon/5$",
+    "$\\upsilon/4$",
+    "$\\upsilon/7$",
+    "$\\upsilon/9$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A moving ball of mass $m$ collided with a stationary ball of mass $3m$. After the collision the balls flew apart at 90° with speeds $3\\upsilon$ (first ball) and $\\upsilon$ (second ball). How fast was the first ball moving before the collision?",
+   "options": [
+    "0",
+    "$3\\upsilon$",
+    "$2\\sqrt{2}\\,\\upsilon$",
+    "$3\\sqrt{2}\\,\\upsilon$",
+    "$\\sqrt{2}\\,\\upsilon$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 60 kg person running at 7 m/s catches up with a 40 kg trolley moving at 2 m/s and jumps onto it. The speed of the trolley becomes",
+   "options": [
+    "9 m/s",
+    "13 m/s",
+    "8 m/s",
+    "10 m/s",
+    "5 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "15 g of gases leave a flare gun at 800 m/s. If the mass of the flare is 600 g, its speed relative to the gun is",
+   "options": [
+    "20 m/s",
+    "30 m/s",
+    "40 m/s",
+    "25 m/s",
+    "50 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A rocket whose mass without fuel is 400 g rises to a height of 125 m when the fuel burns. The mass of the fuel is 50 g. If the fuel burns instantly, the exhaust speed of the gases is ($g = 10$ m/s²)",
+   "options": [
+    "200 m/s",
+    "300 m/s",
+    "400 m/s",
+    "250 m/s",
+    "500 m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The kinetic energy of a body is 20 J and its momentum 10 kg·m/s. What is the speed of the body?",
+   "options": [
+    "2 m/s",
+    "4 m/s",
+    "5 m/s",
+    "10 m/s",
+    "7 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 70 kg skater throws a 3.5 kg brick horizontally at 1 m/s; the skater then gets a kinetic energy of",
+   "options": [
+    "25 J",
+    "5 J",
+    "2.5 J",
+    "0.25 J",
+    "0.0875 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "An 8 kg rifle fired a 16 g bullet, giving it a speed of 600 m/s. The recoil speed of the rifle is",
+   "options": [
+    "0.2 m/s",
+    "1.5 m/s",
+    "2.1 m/s",
+    "0.7 m/s",
+    "1.2 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Two bodies of masses 3 kg and 7 kg with speeds 2 m/s and 3 m/s respectively move towards each other and collide perfectly inelastically. Their common speed after the collision (the $OX$ axis points right, the first body moves right) is",
+   "options": [
+    "0.1 m/s",
+    "1.2 m/s",
+    "–1.5 m/s",
+    "0.7 m/s",
+    "–1.2 m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A body of mass $m$ is thrown from a horizontal surface at speed $\\upsilon_0$ at an angle $\\alpha$ to the horizontal. The magnitude of the change in the body's momentum during the flight is",
+   "options": [
+    "$2m\\upsilon_0\\cos\\alpha$",
+    "$2m\\upsilon_0$",
+    "$2m\\upsilon_0\\sin\\alpha$",
+    "0",
+    "$m\\upsilon_0\\cos\\alpha$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Balls of mass $m_1 = 5$ g and $m_2 = 25$ g move towards each other at $\\upsilon_1 = 8$ m/s and $\\upsilon_2 = 4$ m/s. After an inelastic impact the speed of the ball $m_1$ is (point the coordinate axis along the velocity of the first body)",
+   "options": [
+    "3 m/s",
+    "–4 m/s",
+    "2.5 m/s",
+    "–2 m/s",
+    "5 m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The graph shows the velocity projections of two spacecraft of 10 t (craft 1) and 15 t (craft 2) before docking. If the craft move in the same direction, after docking they will move at",
+   "options": [
+    "8 km/s",
+    "2.4 km/s",
+    "6.8 km/s",
+    "0.4 km/s",
+    "7.2 km/s"
+   ],
+   "answer": "E",
+   "fig": "10-en-q21"
+  },
+  {
+   "q": "The mass of a bullet is 8 g and its speed 600 m/s. For a 160 g hockey puck to have the same momentum, it must move at",
+   "options": [
+    "20 m/s",
+    "15 m/s",
+    "11 m/s",
+    "40 m/s",
+    "30 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 20 t wagon moving at 1.5 m/s meets a 10 t platform standing on the track. After the automatic coupling engages they will move at",
+   "options": [
+    "5 m/s",
+    "–20 m/s",
+    "0.5 m/s",
+    "20 m/s",
+    "1 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 1.8 kg ball moving at 6.5 m/s hits a wall at right angles and bounces off at 4.8 m/s. What is the impulse of the force acting on the ball?",
+   "options": [
+    "18.6 N·s",
+    "20.3 N·s",
+    "22.5 N·s",
+    "21 N·s",
+    "12.5 N·s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A cannonball flying horizontally at 20 m/s burst into two fragments of 5 kg and 10 kg. The speed of the smaller fragment is 90 m/s in the same direction as the cannonball's velocity before the explosion. The speed of the second fragment is",
+   "options": [
+    "–15 m/s",
+    "0 m/s",
+    "10 m/s",
+    "–10 m/s",
+    "5 m/s"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "2": "In the original, questions 2–4 and 24 wrote the unit of momentum as N·m or N. It was corrected to N·s (kg·m/s); the answers follow the key."
+ }
+}

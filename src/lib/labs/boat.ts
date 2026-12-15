@@ -8,6 +8,8 @@ const T = {
     hint: 'Қайық сумен бірге ағады, сондықтан жағаға қатысты жылдамдығы υ₁ мен υ₂ векторларының қосындысы: υ = υ₁ + υ₂. α = 0 болса, қайық ең тез өтеді, бірақ ағыс оны төмен ығыстырады. Қайықты ағысқа қарсы бұрсаңыз (sin α = υ₂/υ₁), ол тура қарсы жағаға жетеді, бірақ ұзағырақ жүзеді.' },
   ru: { t: 'Лодка переплывает реку: сложение скоростей', v: 'Скорость лодки υ₁ (относительно воды)', u: 'Скорость течения υ₂', a: 'Угол α (против течения)', shore: 'берег', drift: 'снос', ms: 'м/с',
     hint: 'Лодку несёт вода, поэтому её скорость относительно берега равна векторной сумме: υ = υ₁ + υ₂. При α = 0 лодка переплывает быстрее всего, но течение сносит её вниз. Если повернуть лодку против течения (sin α = υ₂/υ₁), она придёт точно напротив, но плыть будет дольше.' },
+  en: { t: 'A boat crosses a river: adding velocities', v: 'Boat speed υ₁ (relative to water)', u: 'Current speed υ₂', a: 'Angle α (upstream)', shore: 'bank', drift: 'drift', ms: 'm/s',
+    hint: 'The water carries the boat, so its velocity relative to the bank is the vector sum υ = υ₁ + υ₂. At α = 0 the boat crosses fastest, but the current carries it downstream. If you turn the boat upstream (sin α = υ₂/υ₁), it arrives exactly opposite, but the crossing takes longer.' },
 };
 const D = 120; // ширина реки, м
 

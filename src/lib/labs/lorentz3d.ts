@@ -9,6 +9,8 @@ const T = {
     hint: 'Сахнаны тартып бұрыңыз. Лоренц күші F = qυB sin α жылдамдыққа перпендикуляр (сарғыш нұсқар), сондықтан ол жылдамдық модулін өзгертпейді, тек бағытын бұрады. α = 90° болса, бөлшек шеңбер сызады: r = mυ/(qB). Басқа бұрышта бөлшек өріс бойымен де жылжиды, траектория бұрандалы сызық болады. Зарядтың таңбасы айналу бағытын өзгертеді. Есептеу протон үшін.' },
   ru: { t: 'Сила Лоренца: заряд в магнитном поле (3D)', v: 'Скорость υ', B: 'Индукция B', a: 'Угол α между υ и B', pos: 'q > 0', neg: 'q < 0',
     hint: 'Потяните, чтобы повернуть сцену. Сила Лоренца F = qυB sin α перпендикулярна скорости (оранжевая стрелка), поэтому она не меняет модуль скорости, а только поворачивает её. При α = 90° частица движется по окружности радиуса r = mυ/(qB). При другом угле частица смещается и вдоль поля, траектория становится винтовой линией. Знак заряда меняет направление вращения. Расчёт для протона.' },
+  en: { t: 'Lorentz force: a charge in a magnetic field (3D)', v: 'Speed υ', B: 'Induction B', a: 'Angle α between υ and B', pos: 'q > 0', neg: 'q < 0',
+    hint: 'Drag to rotate the scene. The Lorentz force F = qυB sin α is perpendicular to the velocity (orange arrow), so it does not change the speed, it only turns the velocity. At α = 90° the particle moves in a circle of radius r = mυ/(qB). At another angle the particle also drifts along the field, and the path becomes a helix. The sign of the charge changes the direction of rotation. Calculated for a proton.' },
 };
 const M = 1.67e-27, Q = 1.6e-19, MAXP = 3000, YMAX = 4;
 

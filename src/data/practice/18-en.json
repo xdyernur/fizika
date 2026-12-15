@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "A charge of 120 C passed through the cross-section of a conductor in 1 minute. Find the current.",
+   "answer": 2,
+   "unit": "A",
+   "hint": "$I = \\dfrac{q}{t}$, with the time in seconds.",
+   "why": "$$\nI = \\frac{q}{t} = \\frac{120}{60} = 2\\ \\text{A}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A 4 Ω resistor is connected to a voltage of 12 V. Find the current in it.",
+   "answer": 3,
+   "unit": "A",
+   "hint": "Ohm's law for a section of a circuit: $I = \\dfrac{U}{R}$.",
+   "why": "$$\nI = \\frac{U}{R} = \\frac{12}{4} = 3\\ \\text{A}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Find the resistance of a copper wire 100 m long with a cross-sectional area of 0.5 mm². ($\\rho = 0.017$ Ω·mm²/m)",
+   "answer": 3.4,
+   "unit": "Ω",
+   "hint": "$R = \\rho\\dfrac{l}{S}$. The resistivity is given in Ω·mm²/m, so the area can stay in mm².",
+   "why": "$$\nR = \\rho\\frac{l}{S} = 0.017 \\cdot \\frac{100}{0.5} = 3.4\\ \\Omega.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "The length of a wire and its cross-sectional area were both doubled. How did the resistance change?",
+   "options": [
+    "It increased 4 times",
+    "It decreased 2 times",
+    "It did not change",
+    "It increased 2 times"
+   ],
+   "answer": 2,
+   "why": "$R = \\rho\\dfrac{l}{S}$: the length in the numerator doubled, and so did the area in the denominator. The ratio did not change."
+  },
+  {
+   "type": "num",
+   "q": "Resistors of 2 Ω and 3 Ω are connected in series to a voltage of 10 V. Find the voltage across the 3 Ω resistor.",
+   "answer": 6,
+   "unit": "V",
+   "hint": "Find the total resistance and the current. In series the current is the same.",
+   "why": "$R = 2 + 3 = 5$ Ω, $I = \\dfrac{10}{5} = 2$ A.\n\n$$\nU_2 = IR_2 = 2 \\cdot 3 = 6\\ \\text{V}.\n$$\n\nCheck: $U_1 = 4$ V, $4 + 6 = 10$ V."
+  },
+  {
+   "type": "num",
+   "q": "Resistors of 6 Ω and 3 Ω are connected in parallel. Find the total resistance.",
+   "answer": 2,
+   "unit": "Ω",
+   "hint": "For two resistors: $R = \\dfrac{R_1R_2}{R_1 + R_2}$.",
+   "why": "$$\nR = \\frac{R_1 R_2}{R_1 + R_2} = \\frac{6 \\cdot 3}{6 + 3} = 2\\ \\Omega.\n$$\n\nThe total resistance of a parallel section is less than the smallest resistor."
+  },
+  {
+   "type": "choice",
+   "q": "Which quantity is **the same** for all resistors connected **in parallel**?",
+   "options": [
+    "Current",
+    "Voltage",
+    "Resistance",
+    "Power"
+   ],
+   "answer": 1,
+   "why": "All parallel resistors are connected to the same two points, so the voltage across them is the same. The currents add: $I = I_1 + I_2$. In series the current is the same."
+  },
+  {
+   "type": "num",
+   "q": "A source with an emf of 12 V and an internal resistance of 1 Ω is connected to a 5 Ω resistor. Find the current in the circuit.",
+   "answer": 2,
+   "unit": "A",
+   "hint": "Ohm's law for a complete circuit: $I = \\dfrac{\\varepsilon}{R + r}$.",
+   "why": "$$\nI = \\frac{\\varepsilon}{R + r} = \\frac{12}{5 + 1} = 2\\ \\text{A}.\n$$\n\nThe voltage across the external resistor is $U = IR = 10$ V, and 2 V is \"lost\" inside the source."
+  },
+  {
+   "type": "num",
+   "q": "The emf of a battery is 4.5 V and its internal resistance 0.5 Ω. Find the short-circuit current.",
+   "answer": 9,
+   "unit": "A",
+   "hint": "In a short circuit the external resistance is $R \\approx 0$.",
+   "why": "$$\nI_{\\text{sc}} = \\frac{\\varepsilon}{r} = \\frac{4.5}{0.5} = 9\\ \\text{A}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What does the **emf** of a current source show?",
+   "options": [
+    "The resistance of the source",
+    "The current in the circuit",
+    "The voltage across the external resistor at any current",
+    "The work of external forces in moving a unit positive charge inside the source"
+   ],
+   "answer": 3,
+   "why": "$\\varepsilon = \\dfrac{A_{\\text{ext}}}{q}$. External (non-electrostatic) forces (chemical in a battery, magnetic in a generator) separate charges inside the source. The voltage across the external circuit equals the emf only when the current is almost zero."
+  }
+ ]
+}

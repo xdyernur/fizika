@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What is the **arm of a force**?",
+   "options": [
+    "The distance from the axis of rotation to the point where the force is applied",
+    "The shortest distance from the axis of rotation to the line of action of the force",
+    "The length of the force vector",
+    "The distance between two forces"
+   ],
+   "answer": 1,
+   "why": "The arm $d$ is the length of the perpendicular dropped from the axis of rotation to the line of action of the force. The moment of force is $M = Fd$. If the force is directed along the lever towards the axis, its arm is zero and it does not rotate the body."
+  },
+  {
+   "type": "num",
+   "q": "A spanner 0.5 m long is turned by applying a force of 20 N at its end perpendicular to the spanner. Find the moment of the force.",
+   "answer": 10,
+   "unit": "N·m",
+   "hint": "$M = Fd$; the arm equals the length of the spanner.",
+   "why": "$$\nM = Fd = 20 \\cdot 0.5 = 10\\ \\text{N·m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "On a lever a 300 N load hangs 0.2 m from the pivot. What force must be applied 0.6 m from the pivot on the other side for the lever to be in equilibrium?",
+   "answer": 100,
+   "unit": "N",
+   "hint": "The law of the lever: $F_1 d_1 = F_2 d_2$.",
+   "why": "$$\nF_2 = \\frac{F_1 d_1}{d_2} = \\frac{300 \\cdot 0.2}{0.6} = 100\\ \\text{N}.\n$$\n\nThe arm is 3 times longer, so the force is 3 times smaller."
+  },
+  {
+   "type": "choice",
+   "q": "What conditions are needed for a rigid body to be in **equilibrium**?",
+   "options": [
+    "Only the sum of forces is zero",
+    "Only the sum of moments of forces is zero",
+    "The sum of forces is zero and the sum of moments of forces is zero",
+    "The force of gravity is zero"
+   ],
+   "answer": 2,
+   "why": "The first condition $\\sum \\vec F = 0$ means the body does not move translationally. The second $\\sum M = 0$ means it does not rotate. For example, two equal opposite forces at the ends of a ruler give zero net force, but the ruler will start to rotate."
+  },
+  {
+   "type": "num",
+   "q": "A 400 N load is lifted with a **movable** pulley. What force must be applied to the rope? (Ignore the pulley's weight and friction.)",
+   "answer": 200,
+   "unit": "N",
+   "hint": "A movable pulley gives a 2-fold gain in force.",
+   "why": "The load hangs on two parts of the rope, each holding half the weight:\n\n$$\nF = \\frac{P}{2} = \\frac{400}{2} = 200\\ \\text{N}.\n$$\n\nBut the rope has to be pulled twice as far."
+  },
+  {
+   "type": "choice",
+   "q": "What is a **fixed** pulley used for?",
+   "options": [
+    "It changes the direction of the force but gives no gain in force",
+    "It gives a 2-fold gain in force",
+    "It gives a gain both in force and in work",
+    "It reduces the weight of the load"
+   ],
+   "answer": 0,
+   "why": "The axle of a fixed pulley does not move; it is an equal-arm lever. So $F = P$: there is no gain in force. But you can pull the rope down to lift the load up, which is more convenient."
+  },
+  {
+   "type": "num",
+   "q": "A 500 N load is pulled uniformly up a smooth inclined plane 5 m long and 1 m high. What force is applied along the plane?",
+   "answer": 100,
+   "unit": "N",
+   "hint": "Without friction the work along the plane equals the work of lifting the load: $Fl = Ph$.",
+   "why": "By the \"golden rule\" of mechanics:\n\n$$\nF l = P h \\;\\Rightarrow\\; F = \\frac{P h}{l} = \\frac{500 \\cdot 1}{5} = 100\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What does the **\"golden rule\" of mechanics** state?",
+   "options": [
+    "Simple machines give a gain in work",
+    "The longer the lever, the greater the work",
+    "The efficiency of any machine is 100 %",
+    "As many times as we gain in force, we lose in distance"
+   ],
+   "answer": 3,
+   "why": "No simple machine gives a gain in work: $F_1 s_1 = F_2 s_2$. If the force decreases $n$ times, the distance moved by the point of application increases $n$ times."
+  },
+  {
+   "type": "num",
+   "q": "A 600 N load was raised to a height of 2 m along an inclined plane 6 m long by applying a force of 250 N along it. Find the efficiency of the inclined plane.",
+   "answer": 80,
+   "unit": "%",
+   "hint": "The useful work is lifting the load, $Ph$; the total work is the work of the force along the plane, $Fl$.",
+   "why": "$A_{\\text{useful}} = Ph = 600 \\cdot 2 = 1200$ J, $A_{\\text{total}} = Fl = 250 \\cdot 6 = 1500$ J.\n\n$$\n\\eta = \\frac{1200}{1500} = 0.8 = 80\\ \\%.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A uniform beam 2 m long weighing 400 N rests with its ends on two supports. A 1000 N load lies on the beam 0.5 m from the **left** end. With what force does the beam press on the **right** support?",
+   "answer": 450,
+   "unit": "N",
+   "hint": "Write the law of moments about the left support. The beam's weight acts at its middle (1 m from the end).",
+   "why": "Moments about the left support:\n\n$$\nN_{\\text{right}} \\cdot 2 = 400 \\cdot 1 + 1000 \\cdot 0.5 = 900 \\;\\Rightarrow\\; N_{\\text{right}} = 450\\ \\text{N}.\n$$\n\nCheck: the left support carries $1400 - 450 = 950$ N; it is closer to the load and more heavily loaded."
+  }
+ ]
+}

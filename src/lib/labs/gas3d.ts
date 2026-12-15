@@ -9,6 +9,8 @@ const T = {
     hint: 'Температураны көтеріңіз: молекулалар тезірек қозғалады, қабырғаларға жиі әрі қатты соғылады, сондықтан қысым артады. Түсі жылдамдықты көрсетеді: көк баяу, қызғылт сары жылдам.' },
   ru: { t: 'Молекулы газа в сосуде (3D)', T: 'Температура T', gas: 'азот N₂',
     hint: 'Поднимите температуру: молекулы движутся быстрее, чаще и сильнее бьют в стенки, поэтому давление растёт. Цвет показывает скорость: синие медленные, оранжевые быстрые.' },
+  en: { t: 'Gas molecules in a vessel (3D)', T: 'Temperature T', gas: 'nitrogen N₂',
+    hint: 'Raise the temperature: the molecules move faster and hit the walls more often and harder, so the pressure grows. The colour shows the speed: blue ones are slow, orange ones are fast.' },
 };
 const N = 90, B = 3;
 

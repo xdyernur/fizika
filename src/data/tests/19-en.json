@@ -1,0 +1,285 @@
+{
+ "title": "Work and power of current. EMF",
+ "source": "Translated from the RU test No. 19",
+ "questions": [
+  {
+   "q": "The power of an electric hotplate is 600 W. In 5 min of operation the hotplate uses energy of",
+   "options": [
+    "$24 \\cdot 10^4$ J",
+    "$18 \\cdot 10^4$ J",
+    "$13 \\cdot 10^4$ J",
+    "$30 \\cdot 10^4$ J",
+    "$12 \\cdot 10^4$ J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "100 C of electricity passed through a conductor with a voltage of 5 V across its ends. The work of the current is",
+   "options": [
+    "300 J",
+    "700 J",
+    "600 J",
+    "500 J",
+    "400 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Two lamps are rated at 220 V each, with powers $P_1 = 200$ W and $P_2 = 100$ W. The resistances of the lamps are related by",
+   "options": [
+    "$R_2 = 5R_1$",
+    "$R_2 = 7R_1$",
+    "$R_2 = 3R_1$",
+    "$R_2 = 2R_1$",
+    "$R_2 = 4R_1$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A lamp rated at 220 V was connected to a 110 V mains. If the lamp's resistance did not change, its power",
+   "options": [
+    "decreased 2 times",
+    "increased 2 times",
+    "decreased 4 times",
+    "increased 4 times",
+    "did not change"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The emf of a source is 12 V. When 50 C is moved inside the source from one terminal to the other, the external forces do work of",
+   "options": [
+    "700 J",
+    "600 J",
+    "800 J",
+    "400 J",
+    "500 J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "If the current in a conductor is halved, the heat released by the conductor",
+   "options": [
+    "decreases 2 times",
+    "increases 2 times",
+    "increases 4 times",
+    "decreases 4 times",
+    "does not change"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The heat released in a heating element in 1 min at a current of 0.6 A and a resistance of 80 Ω is",
+   "options": [
+    "105 J",
+    "600 J",
+    "1728 J",
+    "86.4 J",
+    "35.1 J"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The efficiency of a current source with an internal resistance of 0.1 Ω working into a load of 1.5 Ω is",
+   "options": [
+    "≈ 9.4%",
+    "≈ 94%",
+    "≈ 107%",
+    "≈ 90%",
+    "≈ 100%"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The filament of an incandescent lamp becomes thinner over time because the material evaporates. The power consumed by the lamp",
+   "options": [
+    "becomes much greater",
+    "does not change",
+    "decreases",
+    "cannot be estimated",
+    "increases"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Resistors $R_1 = 3$ Ω and $R_2 = 6$ Ω are connected in parallel. Compare the powers in them",
+   "options": [
+    "$P_1 < P_2$",
+    "$P_1 > P_2$",
+    "$P_1 = P_2$",
+    "$P_1 \\le P_2$",
+    "$P_1 \\ge P_2$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The length of a hotplate coil was halved (same voltage). The heat released by the coil in the same time",
+   "options": [
+    "decreased 2 times",
+    "increased 2 times",
+    "decreased 4 times",
+    "increased 4 times",
+    "did not change"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The power of the current in an electric cooker at a voltage of 200 V and a current of 2 A is",
+   "options": [
+    "100 W",
+    "400 W",
+    "1000 W",
+    "0.01 W",
+    "4 kW"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The work of the current in a section of a circuit in 5 s at a voltage of 10 V and a current of 2 A is",
+   "options": [
+    "500 J",
+    "100 J",
+    "50 J",
+    "20 J",
+    "10 J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The current in a welding machine during welding is 7500 A at a voltage of 3 V. The work of the current in 2 min is",
+   "options": [
+    "3.0 MJ",
+    "2.7 MJ",
+    "4.7 MJ",
+    "1.3 MJ",
+    "2.0 MJ"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "How long must a 250 W electric motor run to do 1 kW·h of work?",
+   "options": [
+    "1 h",
+    "2 h",
+    "3 h",
+    "4 h",
+    "5 h"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "From the graph, find the heat released in the conductor in 20 min at a voltage of 5 V",
+   "options": [
+    "1 J",
+    "10 J",
+    "60 kJ",
+    "1 kJ",
+    "14 kJ"
+   ],
+   "answer": "C",
+   "fig": "19-en-q16"
+  },
+  {
+   "q": "What energy does an electric iron use in 1 min if the resistance of its heating element is 100 Ω and the current 2 A?",
+   "options": [
+    "7560 J",
+    "72600 J",
+    "24000 J",
+    "96 kJ",
+    "14 kJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A hotplate is connected to a 220 V mains. A charge of 30 C passes through its coil. The work of the current is",
+   "options": [
+    "5.5 kJ",
+    "6.6 kJ",
+    "3.3 kJ",
+    "7.7 kJ",
+    "4.4 kJ"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Two lamps of 10 W and 500 W, both rated at 220 V, are connected in series to a 220 V mains. The brighter lamp will be",
+   "options": [
+    "there is no correct answer",
+    "both lamps will shine brightly",
+    "the one rated at 500 W",
+    "the one rated at 10 W",
+    "both will shine dimly"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The cost of running a welding unit for 8 h at a voltage of 100 V and a current of 200 A (1 kW·h costs 4 tenge) is",
+   "options": [
+    "64 tenge",
+    "6.4 tenge",
+    "320 tenge",
+    "640 tenge",
+    "32 tenge"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When a charge of 10 C is moved, the external forces do 120 J of work. The emf of the source is",
+   "options": [
+    "12 V",
+    "10 V",
+    "7 V",
+    "11 V",
+    "15 V"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A motorcycle battery has an emf of 6 V and an internal resistance of 0.5 Ω. A 5.5 Ω rheostat is connected to it. The current in the rheostat is",
+   "options": [
+    "4 A",
+    "2 A",
+    "1 A",
+    "3 A",
+    "5 A"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The emf of a battery is 6 V, the external resistance 11.5 Ω, the internal 0.5 Ω. The current in the circuit and the voltage across the battery terminals are",
+   "options": [
+    "0.5 A; 5.75 V",
+    "0.2 A; 3.75 V",
+    "0.1 A; 4.25 V",
+    "0.3 A; 7.05 V",
+    "0.2 A; 4.75 V"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A source with an emf of 2 V and an internal resistance of 0.8 Ω is closed by a nickeline wire 2.1 m long with a cross-section of 0.21 mm² ($\\rho = 0.42$ μΩ·m). The voltage across the source terminals is",
+   "options": [
+    "2.31 V",
+    "3.45 V",
+    "1.24 V",
+    "1.68 V",
+    "2.94 V"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "What resistance must be connected in the external circuit of a generator with an emf of 220 V and an internal resistance of 0.1 Ω for the voltage across its terminals to be 210 V?",
+   "options": [
+    "2.1 Ω",
+    "3.4 Ω",
+    "5.1 Ω",
+    "2.9 Ω",
+    "3.7 Ω"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "24": "The original did not give the resistivity. The key answer D comes out for nickeline ($\\rho = 0.42$ μΩ·m), so the value was added to the problem."
+ }
+}

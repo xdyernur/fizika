@@ -1,0 +1,284 @@
+{
+ "title": "Laws of thermodynamics",
+ "source": "Translated from the RU test No. 15",
+ "questions": [
+  {
+   "q": "0.3 kg of oxygen at 320 K was cooled isochorically, so that its pressure decreased 3 times. Then the gas was expanded isobarically until the temperature returned to its initial value. What work did the gas do?",
+   "options": [
+    "≈ 37 kJ",
+    "≈ 54 kJ",
+    "≈ 24 kJ",
+    "≈ 10 kJ",
+    "≈ 17 kJ"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When a gas in a cylinder with a cross-section of 1 m² expands on heating, it receives $0.75 \\cdot 10^5$ J of heat; the pressure stays constant at $1.5 \\cdot 10^5$ Pa. By how much did the internal energy of the gas change if the piston moved 40 cm?",
+   "options": [
+    "15 J",
+    "0.15 J",
+    "15 kJ",
+    "25 MJ",
+    "35 kJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Heating 10 g of an unknown gas by 1 K requires 9.12 J at constant pressure and 6.49 J at constant volume. The molar mass of the gas is",
+   "options": [
+    "0.029 kg/mol",
+    "0.032 kg/mol",
+    "0.016 kg/mol",
+    "0.025 kg/mol",
+    "0.040 kg/mol"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "By how much did the internal energy of a gas change if it did 100 kJ of work after receiving 135 kJ of heat?",
+   "options": [
+    "3.5 kJ",
+    "235 J",
+    "35 mJ",
+    "235 kJ",
+    "35 kJ"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A cylinder contains 1.25 kg of air under a piston. Heating it by 4 °C at constant pressure took 5 kJ of heat. The change in internal energy of the air ($M = 0.029$ kg/mol) is",
+   "options": [
+    "3.6 kJ",
+    "2.8 kJ",
+    "0.3 kJ",
+    "3.6 mJ",
+    "1.4 kJ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "To heat 800 mol of gas isobarically by 500 K, it was given 9.4 MJ of heat. The work of the gas is",
+   "options": [
+    "3.3 J",
+    "33.3 J",
+    "3.3 MJ",
+    "3.3 mJ",
+    "0.3 MJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The air temperature in a 70 m³ room was 280 K. After the stove was lit, the temperature rose to 296 K. Find the work of the air in expanding if the pressure is constant at 100 kPa",
+   "options": [
+    "100 kJ",
+    "300 kJ",
+    "200 kJ",
+    "400 kJ",
+    "500 kJ"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Two cylinders with movable pistons contain hydrogen and oxygen. How many times is the work of hydrogen greater than that of oxygen in isobaric heating if their masses and initial and final temperatures are the same? ($M_{H_2} = 2$ g/mol, $M_{O_2} = 32$ g/mol)",
+   "options": [
+    "4",
+    "30",
+    "16",
+    "2",
+    "18"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The internal energy of 12 mol of helium at 27 °C ($R = 8.31$ J/(mol·K)) is",
+   "options": [
+    "$44.9 \\cdot 10^3$ J",
+    "$4.49 \\cdot 10^3$ J",
+    "$0.449 \\cdot 10^3$ J",
+    "$449 \\cdot 10^3$ J",
+    "$4.49 \\cdot 10^7$ J"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The internal energy of a monatomic ideal gas can be calculated by the formula: 1) $\\dfrac{3}{2}\\dfrac{m}{M}RT$; 2) $\\dfrac{3}{2}pV$; 3) $p\\Delta V$; 4) $\\dfrac{2}{5}\\dfrac{m}{M}RT$",
+   "options": [
+    "1",
+    "2",
+    "2, 3",
+    "1, 2",
+    "4"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At a constant pressure of $10^5$ Pa a gas did 10 kJ of work. The volume of the gas",
+   "options": [
+    "increased by 0.1 m³",
+    "decreased by 0.1 m³",
+    "decreased by 0.2 m³",
+    "increased by 0.2 m³",
+    "increased by 0.5 m³"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The heater temperature is 500 K. For each kilojoule of energy received from the heater, an ideal engine does 350 J of mechanical work. The cooler temperature is",
+   "options": [
+    "370 K",
+    "290 K",
+    "325 K",
+    "125 K",
+    "405 K"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A thermodynamic system received a quantity of heat $Q = 2000$ J, and work $A = 500$ J was done on it. The internal energy of the system",
+   "options": [
+    "increased by 2.5 kJ",
+    "increased by 1.5 kJ",
+    "decreased by 1.5 kJ",
+    "decreased by 2.5 kJ",
+    "did not change"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In an isochoric process a gas received $4 \\cdot 10^{10}$ J of heat. The change in internal energy and the work of the gas are",
+   "options": [
+    "$\\Delta U = 4 \\cdot 10^{10}$ J; $A = -4 \\cdot 10^{10}$ J",
+    "$\\Delta U = 2 \\cdot 10^{10}$ J; $A = 2 \\cdot 10^{10}$ J",
+    "$\\Delta U = 0$; $A = 4 \\cdot 10^{10}$ J",
+    "$\\Delta U = 4 \\cdot 10^{10}$ J; $A = 0$",
+    "$\\Delta U = -4 \\cdot 10^{10}$ J; $A = 2 \\cdot 10^{10}$ J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The volume of an ideal gas increases by the same amount in different processes: isothermal, adiabatic, isobaric. The relation between the works of the gas is",
+   "options": [
+    "$A_{isobaric} > A_{adiabatic} > A_{isothermal}$",
+    "$A_{isothermal} > A_{isobaric} > A_{adiabatic}$",
+    "$A_{isobaric} > A_{isothermal} > A_{adiabatic}$",
+    "$A_{adiabatic} > A_{isobaric} > A_{isothermal}$",
+    "$A_{isothermal} > A_{adiabatic} > A_{isobaric}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "An ideal heat engine works on the Carnot cycle. In one cycle it does 1 kJ of work and gives 4 kJ of heat to the cooler. The efficiency of the engine is",
+   "options": [
+    "10%",
+    "20%",
+    "30%",
+    "40%",
+    "50%"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The average kinetic energy of thermal motion of ideal gas molecules at normal conditions ($k = 1.38 \\cdot 10^{-23}$ J/K, $t = 0$ °C) is",
+   "options": [
+    "≈ $12.4 \\cdot 10^{-21}$ J",
+    "≈ $18.6 \\cdot 10^{-21}$ J",
+    "≈ $62 \\cdot 10^{-21}$ J",
+    "≈ $3.5 \\cdot 10^{-21}$ J",
+    "≈ $5.65 \\cdot 10^{-21}$ J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A monatomic gas occupies 1 m³, its internal energy is 750 J. The gas pressure is",
+   "options": [
+    "1500 Pa",
+    "250 Pa",
+    "750 Pa",
+    "500 Pa",
+    "1000 Pa"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "2 mol of an ideal monatomic gas were heated isobarically by 50 K. The gas received a quantity of heat of",
+   "options": [
+    "1662 J",
+    "1246.5 J",
+    "2077.5 J",
+    "2493 J",
+    "831 J"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A thermodynamic system received 1500 J of heat, and external forces did 500 J of work. The internal energy",
+   "options": [
+    "did not change",
+    "decreased by 1.5 kJ",
+    "decreased by 2 kJ",
+    "increased by 2.5 kJ",
+    "increased by 2 kJ"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "20% of the heat supplied went into increasing the internal energy of a gas. The internal energy rose by 4 kJ. The work of the gas is",
+   "options": [
+    "16 kJ",
+    "320 J",
+    "32 kJ",
+    "1.6 kJ",
+    "3.2 kJ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In an ideal heat engine the gas receives 75 kJ of heat from the heater per cycle. The absolute temperature of the heater is three times that of the cooler. The work of the engine per cycle is",
+   "options": [
+    "25 kJ",
+    "55 kJ",
+    "50 kJ",
+    "20 kJ",
+    "30 kJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The efficiency of a heat engine is 25%. The heat received from the heater is greater than the useful work done by a factor of",
+   "options": [
+    "2",
+    "1.5",
+    "1.33",
+    "3",
+    "4"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The initial and final steam temperatures in a steam turbine are $T_1 = 800$ K, $T_2 = 300$ K. The maximum efficiency of the turbine is",
+   "options": [
+    "≈ 72%",
+    "≈ 62%",
+    "≈ 82%",
+    "≈ 42%",
+    "≈ 52%"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A heat engine with an efficiency of 80% receives 200 J from the heater per cycle. The useful work per cycle is",
+   "options": [
+    "120 J",
+    "200 J",
+    "160 J",
+    "240 J",
+    "60 J"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "15": "The key gives A ($A_{isobaric} > A_{adiabatic} > A_{isothermal}$). For the same increase in volume the area under the graph is largest for the isobar, smaller for the isotherm and smaller still for the adiabat: $A_{isobaric} > A_{isothermal} > A_{adiabatic}$ (answer C, the same as in the Kazakh test). The site uses C; a teacher should check."
+ }
+}

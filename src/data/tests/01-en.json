@@ -1,0 +1,284 @@
+{
+ "title": "Uniform rectilinear motion. Average speed",
+ "source": "Translated from the RU test No. 1",
+ "questions": [
+  {
+   "q": "A ball fell from a height of 3 m, bounced off the floor and was caught at a height of 1 m. The distance travelled and the displacement of the ball are respectively",
+   "options": [
+    "2 m; 4 m",
+    "4 m; 2 m",
+    "1 m; 3 m",
+    "3 m; 3 m",
+    "3 m; 1 m"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The minute hand of a clock is 2 cm long. The displacement of the tip of the minute hand between 12:00 and 12:30 is",
+   "options": [
+    "2 cm",
+    "4 cm",
+    "$2\\sqrt2$ cm",
+    "$\\sqrt5$ cm",
+    "0"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A passenger sitting at the window of a train moving at 72 km/h sees an oncoming train moving at 36 km/h for 10 s. The length of the oncoming train is",
+   "options": [
+    "300 m",
+    "400 m",
+    "100 m",
+    "200 m",
+    "500 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A car travelled the first half of the distance at 72 km/h and the second half at 30 km/h. The average speed of the car over the whole distance is",
+   "options": [
+    "50.5 km/h",
+    "51 km/h",
+    "42.4 km/h",
+    "54 km/h",
+    "40.3 km/h"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A train 200 m long enters a tunnel 300 m long, moving at 10 m/s. The time it takes the train to leave the tunnel completely is",
+   "options": [
+    "10 s",
+    "20 s",
+    "25 s",
+    "30 s",
+    "50 s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A plane covered 250 km in 0.5 hours. Its speed is",
+   "options": [
+    "138.9 m/s",
+    "13.89 m/s",
+    "138.9 km/h",
+    "13.89 km/h",
+    "1.389 km/h"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Cannot be treated as a material point:",
+   "options": [
+    "a student running a 100 m race",
+    "a train travelling from Almaty to Karaganda",
+    "a satellite orbiting the Earth",
+    "a planet orbiting the Sun",
+    "a gymnast performing on a balance beam"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The equations of motion of two bodies are $x_1 = 10t$ and $x_2 = 6 - 2t$. Find the time and place of their meeting.",
+   "options": [
+    "$t = 1.5$ s, $x = 3.5$ m",
+    "$t = 3.5$ s, $x = 5.5$ m",
+    "$t = 2.5$ s, $x = 4.5$ m",
+    "$t = 0.5$ s, $x = 5$ m",
+    "$t = 4.5$ s, $x = 6$ m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The figure shows graphs of speed versus time for five bodies. At the moment $t = 1$ s the body with the lowest speed is",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1",
+    "5"
+   ],
+   "answer": "B",
+   "fig": "01-en-q9"
+  },
+  {
+   "q": "The equation of motion of the body whose graph is shown in the figure is",
+   "options": [
+    "$x = -20$",
+    "$x = -20 + 20t$",
+    "$x = 20$",
+    "$x = 20 + 20t$",
+    "$x = -5$"
+   ],
+   "answer": "A",
+   "fig": "01-en-q10"
+  },
+  {
+   "q": "A car took time $t$ to cover a distance. During the first half of the time it moved at a constant speed $\\upsilon_1$, and during the second half at a speed $\\upsilon_2$ in the same direction. The average speed of the car is",
+   "options": [
+    "$\\dfrac{\\upsilon_1\\upsilon_2}{\\upsilon_1+\\upsilon_2}$",
+    "$\\dfrac{\\upsilon_1\\upsilon_2}{2(\\upsilon_1+\\upsilon_2)}$",
+    "$\\dfrac{\\upsilon_1\\upsilon_2}{2(\\upsilon_1-\\upsilon_2)}$",
+    "$\\dfrac{2\\upsilon_1\\upsilon_2}{\\upsilon_1+\\upsilon_2}$",
+    "$\\dfrac{\\upsilon_1+\\upsilon_2}{2}$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A lorry moving at $\\upsilon_1 = 10$ m/s and a car moving at $\\upsilon_2 = 20$ m/s approach a crossroads (see figure). The velocity vector $\\vec\\upsilon_{2,1}$ of the car in the lorry's frame of reference is directed as shown in the figure by",
+   "options": [
+    "1",
+    "4",
+    "2",
+    "3",
+    "2 and 3"
+   ],
+   "answer": "A",
+   "fig": "01-ru-q12"
+  },
+  {
+   "q": "A path has the shape of a rectangle with a shorter side of 21 m and a longer side of 28 m. A person walking uniformly covered the whole path in 1 min. The distance and displacement in 0.5 min are",
+   "options": [
+    "49 m and 0",
+    "98 m and 49 m",
+    "49 m and 35 m",
+    "0 and 98 m",
+    "0 and 49 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A body was at the point with coordinates (7; 2) and moved to the point with coordinates (−5; 7). The magnitude of the displacement is",
+   "options": [
+    "7",
+    "11",
+    "13",
+    "10",
+    "5.4"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A motorcyclist covered 90 km in the first 2 hours and then moved at 50 km/h for the next 3 hours. The average speed over the whole distance is",
+   "options": [
+    "48 km/h",
+    "60 km/h",
+    "100 km/h",
+    "70 km/h",
+    "80 km/h"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Find the depth of the sea under a ship if an echo sounder measured 6 s from sending the sound signal to its return. The speed of sound in water is 1500 m/s.",
+   "options": [
+    "6000 m",
+    "9000 m",
+    "2250 m",
+    "4500 m",
+    "3000 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A person walked the first half of the distance at 5 km/h and ran the second half at 10 km/h. The average speed of the person over the whole distance is",
+   "options": [
+    "12 km/h",
+    "15 km/h",
+    "7.5 km/h",
+    "5 km/h",
+    "6.7 km/h"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The river current is 3.0 m/s, and a rower can give the boat a speed of 4.0 m/s relative to the water perpendicular to the bank. The river is 40 m wide. The boat will cross the river and come back in",
+   "options": [
+    "5 s",
+    "8 s",
+    "20 s",
+    "13 s",
+    "16 s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "0.27 m³ of water flows through a canal every second. Find the flow speed if the canal is 1.5 m wide and 0.6 m deep.",
+   "options": [
+    "0.1 m/s",
+    "0.2 m/s",
+    "0.3 m/s",
+    "0.4 m/s",
+    "0.5 m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A swimmer swims downstream. Find the swimmer's speed relative to the bank if the speed relative to the water is 2 m/s and the current is 0.5 m/s.",
+   "options": [
+    "1.5 m/s",
+    "2.5 m/s",
+    "2 m/s",
+    "0.5 m/s",
+    "1 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body moved from the point with coordinates (7; 2) to the point (−5; 7). The magnitude of the displacement is",
+   "options": [
+    "7",
+    "11",
+    "13",
+    "10",
+    "5.4"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The distance travelled by a body in 4 s at 20 m/s is",
+   "options": [
+    "80 m",
+    "4 m",
+    "10 m",
+    "5 m",
+    "20 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A car moves uniformly at 18 km/h. If a bridge is 480 m long, the car will cross it in",
+   "options": [
+    "96 s",
+    "27 s",
+    "86 s",
+    "27 min",
+    "8.6 min"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A car covered three quarters of the distance at $\\upsilon_1 = 60$ km/h and the rest at $\\upsilon_2 = 80$ km/h. Find the average speed over the whole distance.",
+   "options": [
+    "70 km/h",
+    "60 km/h",
+    "80 km/h",
+    "64 km/h",
+    "90 km/h"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A car moves one third of the distance at 20 km/h and the remaining two thirds at 80 km/h. Find the average speed of the car.",
+   "options": [
+    "32 km/h",
+    "40 km/h",
+    "50 km/h",
+    "60 km/h",
+    "68 km/h"
+   ],
+   "answer": "B"
+  }
+ ]
+}

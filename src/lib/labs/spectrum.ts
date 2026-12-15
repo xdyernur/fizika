@@ -8,6 +8,8 @@ const T = {
     hint: 'Призмада сыну көрсеткіші толқын ұзындығына тәуелді (дисперсия): күлгін сәуле көбірек сынады, қызыл аз. Торда керісінше: d sin φ = kλ бойынша қызыл сәуле көбірек ауытқиды. Тордың ортасында (k = 0) ақ жолақ қалады. Режимдерді ауыстырып, түстердің ретін салыстырыңыз.' },
   ru: { t: 'Спектр белого света: призма и дифракционная решётка', prism: 'Призма', grat: 'Решётка', i: 'Угол падения i', N: 'Штрихов решётки на 1 мм', screen: 'экран',
     hint: 'В призме показатель преломления зависит от длины волны (дисперсия): фиолетовый луч преломляется сильнее, красный слабее. У решётки наоборот: по формуле d sin φ = kλ красный отклоняется сильнее. В центре решётки (k = 0) остаётся белая полоса. Переключите режим и сравните порядок цветов.' },
+  en: { t: 'Spectrum of white light: a prism and a diffraction grating', prism: 'Prism', grat: 'Grating', i: 'Angle of incidence i', N: 'Grating lines per 1 mm', screen: 'screen',
+    hint: 'In a prism the refractive index depends on the wavelength (dispersion): violet light is refracted more, red less. A grating does the opposite: by the formula d sin φ = kλ, red is deflected more. At the centre of the grating (k = 0) a white band remains. Switch the mode and compare the order of the colours.' },
 };
 const LAM = [700, 620, 580, 530, 470, 420]; // нм
 const col = (l: number) => `hsl(${Math.round(270 * (700 - l) / 300)}, 95%, 52%)`;

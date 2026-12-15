@@ -7,6 +7,8 @@ const T = {
     hint: 'Күшті арттырсаңыз үдеу артады, массаны арттырсаңыз азаяды. Тарту күші үйкеліс күшінен аз болса, дене тыныштықта қалады.' },
   ru: { t: 'Второй закон Ньютона: a = F/m', F: 'Сила тяги F', m: 'Масса m', mu: 'Трение μ', rest: 'Тело не сдвигается: F ≤ μmg',
     hint: 'Больше сила, больше ускорение. Больше масса, меньше ускорение. Если сила тяги не больше силы трения, тело стоит на месте.' },
+  en: { t: 'Newton’s second law: a = F/m', F: 'Pulling force F', m: 'Mass m', mu: 'Friction μ', rest: 'The body does not move: F ≤ μmg',
+    hint: 'More force, more acceleration. More mass, less acceleration. If the pulling force is not greater than friction, the body stays at rest.' },
 };
 const G = 10;
 
@@ -38,7 +40,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     const my = gy - bh / 2 - 10;
     arrow(g, cx + bw / 2, my, cx + bw / 2 + F.get() * k, my, COL.BLUE, 3);
     if (F.get()) text(g, 'F', cx + bw / 2 + F.get() * k + 6, my + 4, COL.BLUE, 'left', '700 14px Inter, sans-serif');
-    if (f > 0.01) { arrow(g, cx - bw / 2, gy - 2, cx - bw / 2 - f * k, gy - 2, COL.OR, 3); text(g, 'Fүйк'.replace('үйк', lang === 'ru' ? 'тр' : 'үйк'), cx - bw / 2 - f * k - 6, gy - 8, COL.OR, 'right', '700 13px Inter, sans-serif'); }
+    if (f > 0.01) { arrow(g, cx - bw / 2, gy - 2, cx - bw / 2 - f * k, gy - 2, COL.OR, 3); text(g, 'Fүйк'.replace('үйк', lang !== 'kk' ? 'тр' : 'үйк'), cx - bw / 2 - f * k - 6, gy - 8, COL.OR, 'right', '700 13px Inter, sans-serif'); }
     const vk = Math.min(1.4, 40 / mg);
     arrow(g, cx, gy - bh / 2 - 10, cx, gy - bh / 2 - 10 + mg * vk, COL.MUT, 2); text(g, 'mg', cx + 6, gy - bh / 2 + mg * vk - 4, COL.MUT, 'left', '600 12px Inter, sans-serif');
     arrow(g, cx, gy - bh - 10, cx, gy - bh - 10 - mg * vk, COL.MUT, 2); text(g, 'N', cx + 6, gy - bh - 10 - mg * vk + 10, COL.MUT, 'left', '600 12px Inter, sans-serif');

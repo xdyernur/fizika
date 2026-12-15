@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Which of these quantities is a **vector**?",
+   "options": [
+    "Distance",
+    "Time",
+    "Displacement",
+    "Mass"
+   ],
+   "answer": 2,
+   "why": "A vector quantity has a numerical value **and a direction**. Displacement is a directed segment from the initial position to the final one, so it is a vector. Distance, time and mass are scalars: they only have a number."
+  },
+  {
+   "type": "choice",
+   "q": "In which case can a body be treated as a **material point**?",
+   "options": [
+    "The Earth, when its motion around the Sun is studied",
+    "The Earth, when the change of day and night is studied",
+    "A spacecraft during docking with a station",
+    "A figure skater spinning on the ice"
+   ],
+   "answer": 0,
+   "why": "A body can be treated as a point if its size is much smaller than the distances in the problem. The Earth's radius (6400 km) is very small compared with the distance to the Sun (150 million km). In the other cases it matters how different parts of the body move: the Earth's rotation, the precise approach of the spacecraft, the motion of the skater's arms and legs."
+  },
+  {
+   "type": "choice",
+   "q": "A boy walked exactly **half a circle** along a circular path of radius 20 m. What are the distance travelled and the magnitude of the displacement? ($\\pi \\approx 3.14$)",
+   "options": [
+    "62.8 m and 40 m",
+    "40 m and 62.8 m",
+    "125.6 m and 0",
+    "62.8 m and 20 m"
+   ],
+   "answer": 0,
+   "why": "The distance is the length of half the circle: $S = \\pi R = 3.14 \\cdot 20 = 62.8$ m.\n\nThe displacement joins the initial and final points. They are opposite ends of a diameter, so $|\\Delta \\vec r| = 2R = 40$ m. The distance is greater than the displacement, as it should be for motion that is not in a straight line."
+  },
+  {
+   "type": "num",
+   "q": "Convert a speed of **54 km/h** into m/s.",
+   "answer": 15,
+   "unit": "m/s",
+   "hint": "To convert km/h into m/s, divide by 3.6.",
+   "why": "$$\n54\\ \\frac{\\text{km}}{\\text{h}} = \\frac{54 \\cdot 1000\\ \\text{m}}{3600\\ \\text{s}} = \\frac{54}{3.6} = 15\\ \\frac{\\text{m}}{\\text{s}}\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "The graph of a body's coordinate $x(t)$ is a straight line **parallel to the time axis**. What does this mean?",
+   "options": [
+    "The body is at rest",
+    "The body moves uniformly in the positive direction",
+    "The body moves uniformly against the axis",
+    "The body's speed keeps growing"
+   ],
+   "answer": 0,
+   "why": "If the graph of $x(t)$ is parallel to the $t$ axis, the coordinate does not change: $x = \\text{const}$. So the speed is zero and the body stays in place. The steeper the line $x(t)$, the greater the speed."
+  },
+  {
+   "type": "num",
+   "q": "The equation of motion of a body is $x = -12 + 4t$ (m). After how many seconds will the body pass through the **origin**?",
+   "answer": 3,
+   "unit": "s",
+   "hint": "At the origin $x = 0$. Substitute this into the equation.",
+   "why": "At the origin $x = 0$:\n\n$$\n0 = -12 + 4t \\;\\Rightarrow\\; t = \\frac{12}{4} = 3\\ \\text{s}.\n$$\n\nThe body starts at $x_0 = -12$ m and moves at $4$ m/s along the axis, so after 3 s it is at zero."
+  },
+  {
+   "type": "choice",
+   "q": "A cyclist rode at 10 km/h for the first half of the **time** and at 20 km/h for the second half of the time. The average speed is",
+   "options": [
+    "15 km/h",
+    "13.3 km/h",
+    "30 km/h",
+    "12 km/h"
+   ],
+   "answer": 0,
+   "why": "When the **time intervals** are equal, the average speed equals the arithmetic mean:\n\n$$\n\\upsilon_\\text{avg} = \\frac{\\upsilon_1 t + \\upsilon_2 t}{2t} = \\frac{10 + 20}{2} = 15\\ \\text{km/h}.\n$$\n\nThe answer 13.3 km/h would be right if the halves of the **distance** were equal."
+  },
+  {
+   "type": "num",
+   "q": "A bus travelled the first half of the **distance** at 40 km/h and the second half at 60 km/h. Find the average speed over the whole distance.",
+   "answer": 48,
+   "unit": "km/h",
+   "hint": "Average speed is the whole distance divided by the whole time. For two equal halves of the distance there is a ready formula $\\upsilon_\\text{avg} = \\dfrac{2\\upsilon_1\\upsilon_2}{\\upsilon_1+\\upsilon_2}$.",
+   "why": "Let the whole distance be $2S$. Times: $t_1 = \\dfrac{S}{40}$, $t_2 = \\dfrac{S}{60}$.\n\n$$\n\\upsilon_\\text{avg} = \\frac{2S}{\\dfrac{S}{40} + \\dfrac{S}{60}} = \\frac{2 \\cdot 40 \\cdot 60}{40 + 60} = \\frac{4800}{100} = 48\\ \\text{km/h}.\n$$\n\nNote: not 50 km/h! On the slow section the bus travels longer, so the average speed is closer to 40."
+  },
+  {
+   "type": "num",
+   "q": "Two cars left two towns 180 km apart at the same time, driving towards each other at 50 km/h and 40 km/h. After how many **hours** will they meet?",
+   "answer": 2,
+   "unit": "h",
+   "hint": "When moving towards each other, the distance shrinks at the closing speed $\\upsilon_1 + \\upsilon_2$.",
+   "why": "Closing speed: $50 + 40 = 90$ km/h.\n\n$$\nt = \\frac{180}{90} = 2\\ \\text{h}.\n$$\n\nCheck with equations: $x_1 = 50t$, $x_2 = 180 - 40t$; from $x_1 = x_2$ we get $90t = 180$, $t = 2$ h."
+  },
+  {
+   "type": "num",
+   "q": "An escalator lifts a person standing on it in 60 s. Walking up the stationary escalator takes the person 90 s. How many seconds will it take if the person walks **up the moving** escalator?",
+   "answer": 36,
+   "unit": "s",
+   "hint": "Call the length of the escalator $L$. The escalator's speed is $L/60$, the person's speed $L/90$. The speeds add up.",
+   "why": "The escalator's speed is $\\upsilon_1 = \\dfrac{L}{60}$, the person's speed relative to the steps $\\upsilon_2 = \\dfrac{L}{90}$. Relative to the ground the speeds add:\n\n$$\nt = \\frac{L}{\\dfrac{L}{60} + \\dfrac{L}{90}} = \\frac{60 \\cdot 90}{60 + 90} = \\frac{5400}{150} = 36\\ \\text{s}.\n$$"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "A body moves **uniformly in a straight line**. What can be said about the forces acting on it?",
+   "options": [
+    "No force acts on the body",
+    "The resultant of all forces is zero",
+    "A constant force acts in the direction of motion",
+    "Gravity is greater than all the other forces"
+   ],
+   "answer": 1,
+   "why": "By Newton's first law the velocity does not change if the forces balance: $\\vec R = 0$. Forces may still act (for example, thrust and resistance on a car on a highway), but their sum is zero."
+  },
+  {
+   "type": "choice",
+   "q": "Why do bus passengers lean forward when the bus **brakes sharply**?",
+   "options": [
+    "The braking force pushes them forward",
+    "Gravity acts on them",
+    "Their body keeps moving forward by inertia",
+    "The air in the bus presses on them from behind"
+   ],
+   "answer": 2,
+   "why": "This is **inertia**: the bus slows down, while the passenger's body tends to keep its previous velocity. There is no \"force pushing forward\": the feet, connected to the floor, slow down with the bus, while the upper body keeps moving."
+  },
+  {
+   "type": "num",
+   "q": "Two forces of 3 N and 4 N act on a 2 kg body **at right angles** to each other. Find the acceleration of the body.",
+   "answer": 2.5,
+   "unit": "m/s²",
+   "hint": "The resultant of perpendicular forces is found with Pythagoras' theorem.",
+   "why": "$$\nR = \\sqrt{3^2 + 4^2} = 5\\ \\text{N}, \\qquad a = \\frac{R}{m} = \\frac{5}{2} = 2.5\\ \\text{m/s}^2.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A force of 10 N gives a body an acceleration of 2 m/s². What acceleration will a force of 25 N give the same body?",
+   "answer": 5,
+   "unit": "m/s²",
+   "hint": "First find the mass of the body from Newton's second law.",
+   "why": "$m = \\dfrac{F_1}{a_1} = \\dfrac{10}{2} = 5$ kg. Then\n\n$$\na_2 = \\frac{F_2}{m} = \\frac{25}{5} = 5\\ \\text{m/s}^2.\n$$\n\nShorter: the acceleration is proportional to the force; the force grew 2.5 times, so the acceleration did too."
+  },
+  {
+   "type": "choice",
+   "q": "A horse pulls a cart with a force of 500 N. With what force does the cart pull the horse?",
+   "options": [
+    "500 N, backwards",
+    "Less than 500 N, otherwise the cart would not move",
+    "0, a cart cannot pull",
+    "More than 500 N, backwards"
+   ],
+   "answer": 0,
+   "why": "By Newton's third law interaction forces are equal in magnitude and opposite: $\\vec F_{12} = -\\vec F_{21}$. The cart moves because the horse pushes off the ground with its hooves harder than friction acts on the cart. The \"horse–cart\" forces are applied to different bodies, so they do not cancel each other."
+  },
+  {
+   "type": "num",
+   "q": "Forces of 6 N and 8 N act on a 0.5 kg body along one line in **opposite** directions. With what acceleration does the body move?",
+   "answer": 4,
+   "unit": "m/s²",
+   "hint": "The forces point in opposite directions, so the resultant is their difference.",
+   "why": "$$\nR = 8 - 6 = 2\\ \\text{N}, \\qquad a = \\frac{R}{m} = \\frac{2}{0.5} = 4\\ \\text{m/s}^2.\n$$\n\nThe body accelerates in the direction of the larger force."
+  },
+  {
+   "type": "num",
+   "q": "A 1000 kg car starts from rest and reaches 20 m/s in 10 s. Find the traction force (ignore friction).",
+   "answer": 2000,
+   "unit": "N",
+   "hint": "Find the acceleration $a = \\dfrac{\\upsilon - \\upsilon_0}{t}$, then $F = ma$.",
+   "why": "$a = \\dfrac{20 - 0}{10} = 2$ m/s².\n\n$$\nF = ma = 1000 \\cdot 2 = 2000\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Two blocks of 2 kg and 3 kg are tied with a thread and lie on a smooth table. The 3 kg block is pulled by a horizontal force of 10 N. Find the tension in the thread between the blocks.",
+   "answer": 4,
+   "unit": "N",
+   "hint": "First find the common acceleration of the system $a = \\dfrac{F}{m_1 + m_2}$. The thread accelerates only the 2 kg block.",
+   "why": "Both blocks move with the same acceleration:\n\n$$\na = \\frac{F}{m_1 + m_2} = \\frac{10}{2 + 3} = 2\\ \\text{m/s}^2.\n$$\n\nThe thread pulls only the 2 kg block: $T = m_1 a = 2 \\cdot 2 = 4$ N."
+  },
+  {
+   "type": "num",
+   "q": "A 1000 kg car passes the middle of a **convex** bridge of radius 40 m at 10 m/s. With what force does it press on the bridge? ($g = 10$ m/s²)",
+   "answer": 7500,
+   "unit": "N",
+   "hint": "At the top point the acceleration $\\dfrac{\\upsilon^2}{R}$ points down, to the centre. Write the second law: $mg - N = \\dfrac{m\\upsilon^2}{R}$.",
+   "why": "By Newton's second law (axis down, to the centre):\n\n$$\nmg - N = \\frac{m\\upsilon^2}{R} \\;\\Rightarrow\\; N = m\\left(g - \\frac{\\upsilon^2}{R}\\right) = 1000\\left(10 - \\frac{100}{40}\\right) = 7500\\ \\text{N}.\n$$\n\nBy the third law the car presses on the bridge with the same force. This is less than $mg = 10\\,000$ N."
+  },
+  {
+   "type": "choice",
+   "q": "A **constant** non-zero resultant force acts on a body. How does the body move?",
+   "options": [
+    "Uniformly",
+    "With uniform acceleration",
+    "It stays at rest",
+    "In a circle at constant speed"
+   ],
+   "answer": 1,
+   "why": "From the second law $\\vec a = \\dfrac{\\vec R}{m}$: if the force is constant, so is the acceleration. Motion with constant acceleration is uniformly accelerated. Motion in a circle needs a force that keeps changing direction."
+  }
+ ]
+}

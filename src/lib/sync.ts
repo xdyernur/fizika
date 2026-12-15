@@ -3,7 +3,7 @@ import { authEnabled } from './firebase-config';
 import { load } from './store';
 
 export async function syncResult(storeKey: string, score: number, total: number, wrong?: number[]): Promise<boolean> {
-  const m = /^result-(kk|ru)-(\d+)$/.exec(storeKey);
+  const m = /^result-(kk|ru|en)-(\d+)$/.exec(storeKey);
   const who = load('fz-who');
   if (!authEnabled || !m || !who || who.role !== 'student') return false;
   try {

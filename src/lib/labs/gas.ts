@@ -7,6 +7,8 @@ const T = {
     V: 'Көлем V', T: 'Температура T', l: 'л', hint: 'Процесті таңдап, жүгіртпені жылжытыңыз. Нүкте p–V диаграммасында сызық сызады: изотерма гипербола, изобара көлденең түзу, изохора тік түзу. Температура жоғары болса, молекулалар тезірек қозғалады.' },
   ru: { t: 'Газ под поршнем и диаграмма p–V', procs: ['Изотермический', 'Изобарный', 'Изохорный'], laws: ['T = const, pV = const', 'p = const, V/T = const', 'V = const, p/T = const'],
     V: 'Объём V', T: 'Температура T', l: 'л', hint: 'Выберите процесс и двигайте ползунок. Точка рисует линию на диаграмме p–V: изотерма это гипербола, изобара горизонтальная прямая, изохора вертикальная. Чем выше температура, тем быстрее молекулы.' },
+  en: { t: 'Gas under a piston and the p–V diagram', procs: ['Isothermal', 'Isobaric', 'Isochoric'], laws: ['T = const, pV = const', 'p = const, V/T = const', 'V = const, p/T = const'],
+    V: 'Volume V', T: 'Temperature T', l: 'L', hint: 'Choose a process and move the slider. The point draws a line on the p–V diagram: an isotherm is a hyperbola, an isobar is a horizontal line, an isochore is a vertical one. The higher the temperature, the faster the molecules.' },
 };
 const NU = 0.08, RG = 8.31, VMAX = 4, PMAX = 500, NP = 46;
 
@@ -59,7 +61,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     for (let v = 0; v <= VMAX; v++) { g.beginPath(); g.moveTo(X(v), gt); g.lineTo(X(v), gb); g.stroke(); text(g, String(v), X(v), gb + 15, COL.MUT, 'center'); }
     for (let p = 0; p <= PMAX; p += 100) { g.beginPath(); g.moveTo(gl, Y(p)); g.lineTo(gr, Y(p)); g.stroke(); text(g, String(p), gl - 6, Y(p) + 4, COL.MUT, 'right'); }
     g.strokeStyle = COL.INK; g.lineWidth = 1.4; g.beginPath(); g.moveTo(gl, gt); g.lineTo(gl, gb); g.lineTo(gr, gb); g.stroke();
-    text(g, `p, ${lang === 'ru' ? 'кПа' : 'кПа'}`, gl + 6, gt + 10, COL.INK); text(g, `V, ${L.l}`, gr, gb - 6, COL.INK, 'right');
+    text(g, `p, ${lang !== 'kk' ? 'кПа' : 'кПа'}`, gl + 6, gt + 10, COL.INK); text(g, `V, ${L.l}`, gr, gb - 6, COL.INK, 'right');
     g.save(); g.beginPath(); g.rect(gl, gt, gr - gl, gb - gt); g.clip();
     // линия процесса
     g.setLineDash([5, 5]); g.strokeStyle = COL.OR; g.lineWidth = 1.5; g.beginPath();
@@ -71,7 +73,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     trace.forEach(([v, p], i) => (i ? g.lineTo(X(v), Y(p)) : g.moveTo(X(v), Y(p)))); g.stroke();
     g.fillStyle = COL.OR; g.beginPath(); g.arc(X(V), Y(pres()), 6, 0, 7); g.fill();
     g.restore();
-    out.textContent = `${L.laws[proc]} · p = ${Math.round(pres())} ${lang === 'ru' ? 'кПа' : 'кПа'} · V = ${fmt(V)} ${L.l} · T = ${Math.round(Tk)} K`;
+    out.textContent = `${L.laws[proc]} · p = ${Math.round(pres())} ${lang !== 'kk' ? 'кПа' : 'кПа'} · V = ${fmt(V)} ${L.l} · T = ${Math.round(Tk)} K`;
   });
 
   const anim = animator(c, dt => {

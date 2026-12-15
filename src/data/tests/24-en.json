@@ -1,0 +1,287 @@
+{
+ "title": "Electromagnetic oscillations and waves",
+ "source": "Translated from the RU test No. 24",
+ "questions": [
+  {
+   "q": "Find the period of oscillations in a circuit with a capacitor of $7.47 \\cdot 10^{-10}$ F and a coil of $9.41 \\cdot 10^{-4}$ H.",
+   "options": [
+    "$2.14 \\cdot 10^{-6}$ s",
+    "$6.51 \\cdot 10^{-7}$ s",
+    "$2.54 \\cdot 10^{-9}$ s",
+    "$5.27 \\cdot 10^{-6}$ s",
+    "$6.63 \\cdot 10^{-7}$ s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the capacitance of an oscillating circuit's capacitor was increased by 0.72 μF, the period increased 14.1 times. The inductance did not change. Find the initial capacitance.",
+   "options": [
+    "$3.6 \\cdot 10^{-9}$ F",
+    "$1.2 \\cdot 10^{-11}$ F",
+    "$4.1 \\cdot 10^{-7}$ F",
+    "$3.1 \\cdot 10^{-9}$ F",
+    "$1.9 \\cdot 10^{-11}$ F"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The angular frequency of oscillations in a circuit with a 10 μF capacitor and a 100 mH coil is",
+   "options": [
+    "$10^7$ rad/s",
+    "10 rad/s",
+    "$10^2$ rad/s",
+    "$10^5$ rad/s",
+    "$10^3$ rad/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When measuring the inductance of a coil, the oscillation frequency in the circuit was 1 MHz and the capacitance of the reference capacitor 200 pF. The inductance of the coil is",
+   "options": [
+    "0.0125 mH",
+    "0.125 mH",
+    "0.03 mH",
+    "0.3 mH",
+    "0.5 mH"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A circuit consists of a coil and two identical capacitors connected in parallel; the period is 20 μs. What will the period be if the capacitors are connected in series?",
+   "options": [
+    "10 μs",
+    "2 μs",
+    "15 μs",
+    "6 μs",
+    "30 μs"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Three more identical capacitors were connected in parallel to the capacitor of an ideal oscillating circuit. The frequency of oscillations will decrease",
+   "options": [
+    "2 times",
+    "4 times",
+    "0.5 times",
+    "3 times",
+    "5 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The frequency of free oscillations of an ideal circuit is 200 kHz. The 10 nF capacitor was replaced by a 2.5 nF capacitor. The new frequency is",
+   "options": [
+    "1000 kHz",
+    "800 kHz",
+    "600 kHz",
+    "1200 kHz",
+    "400 kHz"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The capacitors of two oscillating circuits with the same parameters were charged from batteries with different emfs. The free oscillations in the circuits will",
+   "options": [
+    "differ in frequency",
+    "have different amplitudes",
+    "differ in period",
+    "die out at different rates",
+    "be identical"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The capacitance of the capacitor in a receiving circuit was increased 4 times. The wavelength the receiver is tuned to",
+   "options": [
+    "increased 4 times",
+    "increased 2 times",
+    "decreased 2 times",
+    "decreased 4 times",
+    "did not change"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "If the inductance of the coil and the capacitance of the capacitor are both doubled, the frequency of free oscillations in the circuit",
+   "options": [
+    "decreases 2 times",
+    "increases 4 times",
+    "decreases 4 times",
+    "does not change",
+    "increases 2 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "High-frequency oscillations are produced with",
+   "options": [
+    "a transformer",
+    "a transistor",
+    "a transistor oscillator",
+    "a semiconductor diode",
+    "a detector"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The figure shows a diagram of a transistor self-oscillating generator. Feedback is provided by element",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5",
+    "1"
+   ],
+   "answer": "A",
+   "fig": "24-ru-q12"
+  },
+  {
+   "q": "A circuit contains a 1.6 nF capacitor and a 0.4 mH coil. The frequency of the circuit's radiation is",
+   "options": [
+    "≈ 200 kHz",
+    "≈ 100 kHz",
+    "≈ 843 kHz",
+    "≈ 943 kHz",
+    "≈ 456 kHz"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Alternating electric current is",
+   "options": [
+    "resonant oscillations",
+    "forced electromagnetic oscillations",
+    "free oscillations",
+    "damped oscillations",
+    "mechanical oscillations"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A receiver is tuned to a 300 m wave with a circuit capacitance of 200 μF. If, without changing the inductance, the capacitance is increased to 800 μF, the wavelength becomes",
+   "options": [
+    "900 m",
+    "100 m",
+    "300 m",
+    "600 m",
+    "1200 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A circuit emits 300 m waves in air; the capacitance of the capacitor is 5 μF. The inductance of the circuit is",
+   "options": [
+    "$\\approx 10 \\cdot 10^{-6}$ H",
+    "$\\approx 5 \\cdot 10^{-6}$ H",
+    "$\\approx 5 \\cdot 10^{-9}$ H",
+    "$\\approx 10 \\cdot 10^{-9}$ H",
+    "$\\approx 5 \\cdot 10^{-3}$ H"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "An electromagnetic wave travels in a uniform medium at $2 \\cdot 10^5$ km/s, and its wavelength in the medium is 40 cm. The frequency of this wave in vacuum is",
+   "options": [
+    "$0.5 \\cdot 10^6$ Hz",
+    "500 MHz",
+    "200 MHz",
+    "$8 \\cdot 10^8$ Hz",
+    "80 MHz"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The wavelength in vacuum is 60 m, in a uniform medium 40 m. The speed of the wave in the medium ($c = 3 \\cdot 10^8$ m/s) is",
+   "options": [
+    "$2.4 \\cdot 10^9$ m/s",
+    "$2 \\cdot 10^9$ m/s",
+    "$2 \\cdot 10^8$ m/s",
+    "$1.5 \\cdot 10^8$ m/s",
+    "$1.5 \\cdot 10^7$ m/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The inductance of a circuit varies from 0.1 to 10 μH, the capacitance from 50 to 5000 pF. The range of natural frequencies is",
+   "options": [
+    "910 kHz – 61 MHz",
+    "1000 kHz – 101 MHz",
+    "600 kHz – 91 MHz",
+    "500 kHz – 81 MHz",
+    "710 kHz – 71 MHz"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "What coil must be included in a circuit to get a frequency of 10 MHz with a capacitance of 50 pF?",
+   "options": [
+    "9.1 μH",
+    "3.1 μH",
+    "6.1 μH",
+    "0.1 μH",
+    "5.1 μH"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 0.1 H coil is connected in an AC circuit with a frequency of 400 Hz. What capacitance is needed for resonance?",
+   "options": [
+    "7.6 μF",
+    "8.6 μF",
+    "1.6 μF",
+    "1.3 μF",
+    "1.1 μF"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The period of oscillations in an open circuit emitting radio waves 300 m long is",
+   "options": [
+    "1 ms",
+    "1 s",
+    "1 μs",
+    "11 μs",
+    "111 μs"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A radio station broadcasts at 75 MHz (VHF). The wavelength is",
+   "options": [
+    "2 m",
+    "1 m",
+    "6 m",
+    "7 m",
+    "4 m"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The short-wave band of a receiver receives waves 24–26 m long. The frequency range is",
+   "options": [
+    "1.5–12.5 MHz",
+    "17.5–22.5 MHz",
+    "10.5–42.5 MHz",
+    "1.5–72.5 MHz",
+    "11.5–12.5 MHz"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The coil of a receiving circuit has an inductance of 1 μH. What is the capacitance of the capacitor when receiving a station with a wavelength of 1000 m?",
+   "options": [
+    "0.28 μF",
+    "1.28 μF",
+    "2.28 μF",
+    "3.28 μF",
+    "8.28 μF"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "2": "The original said \"when the capacitance was decreased … the period increased\", which cannot happen: the period grows with capacitance. The problem was corrected to \"increased\"; then $C_0 = 0.72/198$ μF ≈ $3.6 \\cdot 10^{-9}$ F, as in the key.",
+  "8": "In the original, options B and D were the same (\"different amplitudes\"); option D was replaced. The answer matches the key.",
+  "11": "The key gives D (semiconductor diode). A diode rectifies current and in a detector extracts the audio signal, but it does not produce oscillations. Undamped high-frequency oscillations come from a transistor oscillator; the site shows C."
+ }
+}

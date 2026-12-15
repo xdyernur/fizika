@@ -2,13 +2,13 @@
 import type { APIRoute } from 'astro';
 import { md } from '../../../lib/math';
 import { inline, rich } from '../../../lib/rich';
-import { topics, pad } from '../../../lib/topics';
+import { topics, pad, LANGS } from '../../../lib/topics';
 const tests = import.meta.glob('../../../data/tests/*.json', { eager: true }) as Record<string, any>;
 const sets = import.meta.glob('../../../data/practice/*.json', { eager: true }) as Record<string, any>;
 const figs = import.meta.glob('../../../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const fig = (f?: string) => (f ? figs[`../../../data/figs/${f}.svg`] : undefined);
 export function getStaticPaths() {
-  return topics.filter(x => x.ready).flatMap(x => ['kk', 'ru'].map(cl => ({ params: { cl, n: String(x.n) } })));
+  return topics.filter(x => x.ready).flatMap(x => LANGS.filter(cl => !!tests[`../../../data/tests/${pad(x.n)}-${cl}.json`]).map(cl => ({ params: { cl, n: String(x.n) } })));
 }
 export const GET: APIRoute = ({ params }) => {
   const k = `${pad(Number(params.n))}-${params.cl}.json`;

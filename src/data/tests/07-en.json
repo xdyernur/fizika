@@ -1,0 +1,286 @@
+{
+ "title": "Basics of statics. Moment of force. Conditions of equilibrium",
+ "source": "Translated from the RU test No. 7",
+ "questions": [
+  {
+   "q": "The moment of a force is a physical quantity equal to the product of",
+   "options": [
+    "the force and the speed of the body",
+    "the force and the time it acts",
+    "the force and its arm",
+    "the mass of the body and its speed",
+    "the force and the acceleration"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A load is lifted with a lever. The pivot of the lever is at point O. The force $\\vec F_1$ is applied at point A, the load is fixed at point B. The arm of the force $\\vec F_1$ is the segment",
+   "options": [
+    "CO",
+    "AO",
+    "OD",
+    "OB",
+    "AB"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The arm of the force $\\vec F_2$ is",
+   "options": [
+    "CA",
+    "OD",
+    "OB",
+    "OC",
+    "CB"
+   ],
+   "answer": "D",
+   "fig": "07-en-q3"
+  },
+  {
+   "q": "The formula for the moment of a force is",
+   "options": [
+    "$M = F/d$",
+    "$M = F \\cdot d$",
+    "$M = F \\cdot \\upsilon$",
+    "$M = \\upsilon \\cdot t$",
+    "$M = a \\cdot t$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The unit of the moment of a force is",
+   "options": [
+    "N·m",
+    "m/s",
+    "kg·m/s",
+    "N·kg",
+    "J·m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The angle between the line of action of a force and its arm is",
+   "options": [
+    "100°",
+    "120°",
+    "45°",
+    "90°",
+    "180°"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The shorter arm of a lever is 5 cm, the longer 30 cm. A force of 12 N acts on the shorter arm. To balance the lever, the force applied to the longer arm must be",
+   "options": [
+    "2 N",
+    "4 N",
+    "3 N",
+    "5 N",
+    "6 N"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The longer arm of a lever is 20 cm, the shorter 5 cm. A force of 10 N acts on the longer arm. To balance the lever, the force applied to the shorter arm must be",
+   "options": [
+    "50 N",
+    "20 N",
+    "30 N",
+    "45 N",
+    "40 N"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A nail is cut with pincers. The distance from the pincers' pivot to the nail is 2 cm, and to the point where the hand applies force 16 cm. The hand squeezes the pincers with a force of 200 N. The force acting on the nail is",
+   "options": [
+    "2 kN",
+    "1.6 kN",
+    "3 kN",
+    "5 kN",
+    "7 kN"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A force of 300 N acts on the shorter arm of a lever, 20 N on the longer. The shorter arm is 5 cm long. The length of the longer arm is",
+   "options": [
+    "75 cm",
+    "90 cm",
+    "120 cm",
+    "45 cm",
+    "30 cm"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Forces of 2 N and 18 N act at the ends of a lever. The lever is 1 m long. If the lever is in equilibrium, the pivot is at a distance of",
+   "options": [
+    "10 cm from the 18 N force",
+    "20 cm from the 2 N force",
+    "15 cm from the 18 N force",
+    "15 cm from the 2 N force",
+    "10 cm from the 2 N force"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Forces of 40 N and 240 N act at the ends of a lever; the distance from the pivot to the smaller force is 6 cm. Find the length of the lever if it is in equilibrium.",
+   "options": [
+    "5 cm",
+    "3 cm",
+    "10 cm",
+    "7 cm",
+    "6 cm"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "To balance the load (see figure), the force applied at the point of the force $F$ must be",
+   "options": [
+    "2 N",
+    "1 N",
+    "6 N",
+    "9 N",
+    "3 N"
+   ],
+   "answer": "A",
+   "fig": "07-en-q13"
+  },
+  {
+   "q": "A 100 kg load hangs on the short arm of a lever. To lift it, a force of 250 N was applied to the long arm. When the load was raised by 0.08 m, the point of application of the force went down by 0.4 m. Find the efficiency of the lever ($g = 10$ m/s²).",
+   "options": [
+    "60 %",
+    "70 %",
+    "80 %",
+    "90 %",
+    "100 %"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A lever gives a 3-fold gain in force. In distance this lever gives",
+   "options": [
+    "a 3-fold loss",
+    "a 6-fold gain",
+    "neither gain nor loss",
+    "a 6-fold loss",
+    "a 3-fold gain"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Simple machines are",
+   "options": [
+    "devices used to convert force and change its direction",
+    "devices for converting kinetic energy into potential energy",
+    "devices for converting potential energy into heat",
+    "devices for converting the mass of a body",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Simple machines include",
+   "options": [
+    "the pulley",
+    "the windlass",
+    "the inclined plane",
+    "the lever",
+    "all of the above"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A fixed pulley",
+   "options": [
+    "gives no gain in force",
+    "gives a gain in force",
+    "gives no gain in distance but gives a gain in force",
+    "gives a 2-fold gain in force",
+    "gives a 4-fold gain in force"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A movable pulley",
+   "options": [
+    "gives no gain in force",
+    "gives a 3-fold gain in force",
+    "gives a gain in distance",
+    "gives a 2-fold gain in force",
+    "gives a 4-fold gain in force"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "An inclined plane",
+   "options": [
+    "gives no gain in force",
+    "gives a gain in force",
+    "gives no gain in distance and no gain in force",
+    "gives exactly a 2-fold gain in force",
+    "gives exactly a 4-fold gain in force"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "When moving a load along an inclined plane at 30° (without friction), the worker gets",
+   "options": [
+    "a 2-fold gain in force",
+    "a 4-fold gain in force",
+    "a 2-fold loss in force",
+    "a 4-fold loss in force",
+    "a 3-fold loss in force"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "When moving a load along an inclined plane at 30°, in displacement the worker",
+   "options": [
+    "gains 2 times",
+    "gains $\\sqrt{3}/2$ times",
+    "loses $\\sqrt{3}/2$ times",
+    "loses 2 times",
+    "gains 4 times"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Using two movable pulleys together gives",
+   "options": [
+    "a 2-fold gain in force",
+    "a 4-fold gain in force",
+    "a 2-fold loss in force",
+    "a 4-fold loss in force",
+    "a 3-fold loss in force"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The \"golden rule\" of mechanics:",
+   "options": [
+    "as many times as we lose in force, we lose in displacement",
+    "as many times as we gain in force, we gain in displacement",
+    "as many times as we lose in force, we gain in mass",
+    "as many times as we gain in force, we lose in displacement",
+    "as many times as we gain in mass, we lose in density"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A body is weighed on a balance with unequal arms. When the body is on the left pan, it is balanced by a 0.2 kg weight, and on the right pan by a 0.8 kg weight. The mass of the body is",
+   "options": [
+    "170 g",
+    "215 g",
+    "345 g",
+    "385 g",
+    "400 g"
+   ],
+   "answer": "E"
+  }
+ ],
+ "review": {
+  "19": "In questions 18–20 the original had several formally correct options (\"gives no gain in distance\", \"gives a gain in force\"). The distractors were reworded; the answers follow the key."
+ }
+}

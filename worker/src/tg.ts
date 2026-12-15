@@ -11,7 +11,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 export interface TgEnv { TG_TOKEN?: string; TG_BOT: string; TG_HOOK_URL: string; SITE_URL: string }
 
-import { T, almatyDay, almatyMin, almatyWeekday, DEF_MIN, ALL_DAYS, parseCmd, rnd, sha, hookSecret, type L } from './tgcore';
+import { T, toL, almatyDay, almatyMin, almatyWeekday, DEF_MIN, ALL_DAYS, parseCmd, rnd, sha, hookSecret, type L } from './tgcore';
 export { okTime, sha, hookSecret } from './tgcore';
 
 const CODE_TTL = 10 * 60_000;
@@ -61,12 +61,12 @@ export class Tg extends DurableObject<TgEnv> {
   // Входящее сообщение боту.
   async incoming(chat: number, text: unknown, hint: string) {
     const c = parseCmd(text);
-    const lg: L = hint.startsWith('ru') ? 'ru' : 'kk';
+    const lg: L = hint.startsWith('ru') ? 'ru' : hint.startsWith('kk') ? 'kk' : hint ? 'en' : 'kk';
     if (c.k === 'start') {
       const r = this.one<{ uid: string; lang: string; until: number }>('SELECT uid, lang, until FROM codes WHERE code = ?', c.code);
       this.sql.exec('DELETE FROM codes WHERE code = ?', c.code);
       if (!r || r.until < Date.now()) return this.say(chat, T[lg].badCode);
-      const lang = (r.lang === 'ru' ? 'ru' : 'kk') as L;
+      const lang = toL(r.lang);
       const old = this.one<{ min: number; days: number }>('SELECT min, days FROM links WHERE uid = ?', r.uid);
       this.sql.exec('INSERT OR REPLACE INTO links (uid, chat, lang, hour, min, days, seen, sent, at) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?)',
         r.uid, chat, lang, old?.min ?? DEF_MIN, old?.days ?? ALL_DAYS, '', '', Date.now());
@@ -87,7 +87,7 @@ export class Tg extends DurableObject<TgEnv> {
       'SELECT uid, chat, lang FROM links WHERE min <= ? AND min > ? AND (days & ?) != 0 AND seen != ? AND sent != ?', m, m - 15, bit, day, day).toArray();
     for (const r of rows) {
       this.sql.exec('UPDATE links SET sent = ? WHERE uid = ?', day, r.uid);
-      this.enqueue(r.chat, T[r.lang === 'ru' ? 'ru' : 'kk'].remind, this.env.SITE_URL + (r.lang === 'ru' ? 'ru/' : 'kk/'));
+      this.enqueue(r.chat, T[toL(r.lang)].remind, this.env.SITE_URL + toL(r.lang) + '/');
     }
     return rows.length;
   }
@@ -97,9 +97,9 @@ export class Tg extends DurableObject<TgEnv> {
     const seen = new Set<number>();
     for (const r of rows) {
       if (seen.has(r.chat)) continue; seen.add(r.chat);
-      const ruL = r.lang === 'ru';
-      const body = (ruL ? ru || kk : kk || ru).slice(0, 1000);
-      this.enqueue(r.chat, `${T[ruL ? 'ru' : 'kk'].news}\n\n${body}`, this.env.SITE_URL + (ruL ? 'ru/' : 'kk/'));
+      const l = toL(r.lang); // на английском — русский текст объявления (английского поля нет)
+      const body = (l === 'kk' ? kk || ru : ru || kk).slice(0, 1000);
+      this.enqueue(r.chat, `${T[l].news}\n\n${body}`, this.env.SITE_URL + l + '/');
     }
     return seen.size;
   }
@@ -109,7 +109,7 @@ export class Tg extends DurableObject<TgEnv> {
     if (!r) return false;
     if (this.one('SELECT v FROM kv WHERE k = ?', 'a:' + qid)) return false;
     this.sql.exec('INSERT INTO kv VALUES (?, ?)', 'a:' + qid, almatyDay());
-    const lang: L = r.lang === 'ru' ? 'ru' : 'kk';
+    const lang: L = toL(r.lang);
     this.enqueue(r.chat, T[lang].answer.replace('{n}', String(n)), `${this.env.SITE_URL}${lang}/${n}/`);
     return true;
   }
@@ -127,7 +127,7 @@ export class Tg extends DurableObject<TgEnv> {
     if (!token) return;
     const rows = this.sql.exec<{ id: number; chat: number; text: string; url: string | null }>('SELECT id, chat, text, url FROM queue ORDER BY id LIMIT ?', BATCH).toArray();
     for (const r of rows) {
-      const lang = this.one<{ lang: string }>('SELECT lang FROM links WHERE chat = ?', r.chat)?.lang === 'ru' ? 'ru' : 'kk';
+      const lang = toL(this.one<{ lang: string }>('SELECT lang FROM links WHERE chat = ?', r.chat)?.lang);
       const body: any = { chat_id: r.chat, text: r.text, link_preview_options: { is_disabled: true } };
       if (r.url) body.reply_markup = { inline_keyboard: [[{ text: T[lang].open, url: r.url }]] };
       let res: Response | null = null;

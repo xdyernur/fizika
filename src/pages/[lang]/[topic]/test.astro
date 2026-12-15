@@ -1,9 +1,10 @@
 ---
 // Тест темы. Язык содержимого = языку интерфейса; другой язык содержимого — в папке [cl]/.
 import Page from '../../../components/pages/TestPage.astro';
-import { topics, type Lang } from '../../../lib/topics';
+import { topics, pad, LANGS, type Lang } from '../../../lib/topics';
 export function getStaticPaths() {
-  return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).map(lang => ({ params: { lang, topic: String(x.n) } })));
+  const has = import.meta.glob('../../../data/tests/*.json');
+  return topics.filter(x => x.ready).flatMap(x => LANGS.filter(lang => !!has[`../../../data/tests/${pad(x.n)}-${lang}.json`]).map(lang => ({ params: { lang, topic: String(x.n) } })));
 }
 const lang = Astro.params.lang as Lang;
 ---

@@ -1,7 +1,7 @@
 // Интерфейс «Вопрос учителю»: под темой (mode 'topic') и список вопросов без ответа в кабинете учителя (mode 'inbox').
 import { h, fill } from './dom';
 import { load } from './store';
-const fmtD = (t: number, ui: string) => new Date(t).toLocaleString(ui === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const fmtD = (t: number, ui: string) => new Date(t).toLocaleString((({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[ui] || 'ru-RU'), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export async function askUi(box: HTMLElement, mode: 'topic' | 'inbox') {
   const E = JSON.parse(box.dataset.e!);
   const ui = box.dataset.ui!;

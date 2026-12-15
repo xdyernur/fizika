@@ -113,8 +113,8 @@ export function startStudyTimer() {
 // Формат «1 ч 25 мин» / «1 сағ 25 мин».
 export function fmtDur(sec: number, lang: string, short = false) {
   const m = Math.round(sec / 60);
-  const H = lang === 'kk' ? 'сағ' : 'ч';
-  const M = 'мин';
+  const H = lang === 'kk' ? 'сағ' : lang === 'en' ? 'h' : 'ч';
+  const M = lang === 'en' ? 'min' : 'мин';
   if (m < 60) return `${m} ${M}`;
   const h = Math.floor(m / 60), r = m % 60;
   return r && !short ? `${h} ${H} ${r} ${M}` : r ? `${h}:${p2(r)} ${H}` : `${h} ${H}`;

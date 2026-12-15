@@ -2,8 +2,9 @@
 // На тесты и прогресс тренировки не влияет: всё хранится отдельно в localStorage (labwork-{lang}-{n}).
 import { canvas, slider, seg, animator, fmt } from '../labs/kit';
 import { pal, onTheme, type Pal } from '../labs/theme';
+import { markEn, watchUnits } from '../enunits';
 
-export type Lang = 'kk' | 'ru';
+export type Lang = 'kk' | 'ru' | 'en';
 type Tx = Record<Lang, string>;
 export type Row = Record<string, number>;
 export interface Def {
@@ -26,6 +27,9 @@ const UI = {
   ru: { k: 'Лабораторная работа', goal: 'Цель', equip: 'Оборудование', steps: 'Ход работы', rec: 'Записать измерение', clr: 'Очистить таблицу', read: 'Показания приборов',
     calc: 'Вычисление', concl: 'Вывод', chk: 'Проверить', need: 'Сначала запишите хотя бы 3 измерения.', full: 'Таблица заполнена (6 измерений).', ok: 'Верно!', no: 'Проверьте вычисления.', nan: 'Введите число, например 9,8',
     yours: 'По вашим измерениям', done: 'Лабораторная работа выполнена!', note: 'Эта работа не влияет на тест и на результат тренировки.' },
+  en: { k: 'Lab work', goal: 'Aim', equip: 'Equipment', steps: 'Procedure', rec: 'Record a measurement', clr: 'Clear the table', read: 'Instrument readings',
+    calc: 'Calculation', concl: 'Conclusion', chk: 'Check', need: 'First record at least 3 measurements.', full: 'The table is full (6 measurements).', ok: 'Correct!', no: 'Check your calculations.', nan: 'Enter a number, e.g. 9.8',
+    yours: 'From your measurements', done: 'Lab work completed!', note: 'This work does not affect the test or the practice result.' },
 };
 const MAXR = 6;
 export const noise = (x: number, rel = 0.01) => x * (1 + (Math.random() * 2 - 1) * rel);
@@ -33,6 +37,7 @@ export const round = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d
 
 export function mount(el: HTMLElement, def: Def, lang: Lang, key: string) {
   const U = UI[lang];
+  if (lang === 'en') { markEn(); watchUnits(el); }
   type St = { rows: Row[]; v: number; calc?: number; ok1?: boolean; ok2?: boolean };
   let st: St = { rows: [], v: 0 };
   try { st = { ...st, ...JSON.parse(localStorage.getItem(key) || '{}') }; } catch {}
@@ -112,7 +117,7 @@ export function mount(el: HTMLElement, def: Def, lang: Lang, key: string) {
     f1.innerHTML = ok ? `${U.ok} ${U.yours}: ${fmt(want, 2)} ${def.ask.unit}.` : `${U.no} ${def.ask.how[lang]}`;
     done();
   };
-  if (st.calc != null) inp.value = String(st.calc).replace('.', ',');
+  if (st.calc != null) inp.value = lang === 'en' ? String(st.calc) : String(st.calc).replace('.', ',');
   // вывод
   const f2 = q('.lw-fb2');
   el.querySelectorAll<HTMLInputElement>('.lw-opts input').forEach(r => {

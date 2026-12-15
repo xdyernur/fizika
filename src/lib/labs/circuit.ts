@@ -7,6 +7,8 @@ const T = {
     hint: 'Кернеуді арттырсаңыз ток артады, кедергіні арттырсаңыз азаяды: I = U/R. Электрондар «−» полюстен «+» полюске қарай қозғалады, ал токтың бағыты керісінше алынған.' },
   ru: { t: 'Закон Ома: ток в цепи', U: 'Напряжение U', R: 'Сопротивление R', cur: 'направление тока', el: 'электроны',
     hint: 'Больше напряжение, больше ток. Больше сопротивление, меньше ток: I = U/R. Электроны движутся от «−» к «+», а за направление тока принято обратное.' },
+  en: { t: 'Ohm’s law: current in a circuit', U: 'Voltage U', R: 'Resistance R', cur: 'current direction', el: 'electrons',
+    hint: 'Higher voltage, larger current. Higher resistance, smaller current: I = U/R. Electrons move from “−” to “+”, and the opposite direction is taken as the direction of the current.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {

@@ -10,6 +10,9 @@ const T = {
   ru: { t: 'От льда до пара: график T(Q)', m: 'Масса m', pw: 'Мощность нагревателя P', kg: 'кг', kw: 'кВт', min: 'мин',
     st: ['Нагревается лёд', 'Лёд плавится (T не меняется)', 'Нагревается вода', 'Вода кипит (T не меняется)', 'Нагревается пар'],
     hint: 'Нагреватель всё время отдаёт тепло, но при плавлении и кипении температура не меняется: тепло идёт на разрыв связей между молекулами. Самая длинная «ступенька» это кипение: чтобы превратить воду в пар, нужно очень много тепла. Если удвоить массу, каждый участок станет вдвое длиннее.' },
+  en: { t: 'From ice to steam: the T(Q) graph', m: 'Mass m', pw: 'Heater power P', kg: 'kg', kw: 'kW', min: 'min',
+    st: ['Ice is heating', 'Ice is melting (T does not change)', 'Water is heating', 'Water is boiling (T does not change)', 'Steam is heating'],
+    hint: 'The heater gives off heat all the time, but during melting and boiling the temperature does not change: the heat goes into breaking the bonds between molecules. The longest “step” is boiling: turning water into steam takes a lot of heat. If you double the mass, each part becomes twice as long.' },
 };
 // участки на 1 кг: [Q, кДж; T в начале; T в конце; формула]
 const ST: [number, number, number, string][] = [[42, -20, 0, 'Q = cл·m·Δt'], [330, 0, 0, 'Q = λ·m'], [420, 0, 100, 'Q = cв·m·Δt'], [2300, 100, 100, 'Q = L·m'], [40, 100, 120, 'Q = cп·m·Δt']];
@@ -73,7 +76,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     g.fillStyle = P.or; g.beginPath(); g.arc(X(Q), Y(s.T), 6, 0, 7); g.fill();
     text(g, L.st[s.i], gl + 8, gt + 28, P.ink, 'left', sans(14, 700));
     const tmin = Q / pw.get() / 60;
-    out.textContent = `${ST[s.i][3]} · Q = ${Math.round(Q)} кДж · t = Q/P = ${fmt(tmin, 1)} ${L.min}`;
+    out.textContent = `${lang === 'en' ? ['Q = c(ice)·m·Δt', 'Q = λ·m', 'Q = c(water)·m·Δt', 'Q = L·m', 'Q = c(steam)·m·Δt'][s.i] : ST[s.i][3]} · Q = ${Math.round(Q)} кДж · t = Q/P = ${fmt(tmin, 1)} ${L.min}`;
   });
   onTheme(redraw);
   const anim = animator(c, dt => {

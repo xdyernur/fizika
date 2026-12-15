@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "The frequency of green light is $6 \\cdot 10^{14}$ Hz. Find its wavelength in a vacuum. ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 500,
+   "unit": "nm",
+   "hint": "$\\lambda = \\dfrac{c}{\\nu}$; 1 nm = $10^{-9}$ m.",
+   "why": "$$\n\\lambda = \\frac{c}{\\nu} = \\frac{3 \\cdot 10^8}{6 \\cdot 10^{14}} = 5 \\cdot 10^{-7}\\ \\text{m} = 500\\ \\text{nm}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Light with a wavelength of 600 nm (in a vacuum) enters glass with a refractive index of 1.5. Find the wavelength in the glass.",
+   "answer": 400,
+   "unit": "nm",
+   "hint": "The frequency does not change, the speed decreases $n$ times: $\\lambda = \\dfrac{\\lambda_0}{n}$.",
+   "why": "$$\n\\lambda = \\frac{\\lambda_0}{n} = \\frac{600}{1.5} = 400\\ \\text{nm}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "White light passes through a prism and splits into a spectrum. Which colour is refracted **the most**?",
+   "options": [
+    "Red",
+    "Violet",
+    "Green",
+    "All equally"
+   ],
+   "answer": 1,
+   "why": "This is dispersion: the refractive index depends on the frequency. Violet light has a higher frequency, so its $n$ is larger and it is deflected more. Red is refracted the least."
+  },
+  {
+   "type": "choice",
+   "q": "Red light passes from air into water. What **does not change**?",
+   "options": [
+    "The speed of light",
+    "The wavelength",
+    "The frequency (and therefore the colour)",
+    "Nothing is conserved"
+   ],
+   "answer": 2,
+   "why": "The frequency is set by the source and is conserved when light enters another medium. The speed $v = c/n$ and the wavelength $\\lambda = \\lambda_0/n$ change. That is why a red object stays red under water."
+  },
+  {
+   "type": "choice",
+   "q": "Two coherent waves with a wavelength of 500 nm arrive at a point with a path difference of 1.5 μm. What happens at that point?",
+   "options": [
+    "A maximum (reinforcement)",
+    "A minimum (weakening)",
+    "Neither a maximum nor a minimum",
+    "The light disappears completely"
+   ],
+   "answer": 0,
+   "why": "$\\dfrac{\\Delta}{\\lambda} = \\dfrac{1500\\ \\text{nm}}{500\\ \\text{nm}} = 3$: the path difference is a whole number of wavelengths, $\\Delta = k\\lambda$. The waves arrive in phase and reinforce each other."
+  },
+  {
+   "type": "num",
+   "q": "A diffraction grating has 500 lines per 1 mm. Find its period.",
+   "answer": 2,
+   "unit": "μm",
+   "hint": "The period is the distance between neighbouring lines: $d = \\dfrac{1\\ \\text{mm}}{N}$.",
+   "why": "$$\nd = \\frac{1\\ \\text{mm}}{500} = 0.002\\ \\text{mm} = 2\\ \\mu\\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The period of a diffraction grating is 2 μm. The **second**-order maximum is observed at an angle of 30°. Find the wavelength of the light.",
+   "answer": 500,
+   "unit": "nm",
+   "hint": "$d\\sin\\varphi = k\\lambda$, $\\sin 30° = 0.5$.",
+   "why": "$$\n\\lambda = \\frac{d\\sin\\varphi}{k} = \\frac{2 \\cdot 10^{-6} \\cdot 0.5}{2} = 5 \\cdot 10^{-7}\\ \\text{m} = 500\\ \\text{nm}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Which phenomenon proves that light is a **transverse** wave?",
+   "options": [
+    "Interference",
+    "Diffraction",
+    "Dispersion",
+    "Polarization"
+   ],
+   "answer": 3,
+   "why": "Interference and diffraction occur for all waves, both transverse and longitudinal (sound, for example). Polarization is possible only for transverse waves: a polaroid passes oscillations in one plane only."
+  },
+  {
+   "type": "choice",
+   "q": "Why does a soap bubble shimmer with different colours?",
+   "options": [
+    "Because of dispersion in the soap",
+    "Because of interference of light reflected from the two surfaces of the thin film",
+    "Because of polarization",
+    "The soap is coloured in different colours"
+   ],
+   "answer": 1,
+   "why": "Light is reflected from the outer and inner surfaces of the film. The two waves add with a path difference that depends on the thickness. For different wavelengths the maximum condition holds in different places, so coloured bands are seen."
+  },
+  {
+   "type": "choice",
+   "q": "When is **diffraction** (a wave bending around an obstacle) noticeable?",
+   "options": [
+    "When the obstacle is much larger than the wavelength",
+    "Only in a vacuum",
+    "When the size of the obstacle or slit is comparable to the wavelength",
+    "Only for sound"
+   ],
+   "answer": 2,
+   "why": "A wave noticeably bends around an obstacle if its size is comparable to the wavelength. Sound (wavelength about a metre) easily bends around the corners of houses, while light (about 0.5 μm) bends only around very small slits and threads. That is why we see sharp shadows in everyday life."
+  }
+ ]
+}

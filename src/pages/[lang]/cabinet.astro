@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { topics, sections, pad, type Lang } from '../../lib/topics';
+import { topics, sections, pad, type Lang, LANGS } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { st } from '../../lib/set-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const A = { ...at[lang], ...Object.fromEntries(Object.entries(st[lang]).filter(([k]) => k.startsWith('tg'))) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -101,7 +101,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
       const done = results.filter(r => pct(r) >= 60).length;
       const avg = results.length ? Math.round(results.reduce((s, r) => s + pct(r), 0) / results.length) : null;
       const tries = results.reduce((s, r) => s + r.tries, 0);
-      const fmt = (t: number) => new Date(t).toLocaleDateString(lang === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'short' });
+      const fmt = (t: number) => new Date(t).toLocaleDateString((({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[lang] || 'ru-RU'), { day: 'numeric', month: 'short' });
       const next = topics.find(t => t.ready && !byN.has(t.n)) || topics.find(t => t.ready)!;
 
       const nameEl = h('h1', {}, p!.name);
@@ -132,7 +132,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
       const table = h('section', { class: 'panel' }, h('h2', {}, L.results), h('div', { class: 'scroll' },
         h('table', { class: 'rt' }, h('thead', {}, h('tr', {}, ...[L.topic, L.best, L.tries, L.date, ''].map(x => h('th', {}, x)))), h('tbody', {}, ...rows))));
 
-      const bySec = h('section', { class: 'panel' }, h('h2', {}, lang === 'kk' ? 'Бөлімдер бойынша' : 'По разделам'),
+      const bySec = h('section', { class: 'panel' }, h('h2', {}, ({ kk: 'Бөлімдер бойынша', ru: 'По разделам', en: 'By section' } as Record<string, string>)[lang]),
         h('div', { style: 'display:flex;flex-direction:column;gap:14px;font-size:14px' }, ...secs.map(s => {
           const tot = s.to - s.from + 1;
           const d = results.filter(r => r.n >= s.from && r.n <= s.to && pct(r) >= 60).length;

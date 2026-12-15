@@ -7,6 +7,8 @@ const T = {
     hint: 'Нейтрон уран ядросына тиіп, оны екі жарқышаққа бөледі, сонда 2–3 жаңа нейтрон шығады. Стерженьдер нейтрондарды көп жұтса, реакция сөнеді. Аз жұтса, ол ұлғаяды: бомбада осылай болады. Реакторда k ≈ 1 ұсталады.' },
   ru: { t: 'Цепная ядерная реакция', rods: 'Стержни поглощают', fire: 'Пустить нейтрон', fis: 'делений', neu: 'нейтронов',
     hint: 'Нейтрон попадает в ядро урана и делит его на два осколка, вылетают 2–3 новых нейтрона. Если стержни поглощают много нейтронов, реакция гаснет. Если мало, она разгоняется, как в бомбе. В реакторе держат k ≈ 1.' },
+  en: { t: 'Nuclear chain reaction', rods: 'Rods absorb', fire: 'Fire a neutron', fis: 'fissions', neu: 'neutrons',
+    hint: 'A neutron hits a uranium nucleus and splits it into two fragments; 2–3 new neutrons fly out. If the rods absorb many neutrons, the reaction dies out. If few, it speeds up, as in a bomb. A reactor keeps k ≈ 1.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {

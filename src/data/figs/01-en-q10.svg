@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" width="340"><style>text{font:13px sans-serif;fill:#1c2430}.ax{stroke:#1c2430;stroke-width:1.3}.ln{stroke:#1f5fbf;stroke-width:2}.g{stroke:#ccd;stroke-dasharray:3 3}</style><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1c2430"/></marker></defs>
+<line class="ax" x1="40" y1="100" x2="325" y2="100" marker-end="url(#ah)"/><line class="ax" x1="40" y1="192" x2="40" y2="6" marker-end="url(#ah)"/>
+<g font-size="11" text-anchor="end"><text x="34" y="29">30</text><text x="34" y="54">20</text><text x="34" y="79">10</text><text x="34" y="104">0</text><text x="34" y="129">−10</text><text x="34" y="154">−20</text><text x="34" y="179">−30</text></g>
+<g class="g"><line x1="40" y1="25" x2="310" y2="25"/><line x1="40" y1="50" x2="310" y2="50"/><line x1="40" y1="75" x2="310" y2="75"/><line x1="40" y1="125" x2="310" y2="125"/><line x1="40" y1="175" x2="310" y2="175"/></g>
+<g font-size="11" text-anchor="middle"><text x="85" y="114">1</text><text x="130" y="114">2</text><text x="175" y="114">3</text><text x="220" y="114">4</text><text x="265" y="114">5</text><text x="310" y="114">6</text></g>
+<text x="46" y="12">x, m</text><text x="312" y="92">t, s</text>
+<line class="ln" x1="40" y1="150" x2="310" y2="150"/>
+</svg>

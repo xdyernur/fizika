@@ -1,0 +1,295 @@
+{
+ "title": "Geometrical optics",
+ "source": "Translated from the RU test No. 25; the materials have no key, the answers were solved and need a teacher's check",
+ "questions": [
+  {
+   "q": "Light ray 1 falls on a glass prism in air. Give the direction of the ray as it leaves the prism.",
+   "options": [
+    "3",
+    "2",
+    "2 and 3",
+    "4",
+    "3 and 4"
+   ],
+   "answer": "B",
+   "fig": "25-ru-q1"
+  },
+  {
+   "q": "An object is at half the focal length from a converging lens. The image will be",
+   "options": [
+    "inverted, magnified, virtual",
+    "inverted, diminished, real",
+    "upright, magnified, real",
+    "upright, magnified, virtual",
+    "inverted, diminished, virtual"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When photographing a car 4 m long, the camera film was 60 cm from the lens. The length of the image on the negative is 32 cm. From what distance was the car photographed?",
+   "options": [
+    "6.5 m",
+    "8.5 m",
+    "7.5 m",
+    "10 m",
+    "12 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A converging lens gives an image of the same size as the object. The object is at a distance from the lens of",
+   "options": [
+    "$d = F$",
+    "$F < d < 2F$",
+    "$d = 4F$",
+    "$d = 2F$",
+    "$d = 3F$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The image formed by a lens is constructed correctly in figure",
+   "options": [
+    "4",
+    "1",
+    "2",
+    "3",
+    "all of them"
+   ],
+   "answer": "E",
+   "fig": "25-ru-q5"
+  },
+  {
+   "q": "A diverging lens gives",
+   "options": [
+    "only a real image",
+    "only a magnified image",
+    "a real or virtual image depending on the distance to the object",
+    "only a virtual image",
+    "a real or virtual image depending on the size of the lens"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The figure shows the path of rays through a lens (MN is the principal optical axis). The optical centre of the lens is marked by the number",
+   "options": [
+    "3",
+    "1",
+    "5",
+    "4",
+    "2"
+   ],
+   "answer": "E",
+   "fig": "25-ru-q7"
+  },
+  {
+   "q": "The optical power of a converging lens with a focal length of 20 cm is",
+   "options": [
+    "0.05 D",
+    "2 D",
+    "20 D",
+    "0.2 D",
+    "5 D"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "An object is 40 cm from a biconvex lens. The image is real and magnified 1.5 times. The focal length of the lens is",
+   "options": [
+    "2.4 cm",
+    "27 cm",
+    "0.24 cm",
+    "24 cm",
+    "240 cm"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "To get a five-fold magnification with a lens of $F = 13$ cm, the object and the screen must be placed at distances of",
+   "options": [
+    "$d = 15.6$ cm; $f = 78$ cm",
+    "$d = 1.56$ cm; $f = 7.8$ cm",
+    "$d = 0.56$ cm; $f = 79.8$ cm",
+    "$d = 15.6$ cm; $f = 7.8$ cm",
+    "$d = 0.16$ cm; $f = 0.78$ cm"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A virtual image is",
+   "options": [
+    "an image formed by the backward extensions of rays",
+    "an image formed where rays intersect",
+    "an image formed at infinity",
+    "an image of the same size as the object",
+    "an image formed on the opposite side of the lens"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "If an object is between the optical centre and the focus of a converging lens, the image is",
+   "options": [
+    "diminished, inverted, real",
+    "magnified, upright, virtual",
+    "magnified, inverted, real",
+    "magnified, upright, real",
+    "diminished, upright, virtual"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The figure shows a luminous point S and its image S′ with respect to the principal optical axis OO′ of a glass lens ($n_{glass} > n_{medium}$). This lens is ..., the image is",
+   "options": [
+    "converging, virtual",
+    "diverging, real",
+    "converging, at infinity",
+    "converging, real",
+    "diverging, virtual"
+   ],
+   "answer": "E",
+   "fig": "25-ru-q13"
+  },
+  {
+   "q": "The figure shows refraction of a ray at a glass–air boundary. The refractive index of the glass is",
+   "options": [
+    "1",
+    "0.3",
+    "1.73",
+    "2",
+    "3.1"
+   ],
+   "answer": "C",
+   "fig": "25-en-q14"
+  },
+  {
+   "q": "The angle of incidence of a ray on a mirror surface is 70°. The angle between the reflected ray and the mirror surface is",
+   "options": [
+    "80°",
+    "40°",
+    "90°",
+    "70°",
+    "20°"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When a ray passes from the first medium into the second, the angle of incidence is 60° and the angle of refraction 30°. The refractive index of the second medium relative to the first is",
+   "options": [
+    "0.5",
+    "2",
+    "2.2",
+    "1/3",
+    "≈ 1.7"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A ray falls on a plane mirror AB at an angle of incidence $\\alpha = 30°$. The mirror is turned through an angle $\\gamma = 20°$ as shown in the figure. The angle between the original incident ray and the reflected ray becomes",
+   "options": [
+    "30°",
+    "60°",
+    "50°",
+    "40°",
+    "100°"
+   ],
+   "answer": "E",
+   "fig": "25-kz-q20"
+  },
+  {
+   "q": "Light passes from vacuum into glass with refractive index $n$. The true statement is",
+   "options": [
+    "the frequency and speed of light increased $n$ times",
+    "the wavelength and speed of light decreased $n$ times",
+    "the frequency and speed of light decreased $n$ times",
+    "the frequency of light decreased $n$ times",
+    "the speed of light increased $n$ times"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A person looks into a vertically hung mirror. Will the size of the part of the body visible in the mirror change as the person moves away from the mirror?",
+   "options": [
+    "no",
+    "yes",
+    "it cannot be said for sure",
+    "there is no correct answer",
+    "it will change at first, then stop changing"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Light from the nearest star (α Centauri) reaches the Earth in 4.3 years. The distance to the star is",
+   "options": [
+    "$4.07 \\cdot 10^{18}$ m",
+    "$4.07 \\cdot 10^{13}$ m",
+    "$4.07 \\cdot 10^{3}$ m",
+    "$4.07 \\cdot 10^{16}$ m",
+    "$4.07 \\cdot 10^{6}$ m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A person on the shore of a lake sees the image of the Sun in smooth water. How will this image move as the person moves away from the lake? The Sun's rays are parallel.",
+   "options": [
+    "it will approach the shore",
+    "it will move away from the shore",
+    "it will not move",
+    "it cannot be said for sure",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The speed of light in diamond ($n = 2.42$) is",
+   "options": [
+    "$2.24 \\cdot 10^8$ m/s",
+    "$3.24 \\cdot 10^8$ m/s",
+    "$1.89 \\cdot 10^8$ m/s",
+    "$1.24 \\cdot 10^8$ m/s",
+    "$1.99 \\cdot 10^8$ m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At what angle must a ray fall on a glass surface so that the angle of refraction is half the angle of incidence? ($n = 1.6$)",
+   "options": [
+    "74°",
+    "64°",
+    "54°",
+    "44°",
+    "34°"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "At what angle must a ray fall on glass so that the refracted ray is perpendicular to the reflected one? ($n = 1.6$)",
+   "options": [
+    "18°",
+    "28°",
+    "38°",
+    "48°",
+    "58°"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The critical angle of total internal reflection for ruby is 34°. The refractive index of ruby is",
+   "options": [
+    "1.8",
+    "3.8",
+    "1.4",
+    "5.9",
+    "4.5"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "1": "The materials have no key for Russian test No. 25: all 25 answers were solved by Claude and a teacher should check them. Here: a glass prism deflects the ray towards its base (the base is at the top), so 2.",
+  "5": "Answer solved by Claude: each figure uses at least one correct ray (parallel → through the focus, through the centre, through the focus → parallel), and all give the same image A′B′.",
+  "13": "Answer solved by Claude: the image is upright (on the same side of the axis) and closer to the axis, so diminished. Only a diverging lens gives an upright diminished image, and it is virtual.",
+  "19": "Answer solved by Claude: the visible part of the body is twice the height of the mirror and does not depend on the distance to it.",
+  "21": "Answer solved by Claude: the reflected rays go at a constant angle, so the reflection point on the water is at a constant distance from the observer and moves with them, towards the shore.",
+  "25": "The hint \"$n_{ruby} = 1.76$\", which gave the answer away, was removed from the problem."
+ }
+}

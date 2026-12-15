@@ -3,13 +3,13 @@ import { wt } from '../../lib/w-i18n';
 // Настройки: язык, тема, имя, смена пароля, статус доступа, выход.
 // Язык и тема работают сразу (без Firebase); остальное заполняется после проверки входа.
 import Base from '../../layouts/Base.astro';
-import { type Lang } from '../../lib/topics';
+import { type Lang, LANGS } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { st } from '../../lib/set-i18n';
 import { zt } from '../../lib/z-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const S = st[lang];
@@ -25,6 +25,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="seg" role="group" aria-label={S.langUi}>
           <a href={`${base}/kk/settings/`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk" aria-current={lang === 'kk' ? 'true' : undefined}>Қазақша</a>
           <a href={`${base}/ru/settings/`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru" aria-current={lang === 'ru' ? 'true' : undefined}>Русский</a>
+          <a href={`${base}/en/settings/`} class={lang === 'en' ? 'on' : ''} data-lang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
         </div>
         {([['th', S.langTh], ['ts', S.langTs]] as const).map(([k, label]) => <>
           <p class="set-l">{label}</p>
@@ -32,6 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <button type="button" role="radio" data-v="">{S.sameUi}</button>
             <button type="button" role="radio" data-v="kk" lang="kk">Қазақша</button>
             <button type="button" role="radio" data-v="ru" lang="ru">Русский</button>
+            <button type="button" role="radio" data-v="en" lang="en">English</button>
           </div>
         </>)}
         <p class="note">{S.langP}</p>

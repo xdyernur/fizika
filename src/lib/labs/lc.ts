@@ -8,6 +8,8 @@ const T = {
     hint: 'Зарядталған конденсатор катушка арқылы разрядталады. Ток артқанда катушкада магнит өрісі пайда болады, ал конденсатордың электр өрісі азаяды. Сосын катушка токты әрі қарай жүргізіп, конденсаторды кері зарядтайды. Период T = 2π√(LC). Мұнда тербеліс көзге көрінуі үшін баяулатылған.' },
   ru: { t: 'Колебательный контур: q(t) и i(t)', L: 'Индуктивность L', C: 'Ёмкость C', damp: 'Есть сопротивление (затухание)', we: 'Wэ', wm: 'Wм',
     hint: 'Заряженный конденсатор разряжается через катушку. Пока ток растёт, в катушке появляется магнитное поле, а электрическое поле конденсатора слабеет. Потом катушка продолжает гнать ток и перезаряжает конденсатор в обратную сторону. Период T = 2π√(LC). Здесь колебания замедлены, чтобы их было видно.' },
+  en: { t: 'LC circuit: q(t) and i(t)', L: 'Inductance L', C: 'Capacitance C', damp: 'With resistance (damping)', we: 'Wₑ', wm: 'Wₘ',
+    hint: 'A charged capacitor discharges through the coil. While the current grows, a magnetic field appears in the coil and the electric field of the capacitor weakens. Then the coil keeps driving the current and recharges the capacitor the other way. Period T = 2π√(LC). Here the oscillations are slowed down so you can see them.' },
 };
 const QM = 1, WIN = 2; // в периодах на графике
 

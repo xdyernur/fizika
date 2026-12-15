@@ -12,6 +12,10 @@ const T = {
     st: ['1→2 изотермическое расширение: газ получает Q₁ от нагревателя', '2→3 адиабатное расширение: теплообмена нет, газ остывает', '3→4 изотермическое сжатие: газ отдаёт Q₂ холодильнику', '4→1 адиабатное сжатие: газ нагревается'],
     heat: 'нагреватель', cool: 'холодильник', ins: 'теплоизоляция', work: 'A = площадь',
     hint: 'Закрашенная площадь равна полезной работе газа за один цикл. КПД зависит только от температур: η = 1 − T₂/T₁. Сделайте нагреватель горячее или холодильник холоднее, и площадь и КПД вырастут.' },
+  en: { t: 'Carnot cycle: p–V diagram', th: 'Heater T₁', tc: 'Cooler T₂', l: 'L',
+    st: ['1→2 isothermal expansion: the gas receives Q₁ from the heater', '2→3 adiabatic expansion: no heat exchange, the gas cools', '3→4 isothermal compression: the gas gives Q₂ to the cooler', '4→1 adiabatic compression: the gas heats up'],
+    heat: 'heater', cool: 'cooler', ins: 'thermal insulation', work: 'A = area',
+    hint: 'The shaded area equals the useful work of the gas in one cycle. The efficiency depends only on the temperatures: η = 1 − T₂/T₁. Make the heater hotter or the cooler colder, and both the area and the efficiency grow.' },
 };
 const K = 0.831, V1 = 1, V2 = 2; // p (кПа) = 0,831·T/V (л) для 0,1 моль
 

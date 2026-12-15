@@ -7,6 +7,8 @@ const T = {
     hint: 'Бұрыш пен жылдамдықты өзгертіңіз. Нүктелер әр 0,25 с сайын қойылады. Көлденең жылдамдық υx өзгермейді, ал υy үнемі азаяды. 45° бұрышта қашықтық ең үлкен.' },
   ru: { t: 'Тело, брошенное под углом к горизонту', v: 'Скорость υ₀', a: 'Угол α', go: 'Бросить', tf: 'Время полёта', L: 'Дальность', H: 'Высота',
     hint: 'Меняйте угол и скорость. Точки ставятся каждые 0,25 с. Горизонтальная скорость υx не меняется, а υy всё время уменьшается. При 45° дальность наибольшая.' },
+  en: { t: 'A body thrown at an angle to the horizontal', v: 'Speed υ₀', a: 'Angle α', go: 'Throw', tf: 'Flight time', L: 'Range', H: 'Height',
+    hint: 'Change the angle and the speed. Dots are placed every 0.25 s. The horizontal velocity υx does not change, while υy keeps decreasing. At 45° the range is the largest.' },
 };
 const G = 10, XM = 95, YM = 48;
 

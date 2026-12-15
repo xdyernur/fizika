@@ -9,6 +9,8 @@ const T = {
     hint: 'Конденсаторды тартып бұрыңыз. Жоғарғы астар оң (қызыл), төменгісі теріс (көк), сызықтар өріс кернеулігін көрсетеді. Ток көзіне қосулы кезде U тұрақты: диэлектрик енгізсеңіз заряд q артады. Ажыратылған кезде q тұрақты: диэлектрик енгізсеңіз U мен E кемиді.' },
   ru: { t: 'Плоский конденсатор (3D)', S: 'Площадь S', d: 'Расстояние d', U: 'Напряжение U', diel: ['Воздух, ε = 1', 'Стекло, ε = 7'], off: 'Отключить от источника',
     hint: 'Потяните, чтобы повернуть конденсатор. Верхняя пластина заряжена положительно (красная), нижняя отрицательно (синяя), линии показывают поле. Пока конденсатор подключён к источнику, U постоянно: если вставить диэлектрик, заряд q вырастет. Если отключить, постоянен q: диэлектрик уменьшит U и E.' },
+  en: { t: 'Parallel-plate capacitor (3D)', S: 'Area S', d: 'Distance d', U: 'Voltage U', diel: ['Air, ε = 1', 'Glass, ε = 7'], off: 'Disconnect from the source',
+    hint: 'Drag to rotate the capacitor. The upper plate is charged positively (red), the lower negatively (blue); the lines show the field. While the capacitor is connected to the source, U is constant: inserting a dielectric increases the charge q. If you disconnect it, q is constant: the dielectric decreases U and E.' },
 };
 const E0 = 8.85e-12;
 const nice = (x: number, u: string[]) => { const ex = [1e-12, 1e-9, 1e-6, 1e-3, 1]; for (let i = ex.length - 1; i >= 0; i--) if (Math.abs(x) >= ex[i] || i === 0) return `${fmt(x / ex[i], x / ex[i] < 10 ? 2 : 1)} ${u[i]}`; return ''; };

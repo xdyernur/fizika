@@ -163,10 +163,10 @@ export default {
     // 2) Что спрашивает
     let body: any;
     try { body = await req.json(); } catch { return out({ error: 'bad' }, 400); }
-    const lang: Lang = body?.lang === 'ru' ? 'ru' : 'kk';
+    const lang: Lang = body?.lang === 'ru' || body?.lang === 'en' ? body.lang : 'kk';
     const n = Number(body?.topic);
     // topic 0 — общие вопросы по физике (страницы без темы).
-    const tp = n === 0 ? { n: 0, kk: 'Жалпы физика (жалпы сұрақтар)', ru: 'Общая физика (общие вопросы)' } : topics.find(t => t.n === n);
+    const tp = n === 0 ? { n: 0, kk: 'Жалпы физика (жалпы сұрақтар)', ru: 'Общая физика (общие вопросы)', en: 'General physics (general questions)' } : topics.find(t => t.n === n);
     const raw: Msg[] = Array.isArray(body?.messages) ? body.messages : [];
     const msgs = raw
       .filter(m => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim())

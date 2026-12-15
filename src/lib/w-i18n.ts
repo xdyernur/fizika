@@ -16,4 +16,12 @@ export const wt = {
     dyLoad: 'Загрузка…', dyErr: 'Не удалось загрузить задачу. Проверьте интернет.', dyOk: '✓ Верно! Серия сохранена.', dyNo: '✗ Неверно. Попробуйте ещё раз.', dyNoNum: '✗ Неверно. Попробуйте ещё раз или откройте подсказку.',
     pj: 'Режим проектора', pjOn: 'Показ в классе: крупный текст, широкая страница', pjOff: 'Выйти', pjFull: 'Во весь экран', pjBig: 'Крупнее', pjSmall: 'Мельче',
   },
+  en: {
+    pm: 'Pomodoro timer', pmW: 'Work', pmB: 'Break', pmL: 'Long break', pmLs: 'Long', pmStart: 'Start', pmPause: 'Pause', pmGo: 'Continue', pmReset: 'Reset', pmSkip: 'Next stage',
+    pmToday: 'Today: {n} pomodoros', pmHow: '25 minutes of study, 5 minutes of rest; after every 4 pomodoros, 15 minutes. Work time is fully counted as study time (even if you solve in a notebook).',
+    pmMin: 'min', pmDoneW: 'Pomodoro done! Take a rest.', pmDoneB: 'The break is over. Let’s go on!', pmSound: 'Sound',
+    dy: 'Problem of the day', dyLead: 'A new practice problem every day. Solve it and the day counts toward your streak.', dySt: 'Problem-of-the-day streak: {n} d.', dyDone: '✓ Problem of the day solved! The next one is tomorrow.',
+    dyLoad: 'Loading…', dyErr: 'Could not load the problem. Check your internet.', dyOk: '✓ Correct! Streak saved.', dyNo: '✗ Wrong. Try again.', dyNoNum: '✗ Wrong. Try again or open the hint.',
+    pj: 'Projector mode', pjOn: 'Classroom display: large text, wide page', pjOff: 'Exit', pjFull: 'Full screen', pjBig: 'Larger', pjSmall: 'Smaller',
+  },
 } as const;

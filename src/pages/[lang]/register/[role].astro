@@ -1,13 +1,13 @@
 ---
 // Две страницы регистрации: /register/student/ (ученик или студент) и /register/teacher/ (учитель).
 import Base from '../../../layouts/Base.astro';
-import { type Lang } from '../../../lib/topics';
+import { type Lang, LANGS } from '../../../lib/topics';
 import { at } from '../../../lib/acc-i18n';
 import { authEnabled } from '../../../lib/firebase-config';
 import '../../../acc.css';
 import FieldArt from '../../../components/FieldArt.astro';
 export function getStaticPaths() {
-  return ['kk', 'ru'].flatMap(lang => ['student', 'teacher'].map(role => ({ params: { lang, role } })));
+  return LANGS.flatMap(lang => ['student', 'teacher'].map(role => ({ params: { lang, role } })));
 }
 const lang = Astro.params.lang as Lang;
 const role = Astro.params.role as 'student' | 'teacher';

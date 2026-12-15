@@ -1,4 +1,5 @@
 // Общие детали для 2D анимаций: холст, ползунки, переключатели, цикл анимации.
+import { EN, enUnits } from '../enunits';
 import { reduced } from './i18n';
 
 // Цвета берутся из CSS-переменных сайта, поэтому холсты рисуются и в светлой, и в тёмной теме.
@@ -19,7 +20,7 @@ export const isDark = () => document.documentElement.dataset.theme === 'dark';
 const themeSubs = new Set<() => void>();
 export const onTheme = (f: () => void) => { themeSubs.add(f); };
 document.addEventListener('fz-theme', () => { cache = null; themeSubs.forEach(f => f()); });
-export const fmt = (n: number, d = 1) => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d).replace('.', ',').replace('-', '−');
+export const fmt = (n: number, d = 1) => { const v = (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d); return (EN ? v : v.replace('.', ',')).replace('-', '−'); };
 
 let uid = 0;
 type Draw = (g: CanvasRenderingContext2D, W: number, H: number) => void;
@@ -116,7 +117,7 @@ export function arrow(g: CanvasRenderingContext2D, x1: number, y1: number, x2: n
 }
 
 export function text(g: CanvasRenderingContext2D, s: string, x: number, y: number, col: string = COL.MUT, align: CanvasTextAlign = 'left', font = '11px "JetBrains Mono", monospace') {
-  g.fillStyle = col; g.textAlign = align; g.font = font; g.fillText(s, x, y);
+  g.fillStyle = col; g.textAlign = align; g.font = font; g.fillText(EN ? enUnits(s) : s, x, y);
 }
 
 export function info(ctl: HTMLElement) {
