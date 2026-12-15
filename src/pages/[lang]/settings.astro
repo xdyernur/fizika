@@ -206,19 +206,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     let ava = prof.ava;
     const grid = h('div', { class: 'avgrid', role: 'radiogroup', 'aria-label': L.ava }, ...r.AVAS.map((e, i) => {
       const b = h('button', { type: 'button', role: 'radio', class: 'avc' + (i === ava ? ' on' : ''), 'aria-checked': String(i === ava), 'aria-label': `${L.ava} ${i + 1}` }, e);
-      b.addEventListener('click', () => { ava = i; grid.querySelectorAll('button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-checked', String(j === i)); }); });
+      b.addEventListener('click', () => { ava = i; drawPic(); grid.querySelectorAll('button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-checked', String(j === i)); }); });
       return b;
     }));
+    // Своё фото (по желанию): сжимаем в браузере, сохраняем вместе с профилем.
+    let pic = prof.pic || '';
+    const pv = h('span', {});
+    const pm = h('p', { class: 'note' }, L.phNote);
+    const file = h('input', { type: 'file', accept: 'image/*' });
+    const del = h('button', { class: 'linkb', type: 'button', hidden: !pic, onclick: () => { pic = ''; drawPic(); pm.textContent = L.phSave; } }, L.phDel);
+    const drawPic = () => { pv.replaceChildren(r.avaNode({ name: p.name, prof: { ...prof, pic, ava } })); del.hidden = !pic; };
+    file.addEventListener('change', async () => {
+      const f = file.files?.[0]; file.value = ''; if (!f) return;
+      try { pic = await r.makePic(f); drawPic(); pm.textContent = L.phSave; } catch { pm.textContent = L.phErr; }
+    });
+    drawPic();
+    const picRow = h('div', { class: 'fld' }, L.phT, h('div', { class: 'picrow' }, pv,
+      h('label', { class: 'btn ghost' }, `📷 ${L.phUp}`, file), del), pm);
     const btn = h('button', { class: 'btn', type: 'submit' }, L.save);
     const form = h('form', { class: 'set-form', onsubmit: (e: Event) => { e.preventDefault(); busy(btn, async () => {
       msg.className = 'msg err'; msg.textContent = '';
       const n = nick.value.trim();
       if (n && (n.length < 2 || n.length > 20)) { msg.textContent = L.nickBad; return; }
-      try { Object.assign(prof, await r.saveProf(u.uid, { nick: n, city: city.value, ava })); msg.className = 'msg ok'; msg.textContent = L.prSaved; await drawBoard(); }
+      try { Object.assign(prof, await r.saveProf(u.uid, { nick: n, city: city.value, ava, pic })); msg.className = 'msg ok'; msg.textContent = L.prSaved; await drawBoard(); }
       catch (err) { msg.textContent = errText(err, L); }
     }); } },
       h('label', { class: 'fld' }, L.nick, nick), h('label', { class: 'fld' }, L.city, city, dl),
-      h('div', { class: 'fld' }, L.ava, grid), btn);
+      picRow, h('div', { class: 'fld' }, L.ava, grid), btn);
     const bw = h('div', { class: 'set-form' });
     box.replaceChildren(h('h2', {}, L.prT), h('p', { class: 'note' }, L.prLead), form, msg, bw);
     box.hidden = false;

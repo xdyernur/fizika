@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       try {
         const st = await r.topStudents(admin);
         $('st').replaceChildren(...(st.length ? st.map((x, i) => h('li', {},
-          h('span', { class: 'pl' }, String(i + 1)), h('span', { class: 'em', 'aria-hidden': 'true' }, r.avaOf(x.ava)),
+          h('span', { class: 'pl' }, String(i + 1)), r.avaNode({ prof: { nick: x.nick, ava: x.ava, pic: x.pic } }, 'em'),
           h('span', { class: 'nm' }, h('b', {}, x.nick), x.city ? h('small', {}, x.city) : null),
           h('span', { class: 'pt' }, String(x.pts), h('small', {}, L.rtPts)), drop(x.nick, () => r.adminDropStudent(x.id)))) : [empty()]));
         const me = st.find(x => x.id === u!.uid);

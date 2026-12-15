@@ -163,3 +163,9 @@ a.role { text-decoration: none; }
 .rv b { font-size: 14px; } .rv a { align-self: flex-start; font-weight: 600; }
 .rv .rn { color: var(--mut); font-size: 14px; }
 .ws-q .linkb { align-self: flex-start; }
+.ava.pic, .em.pic { overflow: hidden; padding: 0; background: var(--soft); }
+.ava.pic img, .em.pic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.ava.emo { font-size: 32px; background: var(--soft); }
+.picrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.picrow .ava { width: 64px; height: 64px; }
+.picrow input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }

@@ -35,6 +35,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
     const topics: { n: number; t: string; ready: boolean }[] = JSON.parse(app.dataset.topics!);
     const secs: { from: number; to: number; t: string }[] = JSON.parse(app.dataset.secs!);
     const a = await import('../../lib/account');
+    const rk = await import('../../lib/rank');
     const u = await a.waitUser();
     if (!u || !a.verified(u)) return location.replace(`${home}/login/`);
     let p;
@@ -81,7 +82,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
         catch (e) { sm.className = 'msg err'; sm.textContent = errText(e, L); }
       }) }, L.selfAsk);
       const head = h('div', { class: 'phead' },
-        h('div', { class: 'who' }, h('span', { class: 'ava', 'aria-hidden': 'true' }, (p!.name[0] || '?').toUpperCase()),
+        h('div', { class: 'who' }, rk.avaNode(p!),
           h('div', {}, h('h1', {}, p!.name), h('div', { class: 'meta' }, u!.email || ''))),
         h('button', { class: 'btn ghost', type: 'button', onclick: async () => { await a.signOut(); location.href = `${home}/`; } }, L.logout));
       app.replaceChildren(head,
@@ -104,7 +105,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
 
       const nameEl = h('h1', {}, p!.name);
       const head = h('div', { class: 'phead' },
-        h('div', { class: 'who' }, h('span', { class: 'ava', 'aria-hidden': 'true' }, (p!.name[0] || '?').toUpperCase()),
+        h('div', { class: 'who' }, rk.avaNode(p!),
           h('div', {}, nameEl, h('div', { class: 'meta' },
             classes.length ? classes.map(c => `${c.name} · ${L.teacherL}: ${c.teacherName}`).join(' / ') : (u!.email || '')))),
         h('div', { class: 'row' },
