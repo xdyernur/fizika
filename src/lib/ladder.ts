@@ -33,7 +33,8 @@ export function ladder(it: { type: string; options?: string[]; answer: number; h
     const wrong = it.options.map((_, j) => j).filter(j => j !== it.answer);
     L.half = [wrong[i % wrong.length], wrong[(i + 1) % wrong.length]].filter((v, k, a) => a.indexOf(v) === k);
   }
-  const m = /\$\$([\s\S]+?)\$\$/.exec(it.why);
+  // В вопросах «Теория» (с вариантами) формулу не вытаскиваем: она часто выдаёт ответ. Её можно задать полем formula.
+  const m = it.type === 'num' ? /\$\$([\s\S]+?)\$\$/.exec(it.why) : null;
   const lines: string[] = []; let formula = '', sub = '';
   if (m) {
     for (const g of split(m[1], /^\\(Rightarrow|Longrightarrow|implies)(?![a-zA-Z])/)) {
@@ -48,8 +49,8 @@ export function ladder(it: { type: string; options?: string[]; answer: number; h
       }
       if (sym.length > 1) formula += (formula ? ',\\quad ' : '') + sym.join(' = ');
     }
-  } else {
-    const f = [...(it.hint ?? '').matchAll(/\$([^$]+)\$/g), ...it.why.matchAll(/\$([^$]+)\$/g)].map(x => x[1]).find(x => x.includes('=') && symbolic(x));
+  } else if (it.type === 'num') {
+    const f = [...it.why.matchAll(/\$([^$]+)\$/g)].map(x => x[1]).find(x => x.includes('=') && symbolic(x));
     if (f) formula = f;
   }
   if (it.formula) { L.formula = rich(it.formula); L.fLabel = 'f'; }
