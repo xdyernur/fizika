@@ -98,6 +98,11 @@ service cloud.firestore {
           && request.resource.data.marks is list && request.resource.data.marks.size() <= 30
           && request.resource.data.mist is map && request.resource.data.mist.size() <= 500
           && request.resource.data.ma is int && request.resource.data.xa is int;
+        // Карточки формул (src/lib/cards.ts): одна колода, не больше 400 записей.
+        allow create, update: if isMe(uid) && d == 'cards'
+          && request.resource.data.keys().hasOnly(['c', 'at'])
+          && request.resource.data.c is map && request.resource.data.c.size() <= 400
+          && request.resource.data.at is int;
       }
 
       // Список классов ученика (ссылки). Создать можно только после вступления в класс.
