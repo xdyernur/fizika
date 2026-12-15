@@ -2,18 +2,21 @@
 import { md } from '../lib/math';
 import { t, type Lang } from '../lib/topics';
 import { at } from '../lib/acc-i18n';
+import { xt } from '../lib/x-i18n';
 interface Q { q: string; options: string[]; answer: string; fig?: string }
 interface Props { data: { questions: Q[] }; lang: Lang; storeKey: string }
 const { data, lang, storeKey } = Astro.props;
 const L = t[lang];
 const A = at[lang];
+const X = xt[lang];
+const rep = JSON.stringify({ rep: X.rep, repPh: X.repPh, repSend: X.repSend, repCancel: X.repCancel, repOk: X.repOk, repErr: X.repErr, repLogin: X.repLogin });
 const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const letters = ['A', 'B', 'C', 'D', 'E'];
 // Пока ключ проверяется в браузере; позже проверка уйдёт на сервер (Cloudflare Worker).
 const key = data.questions.map(q => q.answer).join('');
 ---
 <div class="tlayout">
-<form class="quiz" data-key={key} data-store={storeKey}
+<form class="quiz" data-key={key} data-store={storeKey} data-rep={rep}
   data-msg-unanswered={L.unanswered} data-msg-saved={A.savedAcc} data-msg-correct={L.correctIs}>
   <div class="qbar"><span>{L.answered}: <b class="cnt">0</b><b>{L.of}{data.questions.length}</b></span><span class="last" data-label={L.lastResult}></span></div>
   {data.questions.map((q, i) => (
@@ -57,6 +60,8 @@ const key = data.questions.map(q => q.answer).join('');
 <script>
   import { load, save } from '../lib/store';
   import { syncResult } from '../lib/sync';
+  import { addMist, mKey } from '../lib/mine';
+  import { attachReports } from '../lib/report';
   document.querySelectorAll<HTMLFormElement>('form.quiz').forEach(form => {
     const key = form.dataset.key!;
     const store = form.dataset.store!;
@@ -69,6 +74,8 @@ const key = data.questions.map(q => q.answer).join('');
     const nav = [...wrap.querySelectorAll<HTMLAnchorElement>('.qgrid a')];
     const last2 = wrap.querySelector<HTMLElement>('.last2')!;
     const bar = document.getElementById('ansBar');
+    attachReports(form, store, qs);
+    const [, cl, tn] = /-(kk|ru)-(\d+)$/.exec(store) || [];
     wrap.querySelector('.go-check')!.addEventListener('click', () => form.requestSubmit());
     const showLast = () => {
       const r = load(store);
@@ -92,10 +99,11 @@ const key = data.questions.map(q => q.answer).join('');
         return;
       }
       let score = 0;
+      const wrongs: string[] = [];
       qs.forEach((f, i) => {
         const v = (f.querySelector('input:checked') as HTMLInputElement).value;
         const ok = v === key[i];
-        if (ok) score++;
+        if (ok) score++; else if (cl) wrongs.push(mKey('t', cl, Number(tn), i));
         f.classList.add(ok ? 'right' : 'wrong');
         nav[i].classList.add(ok ? 'ok' : 'no');
         f.querySelectorAll<HTMLInputElement>('input').forEach(inp => {
@@ -105,6 +113,7 @@ const key = data.questions.map(q => q.answer).join('');
         f.querySelector('.fb')!.textContent = ok ? '✓' : `✗ ${form.dataset.msgCorrect}: ${key[i]}`;
       });
       save(store, { score, total: qs.length, at: Date.now() });
+      addMist(wrongs); // в «Работу над ошибками»
       const lbl = res.querySelector<HTMLElement>('.lbl')!;
       lbl.dataset.orig ??= lbl.textContent!; lbl.textContent = lbl.dataset.orig;
       syncResult(store, score, qs.length).then(ok => { if (ok) lbl.textContent = form.dataset.msgSaved!; });

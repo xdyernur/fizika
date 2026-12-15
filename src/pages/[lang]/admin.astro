@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { topics, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
+import { xt } from '../../lib/x-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
@@ -11,7 +12,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
 ---
 <Base lang={lang} title={A.adminT} altPath="admin/" nav="">
-  <div class="page" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-lang={lang}
+  <div class="page" id="app" data-l={JSON.stringify(A)} data-x={JSON.stringify(xt[lang])} data-base={`${base}/${lang}`} data-lang={lang}
     data-topics={JSON.stringify(tps)} data-on={authEnabled ? '1' : ''}>
     <div class="center"><p>{A.wait}</p></div>
   </div>
@@ -20,12 +21,14 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
 <script>
   import { h, errText, fill, busy } from '../../lib/dom';
   import { pad } from '../../lib/topics';
+  import { msgsPanel } from '../../lib/admin-msgs';
   import { load, save } from '../../lib/store';
   const app = document.getElementById('app')!;
   if (app.dataset.on) start();
 
   async function start() {
     const L = JSON.parse(app.dataset.l!);
+    const X = JSON.parse(app.dataset.x!);
     const home = app.dataset.base!;
     const loc = app.dataset.lang === 'kk' ? 'kk-KZ' : 'ru-RU';
     const topics: { n: number; t: string }[] = JSON.parse(app.dataset.topics!);
@@ -40,7 +43,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
 
     type D = Awaited<ReturnType<typeof a.adminLoad>>;
     let d: D;
-    let tab: 'users' | 'classes' | 'topics' = (new URLSearchParams(location.search).get('t') as any) || 'users';
+    let tab: 'users' | 'classes' | 'topics' | 'msgs' = (new URLSearchParams(location.search).get('t') as any) || 'users';
     let q = ''; let roleF: '' | 'teacher' | 'student' = '';
     let open: { kind: 'user' | 'class'; id: string } | null = null;
 
@@ -92,11 +95,11 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang] }));
         h('div', { class: 'kpi' }, h('span', {}, L.testsDone), h('b', {}, String(allR.reduce((s, r) => s + r.tries, 0)))),
         h('div', { class: 'kpi' }, h('span', {}, L.avgAll), h('b', {}, avg == null ? '—' : `${avg}%`)));
       if (open) return app.replaceChildren(head, ...(open.kind === 'user' ? userView(open.id) : classView(open.id)));
-      const tabs = h('div', { class: 'tabsc', role: 'tablist' }, ...(['users', 'classes', 'topics'] as const).map(t =>
+      const tabs = h('div', { class: 'tabsc', role: 'tablist' }, ...(['users', 'classes', 'topics', 'msgs'] as const).map(t =>
         h('button', { type: 'button', role: 'tab', class: tab === t ? 'on' : '', 'aria-selected': String(tab === t),
           onclick: () => { tab = t; history.replaceState(null, '', `?t=${t}`); render(); } },
-          t === 'users' ? L.tUsers : t === 'classes' ? L.tClasses : L.tTopics)));
-      const body = tab === 'users' ? usersPanel() : tab === 'classes' ? classesPanel() : topicsPanel();
+          t === 'users' ? L.tUsers : t === 'classes' ? L.tClasses : t === 'topics' ? L.tTopics : X.aTab)));
+      const body = tab === 'users' ? usersPanel() : tab === 'classes' ? classesPanel() : tab === 'topics' ? topicsPanel() : msgsPanel(X, home, loc, e => errText(e, L));
       app.replaceChildren(head, kpis, tabs, body);
     }
 

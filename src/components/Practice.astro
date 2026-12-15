@@ -1,20 +1,19 @@
 ---
-import katex from 'katex';
+import { inline, rich } from '../lib/rich';
 import { t, type Lang } from '../lib/topics';
+import { xt } from '../lib/x-i18n';
 interface Item { type: 'choice' | 'num'; q: string; options?: string[]; answer: number; unit?: string; tol?: number; hint?: string; why: string; fig?: string }
 interface Props { data: { items: Item[] }; lang: Lang; storeKey: string; testHref: string }
 const { data, lang, storeKey, testHref } = Astro.props;
 const L = t[lang];
+const X = xt[lang];
+const rep = JSON.stringify({ rep: X.rep, repPh: X.repPh, repSend: X.repSend, repCancel: X.repCancel, repOk: X.repOk, repErr: X.repErr, repLogin: X.repLogin });
 const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const letters = ['A', 'B', 'C', 'D', 'E'];
-const tex = (s: string, d: boolean) => katex.renderToString(s, { throwOnError: false, displayMode: d });
-// Строка → HTML: $$...$$ — формула отдельной строкой, $...$ — в тексте, **жирный**, пустая строка — новый абзац.
-const inline = (s: string) => s.replace(/\$([^$]+)\$/g, (_, x) => tex(x, false)).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-const rich = (s: string) => s.split(/\$\$([\s\S]+?)\$\$/).map((p, i) => (i % 2 ? tex(p, true) : p.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${inline(x)}</p>`).join(''))).join('');
 const items = data.items;
 ---
 <div class="tlayout">
-<div class="prac" data-store={storeKey} data-total={items.length} data-ok={L.pOk} data-no={L.pNo} data-nan={L.pNan}>
+<div class="prac" data-store={storeKey} data-rep={rep} data-total={items.length} data-ok={L.pOk} data-no={L.pNo} data-nan={L.pNan}>
   <div class="qbar"><span>{L.pDone}: <b class="cnt">0</b><b>{L.of}{items.length}</b></span><span class="mut">{L.pNote}</span></div>
   {items.map((it, i) => (
     <section class={`q pq k-${it.type}`} id={`p${i + 1}`} data-i={i} data-ans={it.answer} data-tol={it.tol ?? 0.02}>
@@ -65,6 +64,8 @@ const items = data.items;
 
 <script>
   import { load, save } from '../lib/store';
+  import { addMist, mKey } from '../lib/mine';
+  import { attachReports } from '../lib/report';
   document.querySelectorAll<HTMLElement>('.prac').forEach(box => {
     const store = box.dataset.store!;
     const total = Number(box.dataset.total);
@@ -73,6 +74,8 @@ const items = data.items;
     const cnt = box.querySelector('.cnt')!;
     const res = box.querySelector<HTMLElement>('.res')!;
     const bar = document.getElementById('ansBar');
+    const [, cl, tn] = /-(kk|ru)-(\d+)$/.exec(store) || [];
+    attachReports(box, store, [...box.querySelectorAll<HTMLElement>('.pq')]);
     // Решённые задачи запоминаем на этом устройстве.
     const done = new Set<number>(load(store)?.done ?? []);
     const upd = () => {
@@ -87,6 +90,7 @@ const items = data.items;
       nav[i].classList.toggle('ok', ok); nav[i].classList.toggle('no', !ok);
       const fb = q.querySelector<HTMLElement>('.fb')!;
       fb.textContent = ok ? `✓ ${box.dataset.ok}` : `✗ ${box.dataset.no}`;
+      if (!ok && cl) addMist([mKey('p', cl, Number(tn), i)]); // в «Работу над ошибками»
       if (ok) { done.add(i); q.querySelector<HTMLDetailsElement>('.why')!.open = true; upd(); }
     };
     box.querySelectorAll<HTMLElement>('.pq').forEach(q => {
