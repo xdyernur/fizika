@@ -1,0 +1,218 @@
+---
+// Настройки: язык, тема, имя, смена пароля, статус доступа, выход.
+// Язык и тема работают сразу (без Firebase); остальное заполняется после проверки входа.
+import Base from '../../layouts/Base.astro';
+import { type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { st } from '../../lib/set-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const A = at[lang];
+const S = st[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={S.settings} altPath="settings/" nav="" ai={false} calc={false}>
+  <div class="page set" id="set" data-l={JSON.stringify({ ...A, ...S })} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
+    <h1>{S.settings}</h1>
+    <div class="set-grid">
+      <section class="panel">
+        <h2>{S.langT}</h2>
+        <p class="set-l">{S.langUi}</p>
+        <div class="seg" role="group" aria-label={S.langUi}>
+          <a href={`${base}/kk/settings/`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk" aria-current={lang === 'kk' ? 'true' : undefined}>Қазақша</a>
+          <a href={`${base}/ru/settings/`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru" aria-current={lang === 'ru' ? 'true' : undefined}>Русский</a>
+        </div>
+        {([['th', S.langTh], ['ts', S.langTs]] as const).map(([k, label]) => <>
+          <p class="set-l">{label}</p>
+          <div class="seg" role="radiogroup" aria-label={label} data-k={k}>
+            <button type="button" role="radio" data-v="">{S.sameUi}</button>
+            <button type="button" role="radio" data-v="kk" lang="kk">Қазақша</button>
+            <button type="button" role="radio" data-v="ru" lang="ru">Русский</button>
+          </div>
+        </>)}
+        <p class="note">{S.langP}</p>
+      </section>
+      <section class="panel">
+        <h2>{S.themeT}</h2>
+        <div class="seg" id="thmset" role="radiogroup" aria-label={S.themeT}>
+          <button type="button" role="radio" data-t="light">{S.light}</button>
+          <button type="button" role="radio" data-t="dark">{S.dark}</button>
+          <button type="button" role="radio" data-t="auto">{S.auto}</button>
+        </div>
+        <p class="note">{S.themeP}</p>
+      </section>
+      <section class="panel" id="accp"><h2>{S.accT}</h2><p class="note">{A.wait}</p></section>
+      <section class="panel" id="namep" hidden>
+        <h2>{S.nameT}</h2>
+        <form class="row" id="nameform">
+          <input class="inp" id="nameinp" maxlength="60" autocomplete="name" aria-label={S.nameT} required />
+          <button class="btn" type="submit">{A.save}</button>
+        </form>
+        <p class="note">{S.nameP}</p>
+        <p class="msg" id="namemsg" role="status"></p>
+      </section>
+      <section class="panel" id="passp" hidden>
+        <h2>{S.passT}</h2>
+        <p class="note" id="passg" hidden>{S.passGoogle}</p>
+        <form class="set-form" id="passform" hidden>
+          <label class="fld">{S.curPass}<input class="inp" type="password" id="pcur" autocomplete="current-password" required /></label>
+          <label class="fld">{S.newPass} <small>{A.passHint}</small><input class="inp" type="password" id="pnew" autocomplete="new-password" minlength="6" required /></label>
+          <label class="fld">{S.newPass2}<input class="inp" type="password" id="pnew2" autocomplete="new-password" minlength="6" required /></label>
+          <button class="btn" type="submit">{S.passBtn}</button>
+          <button class="linkb" type="button" id="pmail">{S.passMail}</button>
+        </form>
+        <p class="msg" id="passmsg" role="status"></p>
+      </section>
+      <section class="panel" id="outp" hidden>
+        <h2>{S.logout}</h2>
+        <p class="note">{S.logoutP}</p>
+        <button class="btn ghost danger" type="button" id="logout">{S.logout}</button>
+        <p class="note set-contact">{S.contact} Telegram <a href="https://t.me/syernurr" target="_blank" rel="noopener noreferrer">@syernurr</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { h, fill, busy, errText } from '../../lib/dom';
+  import { save } from '../../lib/store';
+  import { themePref, setThemePref, type ThemePref } from '../../lib/theme';
+  import { getLangs, setLangs, type Langs, type LangPref } from '../../lib/langs';
+  const root = document.getElementById('set')!;
+  const L = JSON.parse(root.dataset.l!);
+  const home = root.dataset.base!;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  // Язык: запоминаем выбор (главная откроется на нём же).
+  root.querySelectorAll<HTMLAnchorElement>('.seg a[data-lang]').forEach(a => a.addEventListener('click', () => save('lang', a.dataset.lang!)));
+
+  // Тема: три варианта, выбранный подсвечен; кнопка с луной в шапке тоже меняет выбор.
+  const tbtns = [...$('thmset').querySelectorAll<HTMLButtonElement>('button')];
+  const mark = () => { const p = themePref(); tbtns.forEach(b => { const on = b.dataset.t === p; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
+  tbtns.forEach(b => b.addEventListener('click', () => { setThemePref(b.dataset.t as ThemePref); mark(); }));
+  document.addEventListener('fz-theme', mark);
+  mark();
+
+  // Язык тем и тестов: отдельно от интерфейса. Хранится на устройстве и (для вошедших) в аккаунте.
+  const lgroups = [...root.querySelectorAll<HTMLElement>('.seg[data-k]')];
+  const markL = () => { const l = getLangs(); lgroups.forEach(g => g.querySelectorAll<HTMLButtonElement>('button').forEach(b => {
+    const on = b.dataset.v === l[g.dataset.k as keyof Langs]; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); })); };
+  let saveRemote: ((l: Langs) => void) | null = null;
+  lgroups.forEach(g => g.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.addEventListener('click', () => {
+    const l = { ...getLangs(), [g.dataset.k!]: b.dataset.v as LangPref };
+    setLangs(l); markL(); saveRemote?.(l);
+  })));
+  markL();
+
+  if (root.dataset.on) start();
+
+  async function start() {
+    const a = await import('../../lib/account');
+    const { isAdminEmail } = await import('../../lib/admin');
+    const u = await a.waitUser();
+    if (!u) return; // Base отправит на страницу входа
+    const acc = $('accp');
+    let p;
+    try { p = await a.getProfile(u.uid); } catch (e) { acc.replaceChildren(h('h2', {}, L.accT), h('p', { class: 'msg err' }, errText(e, L))); return; }
+    if (!p) return location.replace(`${home}/login/`);
+    saveRemote = l => { a.saveLangs(u.uid, l).catch(() => {}); };
+    markL(); // мог подтянуться выбор из аккаунта
+
+    // Имя
+    const ni = $<HTMLInputElement>('nameinp'), nm = $('namemsg');
+    ni.value = p.name; $('namep').hidden = false;
+    $('nameform').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = (e.target as HTMLFormElement).querySelector('button')!;
+      nm.className = 'msg'; nm.textContent = '';
+      if (!ni.value.trim()) { nm.className = 'msg err'; nm.textContent = L.errName; return; }
+      try { p!.name = await busy(btn, () => a.renameProfile(u.uid, ni.value)); ni.value = p!.name; nm.className = 'msg ok'; nm.textContent = L.saved; drawAcc(); }
+      catch (err) { nm.className = 'msg err'; nm.textContent = errText(err, L); }
+    });
+
+    // Пароль: только для входа по почте; у Google-входа пароля на сайте нет.
+    $('passp').hidden = false;
+    const pm = $('passmsg');
+    if (!a.hasPassword(u)) $('passg').hidden = false;
+    else {
+      const f = $<HTMLFormElement>('passform'); f.hidden = false;
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        const cur = $<HTMLInputElement>('pcur').value, n1 = $<HTMLInputElement>('pnew').value, n2 = $<HTMLInputElement>('pnew2').value;
+        pm.className = 'msg err';
+        if (n1.length < 6) { pm.textContent = L.errPass; return; }
+        if (n1 !== n2) { pm.textContent = L.passMismatch; return; }
+        if (n1 === cur) { pm.textContent = L.passSame; return; }
+        try { await busy(f.querySelector<HTMLButtonElement>('.btn')!, () => a.changePassword(cur, n1)); f.reset(); pm.className = 'msg ok'; pm.textContent = L.passOk; }
+        catch (err) { pm.textContent = errText(err, L); }
+      });
+      $('pmail').addEventListener('click', async () => {
+        try { await a.resetPassword(u.email!); pm.className = 'msg ok'; pm.textContent = fill(L.passMailOk, { email: u.email! }); }
+        catch (err) { pm.className = 'msg err'; pm.textContent = errText(err, L); }
+      });
+    }
+
+    // Выход
+    $('outp').hidden = false;
+    $('logout').addEventListener('click', async e => { await busy(e.currentTarget as HTMLButtonElement, () => a.signOut()); location.href = `${home}/login/`; });
+
+    // Аккаунт и доступ
+    const admin = await isAdminEmail(u.email).catch(() => false);
+    let ok = false, via = '', extra: Node | null = null;
+    try {
+      if (admin) ok = true;
+      else if (p.role === 'teacher') {
+        const t = await a.myTeacher(u.uid);
+        ok = !!t; if (t) { via = L.viaApproved; extra = h('p', { class: 'note' }, fill(L.seatsL, { used: t.used, seats: t.seats })); }
+      } else {
+        const cls = await a.joinedClasses(u.uid);
+        ok = await a.myAccess(u.uid, cls);
+        if (ok) via = cls.length ? fill(L.viaClass, { name: cls.map(c => c.name).join(', ') }) : L.viaSelf;
+      }
+      a.setAccess(ok);
+    } catch {}
+    const cab = `${home}/${p.role === 'teacher' ? 'teacher' : 'cabinet'}/`;
+    function drawAcc() {
+      const role = admin ? L.admin : p!.role === 'teacher' ? L.teacher : L.student;
+      acc.replaceChildren(
+        h('h2', {}, L.accT),
+        h('dl', { class: 'set-dl' },
+          h('dt', {}, L.nameT), h('dd', {}, p!.name),
+          h('dt', {}, L.emailL), h('dd', {}, u!.email || ''),
+          h('dt', {}, L.roleL), h('dd', {}, role),
+          h('dt', {}, L.accessL), h('dd', {}, h('span', { class: 'tag ' + (ok ? 'ok' : 'wait') }, ok ? L.accFull : L.accWait), via && h('small', {}, via))),
+        extra,
+        !ok && h('p', { class: 'note' }, p!.role === 'teacher' ? L.accHowT : L.accHowS),
+        !admin && h('a', { class: 'btn ghost', href: cab }, L.toCab));
+    }
+    drawAcc();
+  }
+</script>
+
+<style>
+  .set h1 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); }
+  .set-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+  .set .panel { display: flex; flex-direction: column; gap: 12px; }
+  .set .panel h2 { margin: 0; }
+  .set-l { margin: 4px 0 -4px; font-size: 14px; font-weight: 600; color: var(--tx2); }
+  .set .panel[hidden] { display: none; }
+  .seg { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px; padding: 4px; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg); }
+  .seg a, .seg button { min-width: 0; min-height: 44px; display: grid; place-items: center; text-align: center; line-height: 1.2; padding: 6px 8px; border: 0; border-radius: 9px; background: none; color: var(--tx2); font: 600 15px var(--sans); text-decoration: none; cursor: pointer; }
+  @media (max-width: 520px) { .seg a, .seg button { font-size: 14px; padding: 6px 4px; } }
+  .seg a:hover, .seg button:hover { color: var(--ink); background: var(--soft); }
+  .seg .on, .seg .on:hover { background: var(--sel-bg); color: var(--sel-tx); }
+  .seg :focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .set-form { display: flex; flex-direction: column; gap: 12px; }
+  .set-form[hidden], .set .note[hidden] { display: none; }
+  .set .btn { align-self: flex-start; }
+  .set-dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 15px; }
+  .set-dl dt { color: var(--mut); }
+  .set-dl dd { margin: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .set-dl small { color: var(--mut); font-size: 13px; }
+  .set .tag { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .set .tag.ok { background: var(--ok2); color: var(--ok-tx); }
+  .set .tag.wait { background: var(--or2); color: var(--or-tx); }
+  .set-contact { margin-top: 4px; }
+</style>

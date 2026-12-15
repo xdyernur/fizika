@@ -9,7 +9,7 @@
 import {
   GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut as fbSignOut,
-  onAuthStateChanged, updateProfile, getRedirectResult, type User,
+  onAuthStateChanged, updateProfile, getRedirectResult, EmailAuthProvider, reauthenticateWithCredential, updatePassword, type User,
 } from 'firebase/auth';
 import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp, writeBatch, increment, deleteField, FieldPath,
@@ -17,6 +17,7 @@ import {
 import { auth, db } from './fb';
 import { load, save } from './store';
 import { isAdminEmail } from './admin';
+import { KEY as LANGS, setLangs, type Langs } from './langs';
 
 export type Role = 'teacher' | 'student';
 export interface Profile { role: Role; name: string; email: string }
@@ -61,6 +62,14 @@ export async function emailSignUp(email: string, pass: string, name: string) {
 export const emailSignIn = async (email: string, pass: string) => (await signInWithEmailAndPassword(auth, email, pass)).user;
 export const resendVerification = () => auth.currentUser && sendEmailVerification(auth.currentUser, { url: location.href });
 export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email);
+// Смена пароля (только для входа по почте): сначала подтверждаем текущий пароль, потом ставим новый.
+export const hasPassword = (u: User) => u.providerData.some(p => p.providerId === 'password');
+export async function changePassword(cur: string, next: string) {
+  const u = auth.currentUser;
+  if (!u || !u.email) throw Object.assign(new Error('no-user'), { code: 'no-user' });
+  await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, cur));
+  await updatePassword(u, next);
+}
 export async function signOut() { remember(null); await fbSignOut(auth); }
 
 export async function getProfile(uid: string): Promise<Profile | null> {
@@ -72,8 +81,13 @@ export async function getProfile(uid: string): Promise<Profile | null> {
   const s = await getDoc(doc(db, 'users', uid));
   const p = s.exists() ? (s.data() as Profile) : null;
   remember(p);
+  // Языки тем и тестов из аккаунта — на новое устройство (если здесь ещё ничего не выбрано).
+  const l = (s.data() as any)?.langs;
+  if (p && l && typeof l === 'object' && load(LANGS) === null) setLangs({ th: l.th, ts: l.ts });
   return p;
 }
+// Выбор языков тем и тестов (см. lib/langs.ts) — в профиль, чтобы он был на всех устройствах.
+export const saveLangs = (uid: string, l: Langs) => updateDoc(doc(db, 'users', uid), { langs: { th: l.th, ts: l.ts } });
 export async function createProfile(u: User, role: Role, name: string, seats?: number) {
   const p: Profile = { role, name: name.trim().slice(0, 60), email: u.email || '' };
   await setDoc(doc(db, 'users', u.uid), { ...p, createdAt: serverTimestamp(), ...(role === 'teacher' && seats ? { seats } : {}) });

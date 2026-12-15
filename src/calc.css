@@ -54,3 +54,35 @@
   .calc-hist { max-height: 76px; }
   .ck { min-height: 46px; }
 }
+
+/* Вкладки: калькулятор / константы / единицы */
+.calc-pane[hidden], .calc-h .calc-ang[hidden], .cu-ins[hidden] { display: none; }
+.calc-tabs { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.calc-tabs button { flex: 1; min-height: 36px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mut); font: 600 13px var(--sans); cursor: pointer; }
+.calc-tabs button:hover { background: var(--soft); color: var(--ink); }
+.calc-tabs button.on { background: var(--c2); color: var(--c); }
+.calc-pane { min-height: 0; }
+.calc-const, .calc-units { overflow-y: auto; max-height: 440px; padding: 8px 12px 14px; }
+.calc-note { margin: 2px 2px 8px; font-size: 12px; color: var(--mut); line-height: 1.4; }
+.calc-const h3 { margin: 12px 2px 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+.calc-const ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cst { width: 100%; display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; align-items: baseline; padding: 7px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.cst:hover { border-color: var(--c); background: var(--c2); }
+.cst .cs { grid-row: span 2; font: italic 700 17px var(--serif, Georgia, serif); color: var(--c); }
+.cst .cs sub { font-size: 11px; font-style: normal; }
+.cst .cn { font-size: 13px; color: var(--tx2); line-height: 1.3; }
+.cst .cn small { display: block; font-size: 11px; color: var(--mut); }
+.cst .cv { font: 700 14px var(--mono); }
+.cst .cv i { font: 500 12px var(--sans); color: var(--mut); font-style: normal; }
+.calc-units { display: flex; flex-direction: column; gap: 10px; }
+.cu-f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--mut); flex: 1; min-width: 0; }
+.cu-f select, .cu-f input { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line2); border-radius: 10px; background: var(--inp, var(--card)); color: var(--ink); font: 500 15px var(--sans); width: 100%; box-sizing: border-box; }
+.cu-f input { font: 600 17px var(--mono); }
+.cu-f select:focus-visible, .cu-f input:focus-visible { outline: 3px solid var(--or); outline-offset: 1px; }
+.cu-row { display: flex; gap: 6px; align-items: flex-end; }
+.cu-swap { flex: none; width: 42px; height: 42px; border: 1px solid var(--line2); border-radius: 10px; background: var(--soft); color: var(--ink); font-size: 18px; cursor: pointer; }
+.cu-swap:hover { border-color: var(--c); color: var(--c); }
+.cu-out { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--c2); }
+.cu-res { font: 700 16px var(--mono); color: var(--c); overflow-wrap: anywhere; min-height: 22px; }
+.cu-all { font-family: var(--mono); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .calc-const, .calc-units { max-height: 62dvh; } }

@@ -372,3 +372,10 @@ details.ex[open] { padding-bottom: 12px; }
 .thm:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .thm .moon, :root[data-theme="dark"] .thm .sun { display: none; }
 :root[data-theme="dark"] .thm .moon { display: block; }
+/* Кнопки-значки в шапке: «Как пользоваться» и «Настройки» (вид как у переключателя темы). */
+a.thm.icb { text-decoration: none; }
+a.thm.icb[hidden] { display: none; }
+a.thm.icb.on { background: var(--c2); border-color: var(--c2); color: var(--c); }
+@media (max-width: 520px) { .top .icb { order: 1; } }
+/* Телефон: кнопка «На главную» — только значок, чтобы шапка уместилась в две строки. */
+@media (max-width: 520px) { .nav a.homeb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nav a.homeb { padding: 9px 12px; } }

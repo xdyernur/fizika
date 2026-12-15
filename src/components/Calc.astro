@@ -3,6 +3,7 @@
 // Всё считается в браузере (без сервера). Показывается только вошедшим (как Aqyl AI).
 import '../calc.css';
 import type { Lang } from '../lib/topics';
+import { CONSTS, UNITS, sci } from '../lib/consts';
 // solo: на странице нет кнопки Aqyl AI (тест) — кнопка калькулятора встаёт на её место.
 interface Props { lang: Lang; solo?: boolean }
 const { lang, solo = false } = Astro.props;
@@ -11,12 +12,16 @@ const S = {
     open: 'Калькулятор', close: 'Жабу', copy: 'Көшіру', copied: 'Көшірілді', hist: 'Тарих', clear: 'Тазалау',
     empty: 'Есептеулер осында шығады', back: 'Соңғы таңбаны өшіру', ac: 'Бәрін өшіру', second: 'Кері функциялар (arcsin, arccos, arctg)',
     deg: 'Бұрыштар градуспен. Радианға ауысу', rad: 'Бұрыштар радианмен. Градусқа ауысу', input: 'Өрнек', res: 'Нәтиже',
+    tCalc: 'Калькулятор', tConst: 'Тұрақтылар', tUnits: 'Бірліктер', insert: 'Калькуляторға қою', from: 'Мынадан', to: 'Мынаған', val: 'Мән', swap: 'Ауыстыру', kind: 'Шама',
+    cHint: 'Тұрақтыны бассаңыз, ол калькуляторға қойылады.',
     e_syntax: 'Өрнек толық емес', e_div0: 'Нөлге бөлуге болмайды', e_dom: 'Анықталмаған', e_inf: 'Тым үлкен сан',
   },
   ru: {
     open: 'Калькулятор', close: 'Закрыть', copy: 'Копировать', copied: 'Скопировано', hist: 'История', clear: 'Очистить',
     empty: 'Здесь появятся расчёты', back: 'Стереть последний символ', ac: 'Очистить всё', second: 'Обратные функции (arcsin, arccos, arctg)',
     deg: 'Углы в градусах. Переключить на радианы', rad: 'Углы в радианах. Переключить на градусы', input: 'Выражение', res: 'Результат',
+    tCalc: 'Калькулятор', tConst: 'Константы', tUnits: 'Единицы', insert: 'Вставить в калькулятор', from: 'Из', to: 'В', val: 'Значение', swap: 'Поменять местами', kind: 'Величина',
+    cHint: 'Нажмите на константу, и она подставится в калькулятор.',
     e_syntax: 'Выражение не закончено', e_div0: 'Деление на ноль', e_dom: 'Не определено', e_inf: 'Слишком большое число',
   },
 }[lang];
@@ -31,7 +36,7 @@ const K: [string, string, string, string?][] = [
   ['0', '0', 'n'], [',', ',', 'n'], ['×10ˣ', '×10^', 'f'], ['Ans', 'Ans', 'f'], ['=', '@eq', 'eq'],
 ];
 ---
-<div class:list={["calc", { solo }]} id="calc" data-s={JSON.stringify(S)} hidden>
+<div class:list={["calc", { solo }]} id="calc" data-s={JSON.stringify(S)} data-units={JSON.stringify(UNITS.map(g => ({ id: g.id, u: g.items.map(x => x.u[lang]) })))} hidden>
   <button class="calc-fab" type="button" aria-expanded="false" aria-controls="calcBox" aria-label={S.open} title={S.open}>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5.5" width="8" height="3.5" rx="1" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor"/><circle cx="15" cy="12.5" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/></svg>
   </button>
@@ -41,6 +46,12 @@ const K: [string, string, string, string?][] = [
       <button type="button" class="calc-ang" aria-label={S.deg} title={S.deg}>DEG</button>
       <button type="button" class="calc-x" aria-label={S.close} title={S.close}>×</button>
     </header>
+    <div class="calc-tabs" role="tablist">
+      <button type="button" role="tab" data-p="calc" aria-selected="true" class="on">{S.tCalc}</button>
+      <button type="button" role="tab" data-p="const" aria-selected="false">{S.tConst}</button>
+      <button type="button" role="tab" data-p="units" aria-selected="false">{S.tUnits}</button>
+    </div>
+    <div class="calc-pane" data-p="calc">
     <div class="calc-hist" aria-label={S.hist}>
       <p class="calc-empty">{S.empty}</p>
       <ol></ol>
@@ -60,10 +71,40 @@ const K: [string, string, string, string?][] = [
         <button type="button" class={'ck ' + c} data-v={v} title={tip} aria-label={tip}>{l}</button>
       ))}
     </div>
+    </div>
+    <div class="calc-pane calc-const" data-p="const" hidden>
+      <p class="calc-note">{S.cHint}</p>
+      {CONSTS.map(g => <>
+        <h3>{g.g[lang]}</h3>
+        <ul>{g.items.map(c => (
+          <li><button type="button" class="cst" data-v={String(c.v)} title={S.insert}>
+            <span class="cs" set:html={c.s} />
+            <span class="cn">{c.n[lang]}{c.note && <small>{c.note[lang]}</small>}</span>
+            <span class="cv">{sci(c.v)} <i>{c.u}</i></span>
+          </button></li>))}</ul>
+      </>)}
+    </div>
+    <div class="calc-pane calc-units" data-p="units" hidden>
+      <label class="cu-f">{S.kind}
+        <select class="cu-kind">{UNITS.map(g => <option value={g.id}>{g.n[lang]}</option>)}</select>
+      </label>
+      <label class="cu-f">{S.val}
+        <input class="cu-x" type="text" inputmode="decimal" autocomplete="off" value="1" />
+      </label>
+      <div class="cu-row">
+        <label class="cu-f">{S.from}<select class="cu-a"></select></label>
+        <button type="button" class="cu-swap" aria-label={S.swap} title={S.swap}>⇄</button>
+        <label class="cu-f">{S.to}<select class="cu-b"></select></label>
+      </div>
+      <div class="cu-out"><output class="cu-res" aria-live="polite"></output>
+        <button type="button" class="cu-ins mini" hidden>{S.insert}</button></div>
+      <p class="calc-note cu-all"></p>
+    </div>
   </section>
 </div>
 <script>
   import { evaluate, format, plain, type Angle } from '../lib/calc';
+  import { convert } from '../lib/consts';
   import { load, save } from '../lib/store';
   const root = document.getElementById('calc');
   // Только для вошедших — как у Aqyl AI.
@@ -237,8 +278,57 @@ const K: [string, string, string, string?][] = [
     fab.addEventListener('pointercancel', end);
     fab.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } setOpen(true); });
 
+    // Вкладки: калькулятор, константы, единицы. Выбранная вкладка запоминается.
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.calc-tabs button')];
+    const panes = [...root.querySelectorAll<HTMLElement>('.calc-pane')];
+    const tab = (p: string) => {
+      tabs.forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      panes.forEach(x => { x.hidden = x.dataset.p !== p; });
+      angBtn.hidden = p !== 'calc';
+      try { sessionStorage.setItem('calc-tab', p); } catch {}
+      if (p === 'calc' && !touch) inp.focus();
+    };
+    tabs.forEach(b => b.addEventListener('click', () => tab(b.dataset.p!)));
+    // Константа → в калькулятор (в скобках, чтобы 2·(6,67e-11) считалось верно).
+    const toCalc = (v: number) => { tab('calc'); put('(' + plain(v) + ')'); };
+    root.querySelectorAll<HTMLButtonElement>('.cst').forEach(b => b.addEventListener('click', () => toCalc(Number(b.dataset.v))));
+
+    // Конвертер единиц.
+    const U: { id: string; u: string[] }[] = JSON.parse(root.dataset.units!);
+    const kind = $<HTMLSelectElement>('.cu-kind'), ua = $<HTMLSelectElement>('.cu-a'), ub = $<HTMLSelectElement>('.cu-b');
+    const ux = $<HTMLInputElement>('.cu-x'), ures = $<HTMLOutputElement>('.cu-res'), uins = $<HTMLButtonElement>('.cu-ins'), uall = $('.cu-all');
+    let uv: number | null = null;
+    const fillUnits = () => {
+      const g = U.find(g => g.id === kind.value)!;
+      for (const [sel, i] of [[ua, 0], [ub, Math.min(1, g.u.length - 1)]] as const)
+        sel.replaceChildren(...g.u.map((t, k) => new Option(t, String(k), false, k === i)));
+    };
+    const conv = () => {
+      const g = U.find(g => g.id === kind.value)!;
+      let x: number | null = null;
+      try { x = ux.value.trim() ? evaluate(ux.value, 'rad') : null; } catch {}
+      uv = x === null ? null : convert(g.id, x, Number(ua.value), Number(ub.value));
+      ures.textContent = uv === null ? '' : `${format(x!)} ${g.u[Number(ua.value)]} = ${format(uv)} ${g.u[Number(ub.value)]}`;
+      uins.hidden = uv === null;
+      // Сразу во всех единицах этой величины.
+      uall.textContent = x === null ? '' : g.u.map((t, k) => `${format(convert(g.id, x!, Number(ua.value), k))} ${t}`).join(' · ');
+      save('calc-u', { k: kind.value, a: ua.value, b: ub.value, x: ux.value });
+    };
+    kind.addEventListener('change', () => { fillUnits(); conv(); });
+    [ua, ub].forEach(s => s.addEventListener('change', conv));
+    ux.addEventListener('input', conv);
+    $('.cu-swap').addEventListener('click', () => { const t = ua.value; ua.value = ub.value; ub.value = t; conv(); });
+    uins.addEventListener('click', () => { if (uv !== null) toCalc(uv); });
+    const us = load('calc-u');
+    if (us && U.some(g => g.id === us.k)) kind.value = us.k;
+    fillUnits();
+    if (us && us.k === kind.value) { ua.value = us.a; ub.value = us.b; ux.value = us.x ?? '1'; }
+    conv();
+    let t0 = 'calc'; try { t0 = sessionStorage.getItem('calc-tab') || 'calc'; } catch {}
+
     inp.value = st.x || '';
     setAng(st.ang);
+    if (t0 !== 'calc') tab(t0);
     let wasOpen = false; try { wasOpen = sessionStorage.getItem('calc-open') === '1'; } catch {}
     if (wasOpen) { box.hidden = false; fab.hidden = true; fab.setAttribute('aria-expanded', 'true'); drawHist(); preview(); }
   }

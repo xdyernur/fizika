@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Quiz from '../Quiz.astro';
+import TopicHead from '../TopicHead.astro';
+import { topics, t, pad, type Lang } from '../../lib/topics';
+const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
+interface Props { lang: Lang; cl: Lang; n: number }
+const { lang, cl, n } = Astro.props;
+const tp = topics.find(x => x.n === n)!;
+const L = t[lang];
+const data = tests[`../../data/tests/${pad(n)}-${cl}.json`].default;
+---
+<Base lang={lang} topic={n} cl={cl} title={`${L.test}: ${tp[cl]}`} altPath={`${n}/test/`} ai={false} calc>
+  <div class="pbar" slot="bar"><i id="ansBar"></i></div>
+  <TopicHead lang={lang} cl={cl} n={n} tab="test" />
+  <div lang={cl}><Quiz data={data} lang={lang} storeKey={`result-${cl}-${n}`} /></div>
+</Base>

@@ -61,8 +61,12 @@ service cloud.firestore {
         && goodName(request.resource.data.name)
         && request.resource.data.email == request.auth.token.email;
       allow update: if isMe(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
-        && goodName(request.resource.data.name);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'langs'])
+        && goodName(request.resource.data.name)
+        && (!('langs' in request.resource.data) || (request.resource.data.langs is map
+          && request.resource.data.langs.keys().hasOnly(['th', 'ts'])
+          && request.resource.data.langs.get('th', '') in ['', 'kk', 'ru']
+          && request.resource.data.langs.get('ts', '') in ['', 'kk', 'ru']));
       allow delete: if isAdmin();
 
       // Результаты ученика по темам (id = номер темы).

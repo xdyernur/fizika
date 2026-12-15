@@ -1,0 +1,71 @@
+---
+// Страница теории темы. lang — язык интерфейса, cl — язык содержимого (см. lib/langs.ts).
+import Base from '../../layouts/Base.astro';
+import TopicHead from '../TopicHead.astro';
+import Labs from '../Labs.astro';
+import { topics, t, pad, type Lang } from '../../lib/topics';
+import { tHref } from '../../lib/langs';
+const sets = import.meta.glob('../../data/practice/*.json', { eager: true }) as Record<string, any>;
+const files = import.meta.glob('../../content/theory/*.md', { eager: true }) as Record<string, any>;
+interface Props { lang: Lang; cl: Lang; n: number }
+const { lang, cl, n } = Astro.props;
+const tp = topics.find(x => x.n === n)!;
+const L = t[lang];
+const file = files[`../../content/theory/${pad(n)}-${cl}.md`];
+const Content = file.Content;
+const heads = (file.getHeadings() as { depth: number; slug: string; text: string }[]).filter(h => h.depth === 2);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ready = topics.filter(x => x.ready);
+const i = ready.findIndex(x => x.n === n);
+const hasP = !!sets[`../../data/practice/${pad(n)}-${cl}.json`];
+const prev = ready[i - 1], next = ready[i + 1];
+const H = (m: number, k = '') => tHref(base, lang, cl, m, k);
+---
+<Base lang={lang} topic={n} cl={cl} title={tp[cl]} altPath={`${n}/`} ai={n}>
+  <div class="pbar" slot="bar"><i id="readBar"></i></div>
+  <TopicHead lang={lang} cl={cl} n={n} tab="theory" />
+  <div class="layout">
+    <details class="toc" open lang={cl}>
+      <summary>{L.contents}</summary>
+      <div class="toc-h">{L.contents}</div>
+      {heads.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+      <div class="track"><i id="readTrack"></i></div>
+      <div class="rd">{L.readPct} <span id="readPct">0</span>%</div>
+    </details>
+    <article class="theory" lang={cl}>
+      <Content />
+      <div class="pager">
+        {prev ? <a class="btn ghost" href={H(prev.n)}>← {L.prev}</a> : <span />}
+        {hasP
+          ? <a class="btn" href={H(n, 'practice/')}>{L.toPractice} →</a>
+          : <a class="btn" href={H(n, 'test/')}>{L.toTest} →</a>}
+      </div>
+      {next && <p style="text-align:right;margin:12px 0 0"><a href={H(next.n)}>{L.nextT} →</a></p>}
+    </article>
+  </div>
+  <Labs />
+  <script>
+    // Подсветка текущего раздела и полоса «прочитано»
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+    const hs = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+    const art = document.querySelector<HTMLElement>('.theory')!;
+    const toc = document.querySelector<HTMLDetailsElement>('.toc')!;
+    if (matchMedia('(max-width: 860px)').matches) toc.open = false;
+    links.forEach(a => a.addEventListener('click', () => { if (matchMedia('(max-width: 860px)').matches) toc.open = false; }));
+    let max = 0;
+    const onScroll = () => {
+      const y = scrollY + 120;
+      let cur = 0;
+      hs.forEach((h, k) => { if (h.offsetTop <= y) cur = k; });
+      links.forEach((a, k) => a.classList.toggle('on', k === cur));
+      const r = art.getBoundingClientRect();
+      const p = Math.min(100, Math.max(0, Math.round(((innerHeight - r.top) / r.height) * 100)));
+      max = Math.max(max, p);
+      document.getElementById('readBar')!.style.width = p + '%';
+      document.getElementById('readTrack')!.style.width = max + '%';
+      document.getElementById('readPct')!.textContent = String(max);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</Base>

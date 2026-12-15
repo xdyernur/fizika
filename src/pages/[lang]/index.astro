@@ -111,6 +111,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
 
   <script>
     import { load } from '../../lib/store';
+    import { getLangs } from '../../lib/langs';
     // Фильтр по разделам
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
     chips.forEach(c => c.addEventListener('click', () => {
@@ -166,9 +167,10 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       $('pEmpty').hidden = done + pracDone > 0;
     };
     draw();
-    // Значки на карточках тем (результат на текущем языке).
+    // Значки на карточках тем (результат на языке тестов из настроек; по умолчанию — язык интерфейса).
+    const tl = getLangs().ts || document.documentElement.lang;
     document.querySelectorAll<HTMLElement>('.badge[data-key]').forEach(el => {
-      const r = load(el.dataset.key!);
+      const r = load(el.dataset.key!.replace(/^result-(kk|ru)-/, `result-${tl}-`));
       if (!r) return;
       const pct = Math.round((r.score / r.total) * 100);
       el.textContent = `✓ ${pct}%`;
@@ -191,8 +193,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     });
     // «Продолжить»: первая открытая тема без результата
     const cont = $('cont') as HTMLAnchorElement;
-    const lang = document.documentElement.lang;
-    const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${lang}-${n}`));
+    const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${tl}-${n}`));
     if (Object.keys(test).length && next && !pending) {
       cont.href = cont.href.replace(/\/\d+\/$/, `/${next}/`);
       cont.querySelector('span')!.textContent = cont.dataset.tpl!.replace('{n}', String(next));

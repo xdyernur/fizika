@@ -1,0 +1,10 @@
+---
+// Тест темы на другом языке содержимого: /{интерфейс}/{тема}/{язык содержимого}/…
+import Page from '../../../../components/pages/TestPage.astro';
+import { topics, type Lang } from '../../../../lib/topics';
+export function getStaticPaths() {
+  return topics.filter(x => x.ready).flatMap(x => ([['kk', 'ru'], ['ru', 'kk']] as const).map(([lang, cl]) => ({ params: { lang, cl, topic: String(x.n) } })));
+}
+const lang = Astro.params.lang as Lang, cl = Astro.params.cl as Lang;
+---
+<Page lang={lang} cl={cl} n={Number(Astro.params.topic)} />
