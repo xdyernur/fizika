@@ -105,8 +105,11 @@ service cloud.firestore {
           && request.resource.data.at is int;
         // Цель на неделю (минуты), значки и недельные снимки «я раньше» (src/lib/streak.ts).
         allow create, update: if isMe(uid) && d == 'goal'
-          && request.resource.data.keys().hasOnly(['min', 'at', 'b', 'h'])
+          && request.resource.data.keys().hasOnly(['min', 'tq', 'pq', 'at', 'b', 'h', 'w'])
           && request.resource.data.min is int && request.resource.data.min >= 0 && request.resource.data.min <= 3000
+          && request.resource.data.get('tq', 0) is int && request.resource.data.get('tq', 0) <= 5000
+          && request.resource.data.get('pq', 0) is int && request.resource.data.get('pq', 0) <= 5000
+          && request.resource.data.get('w', {}) is map && request.resource.data.get('w', {}).size() <= 12
           && request.resource.data.at is int
           && request.resource.data.b is map && request.resource.data.b.size() <= 50
           && request.resource.data.h is map && request.resource.data.h.size() <= 60;

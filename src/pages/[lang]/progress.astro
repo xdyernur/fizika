@@ -17,8 +17,7 @@ const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
       <section class="panel pg-st"><div class="pg-fire" aria-hidden="true">🔥</div><div><b id="stN"></b><p id="stP" class="note"></p><p id="stB" class="note"></p></div>
         <div class="pg-cal" id="cal" role="img"></div></section>
       <section class="panel pg-gl"><h2>🎯 {Y.gl}</h2><p class="note">{Y.glSet}</p>
-        <div class="chips" id="glc" role="group"></div>
-        <div class="pg-bar"><i id="glbar"></i></div><p id="glt" class="note"></p></section>
+        <div id="glc"></div><p id="glt" class="note glt"></p></section>
     </div>
     <section class="panel"><h2 id="bdh">{Y.bd}</h2><div class="pg-bd" id="bd"></div></section>
     <section class="panel"><h2>📈 {Y.gr}</h2>
@@ -29,7 +28,7 @@ const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
 
 <script>
   import { h, fill } from '../../lib/dom';
-  import { refresh, setGoal, GOALS, BADGES, weekKey, weekDays, ACTIVE, cacheDays, pullGoal } from '../../lib/streak';
+  import { refresh, setGoal, GOALS, GOALS_T, GOALS_P, BADGES, weekKey, weekDays, ACTIVE, cacheDays, pullGoal } from '../../lib/streak';
   import { fmtDur, lastDays } from '../../lib/studytime';
   import { load } from '../../lib/store';
   const app = document.getElementById('pg')!;
@@ -56,12 +55,23 @@ const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
       cal.append(h('i', { class: `lv${lv}${fut ? ' fut' : ''}`, title: `${new Date(k + 'T12:00').toLocaleDateString(loc, (ui === 'kk' ? { day: '2-digit', month: '2-digit' } : { day: 'numeric', month: 'short' }) as Intl.DateTimeFormatOptions)}: ${fmtDur(sec, ui)}` }));
     }
     // Цель недели
-    const g = r.g.min;
-    $('glc').replaceChildren(...GOALS.map(m => h('button', { type: 'button', class: `chip${m === g ? ' on' : ''}`, 'aria-pressed': String(m === g), onclick: () => { setGoal(m); draw(); } }, fill(Y.glMin, { n: m }))));
-    const pct = g ? Math.min(100, (r.week / (g * 60)) * 100) : 0;
-    ($('glbar') as HTMLElement).style.width = `${pct}%`;
-    $('glbar').classList.toggle('ok', r.goalMet);
-    $('glt').textContent = !g ? Y.glNone : r.goalMet ? Y.glDone : `${fill(Y.glOf, { a: fmtDur(r.week, ui), b: fmtDur(g * 60, ui) })} · ${fill(Y.glLeft, { m: fmtDur(g * 60 - r.week, ui) })}`;
+    // Три части цели: минуты, вопросы тестов, задачи тренировки. Каждую можно выключить («Нет»).
+    const parts = [
+      { k: 'min' as const, opts: GOALS, lab: (n: number) => fill(Y.glMin, { n }), have: r.week, need: r.g.min * 60, show: (v: number) => fmtDur(v, ui) },
+      { k: 'tq' as const, opts: GOALS_T, lab: (n: number) => fill(Y.glQ, { n }), have: r.wc.t, need: r.g.tq, show: String },
+      { k: 'pq' as const, opts: GOALS_P, lab: (n: number) => fill(Y.glP, { n }), have: r.wc.p, need: r.g.pq, show: String },
+    ];
+    $('glc').replaceChildren(...parts.map(p => {
+      const cur = r.g[p.k];
+      const chip = (v: number, t: string) => h('button', { type: 'button', class: `chip${v === cur ? ' on' : ''}`, 'aria-pressed': String(v === cur), onclick: () => { setGoal(p.k, v); draw(); } }, t);
+      const done = cur > 0 && p.have >= p.need;
+      return h('div', { class: 'gl-p' }, h('b', {}, Y.glK[p.k]),
+        h('div', { class: 'chips', role: 'group', 'aria-label': Y.glK[p.k] }, chip(0, Y.glOff), ...p.opts.map(v => chip(v, p.lab(v)))),
+        cur ? h('div', { class: 'gl-row' }, h('div', { class: 'pg-bar' }, h('i', { class: done ? 'ok' : '', style: `width:${Math.min(100, (p.have / p.need) * 100)}%` })),
+          h('span', { class: 'gl-v' }, (done ? '✓ ' : '') + fill(Y.glOf, { a: p.show(p.have), b: p.show(p.need) }))) : null);
+    }));
+    const any = r.g.min || r.g.tq || r.g.pq;
+    $('glt').textContent = !any ? Y.glNone : r.goalMet ? Y.glDone : '';
     // Значки
     const got = BADGES.filter(b => r.g.b[b.id]).length;
     $('bdh').textContent = fill(Y.bdN, { a: got, b: BADGES.length });
