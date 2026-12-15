@@ -1,0 +1,286 @@
+{
+ "title": "Molecular physics",
+ "source": "Translated from the RU test No. 12",
+ "questions": [
+  {
+   "q": "Diffusion is faster at a higher temperature because",
+   "options": [
+    "the speed of the molecules decreases",
+    "the number of molecules increases",
+    "the distance between molecules increases",
+    "the speed of the molecules increases",
+    "there is no correct answer"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The absolute temperature corresponding to 30 °C is",
+   "options": [
+    "500 K",
+    "407 K",
+    "219 K",
+    "208 K",
+    "303 K"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The volume of a gas increased 3 times, the number of molecules and the temperature decreased 2 times. The gas pressure",
+   "options": [
+    "decreased 12 times",
+    "decreased 6 times",
+    "decreased 1.5 times",
+    "increased 12 times",
+    "increased 6 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The number of oxygen atoms in 44 g of carbon dioxide ($M = 44 \\cdot 10^{-3}$ kg/mol, $N_A = 6.02 \\cdot 10^{23}$ mol⁻¹) is",
+   "options": [
+    "$15 \\cdot 10^{23}$",
+    "$22 \\cdot 10^{23}$",
+    "$12 \\cdot 10^{23}$",
+    "$10 \\cdot 10^{23}$",
+    "$11 \\cdot 10^{23}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The number of hydrogen atoms in 2 g of hydrogen ($M = 2 \\cdot 10^{-3}$ kg/mol, $N_A = 6.02 \\cdot 10^{23}$ mol⁻¹) is",
+   "options": [
+    "$15 \\cdot 10^{23}$",
+    "$22 \\cdot 10^{23}$",
+    "$12 \\cdot 10^{23}$",
+    "$10 \\cdot 10^{23}$",
+    "$11 \\cdot 10^{23}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "At the same temperature the ratio of the rms speed of hydrogen molecules to the rms speed of nitrogen molecules ($M_{H_2} = 2$ g/mol, $M_{N_2} = 28$ g/mol) is",
+   "options": [
+    "$\\le 1$",
+    "$< 1$",
+    "$> 1$",
+    "$= 1$",
+    "$\\ge 1$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "At the same temperature the rms speeds of oxygen and hydrogen molecules differ by a factor of ($M_{H_2} = 2 \\cdot 10^{-3}$ kg/mol, $M_{O_2} = 32 \\cdot 10^{-3}$ kg/mol)",
+   "options": [
+    "7",
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The density of an ideal gas in a vessel is 1.2 kg/m³, the rms speed of the molecules 500 m/s. The gas pressure is",
+   "options": [
+    "$10^4$ Pa",
+    "$10^7$ Pa",
+    "$10^5$ Pa",
+    "$10^3$ Pa",
+    "$10^9$ Pa"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "1 mol of hydrogen is in a vessel at temperature $T$ and pressure $p$. 2 mol of oxygen in a vessel of the same volume at pressure $2p$ have a temperature of (treat the gases as ideal)",
+   "options": [
+    "$T$",
+    "$2T$",
+    "$5T$",
+    "$3T$",
+    "$7T$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The amount of substance in 1 kg of water ($M = 18 \\cdot 10^{-3}$ kg/mol) is",
+   "options": [
+    "18.1 mol",
+    "16.7 mol",
+    "30.7 mol",
+    "55.6 mol",
+    "40.8 mol"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The mass of gas in a vessel is 5 g, the volume 1 L, the rms speed of the molecules 500 m/s. The pressure of the gas on the walls is",
+   "options": [
+    "$3.7 \\cdot 10^5$ Pa",
+    "$4.2 \\cdot 10^5$ Pa",
+    "$5.1 \\cdot 10^5$ Pa",
+    "$1.2 \\cdot 10^5$ Pa",
+    "$2.2 \\cdot 10^5$ Pa"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The air under a pump piston had a pressure of $10^5$ Pa and a volume of 200 cm³. At constant temperature it will occupy 130 cm³ at a pressure of",
+   "options": [
+    "$3.7 \\cdot 10^5$ Pa",
+    "$4.2 \\cdot 10^5$ Pa",
+    "$5.1 \\cdot 10^5$ Pa",
+    "$1.5 \\cdot 10^5$ Pa",
+    "$2.2 \\cdot 10^5$ Pa"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A gas occupied 12.32 L. It was cooled by 45 K at constant pressure and its volume became 10.52 L. The initial temperature of the gas is",
+   "options": [
+    "500 K",
+    "407 K",
+    "219 K",
+    "208 K",
+    "308 K"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The product $nkT$ gives",
+   "options": [
+    "the internal energy of an ideal gas",
+    "the absolute temperature of an ideal gas",
+    "the average kinetic energy of the molecules of an ideal gas",
+    "the pressure of an ideal gas",
+    "the product of the gas pressure and its volume"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Give the equation of state of an ideal gas of mass $m$ (the Mendeleev–Clapeyron equation)",
+   "options": [
+    "$\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2}$",
+    "$\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}$",
+    "$\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$",
+    "$p_1V_1 = p_2V_2$",
+    "$pV = \\dfrac{m}{M}RT$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A cylinder of volume $V_1 = 0.02$ m³ with air at pressure $p_1 = 4 \\cdot 10^5$ Pa is connected to an evacuated cylinder of volume $V_2 = 0.06$ m³. The pressure set up in the vessels (temperature constant) is",
+   "options": [
+    "$10^5$ Pa",
+    "$10^{-5}$ Pa",
+    "$10^4$ Pa",
+    "$10^{-4}$ Pa",
+    "$2 \\cdot 10^5$ Pa"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The number of molecules in a given mass of gas is given by the formula",
+   "options": [
+    "$\\dfrac{m N_A}{M V}$",
+    "$\\dfrac{n}{V}$",
+    "$\\dfrac{m}{N_A M}$",
+    "$\\dfrac{p N_A}{M}$",
+    "$\\dfrac{N_A m}{M}$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "In the ideal gas model we neglect",
+   "options": [
+    "the pressure of the molecules",
+    "the interaction of molecules with each other at a distance (except collisions)",
+    "the concentration of gas molecules",
+    "the masses of the molecules",
+    "the speed of the molecules"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Express the rms speed in terms of the gas density and pressure",
+   "options": [
+    "$\\sqrt{\\dfrac{p}{3\\rho}}$",
+    "$\\sqrt{\\dfrac{3p}{2\\rho}}$",
+    "$\\sqrt{\\dfrac{p}{\\rho}}$",
+    "$\\sqrt{\\dfrac{3\\rho}{p}}$",
+    "$\\sqrt{\\dfrac{3p}{\\rho}}$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "When the rms speed of ideal gas molecules is doubled and the concentration of molecules is halved, the gas pressure",
+   "options": [
+    "decreases 2 times",
+    "increases 4 times",
+    "does not change",
+    "increases 2 times",
+    "increases 8 times"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A cylinder contains 20 mol of gas. The number of gas molecules in the cylinder ($N_A = 6.02 \\cdot 10^{23}$ mol⁻¹) is",
+   "options": [
+    "$1.2 \\cdot 10^{23}$",
+    "$2 \\cdot 10^{26}$",
+    "$2.4 \\cdot 10^{25}$",
+    "$1.2 \\cdot 10^{25}$",
+    "$2.4 \\cdot 10^{24}$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A cylinder of volume $V$ contains gas of mass $m_1$ at temperature $T_1$. Part of the gas was released; the remaining mass became $m_2$, the temperature $T_2$, the pressure $p_2$ (initially $p_1$). The mass of gas released, $\\Delta m = m_1 - m_2$, equals",
+   "options": [
+    "$m_1\\left(\\dfrac{p_2}{p_1} - \\dfrac{T_2}{T_1}\\right)$",
+    "$\\dfrac{m_1 p_2 T_1}{p_1 T_2}$",
+    "$m_1\\left(1 + \\dfrac{p_2 T_1}{p_1 T_2}\\right)$",
+    "$m_1\\left(1 - \\dfrac{p_2 T_1}{p_1 T_2}\\right)$",
+    "$m_1\\left(1 - \\dfrac{p_1 T_1}{p_2 T_2}\\right)$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The density of an ideal gas in a vessel is 1.5 kg/m³, the rms speed of the molecules 200 m/s. The gas pressure is",
+   "options": [
+    "$10^5$ Pa",
+    "$2 \\cdot 10^4$ Pa",
+    "$10^4$ Pa",
+    "$5 \\cdot 10^5$ Pa",
+    "$10^6$ Pa"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "In an ideal heat engine the heater temperature is 423 K and the cooler 293 K. The efficiency of the engine is",
+   "options": [
+    "≈ 40%",
+    "≈ 60%",
+    "≈ 50%",
+    "≈ 30%",
+    "≈ 70%"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At constant absolute temperature the concentration of ideal gas molecules was increased 4 times. The gas pressure",
+   "options": [
+    "decreased 4 times",
+    "increased 2 times",
+    "did not change",
+    "decreased 2 times",
+    "increased 4 times"
+   ],
+   "answer": "E"
+  }
+ ],
+ "review": {
+  "15": "The original said \"the equation of an arbitrary process… (Clapeyron equation)\", which option A also fits. The question was reworded as the Mendeleev–Clapeyron equation; the answer E follows the key.",
+  "17": "In the original, option B was $nV$, which is also the number of molecules (a second correct answer). It was replaced by $n/V$; the answer E follows the key.",
+  "18": "In the original, option B was \"the interaction of molecules with the vessel walls\", but collisions with the walls are exactly what creates pressure, so there was no correct answer. Option B was rewritten; the answer B follows the key."
+ }
+}

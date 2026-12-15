@@ -1,0 +1,286 @@
+{
+ "title": "Capacitance. Capacitors",
+ "source": "Translated from the RU test No. 17",
+ "questions": [
+  {
+   "q": "The electric field strength of a point charge at a distance of 1 m is 32 N/C. The field strength at a distance of 8 m from the charge is",
+   "options": [
+    "0.5 N/C",
+    "1.9 N/C",
+    "3.5 N/C",
+    "2.5 N/C",
+    "0.2 N/C"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The field strength at a point is 300 N/C. If the charge is $1 \\cdot 10^{-8}$ C, the distance to the point is",
+   "options": [
+    "15 cm",
+    "25 cm",
+    "35 cm",
+    "45 cm",
+    "55 cm"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Give the formula for electric field strength in the general case",
+   "options": [
+    "$\\vec{E} = \\dfrac{q}{\\vec{F}}$",
+    "$\\vec{E} = \\dfrac{\\vec{F}^2}{q}$",
+    "$\\vec{E} = \\dfrac{\\vec{F}}{q}$",
+    "$\\vec{E} = \\dfrac{\\vec{F}}{q^2}$",
+    "$\\vec{E} = \\dfrac{\\vec{F}}{r}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A dust particle of mass $1 \\cdot 10^{-9}$ g with a charge of $3.2 \\cdot 10^{-17}$ C is in a vertical uniform electric field. Gravity is balanced by the electric force. The field strength is",
+   "options": [
+    "$2 \\cdot 10^5$ N/C",
+    "$4 \\cdot 10^5$ N/C",
+    "$9 \\cdot 10^5$ N/C",
+    "$5 \\cdot 10^5$ N/C",
+    "$3 \\cdot 10^5$ N/C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Equal positive charges of $5 \\cdot 10^{-9}$ C each are at three vertices of a square with side 0.4 m. The field strength at the fourth vertex is",
+   "options": [
+    "328 N/C",
+    "150 N/C",
+    "731 N/C",
+    "540 N/C",
+    "230 N/C"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The space between the plates of a charged parallel-plate capacitor was filled with a dielectric with $\\varepsilon = 4$. The capacitor stays connected to the voltage source all the time. The energy of the capacitor",
+   "options": [
+    "increases 4 times",
+    "increases 2 times",
+    "does not change",
+    "decreases 4 times",
+    "decreases 2 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The voltage across a capacitor is 100 V. When it fully discharged through a resistor, a charge of 10 C passed. The capacitance is",
+   "options": [
+    "0.1 F",
+    "10 F",
+    "0.01 F",
+    "100 F",
+    "0"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The plate area of a mica capacitor is 15 cm², the distance between the plates 0.02 cm ($\\varepsilon = 6$, $\\varepsilon_0 = 8.85 \\cdot 10^{-12}$ F/m). The capacitance is",
+   "options": [
+    "≈ 800 pF",
+    "≈ 500 pF",
+    "≈ 300 pF",
+    "≈ 400 pF",
+    "≈ 700 pF"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the distance from a charge increases 3 times, the magnitude of the electric field strength",
+   "options": [
+    "increases 3 times",
+    "increases 9 times",
+    "decreases 9 times",
+    "decreases 3 times",
+    "does not change"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The field strength of a point charge at some point is 4 N/C. If the distance from the charge is doubled, the field strength becomes",
+   "options": [
+    "4 N/C",
+    "3 N/C",
+    "7 N/C",
+    "1 N/C",
+    "2 N/C"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Give the formula for the field strength of a point charge $Q$",
+   "options": [
+    "$E = \\dfrac{4\\pi Q}{\\varepsilon\\varepsilon_0 r^2}$",
+    "$E = \\dfrac{1}{4\\pi\\varepsilon\\varepsilon_0}\\dfrac{Q}{r}$",
+    "$E = \\dfrac{1}{4\\pi\\varepsilon\\varepsilon_0}\\dfrac{Q}{r^2}$",
+    "$E = \\dfrac{r^2 Q}{4\\pi\\varepsilon\\varepsilon_0}$",
+    "$E = \\dfrac{\\varepsilon\\varepsilon_0 Q}{4\\pi r^2}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "In a uniform field of 2 N/C a charge of 3 C moves 0.5 m along a field line. The work of the field forces is",
+   "options": [
+    "3 J",
+    "5 J",
+    "7 J",
+    "4 J",
+    "11 J"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The potential difference between two points of one field line 6 cm apart is 60 V. The strength of the uniform field is",
+   "options": [
+    "6000 V/m",
+    "1000 V/m",
+    "3600 V/m",
+    "100 V/m",
+    "200 V/m"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A charge moved 0.2 m along a field line in a uniform field of 2 V/m. The potential difference between the initial and final points is",
+   "options": [
+    "$U = 0.2$ V",
+    "$U = 1.6$ V",
+    "$U = 0.04$ V",
+    "$U = 0.4$ V",
+    "$U = 0.02$ V"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The field strength at the point where a charge of $1 \\cdot 10^{-10}$ C is located is 10 V/m. The force acting on the charge is",
+   "options": [
+    "$1 \\cdot 10^{-9}$ N",
+    "$2 \\cdot 10^{-9}$ N",
+    "$3 \\cdot 10^{-9}$ N",
+    "$4 \\cdot 10^{-9}$ N",
+    "$5 \\cdot 10^{-9}$ N"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The potential at point A is 100 V, at point B 200 V. The work of the field in moving a 5 mC charge from A to B is",
+   "options": [
+    "0.2 J",
+    "0.5 J",
+    "−0.2 J",
+    "−0.5 J",
+    "0.3 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A field in vacuum is created by four identical positive point charges $q$ at the vertices of a square with side $a$. The potential at the centre of the square is",
+   "options": [
+    "$\\dfrac{\\pi\\varepsilon_0 a}{\\sqrt{2}q}$",
+    "$\\dfrac{\\varepsilon_0 q}{\\sqrt{2}\\pi a}$",
+    "$\\dfrac{\\sqrt{2}q}{\\pi\\varepsilon_0 a}$",
+    "$\\dfrac{\\sqrt{2}\\varepsilon_0 a}{\\pi q}$",
+    "$\\dfrac{\\sqrt{2}\\pi q}{\\varepsilon_0 a}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Moving a charge between points with a potential difference of 12 V took 3 J of work. The charge moved is",
+   "options": [
+    "0.19 C",
+    "0.94 C",
+    "0.74 C",
+    "0.25 C",
+    "0.37 C"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Moving a charge in the first conductor, the field does 20 J of work, and moving the same charge in the second conductor 40 J. The ratio of voltages $U_1/U_2$ is",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 4",
+    "4 : 1",
+    "2 : 2"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The potential difference between two plates is 900 V. Starting from rest and covering the distance between the plates, an electron gains a speed of ($e = -1.6 \\cdot 10^{-19}$ C; $m = 9.1 \\cdot 10^{-31}$ kg)",
+   "options": [
+    "$3.1 \\cdot 10^7$ m/s",
+    "$1.8 \\cdot 10^7$ m/s",
+    "$5.4 \\cdot 10^7$ m/s",
+    "$9.1 \\cdot 10^7$ m/s",
+    "$6.3 \\cdot 10^7$ m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The emf of a source is 12 V. When 50 C is moved inside the source from one terminal to the other, the external forces do work of",
+   "options": [
+    "500 J",
+    "100 J",
+    "300 J",
+    "600 J",
+    "400 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The total capacitance of two capacitors of 12 μF and 40 μF connected in series is",
+   "options": [
+    "4.6 μF",
+    "1.3 μF",
+    "9.2 μF",
+    "7.9 μF",
+    "5.7 μF"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "$C_1 = 2$ μF, $C_2 = 4$ μF, $C_3 = 1$ μF, $C_4 = 2$ μF, $C_5 = 6$ μF. The capacitance of the capacitor bank is",
+   "options": [
+    "4.6 μF",
+    "1.3 μF",
+    "3.2 μF",
+    "7.9 μF",
+    "1.5 μF"
+   ],
+   "answer": "E",
+   "fig": "17-kz-q7"
+  },
+  {
+   "q": "All the capacitors are identical, each with capacitance $C$. The capacitance of the bank is",
+   "options": [
+    "$0.25C$",
+    "$0.75C$",
+    "$0.15C$",
+    "$0.55C$",
+    "$0.90C$"
+   ],
+   "answer": "B",
+   "fig": "17-ru-q24"
+  },
+  {
+   "q": "The field strength in a 0.8 μF capacitor is 1000 V/m, the distance between the plates 1 mm. The energy of the capacitor's electric field is",
+   "options": [
+    "$9 \\cdot 10^{-7}$ J",
+    "$5 \\cdot 10^{-7}$ J",
+    "$7 \\cdot 10^{-7}$ J",
+    "$4 \\cdot 10^{-7}$ J",
+    "$3 \\cdot 10^{-7}$ J"
+   ],
+   "answer": "D"
+  }
+ ],
+ "review": {
+  "6": "The key gives D (decreases 4 times), which would be true if the capacitor were disconnected from the source. With the source connected $U = \\text{const}$, the capacitance grows 4 times and the energy $W = CU^2/2$ increases 4 times (answer A). The site uses A; a teacher should check."
+ }
+}

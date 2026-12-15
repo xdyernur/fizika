@@ -1,0 +1,292 @@
+{
+ "title": "Thermodynamics: quantity of heat",
+ "source": "Translated from the RU test No. 14",
+ "questions": [
+  {
+   "q": "When 0.3 kg of water at 20 °C turns into ice at 0 °C, the heat released is ($\\lambda = 3.4 \\cdot 10^5$ J/kg, $c = 4200$ J/(kg·°C))",
+   "options": [
+    "≈ 305 kJ",
+    "≈ 207 kJ",
+    "≈ 102 kJ",
+    "≈ 420 kJ",
+    "≈ 127 kJ"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The specific latent heat of fusion of lead is 22.6 kJ/kg. To melt 6 kg of lead at its melting point in 10 min, the heater power must be",
+   "options": [
+    "226 W",
+    "129 W",
+    "106 W",
+    "250 W",
+    "100 W"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The pressure of saturated vapour depends on",
+   "options": [
+    "temperature and volume",
+    "volume",
+    "the number of molecules",
+    "temperature",
+    "the interaction of molecules"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Relative humidity is calculated by the formula",
+   "options": [
+    "$\\varphi = \\dfrac{p}{p_s} \\cdot 100\\%$",
+    "$\\varphi = \\dfrac{p_s - p}{p} \\cdot 100\\%$",
+    "$\\varphi = \\dfrac{p_s}{p} \\cdot 100\\%$",
+    "$\\varphi = \\dfrac{p + p_s}{p_s} \\cdot 100\\%$",
+    "$\\varphi = \\dfrac{p - 1}{p_s} \\cdot 100\\%$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "An experiment was done with two glasses of water. The first glass was cooled and gave off 1 J of heat; the second was lifted, doing 1 J of work. The internal energy",
+   "options": [
+    "did not change in the first case, decreased in the second",
+    "decreased in the first case, did not change in the second",
+    "decreased in the first case, decreased in the second",
+    "increased in the first case, increased in the second",
+    "increased in the first case, did not change in the second"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Matter is not transferred in",
+   "options": [
+    "convection",
+    "convection and conduction",
+    "radiation and conduction",
+    "radiation and convection",
+    "conduction only"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Heating 12 kg of water from 0 to 50 °C requires a quantity of heat of ($c = 4200$ J/(kg·°C))",
+   "options": [
+    "≈ 6.2 MJ",
+    "≈ 2.5 MJ",
+    "≈ 1.1 MJ",
+    "≈ 3.8 MJ",
+    "≈ 0.9 MJ"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The partial pressure of vapour in air is 14 kPa, the temperature 60 °C. The absolute humidity of the air ($M = 18 \\cdot 10^{-3}$ kg/mol; $R = 8.31$ J/(K·mol)) is",
+   "options": [
+    "≈ $3.1 \\cdot 10^{-2}$ kg/m³",
+    "≈ $1.9 \\cdot 10^{-2}$ kg/m³",
+    "≈ $7.5 \\cdot 10^{-2}$ kg/m³",
+    "≈ $9.1 \\cdot 10^{-2}$ kg/m³",
+    "≈ $4.6 \\cdot 10^{-2}$ kg/m³"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A heated 5 kg stone cooling by 2 K gives 4200 J of heat to the surroundings. The specific heat capacity of the stone is",
+   "options": [
+    "420 J/(kg·K)",
+    "300 J/(kg·K)",
+    "570 J/(kg·K)",
+    "200 J/(kg·K)",
+    "180 J/(kg·K)"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "90 g of water cooling from 100 °C to 50 °C releases a quantity of heat of ($c = 4200$ J/(kg·K))",
+   "options": [
+    "≈ 29 kJ",
+    "≈ 69 kJ",
+    "≈ 39 kJ",
+    "≈ 19 kJ",
+    "≈ 9 kJ"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "200 g of water at 40 °C was mixed with 100 g of water at 20 °C. The temperature of the mixture is",
+   "options": [
+    "13 °C",
+    "33 °C",
+    "21 °C",
+    "17 °C",
+    "30 °C"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "To get an energy $Q = 4 \\cdot 10^{26}$ J, the mass of coal to be burnt is ($q = 2.7 \\cdot 10^7$ J/kg)",
+   "options": [
+    "$1.48 \\cdot 10^{19}$ kg",
+    "$3.12 \\cdot 10^{19}$ kg",
+    "$1.55 \\cdot 10^{19}$ kg",
+    "$2.74 \\cdot 10^{19}$ kg",
+    "$1.19 \\cdot 10^{19}$ kg"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The section of the graph corresponding to crystallisation is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "1, 2",
+    "1, 3"
+   ],
+   "answer": "A",
+   "fig": "14-kz-q3"
+  },
+  {
+   "q": "When heated, a substance changes from solid to liquid and then to gas. The figure shows the temperature of the substance versus time at constant heating power. Vaporisation corresponds to section",
+   "options": [
+    "1–2",
+    "2–3",
+    "3–4",
+    "4–5",
+    "5–6"
+   ],
+   "answer": "D",
+   "fig": "14-kz-q18"
+  },
+  {
+   "q": "From the graphs, the ratio of heat capacities $C_1/C_2$ of two bodies of equal mass is",
+   "options": [
+    "2",
+    "$2\\sqrt{3}$",
+    "$1/3$",
+    "$1/\\sqrt{3}$",
+    "3"
+   ],
+   "answer": "C",
+   "fig": "14-ru-q15"
+  },
+  {
+   "q": "0.40 m³ of water at 20 °C and 0.10 m³ of water at 70 °C were mixed. The temperature of the mixture at thermal equilibrium is",
+   "options": [
+    "30 °C",
+    "20 °C",
+    "40 °C",
+    "45 °C",
+    "65 °C"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "To bring 100 g of water at 10 °C to the boil and evaporate 10 g of it, the heat needed is ($c = 4200$ J/(kg·K); $r = 22.6 \\cdot 10^5$ J/kg)",
+   "options": [
+    "60.4 kJ",
+    "120 kJ",
+    "37.8 kJ",
+    "378 kJ",
+    "22600 kJ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "At the start of heating all four substances were liquid. The substance with the highest boiling point is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "the same for all"
+   ],
+   "answer": "A",
+   "fig": "14-ru-q18"
+  },
+  {
+   "q": "To find the relative humidity of air, the dew point (12 °C) was found at an air temperature of 29 °C. Saturated vapour pressure: 1.4 kPa at 12 °C, 4.0 kPa at 29 °C. The relative humidity of the air is",
+   "options": [
+    "35%",
+    "45%",
+    "54%",
+    "65%",
+    "59%"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "200 g of water is poured into a 100 g aluminium vessel. The temperature of the water and vessel is 75 °C. By how much will the water temperature fall if an 80 g silver spoon at 15 °C is put into it? ($c_{al} = 900$, $c_{water} = 4200$, $c_{silver} = 230$ J/(kg·K))",
+   "options": [
+    "2.3 °C",
+    "1.2 °C",
+    "3.2 °C",
+    "2.1 °C",
+    "4.1 °C"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body heated to 100 °C was put into water at 10 °C. A common temperature of 40 °C was reached. What will the water temperature become if, without removing the first body, another identical body heated to 100 °C is put in?",
+   "options": [
+    "25 °C",
+    "35 °C",
+    "45 °C",
+    "55 °C",
+    "65 °C"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "How much steel at 20 °C can be melted in a furnace with an efficiency of 50% by burning 2 t of coal? ($q = 29 \\cdot 10^6$ J/kg, $T_{melt} = 1400$ K, $c = 0.46$ kJ/(kg·K), $\\lambda = 82$ kJ/kg)",
+   "options": [
+    "20 t",
+    "40 t",
+    "30 t",
+    "50 t",
+    "60 t"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Over the sea at 25 °C the relative humidity of the air is 95%. At what temperature can fog be expected?",
+   "options": [
+    "12 °C",
+    "17 °C",
+    "37 °C",
+    "20 °C",
+    "24 °C"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "In a 120 m³ room at 15 °C the relative humidity is 60%. The saturated water vapour pressure is 1.7 kPa. The mass of water vapour in the room's air is",
+   "options": [
+    "2.95 kg",
+    "1.47 kg",
+    "3.78 kg",
+    "4.99 kg",
+    "0.92 kg"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "To melt 4 kg of lead at its melting point, the heat needed is ($\\lambda = 0.25 \\cdot 10^5$ J/kg)",
+   "options": [
+    "$1 \\cdot 10^6$ J",
+    "$1 \\cdot 10^5$ J",
+    "182920 J",
+    "$0.25 \\cdot 10^5$ J",
+    "$0.1 \\cdot 10^5$ J"
+   ],
+   "answer": "B"
+  }
+ ],
+ "review": {
+  "1": "In the original, options A and C were the same (≈ 305 kJ). Option C was replaced by ≈ 102 kJ; the answer E follows the key.",
+  "6": "The key gives D (radiation and convection). But in convection matter itself moves (flows of liquid or gas). Matter is not transferred in conduction and radiation (answer C). The site uses C; a teacher should check.",
+  "19": "In the original, the saturated vapour pressures were given as 14 kPa and 40 kPa, 10 times the real values. They were corrected to 1.4 and 4.0 kPa; the answer (35%) does not change.",
+  "22": "In the original $q = 29 \\cdot 10^3$ J/kg, 1000 times less than the real heat of combustion of coal, and the answer \"50 kg\" was unphysical. It was corrected to $q = 29 \\cdot 10^6$ J/kg and the options were converted to tonnes: $m = \\dfrac{0.5 \\cdot 2000 \\cdot 29\\cdot10^6}{460 \\cdot 1107 + 82\\,000} \\approx 49$ t ≈ 50 t (D, same letter as the key).",
+  "24": "The key gives B (1.47 kg). Calculation: $m = \\varphi p_s M V/(RT) = 0.6 \\cdot 1700 \\cdot 0.018 \\cdot 120/(8.31 \\cdot 288) \\approx 0.92$ kg; there was no such option. Option E (0.47 kg) was replaced by 0.92 kg; the site uses E, a teacher should check."
+ }
+}

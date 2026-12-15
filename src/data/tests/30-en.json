@@ -1,0 +1,286 @@
+{
+ "title": "Nuclear physics",
+ "source": "Translated from the RU test No. 30 (itself translated from Kazakh)",
+ "questions": [
+  {
+   "q": "Not a nuclear reaction:",
+   "options": [
+    "nuclear fission",
+    "a thermonuclear reaction",
+    "a nuclear chain reaction",
+    "the breaking of molecules into ions",
+    "artificial transformation of nuclei"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The mass defect of an atomic nucleus equals",
+   "options": [
+    "the difference between the masses of the nucleus and the protons",
+    "the difference between the masses of a proton and a neutron",
+    "the difference between the numbers of nucleons and electrons in the atom",
+    "the difference between the total mass of the nucleons forming the nucleus and the mass of the nucleus",
+    "the difference between the masses of the atom and the electrons"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Which of these substances are used in nuclear reactors as neutron absorbers: 1) uranium; 2) graphite; 3) cadmium; 4) heavy water; 5) boron; 6) plutonium?",
+   "options": [
+    "3 and 5",
+    "2 and 3",
+    "2 and 6",
+    "3 and 4",
+    "2 and 4"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Give the thermonuclear fusion reaction.",
+   "options": [
+    "$n \\to p + e^- + \\tilde\\nu$",
+    "${}^{3}_{1}\\mathrm{H} + {}^{2}_{1}\\mathrm{H} \\to {}^{4}_{2}\\mathrm{He} + {}^{1}_{0}n$",
+    "$p \\to n + e^+ + \\nu$",
+    "${}^{238}_{92}\\mathrm{U} + n \\to {}^{239}_{92}\\mathrm{U}$",
+    "${}^{239}_{92}\\mathrm{U} \\to {}^{239}_{93}\\mathrm{Np} + e$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Moderators are used in nuclear reactors to slow down fast neutrons. NOT a moderator:",
+   "options": [
+    "ordinary water",
+    "heavy water",
+    "graphite",
+    "boron",
+    "there is no correct answer"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "What explains the stability of a nucleus?",
+   "options": [
+    "the maximum binding energy per nucleon",
+    "the minimum binding energy per nucleon",
+    "the saturation of nuclear forces",
+    "equal numbers of protons and neutrons",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "How many protons ($p$) and neutrons ($n$) are in the isotope ${}^{14}_{6}\\mathrm{C}$?",
+   "options": [
+    "$p = 14$, $n = 14$",
+    "$p = 14$, $n = 6$",
+    "$p = 6$, $n = 14$",
+    "$p = 6$, $n = 6$",
+    "$p = 6$, $n = 8$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Between which particles do nuclear forces act?",
+   "options": [
+    "between protons",
+    "between electrons",
+    "between a proton and an electron",
+    "between a proton, an electron and a neutron",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The scientist who discovered the neutron is",
+   "options": [
+    "J. Chadwick",
+    "M. Planck",
+    "A. Einstein",
+    "H. Becquerel",
+    "M. Curie"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What nuclei are called isotopes?",
+   "options": [
+    "nuclei with the same charge numbers but different mass numbers",
+    "nuclei with the same mass numbers but different charge numbers",
+    "nuclei with the same mass and charge numbers",
+    "nuclei with different mass and charge numbers",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What nuclei are called isobars?",
+   "options": [
+    "nuclei with the same charge numbers but different mass numbers",
+    "nuclei with the same mass numbers but different charge numbers",
+    "nuclei with the same mass and charge numbers",
+    "nuclei with different mass and charge numbers",
+    "there is no correct answer"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "If in the helium isotope ${}^{3}_{2}\\mathrm{He}$ all protons are replaced by neutrons and the neutrons by protons, the result is the nucleus",
+   "options": [
+    "${}^{2}_{3}\\mathrm{He}$",
+    "${}^{2}_{1}\\mathrm{H}$",
+    "${}^{3}_{1}\\mathrm{H}$",
+    "${}^{4}_{2}\\mathrm{He}$",
+    "${}^{2}_{3}\\mathrm{Li}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "What is the energy yield of a nuclear reaction?",
+   "options": [
+    "the binding energy of a nucleus",
+    "the difference between the rest energies of the nuclei and particles before and after the reaction",
+    "the binding energy per nucleon",
+    "the rest energy of a nucleus",
+    "none of the answers is correct"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The second product of the nuclear reaction ${}^{6}_{3}\\mathrm{Li} + {}^{1}_{1}\\mathrm{H} \\to {}^{3}_{2}\\mathrm{He} + \\,?$ is",
+   "options": [
+    "a $\\beta$-particle",
+    "an $\\alpha$-particle",
+    "an electron",
+    "a proton",
+    "a neutron"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "1 atomic mass unit (u) equals",
+   "options": [
+    "$1.66 \\cdot 10^{-27}$ kg",
+    "$9.1 \\cdot 10^{-31}$ kg",
+    "$2.03 \\cdot 10^{-27}$ kg",
+    "$1.66 \\cdot 10^{-25}$ kg",
+    "$6.02 \\cdot 10^{-23}$ kg"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Find the unknown particle $x$ in the reaction ${}^{7}_{3}\\mathrm{Li} + {}^{1}_{1}\\mathrm{H} \\to {}^{4}_{2}\\mathrm{He} + x$.",
+   "options": [
+    "$p$",
+    "$n$",
+    "$e$",
+    "${}^{4}_{2}\\mathrm{He}$",
+    "$\\gamma$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The number of protons $Z$ and the number of neutrons $N$ in the nucleus of the oxygen isotope ${}^{17}_{8}\\mathrm{O}$ are",
+   "options": [
+    "$Z = 8$, $N = 17$",
+    "$Z = 8$, $N = 8$",
+    "$Z = 17$, $N = 8$",
+    "$Z = 9$, $N = 8$",
+    "$Z = 8$, $N = 9$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The number of neutrons in a nucleus is",
+   "options": [
+    "equal to the mass number $A$",
+    "$A + Z$",
+    "equal to the number of protons in the nucleus",
+    "equal to the number of electrons in the atom's shell",
+    "$A - Z$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "If a fluorine atom gains one electron, it...",
+   "options": [
+    "becomes a negative ion",
+    "becomes a positive ion",
+    "becomes a nucleus",
+    "becomes an electron",
+    "becomes a proton"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Which condition is NOT needed for a chain reaction of uranium fission: 1) each fission releases two or three neutrons; 2) there is enough uranium; 3) the uranium has a high temperature?",
+   "options": [
+    "only 1",
+    "only 2",
+    "only 3",
+    "1 and 2",
+    "2 and 3"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The binding energy of the beryllium isotope nucleus is 56.4 MeV, of the lithium isotope 39.2 MeV, of deuterium 2.2 MeV. Find the energy released in the reaction ${}^{7}_{3}\\mathrm{Li} + {}^{2}_{1}\\mathrm{H} \\to {}^{8}_{4}\\mathrm{Be} + {}^{1}_{0}n$.",
+   "options": [
+    "95.6 MeV",
+    "41.4 MeV",
+    "15 MeV",
+    "93.4 MeV",
+    "19.4 MeV"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Give the thermonuclear reaction.",
+   "options": [
+    "fission of uranium nuclei with release of heat",
+    "burning of fuel",
+    "conversion of a neutron into a proton",
+    "conversion of a proton into a neutron",
+    "fusion of hydrogen nuclei with release of heat"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "What energy is released in the reaction ${}^{15}_{7}\\mathrm{N} + {}^{1}_{1}\\mathrm{H} \\to {}^{12}_{6}\\mathrm{C} + {}^{4}_{2}\\mathrm{He}$ if the binding energy of the nitrogen nucleus is 115.6 MeV, of carbon 92.2 MeV, of helium 28.3 MeV?",
+   "options": [
+    "236.1 MeV",
+    "23.4 MeV",
+    "179.5 MeV",
+    "51.7 MeV",
+    "4.9 MeV"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The binding energy of the helium isotope nucleus is 7.7 MeV, of deuterium 2.2 MeV. Find the energy released in the reaction ${}^{2}_{1}\\mathrm{H} + {}^{2}_{1}\\mathrm{H} \\to {}^{3}_{2}\\mathrm{He} + {}^{1}_{0}n$.",
+   "options": [
+    "7.7 MeV",
+    "5.5 MeV",
+    "12.1 MeV",
+    "9.9 MeV",
+    "3.3 MeV"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The binding energy of the lithium isotope nucleus ${}^{7}_{3}\\mathrm{Li}$ is 39.24 MeV. The binding energy per nucleon of this nucleus is",
+   "options": [
+    "5.6 MeV per nucleon",
+    "130.8 MeV per nucleon",
+    "13.08 MeV per nucleon",
+    "98.1 MeV per nucleon",
+    "9.81 MeV per nucleon"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "8": "Nuclear forces act between any nucleons (proton–proton, proton–neutron, neutron–neutron). Of the options only A is correct, though incomplete. The answer matches the key.",
+  "10": "The original options said \"different elements\", but isotopes are nuclei of the same element, so \"nuclei\" is written. The answer matches the key.",
+  "14": "In the original the reaction was printed under the letter \"A\" and the options shifted to B–F; the key answer C ($\\alpha$-particle) corresponds here to option B. The answer did not change."
+ }
+}

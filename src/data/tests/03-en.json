@@ -1,0 +1,284 @@
+{
+ "title": "Free fall. Motion in a circle",
+ "source": "Translated from the RU test No. 3",
+ "questions": [
+  {
+   "q": "A body moves in a circle of radius $R$ with constant angular velocity. If the radius of the circle decreases 4 times, the linear speed of the body",
+   "options": [
+    "increases 2 times",
+    "decreases 4 times",
+    "stays the same",
+    "decreases 2 times",
+    "increases 4 times"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body is thrown vertically upwards at 9.8 m/s. It will return to the starting point after ($g = 9.8$ m/s²)",
+   "options": [
+    "2 s",
+    "1 s",
+    "4 s",
+    "10 s",
+    "6 s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The initial speed of an arrow shot vertically upwards from a bow is 40 m/s. The maximum height of the arrow (ignore air resistance, $g = 10$ m/s²) is",
+   "options": [
+    "100 m",
+    "20 m",
+    "80 m",
+    "40 m",
+    "60 m"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "For a ball to bounce to a height $2h$, it must be thrown down from a height $h$ with an initial speed equal to (the impact is perfectly elastic)",
+   "options": [
+    "$gh/2$",
+    "$2gh$",
+    "$\\sqrt{2gh}$",
+    "$\\sqrt{gh}$",
+    "$gh$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A body falls from a height $h = 45$ m with no initial speed. The average speed over the second half of the fall is ($g = 10$ m/s²)",
+   "options": [
+    "25.6 m/s",
+    "15 m/s",
+    "45 m/s",
+    "90 m/s",
+    "9.8 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A ball is thrown vertically down from a tower 10 m high with an initial speed of 2 m/s. The $y$ axis points up, the origin is at the foot of the tower. The equation of motion of the ball ($g \\approx 10$ m/s²) is",
+   "options": [
+    "$y = 10 - 2t - 5t^2$",
+    "$y = 10 + 2t - 10t^2$",
+    "$y = 10 + 2t + 5t^2$",
+    "$y = 10 - 2t + 10t^2$",
+    "$y = 2t - 10t^2$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A body falls freely from a height $h$ with no initial speed. The speed of the body at a height $0.5h$ is",
+   "options": [
+    "$\\upsilon = gh$",
+    "$\\upsilon = \\sqrt{gh}$",
+    "$\\upsilon = 0.5gh$",
+    "$\\upsilon = 2gh$",
+    "$\\upsilon = 5gh$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body thrown vertically upwards fell back after 6 s. Find the height it rose to ($g = 10$ m/s²).",
+   "options": [
+    "45 m",
+    "49 m",
+    "112 m",
+    "122.5 m",
+    "70 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A body is thrown at 20 m/s at 60° to the horizontal. The maximum height of the body ($g = 10$ m/s²) is",
+   "options": [
+    "15 m",
+    "25 m",
+    "20 m",
+    "10 m",
+    "5 m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What do the motions of bodies thrown vertically, horizontally and at an angle to the horizontal have in common? Ignore air resistance.",
+   "options": [
+    "the initial speed equals the landing speed",
+    "in all cases the body moves with acceleration $g$",
+    "in all cases the motion is uniform",
+    "these motions have nothing in common",
+    "in all cases the motion is in a straight line"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "If a body is thrown upwards at 5 m/s, it will rise to the maximum height in ($g = 10$ m/s²)",
+   "options": [
+    "0.7 s",
+    "0.8 s",
+    "0.5 s",
+    "0.4 s",
+    "0.6 s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Discs of radii $R_1 = 4$ cm and $R_2 = 12$ cm are engaged at their rims. The angular velocity of the first disc is $\\omega_1 = 15\\pi$ rad/s. The angular velocity of the second disc is",
+   "options": [
+    "$5\\pi$ rad/s",
+    "$6\\pi$ rad/s",
+    "$12\\pi$ rad/s",
+    "$8\\pi$ rad/s",
+    "$3\\pi$ rad/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A load is dropped from a helicopter at a height of 180 m. If the helicopter is descending at 3 m/s, the load will reach the ground after ($g = 10$ m/s²)",
+   "options": [
+    "6.7 s",
+    "6 s",
+    "0.3 s",
+    "5.7 s",
+    "6.3 s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A tram moves along a curve of radius 50 m at a constant speed of 5 m/s. The centripetal acceleration is",
+   "options": [
+    "0.2 m/s²",
+    "0.05 m/s²",
+    "10 m/s²",
+    "0.5 m/s²",
+    "0.8 m/s²"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "On a certain planet a body dropped from a height of 40 m reaches the surface in 4 s. The free-fall acceleration on this planet is",
+   "options": [
+    "5 m/s²",
+    "10 m/s²",
+    "2.5 m/s²",
+    "2 m/s²",
+    "4 m/s²"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A ball is thrown at 30° to the horizontal with an initial speed of 10 m/s. The magnitude of the ball's velocity 0.8 s after the throw (ignore air resistance, $g = 10$ m/s²) is",
+   "options": [
+    "≈ 8.3 m/s",
+    "≈ 8.7 m/s",
+    "≈ 2 m/s",
+    "≈ 12.8 m/s",
+    "≈ 9.2 m/s"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The angular velocity of fan blades is 6.28 rad/s. The number of revolutions in 30 min is",
+   "options": [
+    "1800",
+    "160",
+    "300",
+    "460",
+    "1600"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The first cosmic velocity of a satellite can be calculated by the formula",
+   "options": [
+    "$\\sqrt{2gR}$",
+    "$\\sqrt{gR}$",
+    "$\\sqrt{\\dfrac{gM}{R}}$",
+    "$\\sqrt{\\dfrac{gR}{2}}$",
+    "$2\\sqrt{gR}$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A body falling with no initial speed covered the first half of the distance in 1.5 s. The height it fell from (ignore air resistance, $g = 10$ m/s²) is",
+   "options": [
+    "115 m",
+    "11.25 m",
+    "225 m",
+    "22.5 m",
+    "45 m"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A wheel of radius 50 cm rolls at 54 km/h. The angular velocity of the wheel is",
+   "options": [
+    "$\\dfrac{1}{30}$ rad/s",
+    "30 rad/s",
+    "$15\\pi$ rad/s",
+    "$4.5\\pi$ rad/s",
+    "4.5 rad/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The ratio of the distances covered by a body in 2 s and in 3 s after the start of free fall is",
+   "options": [
+    "4 : 9",
+    "2 : 9",
+    "3 : 5",
+    "5 : 2",
+    "2 : 3"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A body falls freely from a height of 10 m. The speed of the body at a height of 6 m above the ground ($g = 10$ m/s²) is",
+   "options": [
+    "14 m/s",
+    "8.9 m/s",
+    "8.9 km/h",
+    "12 m/s",
+    "7.9 m/s"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "On a bend of a highway a car moves at a constant speed of 10 m/s; the radius of the bend is 50 m. The centripetal acceleration is",
+   "options": [
+    "0.2 m/s²",
+    "0.5 m/s²",
+    "4.5 m/s²",
+    "2 m/s²",
+    "2.5 m/s²"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A point moves in a circle at a constant speed. The velocity and acceleration vectors make an angle of",
+   "options": [
+    "$\\pi/6$",
+    "0",
+    "$\\pi$",
+    "$\\pi/3$",
+    "$\\pi/2$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A stone is thrown near the Earth's surface. The acceleration of the stone depends on (ignore air resistance)",
+   "options": [
+    "the size of the stone",
+    "the force of the throw",
+    "the radius of the Earth and the mass of the stone",
+    "the mass of the Earth and its radius",
+    "the mass of the stone"
+   ],
+   "answer": "D"
+  }
+ ],
+ "review": {
+  "6": "The key gives C (y = 10 + 2t + 5t²). With the y axis pointing up from the ground the correct answer is y = 10 − 2t − 5t² (answer A): velocity and acceleration point down. The site uses A and the axis direction was added to the question; a teacher should check."
+ }
+}

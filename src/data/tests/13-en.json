@@ -1,0 +1,290 @@
+{
+ "title": "Isoprocesses",
+ "source": "Translated from the RU test No. 13",
+ "questions": [
+  {
+   "q": "Isobaric processes correspond to the sections",
+   "options": [
+    "1, 2",
+    "2, 4",
+    "1, 4",
+    "2",
+    "1, 3"
+   ],
+   "answer": "C",
+   "fig": "13-ru-q1"
+  },
+  {
+   "q": "An ideal gas did 8 J of work and received 5 J of heat. The internal energy of the gas",
+   "options": [
+    "increased by 3 J",
+    "increased by 13 J",
+    "decreased by 13 J",
+    "decreased by 3 J",
+    "did not change"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "In which case does the efficiency of a Carnot cycle rise more: when the heater temperature is raised by $\\Delta T$ or when the cooler temperature is lowered by the same $\\Delta T$?",
+   "options": [
+    "When the cooler temperature is lowered",
+    "When the cooler temperature is raised",
+    "When the heater temperature is lowered",
+    "When the heater temperature is raised",
+    "Equally"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Graphs 1–2, 2–3, 3–1 correspond to the processes",
+   "options": [
+    "isobaric, isochoric, isothermal",
+    "isothermal, isobaric, isochoric",
+    "isochoric, isobaric, isothermal",
+    "adiabatic, isothermal, isobaric",
+    "isobaric, adiabatic, isochoric"
+   ],
+   "answer": "C",
+   "fig": "13-ru-q4"
+  },
+  {
+   "q": "An ideal gas at pressure $p_0$ had a volume $V_0$. At constant mass the pressure was increased isothermally 4 times. The volume of the gas became",
+   "options": [
+    "$V = V_0$",
+    "$V = 4V_0$",
+    "$V = 0.25V_0$",
+    "$V = 2V_0$",
+    "$V = 0.5V_0$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The state of an ideal gas changed as shown in the figure. In state 1 the gas temperature was $T_0$. The gas temperature in state 3 is",
+   "options": [
+    "$2T_0$",
+    "$3T_0$",
+    "$T_0$",
+    "$4T_0$",
+    "$5T_0$"
+   ],
+   "answer": "D",
+   "fig": "13-ru-q6"
+  },
+  {
+   "q": "Isobars are shown in $V$, $T$ coordinates (the mass of gas is the same in all processes). The maximum pressure corresponds to graph",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": "E",
+   "fig": "13-ru-q7"
+  },
+  {
+   "q": "In isothermal compression the volume of a gas decreased by 30% and the pressure rose by 3 atm. The initial pressure is",
+   "options": [
+    "12 atm",
+    "3 atm",
+    "10 atm",
+    "7 atm",
+    "5 atm"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At a depth of 40 m in still water an air bubble has a volume of 3 mm³. The volume of this bubble at the water surface (the process is isothermal, atmospheric pressure $10^5$ Pa) is",
+   "options": [
+    "12 mm³",
+    "10 mm³",
+    "24 mm³",
+    "60 mm³",
+    "15 mm³"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Several isotherms of an ideal gas are shown on a $pV$ diagram. The highest temperature corresponds to isotherm",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "5",
+    "4"
+   ],
+   "answer": "A",
+   "fig": "13-ru-q10"
+  },
+  {
+   "q": "In which isoprocess does doubling the absolute temperature of an ideal gas also double its volume?",
+   "options": [
+    "isothermal",
+    "isochoric",
+    "adiabatic",
+    "isobaric",
+    "there is no correct answer"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Find the work done by the gas in going from state 1 to state 3: $p_1 = 0.1$ MPa, $V_1 = 1$ L, $T_2 = 2T_1$, $T_3 = 2T_2$",
+   "options": [
+    "−200 J",
+    "0",
+    "−400 J",
+    "200 J",
+    "400 J"
+   ],
+   "answer": "D",
+   "fig": "13-ru-q12"
+  },
+  {
+   "q": "When the absolute temperature of an ideal gas was doubled, its pressure increased by 25%. The volume of this gas",
+   "options": [
+    "decreased 1.6 times",
+    "did not change",
+    "decreased 2 times",
+    "increased 2 times",
+    "increased 1.6 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The figures show graphs of gas processes. The work of the gas can be found (as the area under the graph) from",
+   "options": [
+    "graph 2",
+    "graph 1",
+    "graph 3",
+    "graph 5",
+    "graph 4"
+   ],
+   "answer": "C",
+   "fig": "13-ru-q14"
+  },
+  {
+   "q": "In isobaric heating of an ideal gas from 280 K its density halved. By how much did the gas temperature rise?",
+   "options": [
+    "280 K",
+    "200 K",
+    "180 K",
+    "300 K",
+    "380 K"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "In state 1 the gas temperature is $T_1$. After process 1–2 its temperature is (the mass of the gas did not change)",
+   "options": [
+    "$T_1$",
+    "$8T_1$",
+    "$2T_1$",
+    "$9T_1$",
+    "$3T_1$"
+   ],
+   "answer": "D",
+   "fig": "13-ru-q16"
+  },
+  {
+   "q": "If in some process the work of the gas and the change in its internal energy are equal in magnitude, the process is",
+   "options": [
+    "isothermal",
+    "isobaric",
+    "isochoric",
+    "adiabatic",
+    "thermodynamic"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At a constant pressure of 150 MPa the volume of air in a room increased by 0.2 cm³. The gas did work of",
+   "options": [
+    "$75 \\cdot 10^4$ J",
+    "$5 \\cdot 10^6$ J",
+    "$3 \\cdot 10^5$ J",
+    "$7.5 \\cdot 10^6$ J",
+    "30 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "An ideal gas has the maximum internal energy in the state corresponding to point",
+   "options": [
+    "2",
+    "5",
+    "4",
+    "3",
+    "1"
+   ],
+   "answer": "D",
+   "fig": "13-ru-q19"
+  },
+  {
+   "q": "Isobaric heating of an ideal monatomic gas by 1 K required 120 J of heat. Isochoric heating of the same gas by 1 K will require",
+   "options": [
+    "60 J",
+    "72 J",
+    "$1.2 \\cdot 10^2$ J",
+    "$6 \\cdot 10^3$ J",
+    "24 J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "In an isochoric process nitrogen received 70 J of heat. How much heat went into increasing the internal energy of the nitrogen?",
+   "options": [
+    "70 J",
+    "50 J",
+    "20 J",
+    "35 J",
+    "7 J"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The air temperature in a 70 m³ room was 280 K. After the stove was lit, the temperature rose to 296 K. Find the work of the air in expanding if the pressure is constant at 100 kPa",
+   "options": [
+    "400 kJ",
+    "4 kJ",
+    "40 kJ",
+    "0.4 kJ",
+    "0.04 kJ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "1 mol of gas performs a cycle of two isochores and two isobars. The smallest volume of the gas is 10 L, the largest 20 L; the lowest pressure 2.5 atm, the highest 5 atm. The work per cycle is",
+   "options": [
+    "2.5 kJ",
+    "5 kJ",
+    "10 kJ",
+    "20 kJ",
+    "30 kJ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What is the initial absolute temperature of a gas if isochoric heating by 150 K increased its pressure 1.5 times?",
+   "options": [
+    "30 K",
+    "150 K",
+    "75 K",
+    "300 K",
+    "15 K"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "In isothermal compression the volume of a gas decreased by 60% and the pressure rose by 4 atm. The initial pressure is",
+   "options": [
+    "≈ 1.2 atm",
+    "≈ 3.2 atm",
+    "≈ 10 atm",
+    "≈ 2.7 atm",
+    "≈ 5 atm"
+   ],
+   "answer": "D"
+  }
+ ]
+}

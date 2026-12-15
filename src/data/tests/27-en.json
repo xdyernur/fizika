@@ -1,0 +1,284 @@
+{
+ "title": "Elements of the theory of relativity",
+ "source": "Translated from the RU test No. 27 (itself translated from Kazakh)",
+ "questions": [
+  {
+   "q": "The relativistic formula for time dilation in frames of reference moving at a speed close to the speed of light is",
+   "options": [
+    "$l = l_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$",
+    "$\\tau = \\dfrac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$l = \\dfrac{l_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$\\tau = \\tau_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The relativistic formula for the contraction of a body moving at a speed close to the speed of light is",
+   "options": [
+    "$l = l_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$",
+    "$\\tau = \\dfrac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$l = \\dfrac{l_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$\\tau = \\tau_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The mass of a moving body increased by 20%. How did its length (along the direction of motion) change?",
+   "options": [
+    "decreased 1.5 times",
+    "decreased 2 times",
+    "decreased 1.2 times",
+    "decreased 3 times",
+    "did not change"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "According to one of the postulates of special relativity, in all inertial frames of reference the following proceed in the same way:",
+   "options": [
+    "only optical phenomena",
+    "only thermal phenomena",
+    "any physical phenomena",
+    "only mechanical phenomena",
+    "only electrical phenomena"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The relativistic formula for the increase in mass of a body moving at a speed close to the speed of light is",
+   "options": [
+    "$l = l_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$",
+    "$\\tau = \\dfrac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$l = \\dfrac{l_0}{\\sqrt{1 - v^2/c^2}}$",
+    "$\\tau = \\tau_0\\sqrt{1 - \\dfrac{v^2}{c^2}}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The rest energy of an electron ($m_e = 9.1 \\cdot 10^{-31}$ kg; $c = 3 \\cdot 10^8$ m/s) is",
+   "options": [
+    "$8.19 \\cdot 10^{-13}$ J",
+    "$8.19 \\cdot 10^{-14}$ J",
+    "$8.19 \\cdot 10^{-15}$ J",
+    "$8.19 \\cdot 10^{-12}$ J",
+    "$8.19 \\cdot 10^{-16}$ J"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "Two particles move apart in opposite directions, each at $0.8c$ relative to an observer on the Earth. The relative speed of the particles is",
+   "options": [
+    "$0.976c$",
+    "$0.234c$",
+    "$0.345c$",
+    "$0.675c$",
+    "$0.768c$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The mass of a proton moving at $2.4 \\cdot 10^8$ m/s. The rest mass of the proton is 1 u ($c = 3 \\cdot 10^8$ m/s)",
+   "options": [
+    "7.67 u",
+    "5.67 u",
+    "0.67 u",
+    "4.67 u",
+    "1.67 u"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "How many times does the mass of a particle moving at $0.99c$ increase?",
+   "options": [
+    "8.09 times",
+    "4.09 times",
+    "3.09 times",
+    "2.09 times",
+    "7.09 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "By how much will the mass of an α-particle moving at $0.9c$ increase? The rest mass of the α-particle is 4 u.",
+   "options": [
+    "by 1.18 u",
+    "by 2.18 u",
+    "by 3.18 u",
+    "by 4.18 u",
+    "by 5.18 u"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "How fast must a proton ($m_0 = 1$ u) move for its mass to equal the rest mass of an α-particle ($m_0 = 4$ u)?",
+   "options": [
+    "$0.968c$",
+    "$0.456c$",
+    "$0.231c$",
+    "$0.543c$",
+    "$0.912c$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "At what speed of a spaceship will the mass of the food in it (for an observer on the Earth) double?",
+   "options": [
+    "$0.366c$",
+    "$0.466c$",
+    "$0.866c$",
+    "$0.166c$",
+    "$0.966c$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The ratio of the charge of an electron to its mass at a speed of $0.8c$ is",
+   "options": [
+    "$9.055 \\cdot 10^{11}$ C/kg",
+    "$10.055 \\cdot 10^{11}$ C/kg",
+    "$4.055 \\cdot 10^{11}$ C/kg",
+    "$3.055 \\cdot 10^{11}$ C/kg",
+    "$1.055 \\cdot 10^{11}$ C/kg"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The total radiated power of the Sun is $3.83 \\cdot 10^{26}$ W. By how much does the mass of the Sun decrease every second because of this?",
+   "options": [
+    "by 3.3 Mt",
+    "by 2.3 Mt",
+    "by 8.3 Mt",
+    "by 5.3 Mt",
+    "by 4.3 Mt"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A crane lifted an 18 t load to a height of 5 m. How did the mass of the load change? ($g = 10$ m/s²)",
+   "options": [
+    "increased by $10^{-1}$ kg",
+    "decreased by $10^{-19}$ kg",
+    "increased by $10^{-11}$ kg",
+    "decreased by $10^{-20}$ kg",
+    "increased by $10^{-38}$ kg"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "By how much will the mass of a spring with a stiffness of 10 kN/m increase when stretched by 3 cm?",
+   "options": [
+    "$9 \\cdot 10^{-17}$ kg",
+    "$7 \\cdot 10^{-17}$ kg",
+    "$4 \\cdot 10^{-17}$ kg",
+    "$2 \\cdot 10^{-17}$ kg",
+    "$5 \\cdot 10^{-17}$ kg"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The rest mass of a spaceship is 9 t. By how much will its mass increase at a speed of 8 km/s?",
+   "options": [
+    "3.2 mg",
+    "2.2 mg",
+    "9.2 mg",
+    "1.2 mg",
+    "4.2 mg"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The kinetic energy of an electron moving so fast that its mass is twice its rest mass is",
+   "options": [
+    "9.511 MeV",
+    "4.511 MeV",
+    "5.511 MeV",
+    "3.511 MeV",
+    "0.511 MeV"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A kettle with 2 kg of water was heated from 10 °C to boiling. How did the mass of the water change? ($c_{water} = 4200$ J/(kg·K))",
+   "options": [
+    "decreased by $5.4 \\cdot 10^{-12}$ kg",
+    "increased by $8.4 \\cdot 10^{-12}$ kg",
+    "decreased by $2.4 \\cdot 10^{-12}$ kg",
+    "increased by $1.4 \\cdot 10^{-12}$ kg",
+    "decreased by $3.4 \\cdot 10^{-12}$ kg"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "How does the rest mass of the combustion products of 1 kg of coal differ from the rest mass of the substances that reacted? ($q = 29$ MJ/kg)",
+   "options": [
+    "less by $3.2 \\cdot 10^{-11}$ kg",
+    "more by $3.2 \\cdot 10^{-18}$ kg",
+    "less by $3.2 \\cdot 10^{-10}$ kg",
+    "more by $3.2 \\cdot 10^{-14}$ kg",
+    "less by $3.2 \\cdot 10^{-12}$ kg"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The kinetic energy of an electron moving at $0.6c$ is",
+   "options": [
+    "2.128 MeV",
+    "5.128 MeV",
+    "8.128 MeV",
+    "0.128 MeV",
+    "4.128 MeV"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The momentum of a proton moving at $0.8c$ ($m_p = 1.67 \\cdot 10^{-27}$ kg) is",
+   "options": [
+    "$8.69 \\cdot 10^{-19}$ kg·m/s",
+    "$6.69 \\cdot 10^{-9}$ kg·m/s",
+    "$6.69 \\cdot 10^{-10}$ kg·m/s",
+    "$6.69 \\cdot 10^{-19}$ kg·m/s",
+    "$6.69 \\cdot 10^{-14}$ kg·m/s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "What does special relativity study?",
+   "options": [
+    "processes inside nuclei",
+    "stars and star systems",
+    "the basic properties of space and time",
+    "the structure of solids",
+    "the structure of atoms"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "According to the theory of relativity",
+   "options": [
+    "the principle of relativity of mechanics does not hold",
+    "the principle of relativity holds and extends to all phenomena",
+    "the principle of relativity does not hold in electrodynamics",
+    "the principle of relativity does not hold in optics",
+    "the principle of relativity does not hold in thermodynamics"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The momentum of an electron moving at $0.6c$ ($m_e = 9.1 \\cdot 10^{-31}$ kg) is",
+   "options": [
+    "$2.05 \\cdot 10^{-22}$ kg·m/s",
+    "$1.64 \\cdot 10^{-22}$ kg·m/s",
+    "$2.73 \\cdot 10^{-22}$ kg·m/s",
+    "$1.86 \\cdot 10^{-22}$ kg·m/s",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "20": "The original did not give the heat of combustion of coal; $q = 29$ MJ/kg was added. The answer matches the key."
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "title": "Magnetism. Magnetic field. Ampère and Lorentz forces",
+ "source": "Translated from the RU test No. 21",
+ "questions": [
+  {
+   "q": "The force with which a magnetic field acts on a moving charged particle was found by",
+   "options": [
+    "Lorentz",
+    "Ioffe",
+    "Ampère",
+    "Ohm",
+    "Faraday"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The current in a straight conductor flows \"away from us\" perpendicular to the plane of the figure. The correct arrangement of the magnetic field lines is shown in figure",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": "C",
+   "fig": "21-ru-q2"
+  },
+  {
+   "q": "A uniform magnetic field with an induction of 10 mT acts on a conductor 10 cm long carrying 50 A, perpendicular to the field lines. The force is",
+   "options": [
+    "$5 \\cdot 10^{-2}$ N",
+    "$5 \\cdot 10^{3}$ N",
+    "50 N",
+    "5 N",
+    "500 N"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The Ampère force acting on a straight current-carrying conductor (current towards us) in a uniform magnetic field is directed",
+   "options": [
+    "vertically down",
+    "to the right",
+    "to the left",
+    "along the magnetic induction vector",
+    "vertically up"
+   ],
+   "answer": "E",
+   "fig": "21-kz-q25"
+  },
+  {
+   "q": "A force of 0.12 N acts on a conductor 50 cm long placed perpendicular to the field lines of a uniform magnetic field. The current is 3 A. The magnetic induction of the field is",
+   "options": [
+    "0.4 T",
+    "0.08 T",
+    "0.2 T",
+    "0.02 T",
+    "0.8 T"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A force of 0.4 N acts on a conductor 40 cm long placed at 30° to the field lines. The current is 2 A. The magnetic induction is",
+   "options": [
+    "3 T",
+    "2 T",
+    "4 T",
+    "1 T",
+    "5 T"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A force of 3 N acts on every 10 cm of a conductor carrying 4 A in a magnetic field of 15 T. The conductor is at an angle to the field lines of",
+   "options": [
+    "45°",
+    "90°",
+    "60°",
+    "30°",
+    "120°"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A force of 9 N acts on a straight wire 0.5 m long at 30° to the field lines when the current is 3 A. The induction of the uniform magnetic field is",
+   "options": [
+    "9 T",
+    "6 T",
+    "16 T",
+    "3 T",
+    "12 T"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A force of 2 N acts on a conductor 0.5 m long in a uniform magnetic field of 0.4 T. The conductor is perpendicular to the field lines. The current in it is",
+   "options": [
+    "2.5 A",
+    "6 A",
+    "12 A",
+    "10 A",
+    "7 A"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Give the expression for the Lorentz force.",
+   "options": [
+    "$F = qvB\\sin\\alpha$",
+    "$F = qE$",
+    "$F = mg$",
+    "$F = mgEB$",
+    "$F = IF\\omega\\sin\\alpha$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A charged particle entering a uniform magnetic field along the field lines moves",
+   "options": [
+    "in a circle",
+    "against the magnetic induction vector",
+    "in a straight line",
+    "along a helix",
+    "along a parabola"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A charged particle of mass $m$ moves perpendicular to a uniform magnetic field at speed $v$. If the mass of the particle is doubled, the radius of the path",
+   "options": [
+    "increases 2 times",
+    "decreases 2 times",
+    "increases 4 times",
+    "decreases 4 times",
+    "does not change"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The figures show a straight current-carrying conductor perpendicular to the drawing in the field of permanent magnets (⊙ is current towards us, ⊗ away from us). The direction of the Ampère force is shown correctly in",
+   "options": [
+    "Fig. 1, 2, 3",
+    "Fig. 2, 3, 4",
+    "Fig. 1, 2, 4",
+    "all the figures",
+    "Fig. 1, 3, 4"
+   ],
+   "answer": "C",
+   "fig": "21-ru-q13"
+  },
+  {
+   "q": "A particle with charge $q$ moves perpendicular to a uniform magnetic field at speed $v$. If the charge is doubled and everything else stays the same, the radius of the path",
+   "options": [
+    "decreases 4 times",
+    "increases 2 times",
+    "increases 4 times",
+    "does not change",
+    "decreases 2 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A charged particle moves perpendicular to a uniform magnetic field. If the speed and the field induction are both doubled, the force on the charge from the field",
+   "options": [
+    "increases 4 times",
+    "decreases 2 times",
+    "does not change",
+    "decreases 4 times",
+    "increases 2 times"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A current-carrying conductor 0.15 m long is perpendicular to the induction vector of a uniform 0.4 T field. When the conductor was moved 0.025 m in the direction of the Ampère force, 12 mJ of work was done. The current is",
+   "options": [
+    "10 A",
+    "8 A",
+    "0.8 A",
+    "0.1 A",
+    "16 A"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The force acting on a current-carrying conductor from a magnetic field is 4 N. 20 charged particles move in the conductor. The Lorentz force acting on one particle is",
+   "options": [
+    "4 N",
+    "0.4 N",
+    "80 N",
+    "5 N",
+    "0.2 N"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The force acting on an electron from a magnetic field is shown correctly in figure",
+   "options": [
+    "1",
+    "5",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": "D",
+   "fig": "21-ru-q18"
+  },
+  {
+   "q": "The magnetic induction in a metal bar is 0.75 T, the induction of the external magnetising field 0.025 T. The magnetic permeability of the metal is",
+   "options": [
+    "30",
+    "40",
+    "50",
+    "100",
+    "20"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A charged particle moves parallel to a uniform magnetic field. If the speed and the field induction are both doubled, the force on the charge from the field",
+   "options": [
+    "increases 4 times",
+    "decreases 2 times",
+    "does not change",
+    "decreases 4 times",
+    "increases 2 times"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "An electron moves horizontally from south to north and enters a vertical uniform magnetic field pointing up. The Lorentz force",
+   "options": [
+    "deflects the electron to the east",
+    "deflects the electron upwards",
+    "deflects the electron to the west",
+    "deflects the electron downwards",
+    "does not deflect the electron"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Currents flow in two parallel conductors. The current in the first is constant, and in the second it doubled. The force between the conductors",
+   "options": [
+    "decreased 0.5 times",
+    "decreased 2 times",
+    "increased 2 times",
+    "increased 4 times",
+    "did not change"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The force characteristic of a magnetic field is",
+   "options": [
+    "the magnetic flux",
+    "the magnetic induction vector",
+    "the Ampère force",
+    "the current in the conductor",
+    "the inductance"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The forces between two parallel conductors are directed as shown in the figure. This means that",
+   "options": [
+    "there is no current in the conductors",
+    "the currents flow in opposite directions",
+    "the currents in both conductors flow down",
+    "the currents in both conductors flow up",
+    "there is no current in one of the conductors"
+   ],
+   "answer": "B",
+   "fig": "21-ru-q24"
+  },
+  {
+   "q": "A conductor 2 m long carrying 2 A is in a magnetic field of 1 T at 30° to the field lines. The force acting on the conductor is",
+   "options": [
+    "3 N",
+    "5 N",
+    "2 N",
+    "1 N",
+    "4 N"
+   ],
+   "answer": "C"
+  }
+ ],
+ "review": {
+  "17": "The key gives C (80 N). The Ampère force is the sum of the Lorentz forces on all the particles: $F_L = F_A/N = 4/20 = 0.2$ N, and the site shows E. The problem was clarified: the original said \"20 particles pass through the cross-section\"."
+ }
+}

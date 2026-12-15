@@ -1,0 +1,288 @@
+{
+ "title": "Wave optics",
+ "source": "Translated from the RU test No. 26 (itself translated from Kazakh)",
+ "questions": [
+  {
+   "q": "What frequencies correspond to the extreme red ($\\lambda = 0.76$ μm) and extreme violet ($\\lambda = 0.4$ μm) rays of the visible spectrum?",
+   "options": [
+    "90 THz; 50 THz",
+    "190 THz; 75 THz",
+    "290 THz; 55 THz",
+    "890 THz; 66 THz",
+    "390 THz; 750 THz"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "How many wavelengths of monochromatic radiation with a frequency of 600 THz fit into a 1 m segment?",
+   "options": [
+    "$2 \\cdot 10^2$",
+    "$2 \\cdot 10^3$",
+    "$2 \\cdot 10^6$",
+    "$2 \\cdot 10^5$",
+    "$2 \\cdot 10^4$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Red light with a wavelength in air of 0.7 μm lights up water. What is the wavelength in water, and what colour does a person who opens their eyes under water see? ($n_{water} = 1.33$)",
+   "options": [
+    "0.53 μm; red",
+    "0.33 μm; green",
+    "0.11 μm; blue",
+    "0.99 μm; black",
+    "0.22 μm; yellow"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The wavelength of light in water is 0.46 μm. The wavelength in air ($n_{water} = 1.33$) is",
+   "options": [
+    "0.1 μm",
+    "0.2 μm",
+    "0.3 μm",
+    "0.5 μm",
+    "0.6 μm"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "How do red letters on white paper look when seen through green glass?",
+   "options": [
+    "black",
+    "red",
+    "green",
+    "orange",
+    "yellow"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A large white wall is viewed through a prism. Will the wall look coloured in the colours of the spectrum (except at the edges)?",
+   "options": [
+    "no",
+    "yes",
+    "possibly",
+    "it cannot be said for sure",
+    "there is no correct answer"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The physical phenomenon that proves light waves are transverse is",
+   "options": [
+    "dispersion",
+    "interference",
+    "polarisation",
+    "diffraction",
+    "acoustics"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A diffraction grating for X-rays can be",
+   "options": [
+    "tourmaline",
+    "a crystal",
+    "a prism",
+    "glass",
+    "plasma"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "To get an interference pattern on screen MN, a source S is placed a small distance from a plane mirror A. How does the system of coherent waves arise?",
+   "options": [
+    "the sources are point S and its virtual image in the mirror",
+    "the sources are point M and its virtual image",
+    "the sources are point N and its virtual image",
+    "the sources are point A and its virtual image",
+    "there is no correct answer"
+   ],
+   "answer": "A",
+   "fig": "26-kz-q9"
+  },
+  {
+   "q": "Two coherent light waves arrive at a point with a path difference of 2.25 μm. What is the result of interference if the light is a) red ($\\lambda = 750$ nm); b) green ($\\lambda = 500$ nm)?",
+   "options": [
+    "a) reinforcement; b) weakening",
+    "a) weakening; b) reinforcement",
+    "a) weakening; b) weakening",
+    "there is no correct answer",
+    "a) reinforcement; b) reinforcement"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Screen AB is lit by coherent monochromatic sources $S_1$ and $S_2$. Will there be reinforcement or weakening at point O if: 1) light from $S_2$ is delayed by 2.5 periods; 2) light from $S_2$ lags in phase by $3\\pi$; 3) the distance $S_2O$ is greater than $S_1O$ by 1.5 wavelengths?",
+   "options": [
+    "1 and 2 reinforcement; 3 weakening",
+    "1 reinforcement; 2 and 3 weakening",
+    "1, 2, 3 weakening",
+    "1 and 2 weakening; 3 reinforcement",
+    "1, 2, 3 reinforcement"
+   ],
+   "answer": "C",
+   "fig": "26-kz-q11"
+  },
+  {
+   "q": "Why, when a diffraction grating is lit with white light, is a white band seen in the centre of the spectrum on the screen?",
+   "options": [
+    "the maximum condition holds for all wavelengths",
+    "the minimum condition holds for all wavelengths",
+    "it cannot be said for sure",
+    "there is no correct answer",
+    "the normal condition holds for all wavelengths"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A school has diffraction gratings with 50 and 100 lines per 1 mm. Which of them, all else being equal, gives a wider spectrum on the screen?",
+   "options": [
+    "the first (50 lines/mm)",
+    "the second (100 lines/mm)",
+    "both the same",
+    "it does not depend on the grating",
+    "there will be no spectrum"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "How will the diffraction pattern change if the grating is moved away from the screen?",
+   "options": [
+    "the distance between maxima increases",
+    "the distance between maxima decreases",
+    "the distance between maxima does not change",
+    "the diffraction pattern disappears",
+    "only minima are seen"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A diffraction grating has 120 lines per 1 mm. The angle between the first-order spectra is 8°. The wavelength of the monochromatic light ($\\sin 4° = 0.07$) is",
+   "options": [
+    "580 nm",
+    "456 nm",
+    "890 nm",
+    "230 nm",
+    "120 nm"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "To find the period of a grating, light was directed at it through a red filter ($\\lambda = 0.76$ μm). On a screen 1 m from the grating, the distance from the central maximum to the second-order spectrum is 15.2 cm. The grating period is",
+   "options": [
+    "10 μm",
+    "23 μm",
+    "89 μm",
+    "45 μm",
+    "78 μm"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A grating with a period of 0.01 mm is 3 m from a screen. The full width of the first-order spectrum (wavelengths 0.38–0.76 μm) is",
+   "options": [
+    "11 cm",
+    "88 cm",
+    "66 cm",
+    "5.5 cm",
+    "880 cm"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The phase difference of two interfering rays is $\\pi/2$. Their path difference is",
+   "options": [
+    "$\\lambda/2$",
+    "$\\lambda/6$",
+    "$\\lambda/3$",
+    "$\\lambda/4$",
+    "$\\lambda/5$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Dispersion of light is",
+   "options": [
+    "the addition of two waves",
+    "the absorption of light in a medium",
+    "the scattering and reflection of light",
+    "the bending of light around obstacles",
+    "the dependence of the refractive index on the frequency of light"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Light with a wavelength of 800 nm falls on a grating with 50 lines per 1 mm. The angle at which the first-order maximum is seen is",
+   "options": [
+    "arcsin 0.02",
+    "arcsin 0.008",
+    "arcsin 0.04",
+    "arcsin 0.004",
+    "arcsin 0.002"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Find the wavelength of the third-order line that coincides with the fourth-order line for 510 nm light.",
+   "options": [
+    "397.5 nm",
+    "680 nm",
+    "340 nm",
+    "795 nm",
+    "737.5 nm"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The deflection angle of green rays ($\\lambda = 0.55$ μm) in the first-order spectrum of a grating with a period of 0.02 mm is",
+   "options": [
+    "2.5°",
+    "6.5°",
+    "8.5°",
+    "4.5°",
+    "≈ 1.5°"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The path difference of two coherent waves to a point is an odd number of half-waves. The amplitude of each wave is $a_0$. The amplitude of the resulting oscillation at this point is",
+   "options": [
+    "$A = 0$",
+    "$A = a_0$",
+    "$a_0 < A < 2a_0$",
+    "$A = 2a_0$",
+    "$A = a_0^2$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Monochromatic light falls normally on a grating with a period of $2 \\cdot 10^{-4}$ cm. The second-order maximum is seen at 30°. The wavelength is",
+   "options": [
+    "$5 \\cdot 10^{-7}$ m",
+    "$10 \\cdot 10^{-7}$ m",
+    "$2.8 \\cdot 10^{-7}$ m",
+    "$2.5 \\cdot 10^{-7}$ m",
+    "$4 \\cdot 10^{-7}$ m"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "What is the seven-colour spectrum obtained with a prism called?",
+   "options": [
+    "a rainbow",
+    "Newton's spectrum",
+    "interference",
+    "a seven-colour spectrum",
+    "a simple spectrum"
+   ],
+   "answer": "B"
+  }
+ ],
+ "review": {
+  "13": "In the original, options C–E were \"the third\", \"the fourth\", \"all\" (there are only two gratings); they were replaced. The answer matches the key.",
+  "16": "The original said \"the distance between the second-order spectra is 15.2 cm\"; read as the distance between the two spectra, the period would be 20 μm. The key (10 μm) corresponds to the distance from the centre, so the problem was clarified. Option D repeated B (23 μm) and was replaced.",
+  "20": "The original asked about the second-order maximum: then $\\sin\\varphi = 0.08$, and there is no such option. The key C (0.04) corresponds to the first order, so the problem was changed."
+ }
+}

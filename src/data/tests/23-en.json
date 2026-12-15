@@ -1,0 +1,284 @@
+{
+ "title": "Alternating current",
+ "source": "Translated from the RU test No. 23",
+ "questions": [
+  {
+   "q": "The equation of harmonic oscillations of current in an oscillating circuit is",
+   "options": [
+    "$I = q_m\\cos(\\omega t + \\varphi)$",
+    "$I = I_m\\cos(\\omega t + \\varphi)$",
+    "$I = q_m\\sin(\\omega t + \\varphi)$",
+    "$I = I_m\\cos(t + \\omega\\varphi)$",
+    "$I = U_m\\cos(\\omega + t + \\varphi)$"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "The current changes as $I = 3\\sin 20t$ (all quantities in SI). The frequency of the electrical oscillations is",
+   "options": [
+    "20 Hz",
+    "1 Hz",
+    "≈ 3 Hz",
+    "$20t$ Hz",
+    "15 Hz"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The current changes as $I = 0.01\\sin 20t$. The amplitude of the current oscillations is",
+   "options": [
+    "3.14 A",
+    "20 A",
+    "68.2 A",
+    "0.2 A",
+    "0.01 A"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The peak value of a voltage is 140 V. The effective value of the voltage is",
+   "options": [
+    "127 V",
+    "0.14 V",
+    "≈ 100 V",
+    "220 V",
+    "14 V"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The efficiency of transformers is much higher than that of electric motors because",
+   "options": [
+    "an electric motor has no friction losses",
+    "an electric motor has smaller energy losses than a transformer",
+    "a transformer has greater energy losses than an electric motor",
+    "a transformer has friction losses",
+    "a transformer has no friction losses"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The frequency of an alternating current is 50 Hz. The angular frequency is",
+   "options": [
+    "50 rad/s",
+    "100 rad/s",
+    "314 rad/s",
+    "628 rad/s",
+    "6.28 rad/s"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The standard mains frequency (in Kazakhstan) is",
+   "options": [
+    "440 Hz",
+    "60 Hz",
+    "20 000 Hz",
+    "50 Hz",
+    "1000 Hz"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A voltage changes as $u = 300\\cos 157t$. The period of the voltage oscillations is",
+   "options": [
+    "0.04 s",
+    "1.57 s",
+    "2 s",
+    "4 s",
+    "0.3 s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Voltage and current change as $u = 150\\sin\\left(100\\pi t + \\dfrac{\\pi}{2}\\right)$, $I = 0.01\\sin 100\\pi t$. The phase shift between these oscillations is",
+   "options": [
+    "100",
+    "50",
+    "$\\pi/2$",
+    "0.01",
+    "150"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "Three identical capacitors are connected in parallel in an AC circuit. When one of them is disconnected, the capacitive reactance of the circuit",
+   "options": [
+    "decreases 2/3 times",
+    "does not change",
+    "decreases 1.5 times",
+    "increases 2 times",
+    "increases 1.5 times"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The effective value of a current is 7 A. The peak value of the current is",
+   "options": [
+    "≈ 15.7 A",
+    "≈ 5 A",
+    "≈ 3.5 A",
+    "≈ 9.9 A",
+    "≈ 7 A"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The current through the coil of an oscillating circuit changes as $i = 0.4\\sin 10^6 t$. The capacitance of the capacitor is 200 pF. The inductance of the coil is",
+   "options": [
+    "5 mH",
+    "$2 \\cdot 10^{-4}$ H",
+    "0.2 H",
+    "$0.8 \\cdot 10^2$ H",
+    "4 mH"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The charge of the circuit's capacitor changes as $q = 6 \\cdot 10^{-3}\\sin 100\\pi t$. The maximum current in the circuit is",
+   "options": [
+    "3.88 A",
+    "6 A",
+    "0.006 A",
+    "1.88 A",
+    "6.88 A"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A voltage changes as $u = 110\\cos(100\\pi t + 30°)$. The period of the voltage oscillations is",
+   "options": [
+    "110 s",
+    "3.14 s",
+    "50 s",
+    "0.02 s",
+    "157 s"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "When the voltage across the capacitor of an oscillating circuit was increased by 20 V, the current amplitude doubled. The initial voltage is",
+   "options": [
+    "10 V",
+    "50 V",
+    "20 V",
+    "60 V",
+    "90 V"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The inductance of the circuit's coil is 0.2 H, the current amplitude 40 mA. Find the energy of the capacitor's electric field and of the coil's magnetic field at the moment when the current is half the amplitude.",
+   "options": [
+    "20 μJ; 40 μJ",
+    "10 μJ; 40 μJ",
+    "120 μJ; 40 μJ",
+    "80 μJ; 60 μJ",
+    "15 μJ; 45 μJ"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A circuit consists of a 400 pF capacitor and a 10 mH coil. The voltage amplitude is 500 V. The current amplitude is",
+   "options": [
+    "0.1 A",
+    "0.2 A",
+    "0.3 A",
+    "0.4 A",
+    "0.5 A"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "The current amplitude in a circuit is 1.4 mA, the voltage amplitude 280 V. Find the current and voltage at the moment when the energy of the magnetic field equals the energy of the electric field.",
+   "options": [
+    "2 mA; 200 V",
+    "6 mA; 100 V",
+    "7 mA; 800 V",
+    "≈ 1 mA; ≈ 200 V",
+    "8 mA; 220 V"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The voltage amplitude in a circuit is 100 V, the frequency 5 MHz, and at the initial moment the voltage is maximum. After what time will the voltage be 71 V?",
+   "options": [
+    "5 ns",
+    "15 ns",
+    "35 ns",
+    "45 ns",
+    "25 ns"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The voltage amplitude is 200 V, the period 60 ms, and the voltage changes as a cosine. What is the voltage after 10, 15 and 30 ms?",
+   "options": [
+    "200 V; 0; −200 V",
+    "220 V; 0; −200 V",
+    "300 V; 0; −200 V",
+    "500 V; 0; −400 V",
+    "100 V; 0; −200 V"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "What voltage must the insulators of a power line be designed for if the effective voltage is 430 kV?",
+   "options": [
+    "10 kV",
+    "210 kV",
+    "610 kV",
+    "310 kV",
+    "410 kV"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "At what phases within one period is the instantaneous voltage $u = U_m\\cos\\varphi$ equal in magnitude to half the amplitude?",
+   "options": [
+    "$\\pi/2$; $2\\pi/3$; $\\pi$; $3\\pi$",
+    "$\\pi/5$; $2\\pi/5$; $4\\pi/3$; $5\\pi/6$",
+    "$\\pi/7$; $2\\pi/3$; $5\\pi/3$; $5\\pi/8$",
+    "$\\pi/3$; $2\\pi/3$; $4\\pi/3$; $5\\pi/3$",
+    "$3\\pi$; $2\\pi/9$; $4\\pi/11$; $5\\pi/14$"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The capacitive reactance of a 4 μF capacitor at frequencies of 50 and 400 Hz is",
+   "options": [
+    "0.8 kΩ; 0.1 kΩ",
+    "9.8 kΩ; 0.1 kΩ",
+    "0.3 kΩ; 0.1 kΩ",
+    "0.11 kΩ; 6.1 kΩ",
+    "77.8 kΩ; 44.1 kΩ"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A capacitor is connected to a standard 50 Hz mains with a voltage of 220 V. The current is 2.5 A. The capacitance is",
+   "options": [
+    "56 μF",
+    "31 μF",
+    "45 μF",
+    "66 μF",
+    "36 μF"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The current in an open oscillating circuit changes as $i = 0.1\\cos(6 \\cdot 10^5\\pi t)$. The wavelength emitted is",
+   "options": [
+    "2000 m",
+    "1000 m",
+    "5000 m",
+    "9000 m",
+    "8000 m"
+   ],
+   "answer": "B"
+  }
+ ],
+ "review": {
+  "20": "\"as a cosine\" was added to the problem: without it the answer is not defined (for a sine it would be 173 V; 200 V; 0). The answer matches the key."
+ }
+}

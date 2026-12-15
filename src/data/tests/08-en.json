@@ -1,0 +1,285 @@
+{
+ "title": "Work. Power. Energy",
+ "source": "Translated from the RU test No. 8",
+ "questions": [
+  {
+   "q": "The general expression for the work of a constant force is",
+   "options": [
+    "$A = Fs\\cos\\alpha$",
+    "$A = Fs$",
+    "$A = Fs\\sin\\alpha$",
+    "$A = F/s$",
+    "$A = F/s\\,\\text{tg}\\,\\alpha$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A box moves to the right (see figure). Negative work is done by the forces",
+   "options": [
+    "$F_1$ and $F_4$",
+    "$F_3$ and $F_4$",
+    "$F_2$ and $F_5$",
+    "$F_2$ and $F_4$",
+    "$F_5$ and $F_3$"
+   ],
+   "answer": "E",
+   "fig": "08-ru-q2"
+  },
+  {
+   "q": "A box is pulled uniformly along a horizontal surface by a rope at 60° to the horizontal. The force applied to the rope is 25 N. The work of this force when the box moves 40 m is",
+   "options": [
+    "300 J",
+    "450 J",
+    "200 J",
+    "700 J",
+    "500 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The unit of power is",
+   "options": [
+    "J",
+    "m/s",
+    "kg·m/s",
+    "W",
+    "N·m/s²"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "At a speed of 10.8 km/h and a traction force of 1.5 kN the power of an electric locomotive is",
+   "options": [
+    "4 kW",
+    "3.5 kW",
+    "5 kW",
+    "4.5 kW",
+    "2 kW"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The potential energy of a body raised to a height $h$ above the zero level is",
+   "options": [
+    "$E_p = mkh$",
+    "$E_p = 2mgh$",
+    "$E_p = m\\upsilon^2/2$",
+    "$E_p = kx^2/2$",
+    "$E_p = mgh$"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "A 0.2 kg trolley moves on a horizontal table at 5 m/s. Find the kinetic energy of the trolley.",
+   "options": [
+    "1.25 J",
+    "5 J",
+    "2.5 J",
+    "0.5 J",
+    "50 J"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "A car moves at 10 m/s. For its kinetic energy to double, the speed of the car must be",
+   "options": [
+    "$10\\sqrt{2}$ m/s",
+    "2.5 m/s",
+    "20 m/s",
+    "5 m/s",
+    "40 m/s"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Relative to the ground, a flying plane has",
+   "options": [
+    "no energy",
+    "kinetic energy",
+    "potential energy",
+    "internal energy",
+    "potential and kinetic energy"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "Using a movable pulley, a worker lifts a load to a height of 12 m, applying a force of 0.25 kN to the rope. The work done by the worker is",
+   "options": [
+    "5000 J",
+    "3000 J",
+    "4000 J",
+    "6000 J",
+    "9000 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A body falls freely; point 1 is above point 2. Compare the kinetic energies of the body at these points.",
+   "options": [
+    "$E_{k1} = E_{k2}$",
+    "$E_{k1} \\le E_{k2}$",
+    "$E_{k1} < E_{k2}$",
+    "$E_{k1} > E_{k2}$",
+    "$E_{k1} \\ge E_{k2}$"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "An elastically deformed spring has a potential energy of 2 mJ when compressed by 1 cm. The stiffness of the spring is",
+   "options": [
+    "8 N/m",
+    "40 N/m",
+    "4 N/m",
+    "0.4 N/m",
+    "80 N/m"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A stone is thrown vertically upwards at 10 m/s. Ignoring air resistance, the kinetic energy of the stone will equal its potential energy at a height of ($g = 10$ m/s²)",
+   "options": [
+    "20 m",
+    "10 m",
+    "30 m",
+    "40 m",
+    "2.5 m"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The work of deforming a body is found by the formula",
+   "options": [
+    "$A = kx^2/2$",
+    "$A = Fs\\cos\\alpha$",
+    "$A = mgh$",
+    "$A = Fs$",
+    "$A = Nt$"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "A 10 kg body moves in a straight line so that its speed changes as $\\upsilon = 2t$. Its kinetic energy at $t = 5$ s is",
+   "options": [
+    "100 J",
+    "1000 J",
+    "50 J",
+    "10 J",
+    "500 J"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The thrust of a supersonic plane at 2520 km/h is 200 kN. The power of the plane's engines is then",
+   "options": [
+    "140 kW",
+    "515 kW",
+    "140 MW",
+    "0.515 MW",
+    "338.46 W"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The potential energy of a 1.25 kg body is 25 J. The corresponding height above the zero level ($g = 10$ m/s²) is",
+   "options": [
+    "2.5 m",
+    "2 m",
+    "0.5 m",
+    "1 m",
+    "1.5 m"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A spring 20 cm long is compressed to 18 cm. The stiffness of the spring is 40 N/m. The potential energy of the compressed spring is",
+   "options": [
+    "40 mJ",
+    "8 mJ",
+    "10 mJ",
+    "4 mJ",
+    "16 mJ"
+   ],
+   "answer": "B"
+  },
+  {
+   "q": "A 20 g bullet with a horizontal speed of 600 m/s hits a wall and gets stuck in it. The internal energy of the system increased by",
+   "options": [
+    "1.8 kJ",
+    "12 kJ",
+    "6 kJ",
+    "3.6 kJ",
+    "0.6 kJ"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "The maximum kinetic energy of a body thrown at an angle to the horizontal is 2 times greater than its minimum value. The body was thrown at an angle of",
+   "options": [
+    "90°",
+    "180°",
+    "45°",
+    "30°",
+    "120°"
+   ],
+   "answer": "C"
+  },
+  {
+   "q": "The power of a car engine is 70 kW. If the car moves at 72 km/h, the traction force of its engine is",
+   "options": [
+    "5040 N",
+    "1400 N",
+    "35 kN",
+    "3500 N",
+    "972 N"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "Find the work of a force $F = 5$ N when a body moves 3 m, if the angle between $\\vec F$ and $\\vec s$ is $\\alpha = 60°$.",
+   "options": [
+    "$A = 7.5$ J",
+    "$A = 15$ J",
+    "$A = 0$",
+    "$A = 25.8$ J",
+    "$A = 12.9$ J"
+   ],
+   "answer": "A"
+  },
+  {
+   "q": "Calculate the kinetic energy of a 10 kg body moving at 36 km/h.",
+   "options": [
+    "360 J",
+    "13 960 J",
+    "5000 J",
+    "500 J",
+    "180 J"
+   ],
+   "answer": "D"
+  },
+  {
+   "q": "A 500 kg hammer falls from a height of 10 m. Find the potential energy of the hammer at a height of 4 m ($g = 10$ m/s²).",
+   "options": [
+    "2 kJ",
+    "1.25 kJ",
+    "30 kJ",
+    "50 kJ",
+    "20 kJ"
+   ],
+   "answer": "E"
+  },
+  {
+   "q": "The deformation of a spring $\\Delta l$ doubled. The potential energy of the spring increased",
+   "options": [
+    "4 times",
+    "2 times",
+    "1.5 times",
+    "0.5 times",
+    "8 times"
+   ],
+   "answer": "A"
+  }
+ ],
+ "review": {
+  "10": "The key gives B (3000 J = 250 N · 12 m). But a movable pulley gives a 2-fold loss in distance: the worker pulls 24 m of rope, so the work is 250 · 24 = 6000 J (answer D). The site uses D; a teacher should check."
+ }
+}
