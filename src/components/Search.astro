@@ -1,0 +1,79 @@
+---
+// Поиск по сайту (кнопка-лупа в шапке, клавиши «/» и Ctrl+K): темы, разделы, термины, формулы, постоянные.
+// Индекс /data/search-{язык интерфейса}.json грузится при первом открытии; формулы рисует KaTeX в браузере.
+import { yt } from '../lib/y-i18n';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const Y = yt[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label={Y.sr} hidden data-src={`${base}/data/search-${lang}.json`} data-base={`${base}/${lang}`}
+  data-y={JSON.stringify({ none: Y.srNone, load: Y.srLoad, err: Y.srErr, g: Y.srG, topic: Y.srTopic, hint: Y.srHint })}>
+  <div class="srch-b">
+    <div class="srch-in">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="srq" type="text" enterkeyhint="search" autocomplete="off" placeholder={Y.srPh} aria-label={Y.sr} />
+      <button type="button" class="lnk" id="srx" aria-label={Y.srClose}>✕</button>
+    </div>
+    <div class="srch-r" id="srr" aria-live="polite"><p class="note">{Y.srHint}</p></div>
+  </div>
+</div>
+<script>
+  import { h, fill } from '../lib/dom';
+  const box = document.getElementById('srch')!;
+  const Y = JSON.parse(box.dataset.y!);
+  const q = document.getElementById('srq') as HTMLInputElement;
+  const res = document.getElementById('srr')!;
+  type E = { k: 't' | 'h' | 'w' | 'f' | 'c'; n?: number; a?: string; s: string; x?: string; f?: string; hay?: string };
+  let idx: E[] | null = null, katex: any = null, loading: Promise<void> | null = null;
+  const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
+  // Формулу превращаем в «плоский» текст: \vec F = m\vec a → f=ma (поиск «F = ma» найдёт её).
+  const flat = (t: string) => norm(t.replace(/\\(text|mathrm)\{([^}]*)\}/g, '$2').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\s^_,]/g, ''));
+  const load = () => (loading ??= Promise.all([
+    fetch(box.dataset.src!).then(r => r.json()).then((d: E[]) => { d.forEach(e => (e.hay = norm(`${e.s} ${e.x ?? ''}`) + (e.f ? ' ' + flat(e.f) : ''))); idx = d; }),
+    import('katex').then(m => { katex = m.default; }),
+  ]).then(() => { if (q.value) run(); }).catch(() => { res.replaceChildren(h('p', { class: 'msg err' }, Y.err)); loading = null; }));
+  const open = () => { box.hidden = false; document.documentElement.classList.add('srch-on'); q.focus(); q.select(); load(); };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove('srch-on'); };
+  const tex = (s: string) => { const e = h('span', { class: 'sr-f' }); try { e.innerHTML = katex.renderToString(s, { throwOnError: false, strict: false }); } catch { e.textContent = s; } return e; };
+  const W = { t: 40, h: 20, w: 12, f: 8, c: 10 } as const;
+  function run() {
+    const s = norm(q.value.trim());
+    if (!s) { res.replaceChildren(h('p', { class: 'note' }, Y.hint)); return; }
+    if (!idx) { res.replaceChildren(h('p', { class: 'note' }, Y.load)); return; }
+    const toks = s.split(/\s+/).filter(Boolean);
+    const fq = flat(s);
+    const hits: { e: E; sc: number }[] = [];
+    for (const e of idx) {
+      const hay = e.hay!;
+      const ok = toks.every(t => hay.includes(t)) || (e.f && fq.length > 1 && flat(e.f).includes(fq));
+      if (!ok) continue;
+      const ns = norm(e.s);
+      hits.push({ e, sc: W[e.k] + (ns.startsWith(s) ? 15 : ns.includes(s) ? 8 : 0) - (e.n ?? 0) / 100 - (e.f ? e.f.length / 40 : 0) });
+    }
+    if (!hits.length) { res.replaceChildren(h('p', { class: 'note' }, Y.none)); return; }
+    hits.sort((a, b) => b.sc - a.sc);
+    const groups: Record<string, E[]> = {};
+    for (const { e } of hits) { const g = (groups[e.k] ??= []); if (g.length < (e.k === 'f' ? 8 : 6)) g.push(e); }
+    const href = (e: E) => e.k === 'c' ? '' : `${box.dataset.base}/${e.n}/${e.a ? '#' + encodeURIComponent(e.a) : ''}`;
+    res.replaceChildren(...(['t', 'h', 'w', 'f', 'c'] as const).filter(k => groups[k]).map(k => h('section', { class: 'sr-g' },
+      h('h3', {}, Y.g[k]),
+      ...groups[k].map(e => {
+        const meta = e.n ? h('span', { class: 'sr-n' }, fill(Y.topic, { n: e.n })) : null;
+        const body = e.k === 'f' ? [tex(e.f!), e.s ? h('small', {}, e.s) : null] : [h('b', {}, e.s), e.x ? h('small', {}, e.x) : null];
+        return e.k === 'c' ? h('div', { class: 'sr-i' }, ...body) : h('a', { class: 'sr-i', href: href(e), onclick: close }, meta, ...body);
+      }))));
+  }
+  let tm: ReturnType<typeof setTimeout> | undefined;
+  q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 120); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); res.querySelector<HTMLAnchorElement>('a.sr-i')?.click(); } });
+  document.getElementById('srx')!.addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.getElementById('srl')?.addEventListener('click', open);
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !box.hidden) close();
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as Element)?.tagName) || (e.target as HTMLElement)?.isContentEditable;
+    if (box.hidden && document.getElementById('srl') && !document.getElementById('srl')!.hidden && ((e.key === '/' && !typing) || (e.key === 'k' && (e.ctrlKey || e.metaKey)))) { e.preventDefault(); open(); }
+  });
+</script>
