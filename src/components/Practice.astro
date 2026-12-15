@@ -2,6 +2,7 @@
 import { inline, rich } from '../lib/rich';
 import { t, type Lang } from '../lib/topics';
 import { xt } from '../lib/x-i18n';
+import { ladder } from '../lib/ladder';
 interface Item { type: 'choice' | 'num'; q: string; options?: string[]; answer: number; unit?: string; tol?: number; hint?: string; why: string; fig?: string }
 interface Props { data: { items: Item[] }; lang: Lang; storeKey: string; testHref: string }
 const { data, lang, storeKey, testHref } = Astro.props;
@@ -11,9 +12,11 @@ const rep = JSON.stringify({ rep: X.rep, repPh: X.repPh, repSend: X.repSend, rep
 const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const items = data.items;
+const lads = items.map((it, i) => ladder(it as any, i));
+const lv = JSON.stringify({ btn: X.lvBtn, idea: X.lvIdea, f: X.lvF, sub: X.lvSub, sol: X.lvSol, next: X.stNext });
 ---
 <div class="tlayout">
-<div class="prac" data-store={storeKey} data-rep={rep} data-total={items.length} data-ok={L.pOk} data-no={L.pNo} data-nan={L.pNan}>
+<div class="prac" data-store={storeKey} data-rep={rep} data-lv={lv} data-total={items.length} data-ok={L.pOk} data-no={L.pNo} data-nan={L.pNan}>
   <div class="qbar"><span>{L.pDone}: <b class="cnt">0</b><b>{L.of}{items.length}</b></span><span class="mut">{L.pNote}</span></div>
   {items.map((it, i) => (
     <section class={`q pq k-${it.type}`} id={`p${i + 1}`} data-i={i} data-ans={it.answer} data-tol={it.tol ?? 0.02}>
@@ -35,9 +38,17 @@ const items = data.items;
         </form>
       )}
       <p class="fb"></p>
-      <div class="pq-more">
-        {it.hint && <details class="hint"><summary>{L.pHint}</summary><div set:html={rich(it.hint)} /></details>}
-        <details class="why"><summary>{L.pWhy}</summary><div set:html={rich(it.why)} /></details>
+      <div class="pq-more lad" data-half={lads[i].half?.join(',')}>
+        <button type="button" class="hbtn"></button>
+        {(lads[i].idea || lads[i].half) && <div class="lv" data-k="idea" hidden>{lads[i].idea && <div set:html={lads[i].idea} />}{lads[i].half && <p class="mut">{X.half}</p>}</div>}
+        {lads[i].formula && <div class="lv" data-k={lads[i].fLabel} hidden><b class="lvt">{lads[i].fLabel === 'sub' ? X.subT : X.fT}</b><div set:html={lads[i].formula} /></div>}
+        <div class="lv why" data-k="sol" hidden>
+          <b class="lvt">{lads[i].steps.length >= 3 ? X.solSteps : X.solT}</b>
+          {lads[i].steps.length >= 3 ? (<>
+            <ol class="steps">{lads[i].steps.map((st, k) => <li hidden={k > 0} set:html={st} />)}</ol>
+            <div class="stb"><button type="button" class="btn ghost snext"></button><button type="button" class="lnk sall">{X.stAll}</button></div>
+          </>) : <div set:html={lads[i].steps.join('')} />}
+        </div>
       </div>
     </section>
   ))}
@@ -84,6 +95,42 @@ const items = data.items;
       save(store, { done: [...done], total, at: Date.now() });
       if (done.size === total) { res.hidden = false; res.querySelector('.big')!.textContent = `${total}/${total}`; }
     };
+    // Подсказки по уровням: каждое нажатие открывает следующий уровень; решение — по шагам.
+    const LV = JSON.parse(box.dataset.lv!);
+    const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+    const stepUpd = (q: HTMLElement) => {
+      const li = [...q.querySelectorAll<HTMLElement>('.steps li')];
+      const k = li.filter(x => !x.hidden).length;
+      const nb = q.querySelector<HTMLButtonElement>('.snext');
+      if (nb) { nb.textContent = fill(LV.next, { k: k + 1, n: li.length }); q.querySelector<HTMLElement>('.stb')!.hidden = k >= li.length; }
+    };
+    const lvUpd = (q: HTMLElement) => {
+      const lv = [...q.querySelectorAll<HTMLElement>('.lv')];
+      const k = lv.filter(x => !x.hidden).length;
+      const b = q.querySelector<HTMLButtonElement>('.hbtn')!;
+      b.hidden = k >= lv.length;
+      if (!b.hidden) b.textContent = '💡 ' + fill(LV.btn, { k: k + 1, n: lv.length, name: LV[lv[k].dataset.k!] });
+    };
+    const half = (q: HTMLElement) => {
+      const h = q.querySelector<HTMLElement>('.lad')!.dataset.half;
+      if (h && !q.classList.contains('right')) h.split(',').forEach(j => { const inp = q.querySelectorAll<HTMLInputElement>('input')[Number(j)]; inp.disabled = true; inp.parentElement!.classList.add('gone'); });
+    };
+    const openAll = (q: HTMLElement) => {
+      q.querySelector<HTMLElement>('.lv.why')!.hidden = false;
+      q.querySelectorAll<HTMLElement>('.steps li').forEach(x => (x.hidden = false));
+      q.querySelector<HTMLElement>('.hbtn')!.hidden = true; stepUpd(q);
+    };
+    box.querySelectorAll<HTMLElement>('.pq').forEach(q => {
+      lvUpd(q); stepUpd(q);
+      q.querySelector('.hbtn')!.addEventListener('click', () => {
+        const nx = [...q.querySelectorAll<HTMLElement>('.lv')].find(x => x.hidden);
+        if (!nx) return;
+        nx.hidden = false; if (nx.dataset.k === 'idea') half(q);
+        lvUpd(q);
+      });
+      q.querySelector('.snext')?.addEventListener('click', () => { const n = [...q.querySelectorAll<HTMLElement>('.steps li')].find(x => x.hidden); if (n) n.hidden = false; stepUpd(q); });
+      q.querySelector('.sall')?.addEventListener('click', () => openAll(q));
+    });
     const mark = (q: HTMLElement, ok: boolean) => {
       const i = Number(q.dataset.i);
       q.classList.toggle('right', ok); q.classList.toggle('wrong', !ok);
@@ -91,7 +138,7 @@ const items = data.items;
       const fb = q.querySelector<HTMLElement>('.fb')!;
       fb.textContent = ok ? `✓ ${box.dataset.ok}` : `✗ ${box.dataset.no}`;
       if (!ok && cl) addMist([mKey('p', cl, Number(tn), i)]); // в «Работу над ошибками»
-      if (ok) { done.add(i); q.querySelector<HTMLDetailsElement>('.why')!.open = true; upd(); }
+      if (ok) { done.add(i); openAll(q); upd(); }
     };
     box.querySelectorAll<HTMLElement>('.pq').forEach(q => {
       const i = Number(q.dataset.i);
