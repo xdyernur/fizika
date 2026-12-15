@@ -8,6 +8,7 @@ import '../acc.css';
 import '@fontsource-variable/nunito';
 import '../skins.css';
 import { at } from '../lib/acc-i18n';
+import { st } from '../lib/set-i18n';
 import AiChat from '../components/AiChat.astro';
 import Calc from '../components/Calc.astro';
 import { t, type Lang } from '../lib/topics';
@@ -16,14 +17,16 @@ import { authEnabled } from '../lib/firebase-config';
 // calc: калькулятор (по умолчанию там же, где Aqyl AI; на тесте включён отдельно).
 // gate: страница только для вошедших (все, кроме страницы входа). Без входа — сразу на /login/?next=…
 // topic: номер темы. Темы 2–30 открыты только с полным доступом (разрешение админа или класс учителя); тема 1 — всем вошедшим.
+// cl: язык содержимого страницы темы (теория, тренировка, тест), если он задан; иначе = lang. См. lib/langs.ts.
 // skin: оформление страницы — 'a' яркое (главная), 'b' спокойное (вход и регистрация), без него — обычное.
-interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number; calc?: boolean; skin?: 'a' | 'b' }
-const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0, calc = ai !== false, skin } = Astro.props;
+interface Props { lang: Lang; title: string; altPath: string; nav?: 'topics' | ''; ai?: number | false; gate?: boolean; topic?: number; calc?: boolean; skin?: 'a' | 'b'; cl?: Lang }
+const { lang, title, altPath, nav = 'topics', ai = 0, gate: gateProp = true, topic = 0, calc = ai !== false, skin, cl } = Astro.props;
 const lock = gateProp && authEnabled && topic > 1;
 const gate = gateProp && authEnabled;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
 const A = at[lang];
+const S = st[lang];
 ---
 <!doctype html>
 <html lang={lang} data-skin={skin}>
@@ -50,6 +53,16 @@ const A = at[lang];
       if (!who) { document.documentElement.style.visibility = 'hidden'; location.replace(login + '?next=' + encodeURIComponent(location.pathname + location.hash)); }
     })();
   </script>}
+  {cl && <script is:inline define:vars={{ ui: lang, cl, base }}>
+    // Язык тем / тестов выбран в настройках отдельно — сразу открываем страницу на нужном языке.
+    (function () {
+      var l = {}; try { l = JSON.parse(localStorage.getItem('fz-langs') || '{}') || {}; } catch (e) {}
+      var m = /\/(\d+)\/(?:(?:kk|ru)\/)?(practice\/|test\/)?$/.exec(location.pathname); if (!m) return;
+      var kind = m[2] || '', want = kind === 'test/' ? l.ts : l.th;
+      if (want !== 'kk' && want !== 'ru') want = ui;
+      if (want !== cl) { document.documentElement.style.visibility = 'hidden'; location.replace(base + '/' + ui + '/' + m[1] + '/' + (want !== ui ? want + '/' : '') + kind + location.search + location.hash); }
+    })();
+  </script>}
   {lock && <script is:inline>
     // Доступа ещё нет (ждёт разрешения) — тема закрыта сразу, до показа. Неизвестно — «Подождите…», пока проверяем.
     (function () {
@@ -73,6 +86,12 @@ const A = at[lang];
       </nav>
       <a class="accl" id="adml" href={`${base}/${lang}/admin/`} hidden>{A.admin}</a>
       <a class="accl" id="accl" href={`${base}/${lang}/login/`} data-home={`${base}/${lang}`} data-cab={A.cabinet} data-tch={A.teacherPanel}>{A.login}</a>
+      <a class="thm icb" id="helpl" href={`${base}/${lang}/help/`} title={S.help} aria-label={S.help}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg>
+      </a>
+      <a class="thm icb" id="setl" href={`${base}/${lang}/settings/`} title={S.settings} aria-label={S.settings} hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
       <button type="button" class="thm" id="thm" aria-label={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'} title={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'}>
         <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -106,26 +125,21 @@ const A = at[lang];
   <script>
     import { load, save } from '../lib/store';
     import { startStudyTimer } from '../lib/studytime';
+    import { fixTopicUrl } from '../lib/langs';
+    import { applyTheme, setThemePref, watchDeviceTheme, type Theme } from '../lib/theme';
     startStudyTimer(); // время учёбы: только пока сайт на экране и человек им пользуется
-    // Переключатель темы: запоминаем выбор; без выбора следуем за настройкой устройства.
-    const setTheme = (t: string) => {
-      document.documentElement.dataset.theme = t;
-      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = t === 'dark' ? '#131B29' : '#FFFFFF';
-      const b = document.getElementById('thm'); if (b) b.setAttribute('aria-pressed', String(t === 'dark'));
-      document.dispatchEvent(new CustomEvent('fz-theme', { detail: t })); // холсты анимаций перерисовываются
-    };
-    setTheme(document.documentElement.dataset.theme || 'light');
-    document.getElementById('thm')?.addEventListener('click', () => {
-      const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('fz-theme', t); } catch {}
-      setTheme(t);
-    });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      let saved = null; try { saved = localStorage.getItem('fz-theme'); } catch {}
-      if (!saved) setTheme(e.matches ? 'dark' : 'light');
-    });
+    // Переключатель темы: запоминаем выбор; без выбора следуем за настройкой устройства (см. lib/theme.ts).
+    applyTheme((document.documentElement.dataset.theme as Theme) || 'light');
+    document.getElementById('thm')?.addEventListener('click', () => setThemePref(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+    watchDeviceTheme();
     document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a =>
       a.addEventListener('click', () => save('lang', a.dataset.lang!)));
+    // Ссылки на темы ведут на выбранный в настройках язык тем и тестов (и те, что появятся на странице позже).
+    const fix = (a: HTMLAnchorElement) => { if (a.origin !== location.origin) return; const p = fixTopicUrl(a.pathname, BASE); if (p && p !== a.pathname) a.pathname = p; };
+    const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+    document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(fix);
+    for (const ev of ['pointerdown', 'click', 'keydown'] as const)
+      document.addEventListener(ev, e => { const a = (e.target as Element | null)?.closest?.('a[href]'); if (a) fix(a as HTMLAnchorElement); }, true);
     // Ссылка «Войти» / «Мой кабинет» в шапке (по метке входа, без загрузки Firebase).
     const acc = document.getElementById('accl') as HTMLAnchorElement | null;
     const who = load('fz-who');
@@ -170,6 +184,11 @@ const A = at[lang];
         } catch { if (who.ok !== true) show(false); }
       })();
     }
+    // «Настройки» — только вошедшим; кнопка текущей страницы подсвечена.
+    const setl = document.getElementById('setl');
+    if (setl && who) setl.hidden = false;
+    for (const [id, re] of [['setl', /\/settings\/$/], ['helpl', /\/help\/$/]] as const)
+      if (re.test(location.pathname)) document.getElementById(id)?.classList.add('on');
     const adm = document.getElementById('adml');
     if (adm && who?.admin) { adm.hidden = false; if (/\/admin\/$/.test(location.pathname)) adm.classList.add('on'); }
   </script>

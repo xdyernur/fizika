@@ -1,21 +1,10 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Quiz from '../../../components/Quiz.astro';
-import TopicHead from '../../../components/TopicHead.astro';
-import { topics, t, pad, type Lang } from '../../../lib/topics';
-const tests = import.meta.glob('../../../data/tests/*.json', { eager: true }) as Record<string, any>;
+// Тест темы. Язык содержимого = языку интерфейса; другой язык содержимого — в папке [cl]/.
+import Page from '../../../components/pages/TestPage.astro';
+import { topics, type Lang } from '../../../lib/topics';
 export function getStaticPaths() {
   return topics.filter(x => x.ready).flatMap(x => (['kk', 'ru'] as const).map(lang => ({ params: { lang, topic: String(x.n) } })));
 }
 const lang = Astro.params.lang as Lang;
-const n = Number(Astro.params.topic);
-const tp = topics.find(x => x.n === n)!;
-const L = t[lang];
-const data = tests[`../../../data/tests/${pad(n)}-${lang}.json`].default;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base lang={lang} topic={n} title={`${L.test}: ${tp[lang]}`} altPath={`${n}/test/`} ai={false} calc>
-  <div class="pbar" slot="bar"><i id="ansBar"></i></div>
-  <TopicHead lang={lang} n={n} tab="test" />
-  <Quiz data={data} lang={lang} storeKey={`result-${lang}-${n}`} />
-</Base>
+<Page lang={lang} cl={lang} n={Number(Astro.params.topic)} />

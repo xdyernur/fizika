@@ -1,0 +1,11 @@
+---
+// Тренировка темы на другом языке содержимого: /{интерфейс}/{тема}/{язык содержимого}/…
+import Page from '../../../../components/pages/PracticePage.astro';
+import { topics, type Lang } from '../../../../lib/topics';
+export function getStaticPaths() {
+  const sets = import.meta.glob('../../../../data/practice/*.json', { eager: true }) as Record<string, any>;
+  return topics.filter(x => x.ready).flatMap(x => ([['kk', 'ru'], ['ru', 'kk']] as const).filter(([, cl]) => !!sets[`../../../../data/practice/${String(x.n).padStart(2, '0')}-${cl}.json`]).map(([lang, cl]) => ({ params: { lang, cl, topic: String(x.n) } })));
+}
+const lang = Astro.params.lang as Lang, cl = Astro.params.cl as Lang;
+---
+<Page lang={lang} cl={cl} n={Number(Astro.params.topic)} />
