@@ -5,6 +5,8 @@ import SecIcon from '../../components/SecIcon.astro';
 import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { xt } from '../../lib/x-i18n';
+import { et } from '../../lib/exam-i18n';
+const E = et[Astro.params.lang as 'kk' | 'ru'];
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
@@ -92,6 +94,11 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       <h2 id="mistT">{X.mist}</h2>
       <p class="note" id="mistP">{X.mistNone}</p>
       <span class="btn or" id="mistB" hidden>{X.mistGo} →</span>
+    </a>
+    <a class="panel mine-x" href={`${base}/${lang}/exam/`}>
+      <h2>⏱ {E.exam}</h2>
+      <p class="note">{E.homeP}</p>
+      <span class="btn">{E.homeB} →</span>
     </a>
   </section>
 

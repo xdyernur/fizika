@@ -214,6 +214,24 @@ service cloud.firestore {
         allow delete: if isAdmin()
           || ((isMe(uid) || isTeacherOf(code)) && usedDelta(classDoc(code).teacherId) == -1 && seatIsFor(code, uid));
       }
+
+      // «Вопрос учителю» под темой: задаёт ученик класса, отвечает учитель класса, читают все ученики класса и учитель.
+      match /qs/{id} {
+        allow read: if (signedIn() && exists(memberPath(code, request.auth.uid))) || isTeacherOf(code) || isAdmin();
+        allow create: if signedIn() && exists(memberPath(code, request.auth.uid))
+          && request.resource.data.keys().hasOnly(['n', 'text', 'uid', 'name', 'at', 'open'])
+          && request.resource.data.uid == request.auth.uid && request.resource.data.open == true
+          && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 30
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+          && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          && request.resource.data.at is int;
+        allow update: if isTeacherOf(code)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['a', 'aBy', 'aAt', 'open'])
+          && request.resource.data.a is string && request.resource.data.a.size() > 0 && request.resource.data.a.size() <= 2000
+          && request.resource.data.aBy is string && request.resource.data.aBy.size() <= 60
+          && request.resource.data.aAt is int && request.resource.data.open == false;
+        allow delete: if isTeacherOf(code) || isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      }
     }
   }
 }

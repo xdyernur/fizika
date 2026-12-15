@@ -4,6 +4,7 @@ import { topics, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
+import { et } from '../../lib/exam-i18n';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
@@ -17,9 +18,15 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
       {authEnabled ? <p>{A.wait}</p> : <><h1>{A.soonT}</h1><p class="note">{A.soonP}</p></>}
     </div>
   </div>
+  <section class="panel askbox ask-inbox" id="inbox" data-e={JSON.stringify(et[lang])} data-ui={lang} data-base={`${base}/${lang}`}>
+    <h2>💬 {et[lang].tQ}</h2><p class="note">{et[lang].tQLead}</p>
+    <div class="ask-in"><p class="note">{et[lang].askLoad}</p></div>
+  </section>
 </Base>
 
 <script>
+  import { askUi } from '../../lib/askui';
+  if (document.getElementById('inbox')) askUi(document.getElementById('inbox')!, 'inbox');
   import { h, fill, busy, errText } from '../../lib/dom';
   import { pad } from '../../lib/topics';
   import { lastDays, fmtDur } from '../../lib/studytime';

@@ -1,0 +1,18 @@
+---
+// «Вопрос учителю» под темой: свёрнутый блок, вопросы грузятся только при открытии (меньше чтений из Firestore).
+import { et } from '../lib/exam-i18n';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang; n: number }
+const { lang, n } = Astro.props;
+const E = et[lang];
+---
+<details class="askbox" data-n={n} data-e={JSON.stringify(E)} data-ui={lang}>
+  <summary>💬 {E.askT}</summary>
+  <div class="ask-in"><p class="note">{E.askLoad}</p></div>
+</details>
+<script>
+  import { askUi } from '../lib/askui';
+  document.querySelectorAll<HTMLDetailsElement>('.askbox').forEach(box => {
+    box.addEventListener('toggle', () => { if (box.open && !box.dataset.done) { box.dataset.done = '1'; askUi(box, 'topic'); } });
+  });
+</script>

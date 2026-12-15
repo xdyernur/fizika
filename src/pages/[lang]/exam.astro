@@ -1,0 +1,251 @@
+---
+// Режим «Экзамен»: вопросы вперемешку из тестов выбранных тем (или пробный вариант), таймер, разбор в конце.
+// Идущий экзамен хранится в localStorage `fz-exam` (можно перезагрузить страницу), история — `fz-exams`.
+import Base from '../../layouts/Base.astro';
+import { topics, sections, t, type Lang } from '../../lib/topics';
+import { xt } from '../../lib/x-i18n';
+import { et } from '../../lib/exam-i18n';
+import { variants } from '../../lib/variants';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const L = t[lang];
+const E = et[lang];
+const X = xt[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
+const vlist = variants.map(v => ({ id: v.id, title: v.title[lang], lang: v.lang, minutes: v.minutes, q: v.questions.length }));
+const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+---
+<Base lang={lang} title={E.exam} altPath="exam/" ai={false} calc={true}>
+  <div class="page exam" id="exam" data-e={JSON.stringify({ ...E, mist: X.mist })} data-names={JSON.stringify(names)} data-data={`${base}/data`} data-base={`${base}/${lang}`} data-ui={lang}>
+    <section id="setup">
+      <h1>{E.exam}</h1>
+      <p class="mlead">{E.examLead}</p>
+      <div class="panel warm" id="resumeBox" hidden><b>{E.resume}</b> <button type="button" class="btn" id="resumeB">{E.resumeB} →</button></div>
+      <p class="msg" id="lockNote" hidden>{E.locked}</p>
+      <div class="panel">
+        <h2>{E.mixT}</h2>
+        <div class="ex-row"><span class="ex-l">{E.lang}</span>
+          <div class="chips" id="clChips"><button type="button" class="chip" data-cl="kk">ҚАЗ</button><button type="button" class="chip" data-cl="ru">РУС</button></div></div>
+        <div class="ex-row"><span class="ex-l">{E.topicsT}</span>
+          <div class="chips"><button type="button" class="chip" id="tAll">{E.all}</button><button type="button" class="chip" id="tNone">{E.none}</button></div></div>
+        <div class="ex-secs">
+          {sections.map(s => (
+            <fieldset class="ex-sec"><legend><label><input type="checkbox" class="secAll" data-s={s.id} /> {s[lang]}</label></legend>
+              {topics.filter(x => x.n >= s.from && x.n <= s.to).map(x => (
+                <label class="ex-t"><input type="checkbox" class="tp" value={x.n} data-s={s.id} checked /> <b>{x.n}</b> <span>{x[lang]}</span></label>
+              ))}
+            </fieldset>
+          ))}
+        </div>
+        <div class="ex-row">
+          <label class="ex-l" for="cnt">{E.count}</label>
+          <select id="cnt">{[10, 20, 30, 40, 50].map(n => <option value={n} selected={n === 20}>{n}</option>)}</select>
+          <label class="ex-l" for="tm">{E.time}</label>
+          <select id="tm"><option value="auto" data-auto={E.auto}></option>{[15, 30, 45, 60, 90].map(m => <option value={m}>{fill(E.min, { m })}</option>)}<option value="0">{E.noTime}</option></select>
+        </div>
+        <p class="msg err" id="setErr" hidden></p>
+        <button type="button" class="btn or" id="go">{E.start} →</button>
+      </div>
+      <div class="panel">
+        <h2>{E.varT}</h2>
+        {vlist.length ? (
+          <div class="ex-vars">{vlist.map(v => (
+            <div class="ex-var"><div><b>{v.title}</b><span class="mut">{v.lang === 'kk' ? 'ҚАЗ' : 'РУС'} · {fill(E.varQ, { q: v.q, m: v.minutes })}</span></div>
+              <button type="button" class="btn ghost vgo" data-id={v.id} data-t={v.title} data-cl={v.lang} data-m={v.minutes}>{E.varGo} →</button></div>
+          ))}</div>
+        ) : <p class="note">{E.varNone}</p>}
+      </div>
+      <div class="panel"><h2>{E.hist}</h2><div id="hist"><p class="note">{E.histNone}</p></div></div>
+    </section>
+
+    <section id="run" hidden>
+      <div class="qbar ex-bar"><span>{E.answered}: <b id="nAns">0</b><b id="nAll"></b></span>
+        <span class="ex-timer" id="timerBox">⏱ {E.left}: <b id="timer"></b></span>
+        <button type="button" class="btn" id="fin">{E.finish}</button></div>
+      <p class="msg" id="finNote" hidden></p>
+      <div class="tlayout"><div id="qs" class="ex-qs"></div>
+        <aside class="qside"><div class="qnav"><h2 id="runT"></h2><div class="qgrid" id="grid"></div></div></aside></div>
+    </section>
+
+    <section id="done" hidden>
+      <div class="res"><span class="big" id="score"></span><span class="lbl" id="resLbl">{E.resT}</span><span class="lbl" id="resTime"></span></div>
+      <div class="panel"><h2>{E.byTopic}</h2><div id="byTopic" class="ex-bt"></div></div>
+      <div class="ex-acts"><button type="button" class="btn or" id="again">{E.again}</button><a class="btn ghost" href={`${base}/${lang}/mistakes/`}>{E.toMist} →</a></div>
+      <h2>{E.review}</h2>
+      <div id="rev" class="ex-qs"></div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { h, fill } from '../../lib/dom';
+  import { load, save } from '../../lib/store';
+  import { getLangs } from '../../lib/langs';
+  import { addMist, mKey } from '../../lib/mine';
+  const app = document.getElementById('exam')!;
+  const E = JSON.parse(app.dataset.e!);
+  const names = JSON.parse(app.dataset.names!);
+  const ui = app.dataset.ui!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const RUN = 'fz-exam', HIST = 'fz-exams';
+  const letters = 'ABCDE';
+  interface Q { q: string; o: string[]; a: number; fig?: string; why?: string; n?: number; i?: number }
+  interface Run { title: string; cl: string; qs: Q[]; ans: (number | null)[]; start: number; end: number; over?: number }
+  const html = (tag: 'div' | 'span', cls: string, s: string) => { const e = h(tag, { class: cls }); e.innerHTML = s; return e; };
+  const show = (id: string) => ['setup', 'run', 'done'].forEach(x => ($(x).hidden = x !== id));
+  const full = load('fz-who')?.ok !== false;
+
+  // ---------- Настройка ----------
+  let cl = getLangs().ts || ui;
+  const clChips = [...document.querySelectorAll<HTMLButtonElement>('#clChips .chip')];
+  const setCl = (v: string) => { cl = v; clChips.forEach(c => c.classList.toggle('on', c.dataset.cl === v)); };
+  clChips.forEach(c => c.addEventListener('click', () => setCl(c.dataset.cl!)));
+  setCl(cl);
+  const tps = [...document.querySelectorAll<HTMLInputElement>('.tp')];
+  const secs = [...document.querySelectorAll<HTMLInputElement>('.secAll')];
+  const syncSecs = () => secs.forEach(s => { const m = tps.filter(t => t.dataset.s === s.dataset.s && !t.disabled); s.checked = m.length > 0 && m.every(t => t.checked); s.indeterminate = !s.checked && m.some(t => t.checked); });
+  tps.forEach(t => t.addEventListener('change', syncSecs));
+  secs.forEach(s => s.addEventListener('change', () => { tps.filter(t => t.dataset.s === s.dataset.s && !t.disabled).forEach(t => (t.checked = s.checked)); syncSecs(); }));
+  $('tAll').addEventListener('click', () => { tps.forEach(t => (t.checked = !t.disabled)); syncSecs(); });
+  $('tNone').addEventListener('click', () => { tps.forEach(t => (t.checked = false)); syncSecs(); });
+  if (!full) {
+    // До одобрения открыта только тема 1 (как и на страницах тем).
+    $('lockNote').hidden = false;
+    tps.forEach(t => { if (t.value !== '1') { t.checked = false; t.disabled = true; } });
+    document.querySelectorAll<HTMLButtonElement>('.vgo').forEach(b => (b.disabled = true));
+  }
+  syncSecs();
+  const tm = $('tm') as HTMLSelectElement, cnt = $('cnt') as HTMLSelectElement;
+  const autoMin = () => Math.ceil(Number(cnt.value) * 1.5);
+  const updAuto = () => { tm.options[0].textContent = fill(tm.options[0].dataset.auto!, { m: autoMin() }); };
+  cnt.addEventListener('change', updAuto); updAuto();
+
+  const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const err = (s: string) => { $('setErr').textContent = s; $('setErr').hidden = !s; };
+  const begin = (title: string, lang: string, qs: Q[], minutes: number) => {
+    const now = Date.now();
+    run = { title, cl: lang, qs, ans: qs.map(() => null), start: now, end: minutes ? now + minutes * 60000 : 0 };
+    save(RUN, run); start();
+  };
+  $('go').addEventListener('click', async () => {
+    const sel = tps.filter(t => t.checked).map(t => Number(t.value));
+    if (!sel.length) return err(E.pickOne);
+    err(''); const b = $('go') as HTMLButtonElement; b.disabled = true; b.textContent = E.loading;
+    try {
+      // Поровну из каждой темы: по кругу берём случайные вопросы из перемешанных тестов.
+      const sets = await Promise.all(sel.map(n => fetch(`${app.dataset.data}/${cl}/${n}.json`).then(r => { if (!r.ok) throw 0; return r.json(); })
+        .then(d => shuffle(d.t.map((q: any, i: number) => ({ q: q.q, o: q.o, a: q.a, fig: q.fig, n, i }))))));
+      shuffle(sets); const want = Number(cnt.value), qs: Q[] = [];
+      for (let k = 0; qs.length < want && sets.some(s => s.length); k++) { const s = sets[k % sets.length]; if (s.length) qs.push(s.pop()); }
+      const min = tm.value === 'auto' ? autoMin() : Number(tm.value);
+      begin(E.mixT, cl, shuffle(qs), min);
+    } catch { err(E.loadErr); }
+    b.disabled = false; b.textContent = E.start + ' →';
+  });
+  document.querySelectorAll<HTMLButtonElement>('.vgo').forEach(b => b.addEventListener('click', async () => {
+    err('');
+    try {
+      const qs = await fetch(`${app.dataset.data}/variants/${b.dataset.id}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+      begin(b.dataset.t!, b.dataset.cl!, qs, Number(b.dataset.m));
+    } catch { err(E.loadErr); }
+  }));
+
+  // ---------- История ----------
+  const fmt = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
+  const hist = () => {
+    const H: any[] = load(HIST) || [];
+    if (!H.length) return;
+    $('hist').replaceChildren(h('ul', { class: 'ex-hist' }, ...H.slice(0, 8).map(x =>
+      h('li', {}, h('b', {}, `${x.ok}/${x.total}`), ` · ${Math.round((x.ok / x.total) * 100)}% · ${x.title} · ${x.cl === 'kk' ? 'ҚАЗ' : 'РУС'} · `,
+        h('span', { class: 'mut' }, new Date(x.at).toLocaleDateString(ui === 'kk' ? 'kk-KZ' : 'ru-RU'))))));
+  };
+
+  // ---------- Экзамен ----------
+  let run: Run | null = load(RUN);
+  let tick: ReturnType<typeof setInterval> | undefined;
+  let sure = false;
+  const nav = () => [...$('grid').querySelectorAll('a')];
+  const updCount = () => {
+    const n = run!.ans.filter(x => x !== null).length;
+    $('nAns').textContent = String(n);
+    nav().forEach((a, i) => a.classList.toggle('ans', run!.ans[i] !== null));
+  };
+  const qCard = (q: Q, i: number, total: number) => {
+    const card = h('fieldset', { class: 'q', id: `e${i + 1}`, lang: run!.cl });
+    const lg = h('legend', {}, h('span', { class: 'qn' }, `${i + 1} / ${total}`)); lg.append(html('span', '', q.q)); card.append(lg);
+    if (q.fig) card.append(html('div', 'fig', q.fig));
+    return card;
+  };
+  function start() {
+    const r = run!; sure = false; $('finNote').hidden = true;
+    $('runT').textContent = r.title; $('nAll').textContent = `/${r.qs.length}`;
+    $('grid').replaceChildren(...r.qs.map((_, i) => h('a', { href: `#e${i + 1}` }, String(i + 1))));
+    $('qs').replaceChildren(...r.qs.map((q, i) => {
+      const card = qCard(q, i, r.qs.length);
+      const opts = h('div', { class: 'opts' }, ...q.o.map((o, j) => h('label', { class: 'opt' },
+        h('input', { type: 'radio', name: `e${i}`, value: j, checked: r.ans[i] === j }), h('span', { class: 'L' }, letters[j]), html('span', '', o))));
+      opts.addEventListener('change', e => { r.ans[i] = Number((e.target as HTMLInputElement).value); save(RUN, r); updCount(); });
+      card.append(opts); return card;
+    }));
+    updCount(); show('run'); scrollTo(0, 0);
+    clearInterval(tick);
+    $('timerBox').hidden = !r.end;
+    if (r.end) {
+      const t = () => { const left = r.end - Date.now(); $('timer').textContent = fmt(left); $('timerBox').classList.toggle('low', left < 60000); if (left <= 0) finish(true); };
+      t(); tick = setInterval(t, 1000);
+    }
+  }
+  $('fin').addEventListener('click', () => {
+    const k = run!.ans.filter(x => x === null).length;
+    if (k && !sure) { sure = true; $('finNote').textContent = fill(E.sure, { k }); $('finNote').hidden = false; return; }
+    finish(false);
+  });
+  function finish(timeUp: boolean) {
+    clearInterval(tick);
+    const r = run!;
+    r.over = Math.min(Date.now(), r.end || Infinity);
+    const ok = r.qs.filter((q, i) => r.ans[i] === q.a).length;
+    // Ошибки из тестов тем — в «Работу над ошибками».
+    const miss = r.qs.flatMap((q, i) => (r.ans[i] !== q.a && q.n && q.i != null ? [mKey('t', r.cl, q.n, q.i)] : []));
+    if (miss.length) addMist(miss);
+    const H: any[] = load(HIST) || [];
+    H.unshift({ ok, total: r.qs.length, title: r.title, cl: r.cl, at: r.over, ms: r.over - r.start });
+    save(HIST, H.slice(0, 20));
+    localStorage.removeItem(RUN);
+    review(r, ok, timeUp);
+  }
+  function review(r: Run, ok: number, timeUp: boolean) {
+    $('score').textContent = `${ok}/${r.qs.length} · ${Math.round((ok / r.qs.length) * 100)}%`;
+    $('resLbl').textContent = (timeUp ? E.timeUp + ' ' : '') + E.resT;
+    $('resTime').textContent = fill(E.resTime, { t: fmt(r.over! - r.start) });
+    const by: Record<string, [number, number]> = {};
+    r.qs.forEach((q, i) => { const k = String(q.n ?? '—'); by[k] ??= [0, 0]; by[k][1]++; if (r.ans[i] === q.a) by[k][0]++; });
+    $('byTopic').replaceChildren(...Object.entries(by).sort((a, b) => Number(a[0]) - Number(b[0])).map(([n, [a, b]]) => {
+      const p = Math.round((a / b) * 100);
+      return h('div', { class: 'ex-btr' }, h('span', { class: 'ex-btn' }, n === '—' ? '—' : `${n}. ${names[n]?.[r.cl] ?? ''}`),
+        h('span', { class: 'ex-btb' }, h('i', { style: `width:${p}%`, class: p >= 60 ? 'g' : 'o' })), h('b', {}, `${a}/${b}`));
+    }));
+    $('rev').replaceChildren(...r.qs.map((q, i) => {
+      const card = qCard(q, i, r.qs.length);
+      const me = r.ans[i], good = me === q.a;
+      card.classList.add(good ? 'right' : 'wrong');
+      card.append(h('div', { class: 'opts' }, ...q.o.map((o, j) => {
+        const l = h('label', { class: `opt${j === q.a ? ' correct' : ''}${j === me && !good ? ' bad' : ''}` }, h('span', { class: 'L' }, letters[j])); l.append(html('span', '', o)); return l;
+      })));
+      card.append(h('p', { class: 'fb' }, `${good ? '✓' : '✗'} ${me === null ? E.noAns : fill(E.your, { a: letters[me] })}${good ? '' : ' · ' + fill(E.right, { a: letters[q.a] })}`));
+      if (q.n) card.append(h('p', { class: 'mut ex-from' }, fill(E.fromT, { n: q.n, i: (q.i ?? 0) + 1 })));
+      if (q.why) card.append(html('div', 'ex-why', q.why));
+      return card;
+    }));
+    show('done'); scrollTo(0, 0);
+  }
+  $('again').addEventListener('click', () => { run = null; hist(); show('setup'); scrollTo(0, 0); });
+
+  hist();
+  if (run && Array.isArray(run.qs)) {
+    if (run.end && run.end <= Date.now()) finish(true);
+    else { $('resumeBox').hidden = false; $('resumeB').addEventListener('click', start); }
+  } else run = null;
+</script>
