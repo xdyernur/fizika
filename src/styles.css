@@ -595,3 +595,61 @@ a.sr-i:hover, a.sr-i:focus-visible { background: var(--bg); outline: none; }
 .gl-p .chips { gap: 6px; } .gl-p .chip { min-height: 34px; padding: 6px 12px; font-size: 13px; }
 .gl-row { display: flex; align-items: center; gap: 10px; } .gl-row .pg-bar { flex: 1; } .gl-v { font: 600 13px var(--mono); white-space: nowrap; color: var(--tx2); }
 .glt:empty { display: none; }
+
+/* Таймер Помодоро (components/Pomo.astro) */
+.pmb[hidden], .pmbox[hidden] { display: none !important; }
+.top .pmb { width: auto; min-width: 40px; padding: 0 8px; gap: 6px; display: inline-flex; align-items: center; justify-content: center; }
+.pmb .pmt { font: 700 14px/1 var(--mono, monospace); font-variant-numeric: tabular-nums; }
+.pmb .pmt:empty { display: none; }
+.pmb.run { border-color: var(--or); color: var(--or); background: var(--or-soft); }
+.pmb.run[data-ph="b"], .pmb.run[data-ph="l"] { border-color: var(--ok); color: var(--ok); background: transparent; }
+.pmbox { position: fixed; top: 64px; right: 16px; z-index: 40; width: 300px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 14px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 12px 40px rgba(14,26,43,.25); }
+.pm-h { display: flex; justify-content: space-between; align-items: center; }
+.pm-x { border: 0; background: none; color: var(--mut); font-size: 18px; cursor: pointer; padding: 4px 6px; }
+.pm-ph { display: flex; gap: 4px; margin: 10px 0 4px; font-size: 12px; }
+.pm-ph span { flex: 1; text-align: center; padding: 4px 2px; border-radius: 8px; color: var(--mut); background: var(--bg); }
+.pm-ph span.on { color: var(--on-c, #fff); background: var(--c); font-weight: 700; }
+.pmbox[data-ph="b"] .pm-ph span.on, .pmbox[data-ph="l"] .pm-ph span.on { background: var(--ok); }
+.pm-big { font: 700 54px/1.1 var(--mono, monospace); text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0; }
+.pm-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.pm-bar span { display: block; height: 100%; background: var(--or); transition: width .9s linear; }
+.pmbox[data-ph="b"] .pm-bar span, .pmbox[data-ph="l"] .pm-bar span { background: var(--ok); }
+.pm-row { display: flex; gap: 8px; margin-top: 12px; }
+.pm-row .btn:first-child { flex: 1; }
+.pm-st { margin: 8px 0 0; font-weight: 700; min-height: 0; }
+.pm-st:empty { display: none; }
+.pm-today { margin: 8px 0 4px; font-size: 14px; }
+.pm-snd { font-size: 14px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.pm-how { font-size: 12.5px; margin: 8px 0 0; line-height: 1.45; }
+@media (max-width: 520px) { .top .pmb { order: 1; } .pmbox { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; max-width: none; } }
+
+/* Режим проектора (components/Projector.astro, lib/proj.ts): крупно и широко, без лишнего */
+.pjbar { display: none; }
+:root.proj .pjbar { display: flex; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 45; gap: 6px; align-items: center; padding: 6px 8px; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 8px 28px rgba(14,26,43,.25); opacity: .55; transition: opacity .2s; }
+:root.proj .pjbar:hover, :root.proj .pjbar:focus-within { opacity: 1; }
+.pj-b { border: 1px solid var(--line2); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 6px 10px; font: 700 15px var(--sans); cursor: pointer; }
+.pj-b:hover { border-color: var(--c); color: var(--c); }
+.pj-b[hidden] { display: none; }
+.pj-off { background: var(--c); border-color: var(--c); color: var(--on-c, #fff); }
+.pj-off:hover { color: var(--on-c, #fff); background: var(--c-dk); }
+.pj-z { font: 700 13px var(--mono); min-width: 42px; text-align: center; color: var(--mut); }
+:root.proj body > main { zoom: var(--pz, 1.4); max-width: 1600px; padding-bottom: 60px; }
+:root.proj .foot, :root.proj #ai, :root.proj .calc, :root.proj .toc, :root.proj .crumbs { display: none !important; }
+:root.proj .theory { flex-basis: 100%; }
+:root.proj .theory, :root.proj .q { line-height: 1.6; }
+:root.proj .lab canvas { max-height: 62vh; }
+.pjon { display: inline-flex; align-items: center; gap: 6px; }
+:root.proj .pjon { display: none; }
+@media (max-width: 700px) { :root.proj body > main { zoom: 1; } .pj-z, .pj-t { display: none; } }
+@media (max-width: 700px) { .pjon, .pj-set { display: none !important; } }
+
+/* Задача дня на главной (lib/daily.ts) */
+.daily[hidden] { display: none; }
+.daily { margin: 18px 0; }
+.dy-h { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
+.dy-h h2 { margin: 0; }
+.dy-st { font-weight: 700; color: var(--or); }
+.dy-done { margin: 8px 0; font-weight: 700; color: var(--ok-tx); }
+.dy-done[hidden] { display: none; }
+.dy-again > summary { cursor: pointer; color: var(--c); font-weight: 600; }
+.daily .q { margin-top: 10px; }

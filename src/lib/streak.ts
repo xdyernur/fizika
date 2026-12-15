@@ -47,6 +47,7 @@ export const cacheDays = (uid: string, d: Days) => save('fz-days', { uid, d });
 function practiceDays(): Set<string> {
   const out = new Set<string>();
   for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru']) { const p = load(`practice-${l}-${n}`); if (p?.at) out.add(dayKey(new Date(p.at))); }
+  for (const k of Object.keys(load('fz-daily')?.d || {})) out.add(k); // решённая задача дня (lib/daily.ts)
   return out;
 }
 export function activeSet(days = studyDays()): Set<string> {

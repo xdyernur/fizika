@@ -1,0 +1,93 @@
+---
+// Таймер Помодоро: кнопка в шапке (во время работы на ней остаток времени) и маленькое окно с управлением.
+// Только для вошедших. Логика и хранение — lib/pomo.ts; время работы идёт в учёт учёбы (lib/studytime.ts).
+import { wt } from '../lib/w-i18n';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const W = wt[lang];
+---
+<button type="button" class="thm icb pmb" id="pmb" title={W.pm} aria-label={W.pm} aria-expanded="false" aria-controls="pmbox" hidden>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.6M9.5 3.5h5M12 3.5V6"/></svg>
+  <span class="pmt" id="pmt"></span>
+</button>
+<div class="pmbox" id="pmbox" role="dialog" aria-label={W.pm} hidden data-w={JSON.stringify({ w: W.pmW, b: W.pmB, l: W.pmL, st: W.pmStart, pa: W.pmPause, go: W.pmGo, today: W.pmToday, dw: W.pmDoneW, db: W.pmDoneB })}>
+  <div class="pm-h"><b>🍅 {W.pm}</b><button type="button" class="pm-x" id="pmx" aria-label="✕">✕</button></div>
+  <div class="pm-ph" id="pmph" role="group">
+    <span data-ph="w">{W.pmW} · 25</span><span data-ph="b">{W.pmB} · 5</span><span data-ph="l" title={W.pmL}>{W.pmLs} · 15</span>
+  </div>
+  <div class="pm-big" id="pmbig" aria-live="off">25:00</div>
+  <div class="pm-bar"><span id="pmbar"></span></div>
+  <div class="pm-row">
+    <button type="button" class="btn" id="pmgo">{W.pmStart}</button>
+    <button type="button" class="btn ghost" id="pmrs" title={W.pmReset} aria-label={W.pmReset}>↺</button>
+    <button type="button" class="btn ghost" id="pmsk" title={W.pmSkip} aria-label={W.pmSkip}>⏭</button>
+  </div>
+  <p class="pm-st" id="pmst" role="status"></p>
+  <p class="pm-today" id="pmtd"></p>
+  <label class="pm-snd"><input type="checkbox" id="pmsnd" /> {W.pmSound}</label>
+  <p class="note pm-how">{W.pmHow}</p>
+</div>
+
+<script>
+  import { load } from '../lib/store';
+  import { get, start, pause, reset, next, credit, remain, mmss, setSound, DUR } from '../lib/pomo';
+  import { add, flushStudy } from '../lib/studytime';
+  const b = document.getElementById('pmb') as HTMLButtonElement | null;
+  const box = document.getElementById('pmbox');
+  if (b && box && load('fz-who')) {
+    b.hidden = false;
+    document.body.append(box); // из шапки в body: у шапки свой слой, fixed внутри неё смещается
+    const W = JSON.parse(box.dataset.w!);
+    const $ = (id: string) => document.getElementById(id)!;
+    const go = $('pmgo') as HTMLButtonElement, st = $('pmst'), snd = $('pmsnd') as HTMLInputElement;
+    const title0 = document.title;
+    const beep = () => {
+      try { navigator.vibrate?.([200, 100, 200]); } catch {}
+      if (!get().snd) return;
+      try {
+        const A = new (window.AudioContext || (window as any).webkitAudioContext)();
+        [0, 0.35, 0.7].forEach(t => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.25, A.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, A.currentTime + t + 0.3); o.connect(g).connect(A.destination); o.start(A.currentTime + t); o.stop(A.currentTime + t + 0.3); });
+      } catch {}
+    };
+    const draw = () => {
+      const p = get(), r = remain(p);
+      $('pmbig').textContent = mmss(r);
+      ($('pmbar') as HTMLElement).style.width = `${100 - (r / DUR[p.ph]) * 100}%`;
+      box.dataset.ph = p.ph; b.dataset.ph = p.ph;
+      $('pmph').querySelectorAll<HTMLElement>('[data-ph]').forEach(x => x.classList.toggle('on', x.dataset.ph === p.ph));
+      go.textContent = p.run ? W.pa : r < DUR[p.ph] ? W.go : W.st;
+      const busy = p.run || r < DUR[p.ph];
+      $('pmt').textContent = busy ? mmss(r) : '';
+      b.classList.toggle('run', p.run);
+      document.title = p.run ? `${p.ph === 'w' ? '🍅' : '☕'} ${mmss(r)} · ${title0}` : title0;
+      $('pmtd').textContent = W.today.replace('{n}', String(p.c)) + ' ' + '🍅'.repeat(Math.min(p.c, 8));
+      snd.checked = p.snd;
+    };
+    const tick = () => {
+      const p = get();
+      if (p.run && Date.now() >= p.end) {
+        const s = credit(); if (s > 0) add(s);
+        const ph = next(true);
+        st.textContent = ph === 'w' ? W.db : W.dw;
+        if (ph !== 'w') flushStudy();
+        beep();
+      }
+      draw();
+    };
+    const open = (on: boolean) => { box.hidden = !on; b.setAttribute('aria-expanded', String(on)); if (on) draw(); };
+    b.addEventListener('click', () => open(box.hidden));
+    $('pmx').addEventListener('click', () => open(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+    document.addEventListener('pointerdown', e => { if (!box.hidden && !box.contains(e.target as Node) && !b.contains(e.target as Node)) open(false); });
+    // Перед паузой/сбросом/переходом засчитываем то, что уже отработано.
+    const settle = () => { const s = credit(); if (s > 0) add(s); };
+    go.addEventListener('click', () => { st.textContent = ''; if (get().run) { settle(); pause(); } else start(); draw(); });
+    $('pmrs').addEventListener('click', () => { settle(); reset(); st.textContent = ''; draw(); });
+    $('pmsk').addEventListener('click', () => { settle(); next(false); st.textContent = ''; draw(); });
+    snd.addEventListener('change', () => setSound(snd.checked));
+    addEventListener('storage', e => { if (e.key === 'fz-pomo') draw(); });
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

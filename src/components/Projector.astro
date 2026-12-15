@@ -1,0 +1,30 @@
+---
+// Режим проектора: панель «крупнее / мельче / во весь экран / выйти» поверх страницы, пока режим включён.
+// Включается кнопкой в шапке темы (TopicHead) или в «Настройках». Логика — lib/proj.ts.
+import { wt } from '../lib/w-i18n';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang }
+const W = wt[Astro.props.lang];
+---
+<div class="pjbar" id="pjbar" role="toolbar" aria-label={W.pj}>
+  <span class="pj-t">📽</span>
+  <button type="button" class="pj-b" data-z="-1" title={W.pjSmall} aria-label={W.pjSmall}>A−</button>
+  <span class="pj-z" id="pjz"></span>
+  <button type="button" class="pj-b" data-z="1" title={W.pjBig} aria-label={W.pjBig}>A+</button>
+  <button type="button" class="pj-b" id="pjfs" title={W.pjFull} aria-label={W.pjFull}>⛶</button>
+  <button type="button" class="pj-b pj-off" id="pjoff">✕ {W.pjOff}</button>
+</div>
+<script>
+  import { proj, setProj, apply } from '../lib/proj';
+  const z = document.getElementById('pjz')!;
+  const show = () => { z.textContent = Math.round(proj().z * 100) + '%'; };
+  document.querySelectorAll<HTMLButtonElement>('.pjbar [data-z]').forEach(b => b.addEventListener('click', () => { setProj(true, proj().z + Number(b.dataset.z) * 0.1); show(); }));
+  document.getElementById('pjoff')!.addEventListener('click', () => setProj(false));
+  const fs = document.getElementById('pjfs') as HTMLButtonElement;
+  if (!document.documentElement.requestFullscreen) fs.hidden = true;
+  fs.addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
+  // Esc в полноэкранном режиме выходит только из полного экрана; режим проектора остаётся до «Выйти».
+  document.addEventListener('fz-proj', show);
+  addEventListener('storage', e => { if (e.key === 'fz-proj') apply(); });
+  show();
+</script>
