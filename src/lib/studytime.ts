@@ -70,6 +70,8 @@ export function flushStudy(): Promise<void> {
       // время, набранное до того, как стал известен uid, относим к этому ученику
       if (r.a._) { const m = (r.a[u.uid] ||= {}); for (const [k, v] of Object.entries(r.a._)) m[k] = (m[k] || 0) + v; delete r.a._; save(KEY, r); }
       const mine = r.a[u.uid] || {}, done = r.s[u.uid] || {};
+      // Telegram: занимался сегодня 5+ минут — вечернее напоминание не нужно.
+      if ((mine[dayKey()] || 0) >= 300) import('./tg').then(t => t.tgSeen(dayKey())).catch(() => {});
       const send: Days = {};
       for (const [k, v] of Object.entries(mine)) if (v !== done[k]) send[k] = v;
       if (!Object.keys(send).length) return;

@@ -67,6 +67,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </form>
         <p class="msg" id="passmsg" role="status"></p>
       </section>
+      <section class="panel" id="tgp" hidden></section>
       <section class="panel" id="outp" hidden>
         <h2>{S.logout}</h2>
         <p class="note">{S.logoutP}</p>
@@ -158,6 +159,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       });
     }
 
+    // Telegram-напоминания (по желанию)
+    tgPanel(u.uid);
+
     // Выход
     $('outp').hidden = false;
     $('logout').addEventListener('click', async e => { await busy(e.currentTarget as HTMLButtonElement, () => a.signOut()); location.href = `${home}/login/`; });
@@ -192,6 +196,50 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         !admin && h('a', { class: 'btn ghost', href: cab }, L.toCab));
     }
     drawAcc();
+  }
+
+  // Панель «Напоминания в Telegram»: подключить по одноразовой ссылке, выбрать час, отключить.
+  async function tgPanel(_uid: string) {
+    const box = $('tgp');
+    const lang = home.slice(-2);
+    const T = await import('../../lib/tg');
+    const msg = h('p', { class: 'msg', role: 'status' });
+    const show = (...kids: (Node | null | false)[]) => { box.replaceChildren(h('h2', {}, L.tgT), h('p', { class: 'note' }, L.tgP), ...kids.filter(Boolean) as Node[], msg); box.hidden = false; };
+    const fail = (e: any) => { msg.className = 'msg err'; msg.textContent = e?.code === 'access' ? L.tgAccess : e?.code === 'off' ? L.tgSoon : L.tgErr; };
+    const priv = () => h('p', { class: 'note' }, L.tgPriv);
+    let st: Awaited<ReturnType<typeof T.tgStatus>>;
+    try { st = await T.tgStatus(); }
+    catch (e: any) { if (e?.code === 'off') return show(h('p', { class: 'note' }, L.tgSoon)); show(); return fail(e); }
+    const draw = () => {
+      msg.textContent = '';
+      if (!st.linked) {
+        const b = h('button', { class: 'btn', type: 'button', onclick: () => busy(b, async () => {
+          try {
+            const { url } = await T.tgLink(lang);
+            const chk = h('button', { class: 'btn ghost', type: 'button', onclick: () => busy(chk, async () => {
+              try { st = await T.tgStatus(); if (st.linked) draw(); else { msg.className = 'msg'; msg.textContent = L.tgNotYet; } } catch (e) { fail(e); }
+            }) }, L.tgCheck);
+            show(h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener noreferrer' }, L.tgOpen), h('p', { class: 'note' }, L.tgOpenP), chk, priv());
+          } catch (e) { fail(e); }
+        }) }, L.tgConnect);
+        return show(b, priv());
+      }
+      const hours = [0, 16, 17, 18, 19, 20, 21];
+      const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': L.tgHour, style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px' }, ...hours.map(x => {
+        const on = st.hour === x;
+        const btn = h('button', { type: 'button', role: 'radio', class: on ? 'on' : '', 'aria-checked': String(on), onclick: async () => {
+          try { st = await T.tgSet(x, lang); draw(); msg.className = 'msg ok'; msg.textContent = L.saved; } catch (e) { fail(e); }
+        } }, x ? `${x}:00` : L.tgOffH);
+        return btn;
+      }));
+      const off = h('button', { class: 'btn ghost danger', type: 'button', onclick: () => {
+        if (!confirm(L.tgOffQ)) return;
+        busy(off, async () => { try { await T.tgUnlink(); st = { linked: false, hour: 19, lang: '' }; draw(); msg.className = 'msg ok'; msg.textContent = L.tgDone; } catch (e) { fail(e); } });
+      } }, L.tgOff);
+      show(h('p', {}, h('span', { class: 'tag ok' }, L.tgOn), ' ', h('a', { href: `https://t.me/${T.TG_BOT}`, target: '_blank', rel: 'noopener noreferrer' }, '@' + T.TG_BOT)),
+        h('p', { class: 'note' }, L.tgHour), seg, off, priv());
+    };
+    draw();
   }
 
   // Профиль для рейтинга: ник, город, аватарка (всё по желанию) и согласие на показ в рейтинге (только ученик с доступом).

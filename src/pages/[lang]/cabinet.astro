@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { topics, sections, pad, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
+import { st } from '../../lib/set-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
-const A = at[lang];
+const A = { ...at[lang], ...Object.fromEntries(Object.entries(st[lang]).filter(([k]) => k.startsWith('tg'))) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
 const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
@@ -157,7 +158,7 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
       } }, L.rename);
 
       app.replaceChildren(head, kpis, studyPanel(), h('div', { class: 'cols' }, h('div', { class: 'main' }, table),
-        h('aside', { class: 'side' }, join, cl, bySec, ren)));
+        h('aside', { class: 'side' }, join, cl, tgCard(), bySec, ren)));
     }
     // Панель «Время учёбы»: итоги и столбчатый график за 7 или 30 дней.
     function studyPanel() {
@@ -176,6 +177,11 @@ const secs = sections.map(s => ({ from: s.from, to: s.to, t: s[lang] }));
         h('div', { class: 'stats', style: 'margin-bottom:12px' },
           st(L.studyToday, study[dayKey()] || 0), st(L.study7, sum(d7)), st(L.studyAvg, Math.round(total30 / 30))),
         box, h('p', { class: 'note', style: 'margin-top:10px' }, L.studyNote));
+    }
+    // Ссылка на подключение Telegram-напоминаний (сама настройка — на странице «Настройки»).
+    function tgCard() {
+      return h('section', { class: 'panel' }, h('h2', {}, L.tgT), h('p', { class: 'note', style: 'margin-bottom:12px' }, L.tgP),
+        h('a', { class: 'btn ghost', href: `${home}/settings/#tgp` }, L.tgLink));
     }
     function kpi(label: string, val: Node) { return h('div', { class: 'kpi' }, h('span', {}, label), val); }
   }
