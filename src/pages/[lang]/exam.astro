@@ -84,6 +84,7 @@ const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, 
   import { load, save } from '../../lib/store';
   import { getLangs } from '../../lib/langs';
   import { addMist, mKey } from '../../lib/mine';
+  import { count } from '../../lib/streak';
   const app = document.getElementById('exam')!;
   const E = JSON.parse(app.dataset.e!);
   const names = JSON.parse(app.dataset.names!);
@@ -210,6 +211,7 @@ const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, 
     // Ошибки из тестов тем — в «Работу над ошибками».
     const miss = r.qs.flatMap((q, i) => (r.ans[i] !== q.a && q.n && q.i != null ? [mKey('t', r.cl, q.n, q.i)] : []));
     if (miss.length) addMist(miss);
+    count('t', r.ans.filter(x => x !== null).length); // в цель недели
     const H: any[] = load(HIST) || [];
     H.unshift({ ok, total: r.qs.length, title: r.title, cl: r.cl, at: r.over, ms: r.over - r.start });
     save(HIST, H.slice(0, 20));

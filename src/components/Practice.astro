@@ -81,6 +81,7 @@ const lv = JSON.stringify({ btn: X.lvBtn, idea: X.lvIdea, f: X.lvF, sub: X.lvSub
   import { addMist, mKey } from '../lib/mine';
   import { attachReports } from '../lib/report';
   import { checkNum } from '../lib/units';
+  import { count } from '../lib/streak';
   document.querySelectorAll<HTMLElement>('.prac').forEach(box => {
     const store = box.dataset.store!;
     const total = Number(box.dataset.total);
@@ -142,7 +143,7 @@ const lv = JSON.stringify({ btn: X.lvBtn, idea: X.lvIdea, f: X.lvF, sub: X.lvSub
       const fb = q.querySelector<HTMLElement>('.fb')!;
       fb.textContent = ok ? `✓ ${box.dataset.ok}` : `✗ ${box.dataset.no}`;
       if (!ok && cl) addMist([mKey('p', cl, Number(tn), i)]); // в «Работу над ошибками»
-      if (ok) { done.add(i); openAll(q); upd(); }
+      if (ok) { if (!done.has(i)) count('p'); done.add(i); openAll(q); upd(); }
     };
     box.querySelectorAll<HTMLElement>('.pq').forEach(q => {
       const i = Number(q.dataset.i);

@@ -589,5 +589,9 @@ a.sr-i:hover, a.sr-i:focus-visible { background: var(--bg); outline: none; }
 .hstrip span { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; } .hstrip small { color: var(--mut); font-weight: 500; }
 .hstrip .more { margin-left: auto; color: var(--c); }
 .hstrip .gbar { width: 70px; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; display: inline-block; padding: 0; } .hstrip .gbar span { display: block; height: 100%; background: var(--c); padding: 0; }
-.hlinks { margin: 8px 0 0; } .hmini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .hmini .hstrip { padding: 12px 18px; }
+.hlinks { margin: 8px 0 0; } .hmini { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; } .hmini .hstrip { padding: 12px 18px; }
 @media (max-width: 600px) { .hmini { grid-template-columns: 1fr; gap: 0; } }
+.gl-p { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); } .gl-p:first-child { border-top: 0; }
+.gl-p .chips { gap: 6px; } .gl-p .chip { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.gl-row { display: flex; align-items: center; gap: 10px; } .gl-row .pg-bar { flex: 1; } .gl-v { font: 600 13px var(--mono); white-space: nowrap; color: var(--tx2); }
+.glt:empty { display: none; }

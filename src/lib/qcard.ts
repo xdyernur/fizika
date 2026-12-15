@@ -2,6 +2,7 @@
 // it — вопрос из /data/{язык}/{тема}.json; k: 't' вопрос теста, 'p' задача тренировки.
 import { h, fill } from './dom';
 import { checkNum } from './units';
+import { count } from './streak';
 export interface CardOpts { key: string; it: any; k: 't' | 'p'; cl: string; n: number; i: number; X: Record<string, string>; base: string; title?: string; onOk: () => void; onNo: () => void }
 const letters = 'ABCDE';
 const html = (tag: 'div' | 'span', cls: string, s: string) => { const e = h(tag, { class: cls }); e.innerHTML = s; return e; };
@@ -14,7 +15,7 @@ export function card(o: CardOpts) {
     html('div', 'pq-q', it.q));
   if (it.fig) q.append(html('div', 'fig', it.fig));
   let why: HTMLDetailsElement | null = null;
-  const solved = () => { q.classList.add('right'); q.classList.remove('wrong'); fb.textContent = X.okMsg; if (why) why.open = true; o.onOk(); };
+  const solved = () => { count(k); q.classList.add('right'); q.classList.remove('wrong'); fb.textContent = X.okMsg; if (why) why.open = true; o.onOk(); };
   const wrong = (a: string) => { q.classList.add('wrong'); fb.textContent = a ? fill(X.noMsg, { a }) : X.noMsgNum; o.onNo(); };
   if (it.type !== 'num') {
     const opts = h('div', { class: 'opts' }, ...it.o.map((s: string, j: number) =>
