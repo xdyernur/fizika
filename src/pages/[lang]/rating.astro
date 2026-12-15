@@ -1,0 +1,70 @@
+---
+// Рейтинг: топ-5 учеников (по согласию: ник, город, аватарка) и топ-5 классов (класс, школа, город).
+// Админ видит полные списки и может убрать подозрительную запись. Баллы считаются в браузере (подделываемы, это принято).
+import Base from '../../layouts/Base.astro';
+import { type Lang } from '../../lib/topics';
+import { at } from '../../lib/acc-i18n';
+import { zt } from '../../lib/z-i18n';
+import { authEnabled } from '../../lib/firebase-config';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const Z = zt[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={Z.rt} altPath="rating/" ai={false}>
+  <div class="page rtp" id="rt" data-l={JSON.stringify({ ...at[lang], ...Z })} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
+    <h1>🏆 {Z.rt}</h1>
+    <p class="mlead">{Z.rtLead}</p>
+    <p class="note" id="rtme"></p>
+    <div class="rt-grid">
+      <section class="panel"><h2 id="sth">{Z.rtSt}</h2><ol class="rt-list" id="st"><li>{Z.rtLoad}</li></ol></section>
+      <section class="panel"><h2 id="clh">{Z.rtCl}</h2><ol class="rt-list" id="cl"><li>{Z.rtLoad}</li></ol></section>
+    </div>
+    <p class="note" style="margin-top:14px">{Z.rtHow} {Z.rtForge}</p>
+  </div>
+</Base>
+
+<script>
+  import { h, fill, errText } from '../../lib/dom';
+  import { load as ld } from '../../lib/store';
+  const root = document.getElementById('rt')!;
+  const L = JSON.parse(root.dataset.l!);
+  const home = root.dataset.base!;
+  const $ = (id: string) => document.getElementById(id)!;
+  if (root.dataset.on) start();
+
+  async function start() {
+    const a = await import('../../lib/account');
+    const r = await import('../../lib/rank');
+    const { isAdminEmail } = await import('../../lib/admin');
+    const u = await a.waitUser();
+    if (!u) return;
+    const admin = await isAdminEmail(u.email).catch(() => false);
+    if (admin) { $('sth').textContent = L.rtStAll; $('clh').textContent = L.rtClAll; }
+    const empty = () => h('li', {}, L.rtEmpty);
+    const drop = (label: string, fn: () => Promise<void>) => admin ? h('button', { class: 'mini bad x', type: 'button', title: L.rtDrop, 'aria-label': `${L.rtDrop}: ${label}`, onclick: async () => {
+      if (confirm(fill(L.rtDropQ, { n: label }))) { await fn().catch(() => {}); load(); }
+    } }, '×') : null;
+    async function load() {
+      try {
+        const st = await r.topStudents(admin);
+        $('st').replaceChildren(...(st.length ? st.map((x, i) => h('li', {},
+          h('span', { class: 'pl' }, String(i + 1)), h('span', { class: 'em', 'aria-hidden': 'true' }, r.avaOf(x.ava)),
+          h('span', { class: 'nm' }, h('b', {}, x.nick), x.city ? h('small', {}, x.city) : null),
+          h('span', { class: 'pt' }, String(x.pts), h('small', {}, L.rtPts)), drop(x.nick, () => r.adminDropStudent(x.id)))) : [empty()]));
+        const me = st.find(x => x.id === u!.uid);
+        const mine = me ? me.pts : await r.myPts(u!.uid);
+        if (ld('fz-who')?.role === 'student') $('rtme').replaceChildren(mine != null ? fill(L.rtMe, { p: mine }) : h('a', { href: `${home}/settings/` }, L.rtJoin));
+      } catch (e) { $('st').replaceChildren(h('li', { class: 'msg err' }, errText(e, L))); }
+      try {
+        const cl = await r.topClasses(admin);
+        $('cl').replaceChildren(...(cl.length ? cl.map((x, i) => h('li', {},
+          h('span', { class: 'pl' }, String(i + 1)), h('span', { class: 'em', 'aria-hidden': 'true' }, '🏫'),
+          h('span', { class: 'nm' }, h('b', {}, x.name), h('small', {}, [x.school, x.city, fill(L.rtStudents, { n: x.n })].filter(Boolean).join(' · '))),
+          h('span', { class: 'pt' }, String(x.pts), h('small', {}, L.rtPts)), drop(x.name, () => r.dropClassBoard(x.id)))) : [empty()]));
+      } catch (e) { $('cl').replaceChildren(h('li', { class: 'msg err' }, errText(e, L))); }
+    }
+    load();
+  }
+</script>

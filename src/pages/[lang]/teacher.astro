@@ -5,6 +5,7 @@ import { at } from '../../lib/acc-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 import { et } from '../../lib/exam-i18n';
+import { zt } from '../../lib/z-i18n';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
@@ -12,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
 ---
 <Base lang={lang} title={A.teacherPanel} altPath="teacher/" nav="">
-  <div class="page" id="app" data-l={JSON.stringify(A)} data-base={`${base}/${lang}`} data-lang={lang}
+  <div class="page" id="app" data-l={JSON.stringify({ ...A, ...zt[lang] })} data-data={`${base}/data`} data-base={`${base}/${lang}`} data-lang={lang}
     data-topics={JSON.stringify(tps)} data-on={authEnabled ? '1' : ''}>
     <div class="center">
       {authEnabled ? <p>{A.wait}</p> : <><h1>{A.soonT}</h1><p class="note">{A.soonP}</p></>}
@@ -42,6 +43,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
     const week = (m: { study: Record<string, number> }) => d7.reduce((t, k) => t + (m.study[k] || 0), 0);
     const topics: { n: number; t: string; ready: boolean }[] = JSON.parse(app.dataset.topics!);
     const a = await import('../../lib/account');
+    const rk = await import('../../lib/rank');
     const u = await a.waitUser();
     if (!u || !a.verified(u)) return location.replace(`${home}/login/`);
     let p;
@@ -85,11 +87,12 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
       const nm = h('input', { class: 'inp', placeholder: L.classPh, maxLength: 60, 'aria-label': L.className, required: true });
       const cm = h('p', { class: 'msg err', role: 'alert' });
       const cb = h('button', { class: 'btn', type: 'submit' }, L.create);
-      const create = h('form', { class: 'row', onsubmit: (e: Event) => { e.preventDefault(); busy(cb, async () => {
+      const ex = extraFields({});
+      const create = h('form', { onsubmit: (e: Event) => { e.preventDefault(); busy(cb, async () => {
         if (!nm.value.trim()) return;
-        try { const k = await a.createClass(u!.uid, me.name, nm.value); classes = await a.myClasses(u!.uid); await pick(k.code); }
+        try { const k = await a.createClass(u!.uid, me.name, nm.value, ex.val()); classes = await a.myClasses(u!.uid); await pick(k.code); }
         catch (e) { cm.textContent = errText(e, L); }
-      }); } }, nm, cb);
+      }); } }, h('div', { class: 'row' }, nm, cb), ex.el);
 
       const tabs = classes.length ? h('div', { class: 'tabsc', role: 'tablist' }, ...classes.map(x =>
         h('button', { type: 'button', role: 'tab', class: x.code === cur ? 'on' : '', 'aria-selected': String(x.code === cur), onclick: () => pick(x.code) }, x.name))) : null;
@@ -98,6 +101,17 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
         h('div', { style: 'margin-top:14px' }, h('div', { class: 'fld', style: 'margin-bottom:6px' }, L.newClass), create, cm));
 
       app.replaceChildren(head, seatsPanel(), top, ...(c ? classView(c) : []));
+    }
+
+    // Город, школа/организация и участие в рейтинге классов (по желанию).
+    function extraFields(c: { city?: string; school?: string; rank?: boolean }) {
+      const city = h('input', { class: 'inp', maxLength: 40, placeholder: L.clCity, value: c.city || '', list: 'tcity', 'aria-label': L.clCity });
+      const school = h('input', { class: 'inp', maxLength: 80, placeholder: L.clSchoolPh, value: c.school || '', 'aria-label': L.clSchool });
+      const rank = h('input', { type: 'checkbox', checked: c.rank ?? true });
+      const el = h('div', {}, h('div', { class: 'cl-extra' }, h('label', { class: 'fld' }, L.clCity, city), h('label', { class: 'fld' }, L.clSchool, school)),
+        h('datalist', { id: 'tcity' }, ...rk.CITIES.map(x => h('option', { value: x }))),
+        h('label', { class: 'chk', style: 'margin-top:8px' }, rank, h('span', {}, L.clRank)));
+      return { el, val: () => ({ city: city.value.trim(), school: school.value.trim(), rank: rank.checked }) };
     }
 
     // Места для учеников: сколько занято и запрос на увеличение у администратора.
@@ -116,7 +130,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
           full ? h('p', { class: 'note', style: 'margin-top:4px;color:var(--or-tx)' }, L.seatsFull) : null), mb), sm);
     }
 
-    function classView(c: { code: string; name: string }) {
+    function classView(c: { code: string; name: string; city?: string; school?: string; rank?: boolean }) {
       const cols = topics.filter(t => t.ready || mem.some(m => m.results[t.n]));
       const pct = (r: any) => Math.round((r.best / r.total) * 100);
       const copyB = h('button', { class: 'mini', type: 'button', onclick: async () => {
@@ -178,7 +192,56 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
           if (!confirm(fill(L.delQ, { name: c.name }))) return;
           await a.deleteClass(c.code); seats = await a.myTeacher(u!.uid); classes = await a.myClasses(u!.uid); await pick(classes[0]?.code || '');
         } }, L.del));
-      return [title, kpis, table, h('p', { class: 'note' }, L.shareP), tools];
+      const meta = h('div', { class: 'cl-meta' }, c.school ? h('span', {}, `🏫 ${c.school}`) : null, c.city ? h('span', {}, `📍 ${c.city}`) : null,
+        c.rank ? h('span', {}, mem.length >= rk.MIN_CLASS ? `🏆 ${L.clRankOn}` : `🏆 ${L.clRankWait}`) : null);
+      const edBox = h('div', { hidden: true });
+      const edit = h('button', { class: 'linkb', type: 'button', onclick: () => {
+        const ex = extraFields(c); const sb = h('button', { class: 'btn', type: 'button' }, L.clSave);
+        sb.addEventListener('click', () => busy(sb, async () => {
+          try { await a.updateClass(c.code, ex.val()); classes = await a.myClasses(u!.uid); await pick(c.code); } catch (e) { edBox.append(h('p', { class: 'msg err' }, errText(e, L))); }
+        }));
+        edBox.replaceChildren(ex.el, sb); edBox.hidden = false;
+      } }, L.clEdit);
+      tools.prepend(edit);
+      // Рейтинг классов обновляется, когда учитель открывает класс (баллы учеников — из таблицы выше).
+      rk.putClassBoard(c.code, c, mem).catch(() => {});
+      return [title, meta, kpis, table, weakPanel(), h('p', { class: 'note' }, L.shareP), tools, edBox];
+    }
+
+    // Слабые места класса: темы с самым низким средним баллом и вопросы, где ошиблись больше всего учеников (последняя попытка).
+    function weakPanel() {
+      const box = h('section', { class: 'panel' }, h('h2', {}, `🎯 ${L.wsT}`), h('p', { class: 'note' }, L.wsLead));
+      const rows = topics.map(t => {
+        const rs = mem.map(m => m.results[t.n]).filter(Boolean) as any[];
+        if (!rs.length) return null;
+        const avg = Math.round(rs.reduce((s, r) => s + (r.best / r.total) * 100, 0) / rs.length);
+        const qs = new Map<string, { cl: string; i: number; k: number; n: number }>();
+        const per: Record<string, number> = {};
+        rs.forEach(r => { if (Array.isArray(r.w) && r.cl) { per[r.cl] = (per[r.cl] || 0) + 1; r.w.forEach((i: number) => { const key = `${r.cl}-${i}`; const q = qs.get(key) || { cl: r.cl, i, k: 0, n: 0 }; q.k++; qs.set(key, q); }); } });
+        qs.forEach(q => (q.n = per[q.cl]));
+        return { t, avg, cnt: rs.length, qs: [...qs.values()].sort((x, y) => y.k / y.n - x.k / x.n || y.k - x.k).slice(0, 5) };
+      }).filter(Boolean).sort((x: any, y: any) => x.avg - y.avg).slice(0, 6) as any[];
+      if (!rows.length) { box.append(h('p', { class: 'note' }, L.wsNone)); return box; }
+      const cache: Record<string, Promise<any>> = {};
+      const qdata = (cl: string, n: number) => (cache[`${cl}${n}`] ??= fetch(`${app.dataset.data}/${cl}/${n}.json`).then(r => r.json()));
+      box.append(h('div', { class: 'ws-list' }, ...rows.map(r => h('details', { class: 'ws-t' },
+        h('summary', {}, h('span', {}, `${L.topic} ${r.t.n}. ${r.t.t}`), h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${100 - r.avg}%` })),
+          h('small', { style: 'color:var(--mut);font-weight:500' }, fill(L.wsAvg, { p: r.avg }))),
+        ...(r.qs.length ? r.qs.map((q: any) => {
+          const txt = h('div', { class: 'qt', hidden: true });
+          const sb = h('button', { class: 'linkb', type: 'button', onclick: async () => {
+            sb.remove(); txt.hidden = false; txt.textContent = L.wsLoad;
+            try {
+              const d = await qdata(q.cl, r.t.n); const x = d.t[q.i];
+              // HTML вопросов собран при сборке сайта из наших JSON (как в «Работе над ошибками»).
+              const qq = h('div', { lang: q.cl }); qq.innerHTML = x.q;
+              const oo = h('span', { lang: q.cl }); oo.innerHTML = x.o[x.a] ?? '';
+              txt.replaceChildren(qq, h('div', {}, h('span', { class: 'ok' }, `✓ ${'ABCDE'[x.a]}: `), oo));
+            } catch { txt.textContent = '—'; }
+          } }, L.wsShow);
+          return h('div', { class: 'ws-q' }, h('div', {}, h('b', {}, `${fill(L.wsQ, { i: q.i + 1 })} (${q.cl.toUpperCase()})`), ' · ', fill(L.wsWrong, { k: q.k, n: q.n })), sb, txt);
+        }) : [h('p', { class: 'note' }, L.wsOld)])))));
+      return box;
     }
 
     // CSV с разделителем «;» и BOM — Excel открывает его с кириллицей правильно.

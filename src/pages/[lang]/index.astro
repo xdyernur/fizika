@@ -7,6 +7,7 @@ import { at } from '../../lib/acc-i18n';
 import { xt } from '../../lib/x-i18n';
 import { et } from '../../lib/exam-i18n';
 import { yt } from '../../lib/y-i18n';
+import { zt } from '../../lib/z-i18n';
 const E = et[Astro.params.lang as 'kk' | 'ru'];
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
@@ -93,6 +94,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     <div class="hmini">
       <a class="hstrip" href={`${base}/${lang}/cards/`}><span>🃏 {Y.fc}</span><small id="hsCd"></small></a>
       <a class="hstrip" href={`${base}/${lang}/weak/`}><span>🎯 {Y.wk}</span></a>
+      <a class="hstrip" href={`${base}/${lang}/rating/`}><span>🏆 {zt[lang].rt}</span></a>
     </div>
   </div>
   <section class="mine" id="mine" data-names={JSON.stringify(tnames)} data-cont={X.contAt}

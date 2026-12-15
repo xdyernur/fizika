@@ -20,10 +20,11 @@ import { isAdminEmail } from './admin';
 import { KEY as LANGS, setLangs, type Langs } from './langs';
 
 export type Role = 'teacher' | 'student';
-export interface Profile { role: Role; name: string; email: string }
+export interface Profile { role: Role; name: string; email: string; prof?: { nick?: string; city?: string; ava?: number } }
 export interface Result { n: number; best: number; last: number; total: number; tries: number; lang: string; at: number }
-export interface ClassInfo { code: string; name: string; teacherName: string }
-export interface Member { uid: string; name: string; email: string; results: Record<string, { best: number; total: number; tries: number; at: number }>; study: Record<string, number> }
+export interface ClassInfo { code: string; name: string; teacherName: string; city?: string; school?: string; rank?: boolean }
+// results[n].w — номера вопросов (с 0), где ученик ошибся в последней попытке; cl — язык теста (для «Слабых мест класса»).
+export interface Member { uid: string; name: string; email: string; results: Record<string, { best: number; total: number; tries: number; at: number; w?: number[]; cl?: string }>; study: Record<string, number> }
 
 export { auth };
 const flatStudy = (m: any): Record<string, number> => Object.fromEntries(Object.entries(m || {}).map(([k, v]) => [k, sumDev(v)]));
@@ -34,7 +35,7 @@ const remember = (p: Profile | null) => {
   const old = load(WHO);
   const uid = auth.currentUser?.uid;
   // ok — есть ли полный доступ (все темы). Сохраняем прежнее значение, пока его не перепроверят.
-  save(WHO, p ? { role: p.role, name: p.name, admin: !!old?.admin, uid, ...(old?.uid === uid && 'ok' in old ? { ok: old.ok, okAt: old.okAt } : {}) } : null);
+  save(WHO, p ? { role: p.role, name: p.name, ava: p.prof?.ava, admin: !!old?.admin, uid, ...(old?.uid === uid && 'ok' in old ? { ok: old.ok, okAt: old.okAt } : {}) } : null);
   if (p) isAdminEmail(auth.currentUser?.email).then(admin => { const w = load(WHO); if (w && w.admin !== admin) save(WHO, { ...w, admin }); });
 };
 
@@ -107,14 +108,15 @@ export async function renameProfile(uid: string, name: string) {
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // без похожих символов 0/O, 1/I
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ALPH[b % ALPH.length]).join('');
 
-export async function createClass(uid: string, teacherName: string, name: string): Promise<ClassInfo> {
+export async function createClass(uid: string, teacherName: string, name: string, extra: { city?: string; school?: string; rank?: boolean } = {}): Promise<ClassInfo> {
   for (let i = 0; i < 5; i++) {
     const code = newCode();
     const ref = doc(db, 'classes', code);
     if ((await getDoc(ref).catch(() => null))?.exists()) continue;
-    const c = { name: name.trim().slice(0, 60), teacherId: uid, teacherName };
+    const c = { name: name.trim().slice(0, 60), teacherId: uid, teacherName,
+      city: (extra.city || '').trim().slice(0, 40), school: (extra.school || '').trim().slice(0, 80), rank: !!extra.rank };
     await setDoc(ref, { ...c, createdAt: serverTimestamp() });
-    return { code, name: c.name, teacherName };
+    return { code, name: c.name, teacherName, city: c.city, school: c.school, rank: c.rank };
   }
   throw new Error('code');
 }
@@ -139,10 +141,13 @@ const seat = (tid: string, code: string, uid: string, d: 1 | -1) =>
   [doc(db, 'teachers', tid), { used: increment(d), last: { code, uid } }] as const;
 export async function myClasses(uid: string): Promise<ClassInfo[]> {
   const s = await getDocs(query(collection(db, 'classes'), where('teacherId', '==', uid)));
-  return s.docs.map(d => ({ code: d.id, name: d.data().name, teacherName: d.data().teacherName }))
+  return s.docs.map(d => ({ code: d.id, name: d.data().name, teacherName: d.data().teacherName,
+    city: d.data().city || '', school: d.data().school || '', rank: !!d.data().rank }))
     .sort((a, b) => a.name.localeCompare(b.name, 'ru', { numeric: true }));
 }
 export const renameClass = (code: string, name: string) => updateDoc(doc(db, 'classes', code), { name: name.trim().slice(0, 60) });
+export const updateClass = (code: string, x: { city: string; school: string; rank: boolean }) =>
+  updateDoc(doc(db, 'classes', code), { city: x.city.trim().slice(0, 40), school: x.school.trim().slice(0, 80), rank: x.rank });
 export async function members(code: string): Promise<Member[]> {
   const s = await getDocs(collection(db, 'classes', code, 'members'));
   return s.docs.map(d => ({ uid: d.id, name: d.data().name, email: d.data().email, results: d.data().results || {}, study: flatStudy(d.data().study) }))
@@ -158,6 +163,7 @@ export async function removeMember(code: string, uid: string) {
 export async function deleteClass(code: string) {
   const s = await getDocs(collection(db, 'classes', code, 'members'));
   for (const d of s.docs) await removeMember(code, d.id); // по одному: каждое удаление освобождает одно место
+  await deleteDoc(doc(db, 'cboard', code)).catch(() => {}); // убираем из рейтинга классов
   await deleteDoc(doc(db, 'classes', code));
 }
 
@@ -236,7 +242,8 @@ export async function myResults(uid: string): Promise<Result[]> {
 }
 
 // Сохраняет попытку: лучший и последний балл в профиле ученика и копию в каждом его классе.
-export async function recordResult(uid: string, n: number, lang: string, score: number, total: number, at = Date.now()) {
+// wrong — номера вопросов с ошибкой в этой попытке (копия в классе, учитель видит слабые места; сам ответ ученика не храним).
+export async function recordResult(uid: string, n: number, lang: string, score: number, total: number, at = Date.now(), wrong?: number[]) {
   const ref = doc(db, 'users', uid, 'results', String(n));
   const old = (await getDoc(ref)).data() as Result | undefined;
   const r: Result = {
@@ -248,7 +255,8 @@ export async function recordResult(uid: string, n: number, lang: string, score: 
   await setDoc(ref, r);
   const cls = await getDocs(collection(db, 'users', uid, 'classes'));
   await Promise.all(cls.docs.map(c =>
-    updateDoc(doc(db, 'classes', c.id, 'members', uid), { [`results.${n}`]: { best: r.best, total, tries: r.tries, at } }).catch(() => {})));
+    updateDoc(doc(db, 'classes', c.id, 'members', uid), { [`results.${n}`]: { best: r.best, total, tries: r.tries, at, ...(wrong ? { w: wrong.slice(0, 60), cl: lang } : {}) } }).catch(() => {})));
+  if (r.best > (old?.best ?? 0)) await import('./rank').then(k => k.boardResult(uid, n, r.best, total)).catch(() => {});
   return r;
 }
 
