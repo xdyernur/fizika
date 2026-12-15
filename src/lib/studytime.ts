@@ -11,6 +11,7 @@
 // Отправляем раз в 5 минут и когда вкладку прячут/закрывают.
 import { load, save } from './store';
 import { authEnabled } from './firebase-config';
+import { credit as pomoCredit } from './pomo';
 
 export const KEY = 'fz-study';
 export const IDLE = 2 * 60_000;
@@ -38,7 +39,7 @@ export function lastDays(n: number, now = new Date()): string[] {
 }
 const trim = (m: Days, keep: number) => { const k = Object.keys(m).sort(); k.slice(0, Math.max(0, k.length - keep)).forEach(x => delete m[x]); };
 
-function add(sec: number) {
+export function add(sec: number) {
   const r = read();
   const k = dayKey();
   r.d[k] = (r.d[k] || 0) + sec;
@@ -95,6 +96,9 @@ export function startStudyTimer() {
     const now = Date.now();
     const dt = Math.min(now - prev, TICK * 2); // компьютер «спал» — не засчитываем пропуск
     prev = now;
+    // Идёт «работа» Помодоро — засчитываем её время целиком (см. lib/pomo.ts), обычный счёт не нужен.
+    const pc = pomoCredit(now);
+    if (pc >= 0) { if (pc > 0) add(pc); return; }
     if (!active(now)) return;
     ms += dt;
     const s = Math.floor(ms / 1000);

@@ -1,4 +1,5 @@
 ---
+import { wt } from '../../lib/w-i18n';
 // Настройки: язык, тема, имя, смена пароля, статус доступа, выход.
 // Язык и тема работают сразу (без Firebase); остальное заполняется после проверки входа.
 import Base from '../../layouts/Base.astro';
@@ -44,6 +45,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <p class="note">{S.themeP}</p>
       </section>
+      <section class="panel pj-set">
+        <h2>📽 {wt[lang].pj}</h2>
+        <button type="button" class="btn" id="pjset">{wt[lang].pj}</button>
+        <p class="note">{wt[lang].pjOn}</p>
+      </section>
       <section class="panel" id="accp"><h2>{S.accT}</h2><p class="note">{A.wait}</p></section>
       <section class="panel" id="namep" hidden>
         <h2>{S.nameT}</h2>
@@ -78,6 +84,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </Base>
 
 <script>
+  import { setProj } from '../../lib/proj';
+  document.getElementById('pjset')?.addEventListener('click', () => setProj(true));
   import { h, fill, busy, errText } from '../../lib/dom';
   import { save } from '../../lib/store';
   import { themePref, setThemePref, type ThemePref } from '../../lib/theme';

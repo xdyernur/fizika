@@ -8,6 +8,7 @@ import { xt } from '../../lib/x-i18n';
 import { et } from '../../lib/exam-i18n';
 import { yt } from '../../lib/y-i18n';
 import { zt } from '../../lib/z-i18n';
+import { wt } from '../../lib/w-i18n';
 const E = et[Astro.params.lang as 'kk' | 'ru'];
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
@@ -19,6 +20,9 @@ const tnames = Object.fromEntries(topics.map(x => [x.n, x[lang]]));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
 const ready = topics.filter(x => x.ready).map(x => x.n);
+const W = wt[lang];
+const dyX = { ...X, ...Y, ...W, okMsg: W.dyOk, noMsg: W.dyNo, noMsgNum: W.dyNoNum, check: L.check, pHint: L.pHint, pWhy: L.pWhy, pAnswer: L.pAnswer, pNan: L.pNan };
+const tnamesAll = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
 // Столбчатый график: 30 тем по оси x, процент по оси y.
 const SLOT = 12, CH = 134, X0 = 36;
 const CX = (n: number) => X0 + (n - 1) * SLOT;
@@ -97,6 +101,12 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       <a class="hstrip" href={`${base}/${lang}/rating/`}><span>🏆 {zt[lang].rt}</span></a>
     </div>
   </div>
+  <section class="panel daily" id="daily" hidden data-x={JSON.stringify(dyX)} data-ready={JSON.stringify(ready)} data-names={JSON.stringify(tnamesAll)}
+    data-data={`${base}/data`} data-base={`${base}/${lang}`}>
+    <div class="dy-h"><h2>📌 {W.dy}</h2><span class="dy-st" id="dySt"></span></div>
+    <p class="note" id="dyLead">{W.dyLead}</p>
+    <div id="dyBox"><p class="note">{W.dyLoad}</p></div>
+  </section>
   <section class="mine" id="mine" data-names={JSON.stringify(tnames)} data-cont={X.contAt}
     data-k={JSON.stringify({ h: X.kTheory, p: X.kPractice, t: X.kTest })} data-mist={X.mistN}>
     <div class="panel">
@@ -147,6 +157,35 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
   </section>
 
   <script>
+    // Задача дня (lib/daily.ts): одна задача тренировки на день, решил — день в серии.
+    import { pickTopic, pickItem, solvedToday, markSolved, dailyStreak } from '../../lib/daily';
+    import { card } from '../../lib/qcard';
+    {
+      const app = document.getElementById('daily');
+      const who = JSON.parse(localStorage.getItem('fz-who') || 'null');
+      if (app && who) (async () => {
+        app.hidden = false;
+        const X = JSON.parse(app.dataset.x!), names = JSON.parse(app.dataset.names!);
+        const ready: number[] = who.ok === true || who.admin ? JSON.parse(app.dataset.ready!) : [1]; // ожидающим разрешения — тема 1
+        const box = document.getElementById('dyBox')!, stEl = document.getElementById('dySt')!;
+        const ui = document.documentElement.lang;
+        const showSt = () => { const n = dailyStreak(); stEl.textContent = n ? '🔥 ' + X.dySt.replace('{n}', String(n)) : ''; };
+        showSt();
+        const n = pickTopic(ready);
+        const cl = (await import('../../lib/langs')).getLangs().th || ui;
+        try {
+          const r = await fetch(`${app.dataset.data}/${cl}/${n}.json`); if (!r.ok) throw 0;
+          const p = (await r.json()).p as any[]; if (!p.length) throw 0;
+          const i = pickItem(p.length);
+          const done = solvedToday();
+          const c = card({ key: 'daily', it: p[i], k: 'p', cl, n, i, X, base: app.dataset.base!, title: names[n]?.[cl],
+            onOk: () => { if (!solvedToday()) { markSolved(n); showSt(); done0.hidden = false; refreshStrip(); } }, onNo: () => {} });
+          const done0 = document.createElement('p'); done0.className = 'dy-done'; done0.textContent = X.dyDone; done0.hidden = !done;
+          if (done) { const d = document.createElement('details'); d.className = 'dy-again'; const sm = document.createElement('summary'); sm.textContent = X.dy; d.append(sm, c); box.replaceChildren(done0, d); }
+          else box.replaceChildren(done0, c);
+        } catch { box.innerHTML = ''; const e = document.createElement('p'); e.className = 'note'; e.textContent = X.dyErr; box.append(e); }
+      })();
+    }
     import { load, save } from '../../lib/store';
     import { get as getMine, pull } from '../../lib/mine';
     import { getLangs } from '../../lib/langs';
@@ -154,7 +193,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     import { dueNow } from '../../lib/cards';
     import { fmtDur } from '../../lib/studytime';
     // Полоса «серия · цель · значки» и число карточек к повтору (всё по данным на устройстве, без запросов к базе).
-    {
+    function refreshStrip() {
       const hs = document.getElementById('hstrip');
       if (hs) {
         const Y = JSON.parse(hs.dataset.y!); const ui = document.documentElement.lang; const r = refresh();
@@ -170,6 +209,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
         const d = dueNow().length; document.getElementById('hsCd')!.textContent = d ? f(Y.due, { n: d }) : '';
       }
     }
+    refreshStrip();
     // Фильтр по разделам
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
     chips.forEach(c => c.addEventListener('click', () => {
