@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What does the capacitance of a parallel-plate capacitor **not depend on**?",
+   "options": [
+    "The area of the plates",
+    "The distance between the plates",
+    "The dielectric between the plates",
+    "The charge on the plates"
+   ],
+   "answer": 3,
+   "why": "$C = \\dfrac{\\varepsilon\\varepsilon_0 S}{d}$ is set only by the construction of the capacitor. If the charge is increased, the voltage grows by the same factor, and the ratio $C = \\dfrac{q}{U}$ stays the same."
+  },
+  {
+   "type": "num",
+   "q": "A capacitor was given a charge of 20 μC, and its voltage became 4 V. Find the capacitance.",
+   "answer": 5,
+   "unit": "μF",
+   "hint": "$C = \\dfrac{q}{U}$.",
+   "why": "$$\nC = \\frac{q}{U} = \\frac{20 \\cdot 10^{-6}}{4} = 5 \\cdot 10^{-6}\\ \\text{F} = 5\\ \\text{μF}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How will the capacitance of a parallel-plate capacitor change if the distance between the plates is doubled?",
+   "options": [
+    "It will increase 2 times",
+    "It will decrease 2 times",
+    "It will decrease 4 times",
+    "It will not change"
+   ],
+   "answer": 1,
+   "why": "$C = \\dfrac{\\varepsilon\\varepsilon_0 S}{d}$: the capacitance is inversely proportional to the distance $d$. The distance is 2 times greater, so the capacitance is 2 times smaller."
+  },
+  {
+   "type": "num",
+   "q": "Each plate of a parallel-plate air capacitor has an area of 100 cm², and the distance between them is 1 mm. Find the capacitance. ($\\varepsilon_0 = 8.85 \\cdot 10^{-12}$ F/m)",
+   "answer": 88.5,
+   "unit": "pF",
+   "hint": "$C = \\dfrac{\\varepsilon_0 S}{d}$; $S = 10^{-2}$ m², $d = 10^{-3}$ m.",
+   "why": "$$\nC = \\frac{\\varepsilon_0 S}{d} = \\frac{8.85 \\cdot 10^{-12} \\cdot 10^{-2}}{10^{-3}} = 8.85 \\cdot 10^{-11}\\ \\text{F} = 88.5\\ \\text{pF}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Capacitors of 2 μF and 3 μF were connected **in parallel**. Find the total capacitance.",
+   "answer": 5,
+   "unit": "μF",
+   "hint": "In parallel, capacitances add up.",
+   "why": "$$\nC = C_1 + C_2 = 2 + 3 = 5\\ \\text{μF}.\n$$\n\nA parallel connection effectively increases the plate area."
+  },
+  {
+   "type": "num",
+   "q": "Capacitors of 3 μF and 6 μF were connected **in series**. Find the total capacitance.",
+   "answer": 2,
+   "unit": "μF",
+   "hint": "$\\dfrac1C = \\dfrac1{C_1} + \\dfrac1{C_2}$, or for two: $C = \\dfrac{C_1C_2}{C_1 + C_2}$.",
+   "why": "$$\nC = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{3 \\cdot 6}{3 + 6} = 2\\ \\text{μF}.\n$$\n\nIn series the total capacitance is less than the smallest one."
+  },
+  {
+   "type": "num",
+   "q": "A 10 μF capacitor is charged to 100 V. Find the energy of the capacitor.",
+   "answer": 50,
+   "unit": "mJ",
+   "hint": "$W = \\dfrac{CU^2}{2}$.",
+   "why": "$$\nW = \\frac{CU^2}{2} = \\frac{10^{-5} \\cdot 100^2}{2} = 0.05\\ \\text{J} = 50\\ \\text{mJ}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Which quantity is **the same** for all capacitors connected **in series**?",
+   "options": [
+    "Charge",
+    "Voltage",
+    "Capacitance",
+    "Energy"
+   ],
+   "answer": 0,
+   "why": "In series the charge passes from plate to plate along the chain, so all the capacitors have the same charge $q$. The voltages add: $U = U_1 + U_2$. In parallel it is the other way round: the voltage is the same."
+  },
+  {
+   "type": "num",
+   "q": "A 4 μF capacitor is charged to 50 V. Find the charge of the capacitor.",
+   "answer": 200,
+   "unit": "μC",
+   "hint": "$q = CU$.",
+   "why": "$$\nq = CU = 4 \\cdot 10^{-6} \\cdot 50 = 2 \\cdot 10^{-4}\\ \\text{C} = 200\\ \\text{μC}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A charged capacitor was **disconnected from the source** and its plates were moved apart. What happened to the charge and the voltage?",
+   "options": [
+    "The charge decreased, the voltage did not change",
+    "Neither changed",
+    "The charge did not change, the voltage increased",
+    "The charge increased, the voltage decreased"
+   ],
+   "answer": 2,
+   "why": "The capacitor is disconnected, so the charges have nowhere to go: $q = \\text{const}$. Moving the plates apart decreased the capacitance, so $U = \\dfrac{q}{C}$ grew. If the capacitor had stayed connected to the source, the voltage would instead have stayed constant."
+  }
+ ]
+}

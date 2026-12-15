@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "How does heat from the Sun reach the Earth?",
+   "options": [
+    "By conduction",
+    "By convection",
+    "By radiation",
+    "By all three ways equally"
+   ],
+   "answer": 2,
+   "why": "The space between the Sun and the Earth is almost empty (vacuum). Conduction and convection need matter, while radiation (electromagnetic waves) travels even through vacuum."
+  },
+  {
+   "type": "num",
+   "q": "How much heat is needed to warm 2 kg of water from 20 °C to 70 °C? ($c = 4200$ J/(kg·°C))",
+   "answer": 420,
+   "unit": "kJ",
+   "hint": "$Q = cm\\Delta t$.",
+   "why": "$$\nQ = cm\\Delta t = 4200 \\cdot 2 \\cdot (70 - 20) = 420\\,000\\ \\text{J} = 420\\ \\text{kJ}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Ice at 0 °C melts while receiving heat. What happens to its temperature during melting?",
+   "options": [
+    "It rises",
+    "It does not change until all the ice has melted",
+    "It falls",
+    "It first rises, then falls"
+   ],
+   "answer": 1,
+   "why": "All the energy received goes into breaking the crystal lattice, not into speeding up the molecules. That is why melting is a horizontal section on the heating graph. Boiling water behaves the same way."
+  },
+  {
+   "type": "num",
+   "q": "How much heat is needed to melt 2 kg of ice at 0 °C? ($\\lambda = 3.3 \\cdot 10^5$ J/kg)",
+   "answer": 660,
+   "unit": "kJ",
+   "hint": "The ice is already at its melting point: $Q = \\lambda m$.",
+   "why": "$$\nQ = \\lambda m = 3.3 \\cdot 10^5 \\cdot 2 = 6.6 \\cdot 10^5\\ \\text{J} = 660\\ \\text{kJ}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "2 kg of water at 80 °C and 3 kg of water at 20 °C were mixed. What temperature will be reached? (Ignore heat losses.)",
+   "answer": 44,
+   "unit": "°C",
+   "hint": "The heat balance equation: $cm_1(t_1 - t) = cm_2(t - t_2)$.",
+   "why": "$c$ cancels:\n\n$$\n2(80 - t) = 3(t - 20) \\;\\Rightarrow\\; 160 + 60 = 5t \\;\\Rightarrow\\; t = 44\\ ^\\circ\\text{C}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "How much heat is needed to turn 0.5 kg of water at 100 °C into steam? ($r = 2.3 \\cdot 10^6$ J/kg)",
+   "answer": 1.15,
+   "unit": "MJ",
+   "hint": "The water is already boiling: $Q = rm$.",
+   "why": "$$\nQ = rm = 2.3 \\cdot 10^6 \\cdot 0.5 = 1.15 \\cdot 10^6\\ \\text{J} = 1.15\\ \\text{MJ}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "In which bodies is **convection impossible**?",
+   "options": [
+    "In liquids",
+    "In gases",
+    "In liquids and gases",
+    "In solids"
+   ],
+   "answer": 3,
+   "why": "Convection is the transfer of heat by flows of matter: warm layers rise, cold ones sink. In a solid the particles cannot move in flows, so heat is transferred there only by conduction."
+  },
+  {
+   "type": "num",
+   "q": "How much heat is released by the complete combustion of 200 g of kerosene? ($q = 4.6 \\cdot 10^7$ J/kg)",
+   "answer": 9.2,
+   "unit": "MJ",
+   "hint": "$Q = qm$, with the mass in kg.",
+   "why": "$$\nQ = qm = 4.6 \\cdot 10^7 \\cdot 0.2 = 9.2 \\cdot 10^6\\ \\text{J} = 9.2\\ \\text{MJ}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "10 g of alcohol was burnt in a spirit lamp, heating 200 g of water from 20 °C to 70 °C. Find the efficiency of the spirit lamp. ($q = 2.7 \\cdot 10^7$ J/kg, $c = 4200$ J/(kg·°C))",
+   "answer": 15.6,
+   "unit": "%",
+   "hint": "The useful heat warms the water, $cm\\Delta t$; the heat spent was released by burning, $qm$.",
+   "why": "$Q_{\\text{useful}} = 4200 \\cdot 0.2 \\cdot 50 = 42\\,000$ J, $Q_{\\text{spent}} = 2.7 \\cdot 10^7 \\cdot 0.01 = 270\\,000$ J.\n\n$$\n\\eta = \\frac{42\\,000}{270\\,000} \\cdot 100\\% \\approx 15.6\\%.\n$$\n\nMost of the heat goes into the air."
+  },
+  {
+   "type": "choice",
+   "q": "In which state of matter are the particles arranged in a **strict order** (forming a crystal lattice)?",
+   "options": [
+    "Solid (crystalline)",
+    "Liquid",
+    "Gas",
+    "Any"
+   ],
+   "answer": 0,
+   "why": "In crystals the particles vibrate about the lattice sites, so the body keeps its shape and volume. In a liquid there is only short-range order, and particles jump from place to place. In a gas the particles move freely and hardly interact."
+  }
+ ]
+}

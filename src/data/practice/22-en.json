@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "When does an **induced current** appear in a closed loop?",
+   "options": [
+    "When the loop is in a strong constant magnetic field",
+    "When the magnetic flux through the loop changes",
+    "Only when the loop contains a battery",
+    "When the loop is heated"
+   ],
+   "answer": 1,
+   "why": "The phenomenon of electromagnetic induction (Faraday): an induced emf appears only when the magnetic flux $\\Phi$ **changes**. A strong but unchanging field does not produce a current."
+  },
+  {
+   "type": "num",
+   "q": "The magnetic flux through a turn increased uniformly from 2 mWb to 8 mWb in 0.03 s. Find the magnitude of the induced emf.",
+   "answer": 0.2,
+   "unit": "V",
+   "hint": "$|\\varepsilon_i| = \\dfrac{\\Delta\\Phi}{\\Delta t}$; convert milliwebers into webers.",
+   "why": "$\\Delta\\Phi = 8 - 2 = 6$ mWb $= 6 \\cdot 10^{-3}$ Wb.\n\n$$\n|\\varepsilon_i| = \\frac{\\Delta\\Phi}{\\Delta t} = \\frac{6 \\cdot 10^{-3}}{0.03} = 0.2\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A coil has 100 turns. The magnetic flux through each turn changed by 0.01 Wb in 0.5 s. Find the induced emf in the coil.",
+   "answer": 2,
+   "unit": "V",
+   "hint": "$|\\varepsilon_i| = N\\dfrac{\\Delta\\Phi}{\\Delta t}$: the emfs of all the turns add up.",
+   "why": "$$\n|\\varepsilon_i| = N\\frac{\\Delta\\Phi}{\\Delta t} = 100 \\cdot \\frac{0.01}{0.5} = 2\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A conductor 0.5 m long moves at 4 m/s perpendicular to the field lines of a uniform magnetic field of 0.2 T. Find the induced emf across the ends of the conductor.",
+   "answer": 0.4,
+   "unit": "V",
+   "hint": "$\\varepsilon = Blv\\sin\\alpha$.",
+   "why": "$$\n\\varepsilon = Blv = 0.2 \\cdot 0.5 \\cdot 4 = 0.4\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What does **Lenz's law** state?",
+   "options": [
+    "The induced current, by its magnetic field, opposes the change in magnetic flux that caused it",
+    "The induced current always flows clockwise",
+    "The induced current reinforces the change in flux",
+    "The induced emf does not depend on the rate of change of flux"
+   ],
+   "answer": 0,
+   "why": "If the flux grows, the field of the induced current points against the external field; if it decreases, along it. This follows from the law of conservation of energy. Hence the minus sign in the law $\\varepsilon_i = -N\\dfrac{\\Delta\\Phi}{\\Delta t}$."
+  },
+  {
+   "type": "num",
+   "q": "The current in a 0.2 H coil changed uniformly by 3 A in 0.1 s. Find the magnitude of the self-induced emf.",
+   "answer": 6,
+   "unit": "V",
+   "hint": "$|\\varepsilon_s| = L\\dfrac{\\Delta I}{\\Delta t}$.",
+   "why": "$$\n|\\varepsilon_s| = L\\frac{\\Delta I}{\\Delta t} = 0.2 \\cdot \\frac{3}{0.1} = 6\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A current of 4 A flows in a 0.5 H coil. Find the energy of the coil's magnetic field.",
+   "answer": 4,
+   "unit": "J",
+   "hint": "$W = \\dfrac{LI^2}{2}$.",
+   "why": "$$\nW = \\frac{LI^2}{2} = \\frac{0.5 \\cdot 4^2}{2} = 4\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A permanent magnet was pushed into a coil connected to an ammeter and left **at rest** inside it. What does the ammeter show while the magnet lies inside?",
+   "options": [
+    "A steady current",
+    "A current that keeps growing",
+    "An alternating current",
+    "Zero"
+   ],
+   "answer": 3,
+   "why": "There was a current only while the magnet moved and the flux changed. When the magnet is at rest, the flux through the coil is constant, $\\Delta\\Phi = 0$, and there is no induced emf."
+  },
+  {
+   "type": "num",
+   "q": "A generator frame of 100 turns with an area of 0.02 m² rotates at an angular velocity of 50 rad/s in a magnetic field of 0.1 T. Find the maximum emf.",
+   "answer": 10,
+   "unit": "V",
+   "hint": "$\\varepsilon_{\\max} = NBS\\omega$.",
+   "why": "$$\n\\varepsilon_{\\max} = NBS\\omega = 100 \\cdot 0.1 \\cdot 0.02 \\cdot 50 = 10\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "At a current of 3 A the magnetic flux through a coil is 0.06 Wb. Find the inductance of the coil.",
+   "answer": 20,
+   "unit": "mH",
+   "hint": "$\\Phi = LI$.",
+   "why": "$$\nL = \\frac{\\Phi}{I} = \\frac{0.06}{3} = 0.02\\ \\text{H} = 20\\ \\text{mH}.\n$$"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What does the second postulate of the special theory of relativity state?",
+   "options": [
+    "Time runs the same in all frames",
+    "The speed of light in a vacuum is the same in all inertial frames of reference and does not depend on the speed of the source",
+    "The mass of a body does not depend on its speed",
+    "Velocities always add arithmetically"
+   ],
+   "answer": 1,
+   "why": "Light from the headlights of a moving car travels at $c$, not $c + v$. Time dilation, length contraction and the new velocity addition law follow from this postulate."
+  },
+  {
+   "type": "num",
+   "q": "By the clock of a spaceship flying at $0.8c$, 6 s have passed. How much time has passed by a clock on Earth?",
+   "answer": 10,
+   "unit": "s",
+   "hint": "$\\tau = \\dfrac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$, $\\sqrt{1 - 0.64} = 0.6$.",
+   "why": "$$\n\\tau = \\frac{\\tau_0}{\\sqrt{1 - v^2/c^2}} = \\frac{6}{\\sqrt{1 - 0.64}} = \\frac{6}{0.6} = 10\\ \\text{s}.\n$$\n\nMoving clocks run slower."
+  },
+  {
+   "type": "num",
+   "q": "The proper length of a rod is 10 m. What length will a stationary observer measure if the rod flies along its length at $0.6c$?",
+   "answer": 8,
+   "unit": "m",
+   "hint": "$l = l_0\\sqrt{1 - v^2/c^2}$, $\\sqrt{1 - 0.36} = 0.8$.",
+   "why": "$$\nl = l_0\\sqrt{1 - v^2/c^2} = 10 \\cdot \\sqrt{1 - 0.36} = 10 \\cdot 0.8 = 8\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A spaceship flies away from Earth at $0.5c$ and launches a rocket forward at $0.5c$ relative to the ship. What is the rocket's speed relative to Earth (as a fraction of $c$)?",
+   "answer": 0.8,
+   "unit": "c",
+   "hint": "$u = \\dfrac{u' + v}{1 + u'v/c^2}$.",
+   "why": "$$\nu = \\frac{0.5c + 0.5c}{1 + 0.5 \\cdot 0.5} = \\frac{c}{1.25} = 0.8c.\n$$\n\nThe classical formula would give $c$, but a body cannot reach or exceed the speed of light."
+  },
+  {
+   "type": "choice",
+   "q": "How does the length of a body **along the direction** of motion change as its speed approaches the speed of light (for a stationary observer)?",
+   "options": [
+    "It increases",
+    "It does not change",
+    "It decreases",
+    "It first grows, then decreases"
+   ],
+   "answer": 2,
+   "why": "$l = l_0\\sqrt{1 - v^2/c^2} < l_0$: this is relativistic length contraction. Dimensions across the motion do not change."
+  },
+  {
+   "type": "num",
+   "q": "Find the rest energy of a body with a mass of 1 kg. Give the answer in units of $10^{16}$ J. ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 9,
+   "unit": "· 10¹⁶ J",
+   "hint": "$E_0 = m_0c^2$.",
+   "why": "$$\nE_0 = m_0c^2 = 1 \\cdot (3 \\cdot 10^8)^2 = 9 \\cdot 10^{16}\\ \\text{J}.\n$$\n\nThis is more than all the electricity a large power station produces in a year."
+  },
+  {
+   "type": "num",
+   "q": "The rest mass of a body is 4 kg. Find its relativistic mass at a speed of $0.6c$.",
+   "answer": 5,
+   "unit": "kg",
+   "hint": "$m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}}$.",
+   "why": "$$\nm = \\frac{m_0}{\\sqrt{1 - 0.36}} = \\frac{4}{0.8} = 5\\ \\text{kg}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The internal energy of a body increased by $9 \\cdot 10^{13}$ J. By how many grams did its mass increase? ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 1,
+   "unit": "g",
+   "hint": "$\\Delta m = \\dfrac{\\Delta E}{c^2}$.",
+   "why": "$$\n\\Delta m = \\frac{\\Delta E}{c^2} = \\frac{9 \\cdot 10^{13}}{9 \\cdot 10^{16}} = 10^{-3}\\ \\text{kg} = 1\\ \\text{g}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Can a body that has rest mass be accelerated **to the speed of light**?",
+   "options": [
+    "Yes, if a constant force acts for a long time",
+    "Yes, if the mass of the body is small",
+    "Yes, in space",
+    "No: as $v \\to c$ the energy and mass of the body tend to infinity"
+   ],
+   "answer": 3,
+   "why": "$m = \\dfrac{m_0}{\\sqrt{1 - v^2/c^2}}$: as $v \\to c$ the denominator tends to zero, and the mass and energy grow without limit. Reaching $c$ would need infinite energy. Only particles with no rest mass, such as photons, move at the speed of light."
+  },
+  {
+   "type": "num",
+   "q": "At what speed (as a fraction of $c$) is the relativistic mass of a body 2 times its rest mass?",
+   "answer": 0.866,
+   "unit": "c",
+   "hint": "$\\sqrt{1 - v^2/c^2} = \\dfrac12$. Square both sides.",
+   "why": "$$\n1 - \\frac{v^2}{c^2} = \\frac14 \\;\\Rightarrow\\; \\frac{v}{c} = \\sqrt{\\frac34} = \\frac{\\sqrt3}{2} \\approx 0.866.\n$$"
+  }
+ ]
+}

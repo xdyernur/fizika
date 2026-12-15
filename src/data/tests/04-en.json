@@ -56,7 +56,7 @@
     "5 kN"
    ],
    "answer": "A",
-   "fig": "04-kz-q9"
+   "fig": "04-kz-q9-en"
   },
   {
    "q": "Two forces $F_1 = 2$ N and $F_2 = 3$ N are applied to one point of a body. The angle between them is 90°. Find the magnitude of the resultant.",
@@ -123,7 +123,7 @@
     "c"
    ],
    "answer": "B",
-   "fig": "04-ru-q11"
+   "fig": "04-en-q11"
   },
   {
    "q": "A big ship tows a light boat on a cable. The ship acts on the boat with a force $\\vec F_1$, the boat on the ship with a force $\\vec F_2$. Compare these forces.",
@@ -278,7 +278,7 @@
     "0"
    ],
    "answer": "A",
-   "fig": "04-ru-q25"
+   "fig": "04-en-q25"
   }
  ],
  "review": {

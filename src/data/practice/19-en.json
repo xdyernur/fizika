@@ -1,0 +1,92 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "An appliance runs on a 220 V mains with a current of 0.5 A. What work does the current do in 10 minutes?",
+   "answer": 66,
+   "unit": "kJ",
+   "hint": "$A = UIt$, with the time in seconds.",
+   "why": "$$\nA = UIt = 220 \\cdot 0.5 \\cdot 600 = 66\\,000\\ \\text{J} = 66\\ \\text{kJ}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A lamp is marked \"220 V, 100 W\". Find the resistance of the lamp filament in operation.",
+   "answer": 484,
+   "unit": "Ω",
+   "hint": "$P = \\dfrac{U^2}{R}$, hence $R = \\dfrac{U^2}{P}$.",
+   "why": "$$\nR = \\frac{U^2}{P} = \\frac{220^2}{100} = \\frac{48\\,400}{100} = 484\\ \\Omega.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A current of 0.5 A flows through a lamp connected to a 220 V mains. Find the power of the lamp.",
+   "answer": 110,
+   "unit": "W",
+   "hint": "$P = UI$.",
+   "why": "$$\nP = UI = 220 \\cdot 0.5 = 110\\ \\text{W}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A current of 2 A flows through a 10 Ω conductor. How much heat is released in 5 minutes?",
+   "answer": 12,
+   "unit": "kJ",
+   "hint": "The Joule–Lenz law: $Q = I^2Rt$.",
+   "why": "$$\nQ = I^2Rt = 2^2 \\cdot 10 \\cdot 300 = 12\\,000\\ \\text{J} = 12\\ \\text{kJ}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Two lamps, \"220 V, 40 W\" and \"220 V, 100 W\", were connected **in series** to a 220 V mains. Which will shine brighter?",
+   "options": [
+    "The 40 W lamp",
+    "The 100 W lamp",
+    "Equally",
+    "Neither will light"
+   ],
+   "answer": 0,
+   "why": "The 40 W lamp has a greater resistance: $R = \\dfrac{U^2}{P}$, that is 1210 Ω against 484 Ω. In series the current is the same, and the power $P = I^2R$ is greater where the resistance is greater. So the 40 W lamp shines brighter. In parallel it would be the other way round."
+  },
+  {
+   "type": "num",
+   "q": "A 2 kW kettle ran for 6 minutes. How much electrical energy did it use? Answer in kW·h.",
+   "answer": 0.2,
+   "unit": "kW·h",
+   "hint": "$W = Pt$, with $P$ in kW and $t$ in hours (6 min = 0.1 h).",
+   "why": "$$\nW = Pt = 2\\ \\text{kW} \\cdot 0.1\\ \\text{h} = 0.2\\ \\text{kW·h}.\n$$\n\nThis is $0.2 \\cdot 3.6 \\cdot 10^6 = 720\\,000$ J."
+  },
+  {
+   "type": "num",
+   "q": "A 2 kW electric kettle with an efficiency of 80 % heats 1 kg of water from 20 °C to 100 °C. For how many seconds will it run? ($c = 4200$ J/(kg·°C))",
+   "answer": 210,
+   "unit": "s",
+   "hint": "The useful heat $cm\\Delta t$ equals $\\eta P t$.",
+   "why": "$Q = cm\\Delta t = 4200 \\cdot 1 \\cdot 80 = 336\\,000$ J.\n\n$$\n\\eta P t = Q \\;\\Rightarrow\\; t = \\frac{Q}{\\eta P} = \\frac{336\\,000}{0.8 \\cdot 2000} = 210\\ \\text{s}.\n$$\n\nThis is 3.5 minutes."
+  },
+  {
+   "type": "choice",
+   "q": "The current in a resistor doubled (same resistance). How did the power released change?",
+   "options": [
+    "It did not change",
+    "It increased 2 times",
+    "It decreased 2 times",
+    "It increased 4 times"
+   ],
+   "answer": 3,
+   "why": "$P = I^2R$: the power is proportional to the square of the current, $2^2 = 4$. That is why overloading wiring is dangerous: the heating grows very quickly."
+  },
+  {
+   "type": "num",
+   "q": "A current source with an internal resistance of 1 Ω is connected to a 9 Ω resistor. Find the efficiency of the source.",
+   "answer": 90,
+   "unit": "%",
+   "hint": "$\\eta = \\dfrac{R}{R + r}$.",
+   "why": "$$\n\\eta = \\frac{R}{R + r} = \\frac{9}{9 + 1} = 0.9 = 90\\%.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A source with an emf of 12 V and an internal resistance of 2 Ω is connected to an external 2 Ω resistor. Find the power released in the external resistor.",
+   "answer": 18,
+   "unit": "W",
+   "hint": "First find the current from Ohm's law for a complete circuit, then $P = I^2R$.",
+   "why": "$I = \\dfrac{\\varepsilon}{R + r} = \\dfrac{12}{4} = 3$ A.\n\n$$\nP = I^2R = 3^2 \\cdot 2 = 18\\ \\text{W}.\n$$\n\nWhen $R = r$, the external circuit gets the greatest possible power $\\dfrac{\\varepsilon^2}{4r}$, but the efficiency is then only 50 %."
+  }
+ ]
+}

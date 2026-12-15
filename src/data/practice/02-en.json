@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What does **acceleration** show?",
+   "options": [
+    "How fast the body's velocity changes",
+    "How fast the body's coordinate changes",
+    "What distance the body covers in 1 s",
+    "Which way the body moves"
+   ],
+   "answer": 0,
+   "why": "Acceleration $a = \\dfrac{\\upsilon - \\upsilon_0}{t}$ is the change in velocity per unit time. How fast the coordinate changes is shown by velocity, not acceleration."
+  },
+  {
+   "type": "choice",
+   "q": "A car moves along the $Ox$ axis and **brakes**. What are the signs of the velocity and acceleration projections?",
+   "options": [
+    "$\\upsilon_x > 0,\\ a_x > 0$",
+    "$\\upsilon_x > 0,\\ a_x < 0$",
+    "$\\upsilon_x < 0,\\ a_x > 0$",
+    "$\\upsilon_x < 0,\\ a_x < 0$"
+   ],
+   "answer": 1,
+   "why": "The car moves along the axis, so $\\upsilon_x > 0$. When braking the speed decreases, so the acceleration points **against** the velocity: $a_x < 0$."
+  },
+  {
+   "type": "num",
+   "q": "A car starts from rest and reaches 72 km/h in 10 s. Find its acceleration.",
+   "answer": 2,
+   "unit": "m/s²",
+   "hint": "First convert 72 km/h into m/s (divide by 3.6).",
+   "why": "$\\upsilon = 72 / 3.6 = 20$ m/s, $\\upsilon_0 = 0$.\n\n$$\na = \\frac{\\upsilon - \\upsilon_0}{t} = \\frac{20 - 0}{10} = 2\\ \\text{m/s}^2.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A body's velocity changes as $\\upsilon_x = 4 + 3t$ (m/s). Find the displacement of the body in the first 4 s.",
+   "answer": 40,
+   "unit": "m",
+   "hint": "From the velocity equation $\\upsilon = \\upsilon_0 + at$ find $\\upsilon_0$ and $a$, then use $S = \\upsilon_0 t + \\dfrac{at^2}{2}$.",
+   "why": "Compare with $\\upsilon = \\upsilon_0 + at$: $\\upsilon_0 = 4$ m/s, $a = 3$ m/s².\n\n$$\nS = \\upsilon_0 t + \\frac{at^2}{2} = 4 \\cdot 4 + \\frac{3 \\cdot 4^2}{2} = 16 + 24 = 40\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A car was moving at 20 m/s and began braking with an acceleration of 4 m/s² (in magnitude). Find the braking distance to a full stop.",
+   "answer": 50,
+   "unit": "m",
+   "hint": "The time is unknown, so the formula without time is convenient: $\\upsilon^2 - \\upsilon_0^2 = 2aS$. The final speed is zero.",
+   "why": "$\\upsilon = 0$, $a = -4$ m/s²:\n\n$$\n0 - 20^2 = 2 \\cdot (-4) \\cdot S \\;\\Rightarrow\\; S = \\frac{400}{8} = 50\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A body's coordinate changes as $x = 3 + 2t - t^2$ (m). What are the initial velocity and the acceleration?",
+   "options": [
+    "2 m/s and −1 m/s²",
+    "2 m/s and −2 m/s²",
+    "3 m/s and −2 m/s²",
+    "2 m/s and 2 m/s²"
+   ],
+   "answer": 1,
+   "why": "Compare with $x = x_0 + \\upsilon_0 t + \\dfrac{at^2}{2}$: $\\upsilon_0 = 2$ m/s, and $\\dfrac{a}{2} = -1$, so $a = -2$ m/s². A common mistake is to take the coefficient of $t^2$ itself as the acceleration, forgetting the factor of two."
+  },
+  {
+   "type": "num",
+   "q": "A body starts from rest with uniform acceleration and covers 2 m in the **first** second. What distance will it cover in the **third** second?",
+   "answer": 10,
+   "unit": "m",
+   "hint": "For motion from rest, the distances covered in successive equal time intervals are in the ratio $1 : 3 : 5 : 7 : \\dots$",
+   "why": "The distances in the 1st, 2nd and 3rd seconds are in the ratio $1 : 3 : 5$. So in the third second: $S_3 = 5 \\cdot 2 = 10$ m.\n\nCheck: $a = \\dfrac{2S_1}{t^2} = 4$ m/s². In 3 s the distance is $\\dfrac{4 \\cdot 9}{2} = 18$ m, in 2 s it is $\\dfrac{4 \\cdot 4}{2} = 8$ m; the difference is $18 - 8 = 10$ m."
+  },
+  {
+   "type": "choice",
+   "q": "What does the **area under the graph** of velocity $\\upsilon(t)$ equal?",
+   "options": [
+    "The distance travelled (displacement)",
+    "The acceleration",
+    "The final speed",
+    "The time of motion"
+   ],
+   "answer": 0,
+   "why": "The area under the graph of $\\upsilon(t)$ is speed times time, that is, the distance. For uniformly accelerated motion it is the area of a trapezium: $S = \\dfrac{\\upsilon_0 + \\upsilon}{2}\\,t$. The **slope** of the $\\upsilon(t)$ graph shows the acceleration."
+  },
+  {
+   "type": "num",
+   "q": "A body moving with uniform acceleration from rest covered 100 m in 10 s. What speed did it reach at the end?",
+   "answer": 20,
+   "unit": "m/s",
+   "hint": "Use the distance formula with average speed: $S = \\dfrac{\\upsilon_0 + \\upsilon}{2}\\,t$.",
+   "why": "$\\upsilon_0 = 0$, so $S = \\dfrac{\\upsilon}{2}\\,t$:\n\n$$\n\\upsilon = \\frac{2S}{t} = \\frac{2 \\cdot 100}{10} = 20\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A bullet flying at 400 m/s hits a board and gets stuck in it at a depth of 20 cm. For how many **milliseconds** did the bullet move in the board? Take the motion in the board as uniformly decelerated.",
+   "answer": 1,
+   "unit": "ms",
+   "hint": "The average speed in uniformly decelerated motion to a stop is $\\dfrac{\\upsilon_0}{2}$.",
+   "why": "$S = \\dfrac{\\upsilon_0 + 0}{2}\\,t$, hence\n\n$$\nt = \\frac{2S}{\\upsilon_0} = \\frac{2 \\cdot 0.2}{400} = 0.001\\ \\text{s} = 1\\ \\text{ms}.\n$$"
+  }
+ ]
+}

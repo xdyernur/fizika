@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "Under what condition is the **total mechanical energy** of a body conserved?",
+   "options": [
+    "Always",
+    "If there is no friction or air resistance",
+    "Only if the body is at rest",
+    "Only if the body moves uniformly"
+   ],
+   "answer": 1,
+   "why": "Mechanical energy $E_k + E_p$ is conserved if only gravity and elastic forces do work. Friction and resistance turn part of the mechanical energy into internal energy (the body and the air heat up)."
+  },
+  {
+   "type": "num",
+   "q": "A stone falls from rest from a height of 20 m. Find its speed at the ground using the law of conservation of energy. ($g = 10$ m/s²)",
+   "answer": 20,
+   "unit": "m/s",
+   "hint": "$mgh = \\dfrac{m\\upsilon^2}{2}$; the mass cancels.",
+   "why": "$$\nmgh = \\frac{m\\upsilon^2}{2} \\;\\Rightarrow\\; \\upsilon = \\sqrt{2gh} = \\sqrt{2 \\cdot 10 \\cdot 20} = 20\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A ball was thrown vertically upwards at 10 m/s. At what height will its kinetic energy equal its potential energy? ($g = 10$ m/s²)",
+   "answer": 2.5,
+   "unit": "m",
+   "hint": "The total energy is $\\dfrac{m\\upsilon_0^2}{2}$. At the required height $E_k = E_p$, so $2mgh = \\dfrac{m\\upsilon_0^2}{2}$.",
+   "why": "$$\n\\frac{m\\upsilon_0^2}{2} = E_k + E_p = 2mgh \\;\\Rightarrow\\; h = \\frac{\\upsilon_0^2}{4g} = \\frac{100}{40} = 2.5\\ \\text{m}.\n$$\n\nThis is exactly half the maximum height (5 m)."
+  },
+  {
+   "type": "choice",
+   "q": "A pendulum swings without resistance. At which point is its **kinetic** energy greatest?",
+   "options": [
+    "At the lowest point",
+    "At the extreme points",
+    "Halfway between the lowest and the extreme point",
+    "It is the same everywhere"
+   ],
+   "answer": 0,
+   "why": "The total energy is constant. At the lowest point the potential energy is smallest, so the kinetic energy is greatest and the speed is maximum. At the extreme points the pendulum stops for an instant: $E_k = 0$, $E_p$ is maximum."
+  },
+  {
+   "type": "num",
+   "q": "A puck slides without friction down an icy slope 5 m high (initial speed zero). What speed will it have at the bottom? ($g = 10$ m/s²)",
+   "answer": 10,
+   "unit": "m/s",
+   "hint": "The shape of the slope does not matter: without friction $\\upsilon = \\sqrt{2gh}$.",
+   "why": "$$\n\\upsilon = \\sqrt{2gh} = \\sqrt{2 \\cdot 10 \\cdot 5} = 10\\ \\text{m/s}.\n$$\n\nThe answer depends neither on the mass of the puck nor on the steepness of the slope."
+  },
+  {
+   "type": "num",
+   "q": "The spring of a toy gun with a stiffness of 800 N/m was compressed by 5 cm, and a 20 g ball was fired vertically upwards. To what height will the ball rise? ($g = 10$ m/s², no resistance)",
+   "answer": 5,
+   "unit": "m",
+   "hint": "The spring's energy $\\dfrac{kx^2}{2}$ turns completely into $mgh$.",
+   "why": "$$\n\\frac{kx^2}{2} = mgh \\;\\Rightarrow\\; h = \\frac{kx^2}{2mg} = \\frac{800 \\cdot 0.0025}{2 \\cdot 0.02 \\cdot 10} = \\frac{2}{0.4} = 5\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A 2 kg body fell from rest from a height of 10 m and had a speed of 12 m/s at the ground. What work (in magnitude) did air resistance do? ($g = 10$ m/s²)",
+   "answer": 56,
+   "unit": "J",
+   "hint": "Compare the initial energy $mgh$ and the final energy $\\dfrac{m\\upsilon^2}{2}$. The difference is the loss.",
+   "why": "$E_1 = mgh = 2 \\cdot 10 \\cdot 10 = 200$ J, $E_2 = \\dfrac{2 \\cdot 12^2}{2} = 144$ J.\n\n$$\n|A_{\\text{res}}| = E_1 - E_2 = 200 - 144 = 56\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A car was moving at 72 km/h and braked. The coefficient of friction is 0.4. Find the braking distance. ($g = 10$ m/s²)",
+   "answer": 50,
+   "unit": "m",
+   "hint": "All the kinetic energy goes into the work of friction: $\\dfrac{m\\upsilon^2}{2} = \\mu mg s$.",
+   "why": "$\\upsilon = 20$ m/s.\n\n$$\ns = \\frac{\\upsilon^2}{2\\mu g} = \\frac{400}{2 \\cdot 0.4 \\cdot 10} = 50\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How will a car's braking distance change if its speed is **doubled** (same road)?",
+   "options": [
+    "It will not change",
+    "It will increase 2 times",
+    "It will increase 4 times",
+    "It will decrease 2 times"
+   ],
+   "answer": 2,
+   "why": "$s = \\dfrac{\\upsilon^2}{2\\mu g}$: the distance is proportional to the square of the speed, $2^2 = 4$. That is why speeding is so dangerous."
+  },
+  {
+   "type": "num",
+   "q": "A pump with a 1 kW motor lifts 300 kg of water to a height of 10 m in 1 min. Find the efficiency of the pump. ($g = 10$ m/s²)",
+   "answer": 50,
+   "unit": "%",
+   "hint": "The useful work is $mgh$, the work spent is $Nt$.",
+   "why": "$A_{\\text{useful}} = mgh = 300 \\cdot 10 \\cdot 10 = 30\\,000$ J, $A_{\\text{spent}} = Nt = 1000 \\cdot 60 = 60\\,000$ J.\n\n$$\n\\eta = \\frac{30\\,000}{60\\,000} = 0.5 = 50\\ \\%.\n$$"
+  }
+ ]
+}

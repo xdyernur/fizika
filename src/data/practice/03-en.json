@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "A feather and a coin were released at the same time from the same height in a tube with the air pumped out. What will happen?",
+   "options": [
+    "The coin will land first",
+    "The feather will land first",
+    "They will land at the same time",
+    "The feather will not fall"
+   ],
+   "answer": 2,
+   "why": "Without air only gravity acts on the bodies, and all bodies fall with the same acceleration $g$, whatever their mass. So the feather and the coin land at the same time. In air the feather falls more slowly only because of air resistance."
+  },
+  {
+   "type": "num",
+   "q": "A stone fell freely from rest for 3 s. From what height did it fall? ($g = 10$ m/s²)",
+   "answer": 45,
+   "unit": "m",
+   "hint": "$h = \\dfrac{gt^2}{2}$.",
+   "why": "$$\nh = \\frac{gt^2}{2} = \\frac{10 \\cdot 3^2}{2} = 45\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A ball was thrown vertically upwards at 20 m/s. What is the greatest height it will reach? ($g = 10$ m/s²)",
+   "answer": 20,
+   "unit": "m",
+   "hint": "At the top point the speed is zero. $h_{\\max} = \\dfrac{\\upsilon_0^2}{2g}$.",
+   "why": "$$\nh_{\\max} = \\frac{\\upsilon_0^2}{2g} = \\frac{20^2}{2 \\cdot 10} = 20\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A body is thrown vertically upwards. What are its velocity and acceleration at the **top point**?",
+   "options": [
+    "$\\upsilon = 0$, $a = 0$",
+    "$\\upsilon = 0$, $a = g$ (down)",
+    "$\\upsilon$ is greatest, $a = 0$",
+    "$\\upsilon = 0$, $a = g$ (up)"
+   ],
+   "answer": 1,
+   "why": "At the top point the body stops for an instant: $\\upsilon = 0$. But gravity keeps acting, so the acceleration is still $g$ and points down. If the acceleration were zero, the body would stay hanging in the air."
+  },
+  {
+   "type": "num",
+   "q": "A ball was thrown vertically upwards at 15 m/s. After how many seconds will it return to the point of the throw? ($g = 10$ m/s²)",
+   "answer": 3,
+   "unit": "s",
+   "hint": "The time of rise $\\dfrac{\\upsilon_0}{g}$ equals the time of descent.",
+   "why": "$$\nt_{\\text{flight}} = \\frac{2\\upsilon_0}{g} = \\frac{2 \\cdot 15}{10} = 3\\ \\text{s}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "At what angle to the horizontal must a body be thrown so that, at the same initial speed, its **range** is greatest? (No air resistance.)",
+   "options": [
+    "30°",
+    "60°",
+    "45°",
+    "90°"
+   ],
+   "answer": 2,
+   "why": "The range is $L = \\dfrac{\\upsilon_0^2 \\sin 2\\alpha}{g}$. It is greatest when $\\sin 2\\alpha = 1$, that is $2\\alpha = 90°$, $\\alpha = 45°$. At 30° and 60° the range is the same, but smaller."
+  },
+  {
+   "type": "num",
+   "q": "A stone was thrown horizontally from a height of 20 m at 15 m/s. At what horizontal distance from the point of the throw will it land? ($g = 10$ m/s²)",
+   "answer": 30,
+   "unit": "m",
+   "hint": "Vertically the stone falls freely: $h = \\dfrac{gt^2}{2}$. Horizontally it moves uniformly: $L = \\upsilon_0 t$.",
+   "why": "Time of fall:\n\n$$\nt = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2 \\cdot 20}{10}} = 2\\ \\text{s}.\n$$\n\nRange: $L = \\upsilon_0 t = 15 \\cdot 2 = 30$ m."
+  },
+  {
+   "type": "num",
+   "q": "A wheel of radius 0.5 m makes 2 revolutions per second. Find the speed of points on the rim. ($\\pi \\approx 3.14$)",
+   "answer": 6.28,
+   "unit": "m/s",
+   "hint": "In one revolution a point covers the circumference $2\\pi R$. So $\\upsilon = 2\\pi R \\nu$.",
+   "why": "$$\n\\upsilon = 2\\pi R \\nu = 2 \\cdot 3.14 \\cdot 0.5 \\cdot 2 = 6.28\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A car takes a bend of radius 50 m at 36 km/h. Find its centripetal acceleration.",
+   "answer": 2,
+   "unit": "m/s²",
+   "hint": "$a_{\\text{c}} = \\dfrac{\\upsilon^2}{R}$, with the speed in m/s.",
+   "why": "$\\upsilon = 36 / 3.6 = 10$ m/s.\n\n$$\na_{\\text{c}} = \\frac{\\upsilon^2}{R} = \\frac{10^2}{50} = 2\\ \\text{m/s}^2.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Two gear wheels are meshed. The first has 20 teeth, the second 40. The first makes 6 revolutions per second. How many revolutions per second does the second make?",
+   "options": [
+    "3",
+    "12",
+    "6",
+    "1.5"
+   ],
+   "answer": 0,
+   "why": "At the contact point the teeth move at the same speed, so the same number of teeth pass it per second: $6 \\cdot 20 = 120$. The second gear turns by 120 teeth, that is $120 / 40 = 3$ revolutions. The larger gear turns more slowly."
+  }
+ ]
+}

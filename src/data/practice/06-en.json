@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "A box weighing 600 N stands on the floor. The area of its bottom is 0.2 m². What pressure does the box exert on the floor?",
+   "answer": 3000,
+   "unit": "Pa",
+   "hint": "$p = \\dfrac{F}{S}$.",
+   "why": "$$\np = \\frac{F}{S} = \\frac{600}{0.2} = 3000\\ \\text{Pa}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The small piston of a hydraulic press has an area of 2 cm², the large one 200 cm². The small piston is pushed with a force of 100 N. What force acts on the large piston?",
+   "answer": 10,
+   "unit": "kN",
+   "hint": "By Pascal's law the pressure under the pistons is the same: $\\dfrac{F_2}{F_1} = \\dfrac{S_2}{S_1}$.",
+   "why": "$$\nF_2 = F_1 \\frac{S_2}{S_1} = 100 \\cdot \\frac{200}{2} = 10\\,000\\ \\text{N} = 10\\ \\text{kN}.\n$$\n\nThe gain in force is 100 times."
+  },
+  {
+   "type": "num",
+   "q": "Find the water pressure at a depth of 5 m (not counting atmospheric pressure). $\\rho = 1000$ kg/m³, $g = 10$ m/s².",
+   "answer": 50,
+   "unit": "kPa",
+   "hint": "$p = \\rho g h$.",
+   "why": "$$\np = \\rho g h = 1000 \\cdot 10 \\cdot 5 = 50\\,000\\ \\text{Pa} = 50\\ \\text{kPa}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Water is poured to the same level into three vessels of different shapes (wide, narrow and widening upwards) with **the same bottom area**. Where is the water pressure on the bottom greater?",
+   "options": [
+    "In the wide one",
+    "In the one widening upwards",
+    "It is the same everywhere",
+    "In the narrow one"
+   ],
+   "answer": 2,
+   "why": "Hydrostatic pressure $p = \\rho g h$ depends only on the density of the liquid and the height of the column, not on the shape of the vessel or the amount of water. The level is the same, so the pressure on the bottom is the same everywhere."
+  },
+  {
+   "type": "choice",
+   "q": "How does atmospheric pressure change as you go up a mountain?",
+   "options": [
+    "It increases",
+    "It decreases",
+    "It does not change",
+    "It first rises, then falls"
+   ],
+   "answer": 1,
+   "why": "Atmospheric pressure is created by the weight of the column of air above us. The higher we go, the less air there is overhead, so the pressure decreases (near the surface, by about 1 mmHg for every 12 m of height)."
+  },
+  {
+   "type": "num",
+   "q": "A body with a volume of 2 dm³ is fully immersed in water. Find the buoyant (Archimedes') force. $\\rho_{\\text{w}} = 1000$ kg/m³, $g = 10$ m/s².",
+   "answer": 20,
+   "unit": "N",
+   "hint": "$F_A = \\rho_{\\text{liq}} g V$; convert the volume to m³: 1 dm³ = 0.001 m³.",
+   "why": "$V = 2$ dm³ $= 0.002$ m³.\n\n$$\nF_A = \\rho g V = 1000 \\cdot 10 \\cdot 0.002 = 20\\ \\text{N}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A wooden block floats in water, submerged **exactly halfway**. What is the density of the wood?",
+   "options": [
+    "500 kg/m³",
+    "1000 kg/m³",
+    "2000 kg/m³",
+    "250 kg/m³"
+   ],
+   "answer": 0,
+   "why": "When floating, gravity equals the buoyant force: $\\rho_{\\text{b}} g V = \\rho_{\\text{w}} g \\dfrac{V}{2}$. Hence $\\rho_{\\text{b}} = \\dfrac{\\rho_{\\text{w}}}{2} = 500$ kg/m³. The submerged fraction of the volume equals the ratio of the densities of the body and the liquid."
+  },
+  {
+   "type": "num",
+   "q": "Water flows in a pipe that narrows so that its **diameter** halves. In the wide part the water speed is 1 m/s. What is the speed in the narrow part?",
+   "answer": 4,
+   "unit": "m/s",
+   "hint": "$S_1\\upsilon_1 = S_2\\upsilon_2$. The cross-sectional area is proportional to the square of the diameter.",
+   "why": "The diameter is 2 times smaller, so the area is $2^2 = 4$ times smaller.\n\n$$\n\\upsilon_2 = \\upsilon_1 \\frac{S_1}{S_2} = 1 \\cdot 4 = 4\\ \\text{m/s}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "Water flows in a horizontal pipe of varying cross-section. Where is the water pressure on the walls **lower**?",
+   "options": [
+    "In the wide part, where the speed is lower",
+    "In the narrow part, where the speed is higher",
+    "It is the same everywhere",
+    "The pressure does not depend on the cross-section, only on height"
+   ],
+   "answer": 1,
+   "why": "By Bernoulli's equation $p + \\dfrac{\\rho\\upsilon^2}{2} = \\text{const}$. In the narrow part the speed is higher (continuity equation), so the pressure there is lower. Spray guns and the lift of a wing work on this principle."
+  },
+  {
+   "type": "num",
+   "q": "A piece of metal weighs 27 N in air and 17 N in water. Find the density of the metal. $\\rho_{\\text{w}} = 1000$ kg/m³, $g = 10$ m/s².",
+   "answer": 2700,
+   "unit": "kg/m³",
+   "hint": "The difference in weights is the buoyant force. From it find the volume, and from the weight in air find the mass.",
+   "why": "$F_A = 27 - 17 = 10$ N. Volume: $V = \\dfrac{F_A}{\\rho_{\\text{w}} g} = \\dfrac{10}{1000 \\cdot 10} = 0.001$ m³. Mass: $m = \\dfrac{27}{10} = 2.7$ kg.\n\n$$\n\\rho = \\frac{m}{V} = \\frac{2.7}{0.001} = 2700\\ \\text{kg/m}^3.\n$$\n\nThis is aluminium."
+  }
+ ]
+}

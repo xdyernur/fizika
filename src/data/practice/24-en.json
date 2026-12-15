@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "An LC circuit consists of a 1 mH coil and a 10 μF capacitor. Find the period of free oscillations. ($\\pi \\approx 3.14$)",
+   "answer": 0.628,
+   "unit": "ms",
+   "hint": "Thomson's formula: $T = 2\\pi\\sqrt{LC}$.",
+   "why": "$LC = 10^{-3} \\cdot 10^{-5} = 10^{-8}$, $\\sqrt{LC} = 10^{-4}$ s.\n\n$$\nT = 2\\pi\\sqrt{LC} = 6.28 \\cdot 10^{-4}\\ \\text{s} = 0.628\\ \\text{ms}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How does the period of oscillations in the circuit change if the capacitance is increased **4 times**?",
+   "options": [
+    "It increases 4 times",
+    "It increases 2 times",
+    "It decreases 2 times",
+    "It does not change"
+   ],
+   "answer": 1,
+   "why": "$T = 2\\pi\\sqrt{LC}$: the period is proportional to the square root of the capacitance, $\\sqrt4 = 2$."
+  },
+  {
+   "type": "choice",
+   "q": "In an ideal LC circuit the capacitor charge is **maximal** at some moment. What is the current in the coil at that moment?",
+   "options": [
+    "Zero, all the energy is in the electric field of the capacitor",
+    "Maximal",
+    "Half of the maximum",
+    "The current does not depend on the charge"
+   ],
+   "answer": 0,
+   "why": "Charge and current oscillate with a shift of a quarter of a period. When the charge is maximal, the capacitor has stopped charging, and the current is zero for an instant. All the energy of the circuit is in the electric field: $W = \\dfrac{q_m^2}{2C}$."
+  },
+  {
+   "type": "num",
+   "q": "The maximum charge of a 2 μF capacitor in an LC circuit is 4 μC. Find the total energy of the circuit.",
+   "answer": 4,
+   "unit": "μJ",
+   "hint": "$W = \\dfrac{q_m^2}{2C}$.",
+   "why": "$$\nW = \\frac{q_m^2}{2C} = \\frac{(4 \\cdot 10^{-6})^2}{2 \\cdot 2 \\cdot 10^{-6}} = \\frac{16 \\cdot 10^{-12}}{4 \\cdot 10^{-6}} = 4 \\cdot 10^{-6}\\ \\text{J} = 4\\ \\mu\\text{J}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The maximum charge of the capacitor in a circuit is $10^{-6}$ C, the angular frequency is $10^4$ rad/s. Find the current amplitude.",
+   "answer": 10,
+   "unit": "mA",
+   "hint": "$I_m = \\omega_0 q_m$.",
+   "why": "$$\nI_m = \\omega_0 q_m = 10^4 \\cdot 10^{-6} = 10^{-2}\\ \\text{A} = 10\\ \\text{mA}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A radio station broadcasts at 100 MHz. Find the wavelength it emits. ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 3,
+   "unit": "m",
+   "hint": "$\\lambda = \\dfrac{c}{\\nu}$, 1 MHz = $10^6$ Hz.",
+   "why": "$$\n\\lambda = \\frac{c}{\\nu} = \\frac{3 \\cdot 10^8}{10^8} = 3\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The receiving circuit of a radio consists of a 10 μH coil and a 1 nF capacitor. To what wavelength is it tuned? ($c = 3 \\cdot 10^8$ m/s, $\\pi \\approx 3.14$)",
+   "answer": 188,
+   "unit": "m",
+   "hint": "$\\lambda = cT = 2\\pi c\\sqrt{LC}$.",
+   "why": "$LC = 10^{-5} \\cdot 10^{-9} = 10^{-14}$, $\\sqrt{LC} = 10^{-7}$ s.\n\n$$\n\\lambda = 2\\pi c\\sqrt{LC} = 6.28 \\cdot 3 \\cdot 10^8 \\cdot 10^{-7} \\approx 188\\ \\text{m}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What kind of wave is an **electromagnetic** wave?",
+   "options": [
+    "Longitudinal, needs a medium",
+    "Transverse, needs a medium",
+    "Transverse: the vectors $\\vec E$ and $\\vec B$ are perpendicular to each other and to the direction of propagation; it can travel in a vacuum",
+    "Longitudinal, can travel in a vacuum"
+   ],
+   "answer": 2,
+   "why": "An electromagnetic wave is propagating oscillations of the electric and magnetic fields. The vectors $\\vec E$, $\\vec B$ and the velocity $\\vec c$ are mutually perpendicular, so the wave is transverse. No medium is needed: sunlight reaches us through space."
+  },
+  {
+   "type": "choice",
+   "q": "Which radiation has the **shortest** wavelength?",
+   "options": [
+    "Radio waves",
+    "Infrared",
+    "Visible light",
+    "Gamma radiation"
+   ],
+   "answer": 3,
+   "why": "The electromagnetic spectrum from long to short waves: radio waves → infrared → visible light → ultraviolet → X-rays → gamma. The shorter the wave, the higher the frequency and the photon energy."
+  },
+  {
+   "type": "num",
+   "q": "A radio wave is 300 m long. Find its frequency. ($c = 3 \\cdot 10^8$ m/s)",
+   "answer": 1,
+   "unit": "MHz",
+   "hint": "$\\nu = \\dfrac{c}{\\lambda}$.",
+   "why": "$$\n\\nu = \\frac{c}{\\lambda} = \\frac{3 \\cdot 10^8}{300} = 10^6\\ \\text{Hz} = 1\\ \\text{MHz}.\n$$"
+  }
+ ]
+}

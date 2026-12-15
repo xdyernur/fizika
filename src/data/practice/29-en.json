@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What conclusion did Rutherford draw from the experiment on scattering of α-particles by gold foil?",
+   "options": [
+    "The positive charge is spread evenly over the whole atom",
+    "Almost all the mass and all the positive charge of the atom are concentrated in a very small nucleus",
+    "The atom is indivisible",
+    "The electrons are at the centre of the atom"
+   ],
+   "answer": 1,
+   "why": "Most α-particles passed through the foil almost without deflection: the atom is mostly \"empty\". But some bounced back, so they met a small, massive, positively charged nucleus. This is how the planetary model of the atom appeared."
+  },
+  {
+   "type": "choice",
+   "q": "According to Bohr's postulates, when does an atom **emit** a photon?",
+   "options": [
+    "When an electron passes from a higher energy level to a lower one",
+    "All the time while the electron moves along its orbit",
+    "When it passes to a higher level",
+    "Only when heated to a high temperature"
+   ],
+   "answer": 0,
+   "why": "In a stationary orbit the atom does not radiate. A photon is emitted during a transition down, with energy $h\\nu = E_k - E_n$. During a transition up a photon is absorbed."
+  },
+  {
+   "type": "num",
+   "q": "An atom passed from a level with energy −0.85 eV to a level with energy −3.4 eV. Find the energy of the emitted photon.",
+   "answer": 2.55,
+   "unit": "eV",
+   "hint": "$h\\nu = E_k - E_n$; be careful with the signs.",
+   "why": "$$\nh\\nu = E_k - E_n = -0.85 - (-3.4) = 2.55\\ \\text{eV}.\n$$\n\nThis is blue light in the hydrogen spectrum."
+  },
+  {
+   "type": "choice",
+   "q": "Which bodies give a **line** emission spectrum?",
+   "options": [
+    "Hot solids",
+    "Hot liquids",
+    "Rarefied gases in the atomic state",
+    "Any heated bodies"
+   ],
+   "answer": 2,
+   "why": "In a rarefied gas the atoms hardly interact and emit only their own definite frequencies, which gives separate lines. Hot solids and liquids give a continuous spectrum. The lines are used to determine chemical composition (spectral analysis)."
+  },
+  {
+   "type": "choice",
+   "q": "How does **laser** light differ from the light of an ordinary lamp?",
+   "options": [
+    "It is always invisible",
+    "It appears only when heated",
+    "It has a continuous spectrum",
+    "It is monochromatic, coherent and narrowly directed, thanks to stimulated emission"
+   ],
+   "answer": 3,
+   "why": "In a laser a photon causes a transition of an excited atom, and the atom emits exactly the same photon (stimulated emission). This requires population inversion of the levels. The result is a beam of one frequency, with matched phase and very small divergence."
+  },
+  {
+   "type": "choice",
+   "q": "What is an **α-particle**?",
+   "options": [
+    "The nucleus of a helium atom ($^4_2\\text{He}$)",
+    "An electron",
+    "A proton",
+    "A high-energy photon"
+   ],
+   "answer": 0,
+   "why": "An α-particle is two protons and two neutrons, that is, a helium nucleus with charge $+2e$. A β⁻-particle is an electron, and γ-radiation is high-energy photons."
+  },
+  {
+   "type": "num",
+   "q": "The half-life of an isotope is 2 days. At first there were 800 nuclei. How many nuclei will **remain** after 6 days?",
+   "answer": 100,
+   "unit": "nuclei",
+   "hint": "$N = N_0 \\cdot 2^{-t/T}$; 6 days is 3 half-lives.",
+   "why": "$$\nN = N_0 \\cdot 2^{-t/T} = 800 \\cdot 2^{-6/2} = \\frac{800}{8} = 100.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "What fraction of radioactive nuclei **decays** in a time equal to three half-lives?",
+   "answer": 87.5,
+   "unit": "%",
+   "hint": "$\\left(\\dfrac12\\right)^3$ of the nuclei remain, the rest decays.",
+   "why": "$\\dfrac18 = 12.5\\%$ remains. The fraction that decays is\n\n$$\n1 - \\frac18 = \\frac78 = 87.5\\%.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How do the mass number $A$ and the charge number $Z$ of a nucleus change in **β⁻-decay**?",
+   "options": [
+    "$A$ decreases by 4, $Z$ by 2",
+    "$A$ does not change, $Z$ increases by 1",
+    "$A$ does not change, $Z$ decreases by 1",
+    "Neither $A$ nor $Z$ changes"
+   ],
+   "answer": 1,
+   "why": "In β⁻-decay a neutron in the nucleus turns into a proton, an electron and an antineutrino: $^1_0n \\to {^1_1p} + {^{\\;0}_{-1}e} + \\tilde\\nu$. The number of nucleons $A$ is the same, and there is one more proton. In α-decay $A$ decreases by 4 and $Z$ by 2."
+  },
+  {
+   "type": "num",
+   "q": "Find the frequency of the hydrogen line for the transition from level $n = 3$ to level $m = 2$ (Balmer series). Give the answer in units of $10^{14}$ Hz. ($R = 3.29 \\cdot 10^{15}$ s⁻¹)",
+   "answer": 4.57,
+   "unit": "· 10¹⁴ Hz",
+   "hint": "$\\nu = R\\left(\\dfrac{1}{m^2} - \\dfrac{1}{n^2}\\right)$.",
+   "why": "$$\n\\nu = 3.29 \\cdot 10^{15}\\left(\\frac14 - \\frac19\\right) = 3.29 \\cdot 10^{15} \\cdot \\frac{5}{36} \\approx 4.57 \\cdot 10^{14}\\ \\text{Hz}.\n$$\n\nThis is the red line of hydrogen ($\\lambda \\approx 656$ nm)."
+  }
+ ]
+}

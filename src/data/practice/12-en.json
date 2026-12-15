@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "What does the **Brownian motion** of tiny particles in a liquid prove?",
+   "options": [
+    "That the liquid is heating up",
+    "That molecules move continuously and randomly",
+    "That the particles are attracted to the bottom",
+    "That molecules do not interact"
+   ],
+   "answer": 1,
+   "why": "Tiny particles of paint or pollen jerk about randomly because the molecules of the liquid push them unevenly from all sides. This is direct evidence that molecules move continuously and randomly."
+  },
+  {
+   "type": "num",
+   "q": "How many moles are there in 36 g of water? The molar mass of water is 18 g/mol.",
+   "answer": 2,
+   "unit": "mol",
+   "hint": "$\\nu = \\dfrac{m}{M}$.",
+   "why": "$$\n\\nu = \\frac{m}{M} = \\frac{36}{18} = 2\\ \\text{mol}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "How many molecules are there in 2 mol of a substance? Give the answer in units of $10^{23}$. ($N_A = 6 \\cdot 10^{23}$ mol⁻¹)",
+   "answer": 12,
+   "unit": "· 10²³",
+   "hint": "$N = \\nu N_A$.",
+   "why": "$$\nN = \\nu N_A = 2 \\cdot 6 \\cdot 10^{23} = 12 \\cdot 10^{23} = 1.2 \\cdot 10^{24}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "The air temperature is 27 °C. What is the absolute temperature?",
+   "options": [
+    "300 K",
+    "246 K",
+    "27 K",
+    "−246 K"
+   ],
+   "answer": 0,
+   "why": "$T = t + 273 = 27 + 273 = 300$ K. Absolute temperature is never negative: 0 K is absolute zero."
+  },
+  {
+   "type": "choice",
+   "q": "How will the average kinetic energy of gas molecules change if the **absolute** temperature is doubled?",
+   "options": [
+    "It will not change",
+    "It will increase 4 times",
+    "It will increase 2 times",
+    "It will increase $\\sqrt2$ times"
+   ],
+   "answer": 2,
+   "why": "$\\overline{E}_k = \\dfrac32 kT$: the energy is directly proportional to the absolute temperature. The temperature doubled, so the energy doubled too."
+  },
+  {
+   "type": "choice",
+   "q": "How will the rms speed of molecules change if the absolute temperature of the gas is increased **4 times**?",
+   "options": [
+    "It will increase 4 times",
+    "It will increase 2 times",
+    "It will increase 16 times",
+    "It will not change"
+   ],
+   "answer": 1,
+   "why": "$\\upsilon = \\sqrt{\\dfrac{3RT}{M}}$: the speed is proportional to the square root of the temperature, $\\sqrt4 = 2$."
+  },
+  {
+   "type": "num",
+   "q": "The concentration of gas molecules is $10^{25}$ m⁻³, the temperature 300 K. Find the gas pressure. ($k = 1.38 \\cdot 10^{-23}$ J/K)",
+   "answer": 41.4,
+   "unit": "kPa",
+   "hint": "$p = nkT$.",
+   "why": "$$\np = nkT = 10^{25} \\cdot 1.38 \\cdot 10^{-23} \\cdot 300 = 138 \\cdot 300 = 41\\,400\\ \\text{Pa} \\approx 41.4\\ \\text{kPa}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "2 mol of an ideal gas are in a vessel of volume 0.0831 m³ at 300 K. Find the gas pressure. ($R = 8.31$ J/(mol·K))",
+   "answer": 60,
+   "unit": "kPa",
+   "hint": "The Mendeleev–Clapeyron equation: $pV = \\nu RT$.",
+   "why": "$$\np = \\frac{\\nu RT}{V} = \\frac{2 \\cdot 8.31 \\cdot 300}{0.0831} = 60\\,000\\ \\text{Pa} = 60\\ \\text{kPa}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The concentration of gas molecules is $3 \\cdot 10^{25}$ m⁻³, the average kinetic energy of a molecule $5 \\cdot 10^{-21}$ J. Find the gas pressure.",
+   "answer": 100,
+   "unit": "kPa",
+   "hint": "The basic equation of kinetic theory: $p = \\dfrac23 n\\overline{E}_k$.",
+   "why": "$$\np = \\frac23 n\\overline{E}_k = \\frac23 \\cdot 3 \\cdot 10^{25} \\cdot 5 \\cdot 10^{-21} = 10^{5}\\ \\text{Pa} = 100\\ \\text{kPa}.\n$$\n\nThis is roughly normal atmospheric pressure."
+  },
+  {
+   "type": "num",
+   "q": "A vessel contains 1 mol of nitrogen and 1 mol of oxygen. The partial pressure of nitrogen is 50 kPa. Find the pressure of the mixture.",
+   "answer": 100,
+   "unit": "kPa",
+   "hint": "At the same volume and temperature the partial pressure is proportional to the number of moles. Then Dalton's law $p = p_1 + p_2$.",
+   "why": "The gases occupy the same volume at the same temperature, and the numbers of moles are equal, so $p_2 = p_1 = 50$ kPa (from $p = \\dfrac{\\nu RT}{V}$).\n\n$$\np = p_1 + p_2 = 50 + 50 = 100\\ \\text{kPa}.\n$$"
+  }
+ ]
+}

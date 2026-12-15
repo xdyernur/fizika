@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "num",
+   "q": "The energy of a photon is $3.2 \\cdot 10^{-19}$ J. Express it in electronvolts. (1 eV $= 1.6 \\cdot 10^{-19}$ J)",
+   "answer": 2,
+   "unit": "eV",
+   "hint": "Divide the energy in joules by $1.6 \\cdot 10^{-19}$.",
+   "why": "$$\nE = \\frac{3.2 \\cdot 10^{-19}}{1.6 \\cdot 10^{-19}} = 2\\ \\text{eV}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The work function of a metal is 2 eV. Photons with an energy of 5 eV fall on the metal. Find the maximum kinetic energy of the photoelectrons.",
+   "answer": 3,
+   "unit": "eV",
+   "hint": "Einstein's equation: $h\\nu = A + E_{k\\max}$.",
+   "why": "$$\nE_{k\\max} = h\\nu - A = 5 - 2 = 3\\ \\text{eV}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The maximum kinetic energy of photoelectrons is 3 eV. What stopping voltage must be applied to stop all of them?",
+   "answer": 3,
+   "unit": "V",
+   "hint": "$eU_s = E_{k\\max}$. The energy in eV is numerically equal to the voltage in volts.",
+   "why": "$$\nU_s = \\frac{E_{k\\max}}{e} = \\frac{3\\ \\text{eV}}{e} = 3\\ \\text{V}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "The intensity of light falling on a metal was doubled, and the frequency was kept the same. What changes?",
+   "options": [
+    "The maximum energy of the photoelectrons doubles",
+    "The number of emitted electrons (the saturation current) doubles, and their maximum energy does not change",
+    "The photoelectric effect stops",
+    "Nothing changes"
+   ],
+   "answer": 1,
+   "why": "Intensity is the number of photons. More photons knock out more electrons. The energy of each electron $E_k = h\\nu - A$ depends only on the frequency of the light. This is one of the laws of the photoelectric effect that the wave theory could not explain."
+  },
+  {
+   "type": "choice",
+   "q": "In which case does the photoelectric effect **not occur**?",
+   "options": [
+    "If the frequency of the light is below the threshold ($h\\nu < A$)",
+    "If the light is very weak",
+    "If the metal is cold",
+    "If the light falls at an angle"
+   ],
+   "answer": 0,
+   "why": "One photon knocks out one electron. If the photon energy is less than the work function, no electron escapes, however many photons there are. Even very weak light with $\\nu > \\nu_0$ causes the photoelectric effect; there are just few electrons."
+  },
+  {
+   "type": "num",
+   "q": "The work function of a metal is $3.3 \\cdot 10^{-19}$ J. Find the threshold frequency of the photoelectric effect. Give the answer in units of $10^{14}$ Hz. ($h = 6.6 \\cdot 10^{-34}$ J·s)",
+   "answer": 5,
+   "unit": "· 10¹⁴ Hz",
+   "hint": "$h\\nu_0 = A$.",
+   "why": "$$\n\\nu_0 = \\frac{A}{h} = \\frac{3.3 \\cdot 10^{-19}}{6.6 \\cdot 10^{-34}} = 5 \\cdot 10^{14}\\ \\text{Hz}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "Find the momentum of a photon with a wavelength of 660 nm. Give the answer in units of $10^{-27}$ kg·m/s. ($h = 6.6 \\cdot 10^{-34}$ J·s)",
+   "answer": 1,
+   "unit": "· 10⁻²⁷ kg·m/s",
+   "hint": "$p = \\dfrac{h}{\\lambda}$.",
+   "why": "$$\np = \\frac{h}{\\lambda} = \\frac{6.6 \\cdot 10^{-34}}{6.6 \\cdot 10^{-7}} = 10^{-27}\\ \\text{kg·m/s}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "What does the **wave–particle duality** of light mean?",
+   "options": [
+    "Light is only a wave",
+    "Light is only a stream of particles",
+    "Light shows both wave properties (interference, diffraction) and particle properties (photoelectric effect, light pressure)",
+    "Light consists of electrons"
+   ],
+   "answer": 2,
+   "why": "In some experiments (interference, diffraction, polarization) light behaves as a wave, in others (the photoelectric effect, the Compton effect) as a stream of photons. Both sides describe the same light."
+  },
+  {
+   "type": "num",
+   "q": "Find the energy of a photon of orange light with a wavelength of 600 nm in electronvolts. ($h = 6.6 \\cdot 10^{-34}$ J·s, $c = 3 \\cdot 10^8$ m/s, 1 eV $= 1.6 \\cdot 10^{-19}$ J)",
+   "answer": 2.06,
+   "unit": "eV",
+   "hint": "$E = \\dfrac{hc}{\\lambda}$, then convert to eV.",
+   "why": "$$\nE = \\frac{hc}{\\lambda} = \\frac{6.6 \\cdot 10^{-34} \\cdot 3 \\cdot 10^8}{6 \\cdot 10^{-7}} = 3.3 \\cdot 10^{-19}\\ \\text{J} = \\frac{3.3}{1.6} \\approx 2.06\\ \\text{eV}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "The frequency of light causing the photoelectric effect was doubled. How did the maximum kinetic energy of the photoelectrons change?",
+   "options": [
+    "It increased exactly 2 times",
+    "It did not change",
+    "It increased 4 times",
+    "It increased more than 2 times"
+   ],
+   "answer": 3,
+   "why": "Before: $E_1 = h\\nu - A$; after: $E_2 = 2h\\nu - A = 2(h\\nu - A) + A = 2E_1 + A$. Since $A > 0$, the energy grew **more** than 2 times. The electron energy grows with frequency linearly, but not proportionally."
+  }
+ ]
+}

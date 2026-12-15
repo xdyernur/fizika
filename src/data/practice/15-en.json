@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "In what ways can the **internal energy** of a body be changed?",
+   "options": [
+    "Only by heating",
+    "By doing work and by heat transfer",
+    "Only by changing the body's speed",
+    "Internal energy cannot be changed"
+   ],
+   "answer": 1,
+   "why": "Internal energy is changed in two ways: by work (friction, compressing gas in a pump) and by heat transfer (heating on a stove). The speed of the body as a whole changes its kinetic energy, not its internal energy."
+  },
+  {
+   "type": "num",
+   "q": "Find the internal energy of 2 mol of a monatomic ideal gas at 300 K. ($R = 8.31$ J/(mol·K))",
+   "answer": 7.48,
+   "unit": "kJ",
+   "hint": "$U = \\dfrac32 \\nu RT$.",
+   "why": "$$\nU = \\frac32 \\nu RT = 1.5 \\cdot 2 \\cdot 8.31 \\cdot 300 \\approx 7479\\ \\text{J} \\approx 7.48\\ \\text{kJ}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A gas expanded isobarically from 2 L to 5 L at a pressure of 200 kPa. What work did the gas do?",
+   "answer": 600,
+   "unit": "J",
+   "hint": "$A' = p\\Delta V$; convert litres to m³ (1 L = 10⁻³ m³).",
+   "why": "$\\Delta V = 3$ L $= 3 \\cdot 10^{-3}$ m³.\n\n$$\nA' = p\\Delta V = 2 \\cdot 10^5 \\cdot 3 \\cdot 10^{-3} = 600\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A gas received 500 J of heat and did 200 J of work. By how much did its internal energy change?",
+   "answer": 300,
+   "unit": "J",
+   "hint": "The first law of thermodynamics: $Q = \\Delta U + A'$.",
+   "why": "$$\n\\Delta U = Q - A' = 500 - 200 = 300\\ \\text{J}.\n$$\n\nThe internal energy increased: the gas warmed up."
+  },
+  {
+   "type": "choice",
+   "q": "An ideal gas expands **isothermally**. Where does the heat it receives go?",
+   "options": [
+    "All into doing work: $Q = A'$",
+    "All into increasing internal energy: $Q = \\Delta U$",
+    "No heat is transferred: $Q = 0$",
+    "Half into work, half into heating"
+   ],
+   "answer": 0,
+   "why": "At $T = \\text{const}$ the internal energy of an ideal gas does not change: $\\Delta U = 0$. Then from $Q = \\Delta U + A'$ we get $Q = A'$. The option $Q = \\Delta U$ is an isochoric process, $Q = 0$ an adiabatic one."
+  },
+  {
+   "type": "choice",
+   "q": "A gas is quickly compressed in a pump cylinder (no heat exchange, the process is adiabatic). What happens to the gas temperature?",
+   "options": [
+    "It decreases",
+    "It does not change",
+    "It increases",
+    "It first decreases, then rises"
+   ],
+   "answer": 2,
+   "why": "In an adiabatic process $Q = 0$, so $\\Delta U = -A'$. In compression the gas does no work; work is done on it: $A' < 0$, so $\\Delta U > 0$ and the temperature rises. That is why a pump gets warm when inflating a tyre."
+  },
+  {
+   "type": "num",
+   "q": "A heat engine receives 1000 J from the heater per cycle and gives 700 J to the cooler. Find the efficiency of the engine.",
+   "answer": 30,
+   "unit": "%",
+   "hint": "$\\eta = \\dfrac{Q_1 - Q_2}{Q_1}$.",
+   "why": "$$\n\\eta = \\frac{Q_1 - Q_2}{Q_1} = \\frac{1000 - 700}{1000} = 0.3 = 30\\%.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The heater temperature of an ideal heat engine is 500 K, the cooler 300 K. Find the efficiency of the engine (Carnot cycle).",
+   "answer": 40,
+   "unit": "%",
+   "hint": "$\\eta_{\\max} = \\dfrac{T_1 - T_2}{T_1}$.",
+   "why": "$$\n\\eta = \\frac{500 - 300}{500} = 0.4 = 40\\%.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "The heater temperature of an ideal heat engine is 327 °C, the cooler 27 °C. Find the efficiency.",
+   "answer": 50,
+   "unit": "%",
+   "hint": "Only **absolute** temperatures go into Carnot's formula.",
+   "why": "$T_1 = 600$ K, $T_2 = 300$ K.\n\n$$\n\\eta = \\frac{600 - 300}{600} = 0.5 = 50\\%.\n$$\n\nIf degrees Celsius are substituted by mistake, the wrong 92 % comes out."
+  },
+  {
+   "type": "choice",
+   "q": "What does the **second law of thermodynamics** state?",
+   "options": [
+    "Energy is neither created nor destroyed",
+    "The efficiency of a heat engine can be 100 %",
+    "The internal energy of a gas depends only on temperature",
+    "Heat does not pass by itself from a cold body to a hot one"
+   ],
+   "answer": 3,
+   "why": "The second law sets the direction of processes: heat passes by itself only from hot to cold. It follows that the efficiency of any heat engine is less than 100 %: part of the heat must be given to the cooler. The first option is the law of conservation of energy (the first law)."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "type": "choice",
+   "q": "In which case is the work of a force **zero**, even though the force acts and the body moves?",
+   "options": [
+    "The force points along the motion",
+    "The force points against the motion",
+    "The force is perpendicular to the displacement",
+    "This never happens"
+   ],
+   "answer": 2,
+   "why": "$A = Fs\\cos\\alpha$. At $\\alpha = 90°$ $\\cos\\alpha = 0$, so $A = 0$. For example, gravity does no work when a body moves horizontally, and the centripetal force does none in motion in a circle."
+  },
+  {
+   "type": "num",
+   "q": "A sledge is pulled by a rope with a force of 50 N at 60° to the horizontal. Find the work of the force over 10 m.",
+   "answer": 250,
+   "unit": "J",
+   "hint": "$A = Fs\\cos\\alpha$, $\\cos 60° = 0.5$.",
+   "why": "$$\nA = Fs\\cos\\alpha = 50 \\cdot 10 \\cdot 0.5 = 250\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A crane uniformly lifts a 500 kg load to a height of 12 m in 30 s. Find the power of the crane. ($g = 10$ m/s²)",
+   "answer": 2,
+   "unit": "kW",
+   "hint": "The work of lifting is $A = mgh$, the power $N = \\dfrac{A}{t}$.",
+   "why": "$A = mgh = 500 \\cdot 10 \\cdot 12 = 60\\,000$ J.\n\n$$\nN = \\frac{A}{t} = \\frac{60\\,000}{30} = 2000\\ \\text{W} = 2\\ \\text{kW}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A car moves uniformly at 72 km/h; the traction force of the engine is 1500 N. Find the power of the engine.",
+   "answer": 30,
+   "unit": "kW",
+   "hint": "$N = F\\upsilon$, with the speed in m/s.",
+   "why": "$\\upsilon = 72 / 3.6 = 20$ m/s.\n\n$$\nN = F\\upsilon = 1500 \\cdot 20 = 30\\,000\\ \\text{W} = 30\\ \\text{kW}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "How will the kinetic energy of a body change if its speed is increased **3 times**?",
+   "options": [
+    "It will increase 3 times",
+    "It will increase 6 times",
+    "It will not change",
+    "It will increase 9 times"
+   ],
+   "answer": 3,
+   "why": "$E_k = \\dfrac{m\\upsilon^2}{2}$: the energy is proportional to the **square** of the speed, $3^2 = 9$. That is why a crash at 90 km/h is much more dangerous than at 30 km/h."
+  },
+  {
+   "type": "num",
+   "q": "A 9 g bullet flies at 800 m/s. Find its kinetic energy.",
+   "answer": 2880,
+   "unit": "J",
+   "hint": "$E_k = \\dfrac{m\\upsilon^2}{2}$; convert the mass to kg.",
+   "why": "$$\nE_k = \\frac{m\\upsilon^2}{2} = \\frac{0.009 \\cdot 800^2}{2} = \\frac{0.009 \\cdot 640\\,000}{2} = 2880\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "num",
+   "q": "A spring of stiffness 400 N/m was compressed by 5 cm. Find the potential energy of the compressed spring.",
+   "answer": 0.5,
+   "unit": "J",
+   "hint": "$E_p = \\dfrac{kx^2}{2}$, with $x$ in metres.",
+   "why": "$$\nE_p = \\frac{kx^2}{2} = \\frac{400 \\cdot 0.05^2}{2} = \\frac{400 \\cdot 0.0025}{2} = 0.5\\ \\text{J}.\n$$"
+  },
+  {
+   "type": "choice",
+   "q": "A ball was tossed up and came back to the hand. What is the work of **gravity** over the whole flight?",
+   "options": [
+    "Zero",
+    "$mgh$",
+    "$2mgh$",
+    "$-mgh$"
+   ],
+   "answer": 0,
+   "why": "The work of gravity depends only on the initial and final heights: $A = mg(h_1 - h_2)$. The ball returned to the same height, so $A = 0$. On the way up the work was $-mgh$, on the way down $+mgh$."
+  },
+  {
+   "type": "num",
+   "q": "An engine did 30 kJ of useful work while using 120 kJ of energy. Find the efficiency of the engine.",
+   "answer": 25,
+   "unit": "%",
+   "hint": "$\\eta = \\dfrac{A_{\\text{useful}}}{A_{\\text{spent}}} \\cdot 100\\ \\%$.",
+   "why": "$$\n\\eta = \\frac{30}{120} = 0.25 = 25\\ \\%.\n$$\n\nThe other 75 % of the energy went into heat."
+  },
+  {
+   "type": "num",
+   "q": "The speed of a 2 kg body increased from 3 m/s to 5 m/s. What work did the resultant of all forces do?",
+   "answer": 16,
+   "unit": "J",
+   "hint": "The work–energy theorem: $A = E_{k2} - E_{k1}$.",
+   "why": "$$\nA = \\frac{m\\upsilon_2^2}{2} - \\frac{m\\upsilon_1^2}{2} = \\frac{2 \\cdot 25}{2} - \\frac{2 \\cdot 9}{2} = 25 - 9 = 16\\ \\text{J}.\n$$"
+  }
+ ]
+}
