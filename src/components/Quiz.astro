@@ -61,6 +61,7 @@ const key = data.questions.map(q => q.answer).join('');
   import { load, save } from '../lib/store';
   import { syncResult } from '../lib/sync';
   import { addMist, mKey } from '../lib/mine';
+  import { count } from '../lib/streak';
   import { attachReports } from '../lib/report';
   document.querySelectorAll<HTMLFormElement>('form.quiz').forEach(form => {
     const key = form.dataset.key!;
@@ -114,6 +115,7 @@ const key = data.questions.map(q => q.answer).join('');
       });
       save(store, { score, total: qs.length, at: Date.now() });
       addMist(wrongs); // в «Работу над ошибками»
+      count('t', qs.length); // в цель недели
       const lbl = res.querySelector<HTMLElement>('.lbl')!;
       lbl.dataset.orig ??= lbl.textContent!; lbl.textContent = lbl.dataset.orig;
       syncResult(store, score, qs.length).then(ok => { if (ok) lbl.textContent = form.dataset.msgSaved!; });

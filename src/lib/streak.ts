@@ -8,18 +8,30 @@ import { live } from './cards';
 import { sections } from './topics';
 export const ACTIVE = 5 * 60;
 export const GOALS = [30, 60, 90, 150, 300];
+export const GOALS_T = [20, 50, 100, 200];
+export const GOALS_P = [10, 20, 50, 100];
 type Days = Record<string, number>;
 export interface Snap { m: number; s: number; p: number; a: number; c: number }
-export interface Goal { min: number; at: number; b: Record<string, number>; h: Record<string, Snap> }
+// tq / pq — цель недели: вопросов тестов и задач тренировки; w — счёт по неделям { неделя: { t, p } }.
+export interface Goal { min: number; tq: number; pq: number; at: number; b: Record<string, number>; h: Record<string, Snap>; w: Record<string, { t: number; p: number }> }
 const GK = 'fz-goal';
-export const goal = (): Goal => { const v = load(GK) || {}; return { min: Number(v.min) || 0, at: Number(v.at) || 0, b: v.b && typeof v.b === 'object' ? v.b : {}, h: v.h && typeof v.h === 'object' ? v.h : {} }; };
+const obj = (x: any) => (x && typeof x === 'object' ? x : {});
+export const goal = (): Goal => { const v = load(GK) || {}; return { min: Number(v.min) || 0, tq: Number(v.tq) || 0, pq: Number(v.pq) || 0, at: Number(v.at) || 0, b: obj(v.b), h: obj(v.h), w: obj(v.w) }; };
 const who = () => load('fz-who');
 let timer: ReturnType<typeof setTimeout> | undefined;
 const writeGoal = (g: Goal, sync = true) => {
   save(GK, g);
   if (sync && who()?.uid) { clearTimeout(timer); timer = setTimeout(async () => { try { const x = await import('./goal-db'); const u = await x.user(); if (u) await x.putGoal(u.uid, goal()); } catch {} }, 1500); }
 };
-export function setGoal(min: number) { const g = goal(); g.min = min; g.at = Date.now(); writeGoal(g); }
+export function setGoal(k: 'min' | 'tq' | 'pq', v: number) { const g = goal(); g[k] = v; g.at = Date.now(); writeGoal(g); }
+// Счёт недели: t — отвеченные вопросы тестов (темы, экзамен, ошибки из тестов), p — решённые задачи тренировки.
+export function count(k: 't' | 'p', n = 1) {
+  if (n <= 0) return;
+  const g = goal(); const wk = weekKey(); const c = (g.w[wk] ??= { t: 0, p: 0 }); c[k] += n;
+  const ks = Object.keys(g.w).sort(); ks.slice(0, Math.max(0, ks.length - 12)).forEach(x => delete g.w[x]);
+  writeGoal(g, false);
+}
+export const weekCount = (g = goal()) => g.w[weekKey()] ?? { t: 0, p: 0 };
 
 // Секунды учёбы по дням: это устройство + кэш аккаунта (берём большее — в аккаунте уже сумма всех устройств).
 export function studyDays(): Days {
@@ -100,7 +112,9 @@ export const BADGES: { id: string; ico: string; ok: (c: Ctx) => boolean }[] = [
 export function refresh() {
   const g = goal(); const days = studyDays(); const act = activeSet(days);
   const st = stats(); const s = streak(act); const bs = bestStreak(act);
-  const goalMet = g.min > 0 && weekSec(0, days) >= g.min * 60;
+  const wc = weekCount(g);
+  // Цель выполнена, когда выполнены все выбранные части (минуты, вопросы тестов, задачи).
+  const goalMet = (g.min > 0 || g.tq > 0 || g.pq > 0) && weekSec(0, days) >= g.min * 60 && wc.t >= g.tq && wc.p >= g.pq;
   const ctx: Ctx = { ...st, st: s.n, bs, goalMet };
   const fresh: string[] = []; const now = Date.now();
   for (const b of BADGES) if (!g.b[b.id] && b.ok(ctx)) { g.b[b.id] = now; fresh.push(b.id); }
@@ -111,7 +125,7 @@ export function refresh() {
   const ks = Object.keys(g.h).sort(); ks.slice(0, Math.max(0, ks.length - 60)).forEach(k => delete g.h[k]);
   // В аккаунт — только при новом значке или новой неделе (снимок текущей недели меняется часто, лишние записи не нужны).
   if (changed) writeGoal(g, fresh.length > 0 || newWeek);
-  return { g, days, act, st, streak: s, best: bs, goalMet, fresh, week: weekSec(0, days) };
+  return { g, days, act, st, streak: s, best: bs, goalMet, fresh, week: weekSec(0, days), wc };
 }
 // Сверка с аккаунтом: цель — новее побеждает, значки и снимки объединяем.
 export async function pullGoal(): Promise<boolean> {
@@ -120,11 +134,14 @@ export async function pullGoal(): Promise<boolean> {
     const x = await import('./goal-db'); const u = await x.user(); if (!u) return false;
     const r = await x.getGoal(u.uid); const l = goal();
     if (!r) { if (l.at || Object.keys(l.b).length) await x.putGoal(u.uid, l); return false; }
-    const m: Goal = { min: (r.at || 0) > l.at ? r.min : l.min, at: Math.max(r.at || 0, l.at), b: { ...(r.b || {}) }, h: { ...(r.h || {}), ...l.h } };
+    const rn = (r.at || 0) > l.at;
+    const m: Goal = { min: rn ? r.min || 0 : l.min, tq: rn ? r.tq || 0 : l.tq, pq: rn ? r.pq || 0 : l.pq, at: Math.max(r.at || 0, l.at), b: { ...(r.b || {}) }, h: { ...(r.h || {}), ...l.h }, w: { ...(r.w || {}) } };
+    // Счёт недель: с разных устройств берём большее (точная сумма потребовала бы счёт по устройствам).
+    for (const [k, v] of Object.entries(l.w)) { const x = m.w[k] ?? { t: 0, p: 0 }; m.w[k] = { t: Math.max(x.t, v.t), p: Math.max(x.p, v.p) }; }
     for (const [k, v] of Object.entries(l.b)) m.b[k] = Math.min(m.b[k] ?? v, v);
-    const same = (a: Goal, b: Goal) => JSON.stringify([a.min, a.b, a.h]) === JSON.stringify([b.min, b.b, b.h]);
+    const same = (a: Goal, b: Goal) => JSON.stringify([a.min, a.tq, a.pq, a.b, a.h, a.w]) === JSON.stringify([b.min, b.tq, b.pq, b.b, b.h, b.w]);
     const ch = !same(m, l); save(GK, m);
-    if (!same(m, { min: r.min, at: r.at, b: r.b || {}, h: r.h || {} })) await x.putGoal(u.uid, m);
+    if (!same(m, { min: r.min || 0, tq: r.tq || 0, pq: r.pq || 0, at: r.at, b: r.b || {}, h: r.h || {}, w: r.w || {} })) await x.putGoal(u.uid, m);
     return ch;
   } catch { return false; }
 }
