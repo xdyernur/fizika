@@ -65,7 +65,7 @@ export const yt = {
     fcIn: '{n} дн.', fcNow: '10 мин', fcLeft: 'Осталось: {n}', fcEnd: '✓ Повтор на сегодня закончен!', fcDel: 'Удалить', fcTopic: 'Тема {n}', fcNext: 'след.: {d}', fcToday: 'сегодня',
   },
   en: {
-    uPh: 'Answer (a unit is allowed)',
+    uPh: 'Answer (+ unit)',
     uDim: '✗ Check the unit: “{got}” has the wrong dimension. The answer is needed in {u}.',
     uUnk: 'Unknown unit “{got}”. Write, for example: m, km/h, kPa, or just the number ({u}).',
     wk: 'Weak-spot practice', wkLead: 'The site has collected the topics and questions where you make mistakes most often. This is practice: answers are checked at once, there are hints, and no grade is given.',
