@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { st } from '../../lib/set-i18n';
+import { zt } from '../../lib/z-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
@@ -14,7 +15,7 @@ const S = st[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base lang={lang} title={S.settings} altPath="settings/" nav="" ai={false} calc={false}>
-  <div class="page set" id="set" data-l={JSON.stringify({ ...A, ...S })} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
+  <div class="page set" id="set" data-l={JSON.stringify({ ...A, ...S, ...zt[lang] })} data-base={`${base}/${lang}`} data-on={authEnabled ? '1' : ''}>
     <h1>{S.settings}</h1>
     <div class="set-grid">
       <section class="panel">
@@ -53,6 +54,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p class="note">{S.nameP}</p>
         <p class="msg" id="namemsg" role="status"></p>
       </section>
+      <section class="panel" id="profp" hidden></section>
       <section class="panel" id="passp" hidden>
         <h2>{S.passT}</h2>
         <p class="note" id="passg" hidden>{S.passGoogle}</p>
@@ -132,6 +134,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       catch (err) { nm.className = 'msg err'; nm.textContent = errText(err, L); }
     });
 
+    profile(a, u, p);
+
     // Пароль: только для входа по почте; у Google-входа пароля на сайте нет.
     $('passp').hidden = false;
     const pm = $('passmsg');
@@ -188,6 +192,55 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         !admin && h('a', { class: 'btn ghost', href: cab }, L.toCab));
     }
     drawAcc();
+  }
+
+  // Профиль для рейтинга: ник, город, аватарка (всё по желанию) и согласие на показ в рейтинге (только ученик с доступом).
+  async function profile(a: any, u: any, p: any) {
+    const r = await import('../../lib/rank');
+    const box = $('profp');
+    const prof = { nick: '', city: '', ava: 0, ...(p.prof || {}) };
+    const msg = h('p', { class: 'msg', role: 'status' });
+    const nick = h('input', { class: 'inp', maxLength: 20, placeholder: L.nickPh, value: prof.nick, autocomplete: 'off', spellcheck: false });
+    const city = h('input', { class: 'inp', maxLength: 40, placeholder: L.cityPh, value: prof.city, list: 'citylist' });
+    const dl = h('datalist', { id: 'citylist' }, ...r.CITIES.map(c => h('option', { value: c })));
+    let ava = prof.ava;
+    const grid = h('div', { class: 'avgrid', role: 'radiogroup', 'aria-label': L.ava }, ...r.AVAS.map((e, i) => {
+      const b = h('button', { type: 'button', role: 'radio', class: 'avc' + (i === ava ? ' on' : ''), 'aria-checked': String(i === ava), 'aria-label': `${L.ava} ${i + 1}` }, e);
+      b.addEventListener('click', () => { ava = i; grid.querySelectorAll('button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-checked', String(j === i)); }); });
+      return b;
+    }));
+    const btn = h('button', { class: 'btn', type: 'submit' }, L.save);
+    const form = h('form', { class: 'set-form', onsubmit: (e: Event) => { e.preventDefault(); busy(btn, async () => {
+      msg.className = 'msg err'; msg.textContent = '';
+      const n = nick.value.trim();
+      if (n && (n.length < 2 || n.length > 20)) { msg.textContent = L.nickBad; return; }
+      try { Object.assign(prof, await r.saveProf(u.uid, { nick: n, city: city.value, ava })); msg.className = 'msg ok'; msg.textContent = L.prSaved; await drawBoard(); }
+      catch (err) { msg.textContent = errText(err, L); }
+    }); } },
+      h('label', { class: 'fld' }, L.nick, nick), h('label', { class: 'fld' }, L.city, city, dl),
+      h('div', { class: 'fld' }, L.ava, grid), btn);
+    const bw = h('div', { class: 'set-form' });
+    box.replaceChildren(h('h2', {}, L.prT), h('p', { class: 'note' }, L.prLead), form, msg, bw);
+    box.hidden = false;
+    // Согласие на рейтинг: только ученикам.
+    async function drawBoard() {
+      if (p.role !== 'student') return;
+      const on = await r.inBoard(u.uid);
+      const cb = h('input', { type: 'checkbox', checked: on });
+      const bm = h('p', { class: 'msg', role: 'status' }, on ? L.brOn : '');
+      cb.addEventListener('change', async () => {
+        cb.disabled = true; bm.className = 'msg'; bm.textContent = L.rtLoad;
+        try {
+          if (cb.checked) {
+            if (!prof.nick || prof.nick.length < 2) { cb.checked = false; bm.className = 'msg err'; bm.textContent = L.brNeedNick; return; }
+            await r.joinBoard(u.uid, prof, await a.myResults(u.uid)); bm.className = 'msg ok'; bm.textContent = L.brOn;
+          } else { await r.leaveBoard(u.uid); bm.textContent = L.brOff; }
+        } catch (err: any) { cb.checked = !cb.checked; bm.className = 'msg err'; bm.textContent = String(err?.code).includes('permission') ? L.brAccess : errText(err, L); }
+        finally { cb.disabled = false; }
+      });
+      bw.replaceChildren(h('label', { class: 'chk' }, cb, h('span', {}, L.brOpt)), bm, h('a', { class: 'linkb', href: `${home}/rating/` }, `🏆 ${L.rt} →`));
+    }
+    drawBoard().catch(() => {});
   }
 </script>
 

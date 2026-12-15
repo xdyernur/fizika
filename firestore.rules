@@ -39,7 +39,32 @@ service cloud.firestore {
     function classDoc(code) { return get(/databases/$(database)/documents/classes/$(code)).data; }
     // Место учителя переходит ровно к этому ученику и классу (last = {code, uid}): одним местом нельзя вступить в два класса.
     function seatIsFor(code, uid) { return getAfter(teacherPath(classDoc(code).teacherId)).data.last == {'code': code, 'uid': uid}; }
+    // Город, школа/организация и участие в рейтинге классов (всё по желанию учителя).
+    function goodClassExtra(c) { return (!('city' in c) || goodCity(c.city))
+      && (!('school' in c) || (c.school is string && c.school.size() <= 80))
+      && (!('rank' in c) || c.rank is bool); }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
+    // Профиль для рейтинга (всё по желанию): ник, город, аватарка из готового набора (номер), без фото.
+    function goodNick(x) { return x is string && x.size() >= 2 && x.size() <= 20; }
+    function goodCity(x) { return x is string && x.size() <= 40; }
+    function goodProf(p) { return p is map && p.keys().hasOnly(['nick', 'city', 'ava'])
+      && (!('nick' in p) || p.nick == '' || goodNick(p.nick))
+      && (!('city' in p) || goodCity(p.city))
+      && (!('ava' in p) || (p.ava is int && p.ava >= 0 && p.ava < 24)); }
+    // Рейтинг учеников board/{uid}: r = { 'номер темы': лучший % }, pts = сумма r.
+    // Каждая запись меняет одну тему k, и её % не больше лучшего результата в users/{uid}/results/{k}.
+    function goodBoard(d) { return d.keys().hasOnly(['nick', 'city', 'ava', 'pts', 'r', 'k', 'at'])
+      && goodNick(d.nick) && goodCity(d.city) && d.ava is int && d.ava >= 0 && d.ava < 24
+      && d.pts is int && d.pts >= 0 && d.pts <= 3000 && d.r is map && d.r.size() <= 30
+      && d.at == request.time; }
+    function boardStep(uid, d, o) {
+      return (d.r == o.r && d.pts == o.pts)
+        || (d.k is string && d.r.diff(o.r).affectedKeys().hasOnly([d.k])
+          && d.r[d.k] is int && d.r[d.k] >= 0 && d.r[d.k] <= 100
+          && d.r[d.k] * get(/databases/$(database)/documents/users/$(uid)/results/$(d.k)).data.total
+            <= get(/databases/$(database)/documents/users/$(uid)/results/$(d.k)).data.best * 100
+          && d.pts == o.pts + d.r[d.k] - o.r.get(d.k, 0));
+    }
     function goodResult(r) {
       return r.keys().hasOnly(['n', 'best', 'last', 'total', 'tries', 'lang', 'at'])
         && r.n is int && r.n >= 1 && r.n <= 30
@@ -61,8 +86,9 @@ service cloud.firestore {
         && goodName(request.resource.data.name)
         && request.resource.data.email == request.auth.token.email;
       allow update: if isMe(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'langs'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'langs', 'prof'])
         && goodName(request.resource.data.name)
+        && (!('prof' in request.resource.data) || goodProf(request.resource.data.prof))
         && (!('langs' in request.resource.data) || (request.resource.data.langs is map
           && request.resource.data.langs.keys().hasOnly(['th', 'ts'])
           && request.resource.data.langs.get('th', '') in ['', 'kk', 'ru']
@@ -188,6 +214,34 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Рейтинг учеников: только по согласию (ученик сам создаёт и удаляет свою запись). Видны ник, город, аватарка и баллы.
+    // Всем вошедшим — только топ-5 (запрос с limit не больше 5), админу — весь список.
+    match /board/{uid} {
+      allow list: if (signedIn() && request.query.limit <= 5) || isAdmin();
+      allow get: if isMe(uid) || isAdmin();
+      allow delete: if isMe(uid) || isAdmin();
+      allow create: if isMe(uid) && role() == 'student' && hasAccess()
+        && goodBoard(request.resource.data) && request.resource.data.pts == 0 && request.resource.data.r.size() == 0;
+      allow update: if isMe(uid) && role() == 'student' && hasAccess()
+        && goodBoard(request.resource.data) && boardStep(uid, request.resource.data, resource.data);
+    }
+
+    // Рейтинг классов: пишет учитель класса (если включил участие и в классе не меньше 3 учеников). Видны класс, школа, город и средний балл.
+    match /cboard/{code} {
+      allow list: if (signedIn() && request.query.limit <= 5) || isAdmin();
+      allow get: if isTeacherOf(code) || isAdmin();
+      allow delete: if isTeacherOf(code) || isAdmin();
+      allow create, update: if isTeacherOf(code) && classDoc(code).get('rank', false) == true
+        && request.resource.data.keys().hasOnly(['name', 'school', 'city', 'pts', 'n', 'at'])
+        && request.resource.data.name == classDoc(code).name
+        && request.resource.data.school == classDoc(code).get('school', '')
+        && request.resource.data.city == classDoc(code).get('city', '')
+        && request.resource.data.pts is int && request.resource.data.pts >= 0 && request.resource.data.pts <= 3000
+        && request.resource.data.n is int && request.resource.data.n >= 3
+        && request.resource.data.n <= get(teacherPath(request.auth.uid)).data.used
+        && request.resource.data.at == request.time;
+    }
+
     // Админка: чтение результатов и учеников всех классов одним запросом (collection group).
     match /{path=**}/results/{n} { allow read: if isAdmin(); }
     match /{path=**}/members/{uid} { allow read: if isAdmin(); }
@@ -199,13 +253,15 @@ service cloud.firestore {
       allow list: if (signedIn() && resource.data.teacherId == request.auth.uid) || isAdmin();
       allow create: if signedIn() && approvedTeacher()
         && code.matches('^[A-Z2-9]{6}$')
-        && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'teacherId', 'teacherName', 'createdAt', 'city', 'school', 'rank'])
         && request.resource.data.teacherId == request.auth.uid
         && goodName(request.resource.data.name)
-        && goodName(request.resource.data.teacherName);
+        && goodName(request.resource.data.teacherName)
+        && goodClassExtra(request.resource.data);
       allow update: if isTeacherOf(code)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'teacherName'])
-        && goodName(request.resource.data.name);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'teacherName', 'city', 'school', 'rank'])
+        && goodName(request.resource.data.name)
+        && goodClassExtra(request.resource.data);
       allow delete: if isTeacherOf(code) || isAdmin();
 
       // Ученики класса и копия их результатов и времени учёбы (study: { 'YYYY-MM-DD': секунды }, последние ~40 дней). Учитель видит всех, ученик — только себя.

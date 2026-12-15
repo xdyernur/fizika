@@ -3,8 +3,10 @@ import { md } from '../lib/math';
 import { t, type Lang } from '../lib/topics';
 import { at } from '../lib/acc-i18n';
 import { xt } from '../lib/x-i18n';
+import { zt } from '../lib/z-i18n';
+import { classify } from '../lib/review';
 interface Q { q: string; options: string[]; answer: string; fig?: string }
-interface Props { data: { questions: Q[] }; lang: Lang; storeKey: string }
+interface Props { data: { questions: Q[]; review?: Record<string, string> }; lang: Lang; storeKey: string }
 const { data, lang, storeKey } = Astro.props;
 const L = t[lang];
 const A = at[lang];
@@ -14,13 +16,17 @@ const figs = import.meta.glob('../data/figs/*.svg', { query: '?raw', import: 'de
 const letters = ['A', 'B', 'C', 'D', 'E'];
 // Пока ключ проверяется в браузере; позже проверка уйдёт на сервер (Cloudflare Worker).
 const key = data.questions.map(q => q.answer).join('');
+// Разбор после сдачи: код типовой ошибки для каждого неверного варианта (lib/review.ts) и примечание к ключу, если есть.
+const Z = zt[lang];
+const rvs = JSON.stringify(Object.fromEntries(Object.entries(Z).filter(([k]) => k.startsWith('rv') || k === 'more' || k === 'less')));
+const rvOf = (q: Q) => JSON.stringify(q.options.map((o, j) => (letters[j] === q.answer ? '' : classify(o, q.options[letters.indexOf(q.answer)]))));
 ---
 <div class="tlayout">
-<form class="quiz" data-key={key} data-store={storeKey} data-rep={rep}
+<form class="quiz" data-key={key} data-store={storeKey} data-rep={rep} data-rv={rvs}
   data-msg-unanswered={L.unanswered} data-msg-saved={A.savedAcc} data-msg-correct={L.correctIs}>
   <div class="qbar"><span>{L.answered}: <b class="cnt">0</b><b>{L.of}{data.questions.length}</b></span><span class="last" data-label={L.lastResult}></span></div>
   {data.questions.map((q, i) => (
-    <fieldset class="q" id={`q${i + 1}`}>
+    <fieldset class="q" id={`q${i + 1}`} data-rv={rvOf(q)} data-note={data.review?.[String(i + 1)]}>
       <legend><span class="qn">{i + 1} / {data.questions.length}</span><span set:html={md(q.q)} /></legend>
       {q.fig && <div class="fig" set:html={figs[`../data/figs/${q.fig}.svg`]} />}
       <div class="opts">
@@ -100,10 +106,11 @@ const key = data.questions.map(q => q.answer).join('');
       }
       let score = 0;
       const wrongs: string[] = [];
+      const wrongI: number[] = [];
       qs.forEach((f, i) => {
         const v = (f.querySelector('input:checked') as HTMLInputElement).value;
         const ok = v === key[i];
-        if (ok) score++; else if (cl) wrongs.push(mKey('t', cl, Number(tn), i));
+        if (ok) score++; else { wrongI.push(i); if (cl) wrongs.push(mKey('t', cl, Number(tn), i)); review(f, v, key[i]); }
         f.classList.add(ok ? 'right' : 'wrong');
         nav[i].classList.add(ok ? 'ok' : 'no');
         f.querySelectorAll<HTMLInputElement>('input').forEach(inp => {
@@ -116,7 +123,7 @@ const key = data.questions.map(q => q.answer).join('');
       addMist(wrongs); // в «Работу над ошибками»
       const lbl = res.querySelector<HTMLElement>('.lbl')!;
       lbl.dataset.orig ??= lbl.textContent!; lbl.textContent = lbl.dataset.orig;
-      syncResult(store, score, qs.length).then(ok => { if (ok) lbl.textContent = form.dataset.msgSaved!; });
+      syncResult(store, score, qs.length, wrongI).then(ok => { if (ok) lbl.textContent = form.dataset.msgSaved!; });
       res.hidden = false;
       res.querySelector('.big')!.textContent = `${score}/${qs.length} (${Math.round((score / qs.length) * 100)}%)`;
       form.querySelector<HTMLButtonElement>('button[type=submit]')!.hidden = true;
@@ -131,6 +138,7 @@ const key = data.questions.map(q => q.answer).join('');
       qs.forEach(f => {
         f.classList.remove('right', 'wrong');
         f.querySelector('.fb')!.textContent = '';
+        f.querySelector('.rv')?.remove();
         f.querySelectorAll<HTMLInputElement>('input').forEach(inp => { inp.disabled = false; inp.parentElement!.classList.remove('correct'); });
       });
       nav.forEach(a => a.classList.remove('ok', 'no'));
@@ -141,6 +149,22 @@ const key = data.questions.map(q => q.answer).join('');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+  // Разбор ошибки (только после сдачи): ответ ученика, верный ответ, типовая причина, ссылка на теорию.
+  function review(f: HTMLFieldSetElement, v: string, right: string) {
+    const T = JSON.parse(f.closest<HTMLElement>('form')!.dataset.rv!);
+    const code: string = JSON.parse(f.dataset.rv || '[]')['ABCDE'.indexOf(v)] || 'gen';
+    const [k, d, n] = code.split(':');
+    const map: Record<string, string> = { x2: T.rvX2, x4: T.rvX4, x10: T.rvX10, x36: T.rvX36, sign: T.rvSign, sqrt: T.rvSqrt, swap: T.rvSwap, unit: T.rvUnit, num: T.rvNum, prop: T.rvProp, dir: T.rvDir, multi: T.rvMulti, gen: T.rvGen };
+    const txt = (map[k] || T.rvGen).replace('{d}', d === 'more' ? T.more : T.less).replace('{k}', n || '10');
+    const box = document.createElement('div'); box.className = 'rv';
+    const add = (tag: string, cls: string, s: string) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = s; box.append(el); return el; };
+    add('b', '', `🔍 ${T.rvT}`);
+    add('span', '', `${T.rvYour}: ${v} · ${T.rvRight}: ${right}`);
+    add('span', '', txt);
+    if (f.dataset.note) add('span', 'rn', `${T.rvNote}: ${f.dataset.note}`);
+    const a = add('a', '', T.rvTheory) as HTMLAnchorElement; a.href = '../';
+    f.append(box);
+  }
   function alertBox(form: HTMLFormElement, msg: string) {
     let el = form.querySelector<HTMLElement>('.warn');
     if (!el) { el = document.createElement('p'); el.className = 'warn'; form.querySelector('.actions')!.before(el); }
