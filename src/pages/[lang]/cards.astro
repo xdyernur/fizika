@@ -40,7 +40,7 @@ const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]))
   const $ = (id: string) => document.getElementById(id)!;
   let katex: any = null;
   const tex = (s: string, d = true) => { const e = h('div', { class: 'fc-tex' }); try { e.innerHTML = katex.renderToString(s, { throwOnError: false, displayMode: d, strict: false }); } catch { e.textContent = s; } return e; };
-  const when = (t: number) => { const d = new Date(t); const now = new Date(); return d.toDateString() === now.toDateString() || t <= Date.now() ? Y.fcToday : d.toLocaleDateString(ui === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'long' }); };
+  const when = (t: number) => { const d = new Date(t); const now = new Date(); return d.toDateString() === now.toDateString() || t <= Date.now() ? Y.fcToday : d.toLocaleDateString(ui === 'kk' ? 'kk-KZ' : 'ru-RU', (ui === 'kk' ? { day: '2-digit', month: '2-digit' } : { day: 'numeric', month: 'long' }) as Intl.DateTimeFormatOptions); };
   const days = (n: number) => (n ? fill(Y.fcIn, { n }) : Y.fcNow);
 
   function renderDue() {

@@ -1,0 +1,111 @@
+---
+// «Мои успехи»: серия дней, цель на неделю, значки, рост «я сейчас и я раньше» (lib/streak.ts).
+import Base from '../../layouts/Base.astro';
+import { sections, type Lang } from '../../lib/topics';
+import { yt } from '../../lib/y-i18n';
+import '../../acc.css';
+export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+const lang = Astro.params.lang as Lang;
+const Y = yt[lang];
+const secs = Object.fromEntries(sections.map(s => [s.id, s[lang]]));
+---
+<Base lang={lang} title={Y.pg} altPath="progress/">
+  <div class="page mistp pgp" id="pg" data-y={JSON.stringify(Y)} data-secs={JSON.stringify(secs)} data-ui={lang}>
+    <h1>🏅 {Y.pg}</h1>
+    <p class="mlead">{Y.pgLead}</p>
+    <div class="pg-top">
+      <section class="panel pg-st"><div class="pg-fire" aria-hidden="true">🔥</div><div><b id="stN"></b><p id="stP" class="note"></p><p id="stB" class="note"></p></div>
+        <div class="pg-cal" id="cal" role="img"></div></section>
+      <section class="panel pg-gl"><h2>🎯 {Y.gl}</h2><p class="note">{Y.glSet}</p>
+        <div class="chips" id="glc" role="group"></div>
+        <div class="pg-bar"><i id="glbar"></i></div><p id="glt" class="note"></p></section>
+    </div>
+    <section class="panel"><h2 id="bdh">{Y.bd}</h2><div class="pg-bd" id="bd"></div></section>
+    <section class="panel"><h2>📈 {Y.gr}</h2>
+      <p class="note">{Y.grWk}</p><div id="wkc"></div>
+      <p class="note" id="grf"></p><div id="grt"></div></section>
+  </div>
+</Base>
+
+<script>
+  import { h, fill } from '../../lib/dom';
+  import { refresh, setGoal, GOALS, BADGES, weekKey, weekDays, ACTIVE, cacheDays, pullGoal } from '../../lib/streak';
+  import { fmtDur, lastDays } from '../../lib/studytime';
+  import { load } from '../../lib/store';
+  const app = document.getElementById('pg')!;
+  const Y = JSON.parse(app.dataset.y!);
+  const secs = JSON.parse(app.dataset.secs!);
+  const ui = app.dataset.ui!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const loc = ui === 'kk' ? 'kk-KZ' : 'ru-RU';
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag: string, a: Record<string, any>, ...k: (Node | string)[]) => { const e = document.createElementNS(NS, tag); for (const [x, v] of Object.entries(a)) e.setAttribute(x, String(v)); e.append(...k); return e; };
+  const bname = (id: string) => id.startsWith('sec-') ? Y.bdT.sec.map((x: string) => fill(x, { s: secs[id.slice(4)] })) : Y.bdT[id];
+
+  function draw() {
+    const r = refresh();
+    // Серия
+    $('stN').textContent = fill(Y.stN, { n: r.streak.n });
+    $('stP').textContent = r.streak.today ? Y.stToday : r.streak.n ? fill(Y.stNot, { m: Math.round(ACTIVE / 60) }) : Y.stZero;
+    $('stB').textContent = r.best ? fill(Y.stBest, { n: r.best }) : '';
+    // Календарь: 5 недель, понедельник первым; цвет — сколько занимались.
+    const cal = $('cal'); cal.setAttribute('aria-label', Y.cal); cal.replaceChildren();
+    for (let w = 4; w >= 0; w--) for (const k of weekDays(w)) {
+      const sec = r.days[k] || 0, on = r.act.has(k), fut = k > weekDays(0)[(new Date().getDay() + 6) % 7];
+      const lv = !on ? 0 : sec >= 3600 ? 3 : sec >= 1200 ? 2 : 1;
+      cal.append(h('i', { class: `lv${lv}${fut ? ' fut' : ''}`, title: `${new Date(k + 'T12:00').toLocaleDateString(loc, (ui === 'kk' ? { day: '2-digit', month: '2-digit' } : { day: 'numeric', month: 'short' }) as Intl.DateTimeFormatOptions)}: ${fmtDur(sec, ui)}` }));
+    }
+    // Цель недели
+    const g = r.g.min;
+    $('glc').replaceChildren(...GOALS.map(m => h('button', { type: 'button', class: `chip${m === g ? ' on' : ''}`, 'aria-pressed': String(m === g), onclick: () => { setGoal(m); draw(); } }, fill(Y.glMin, { n: m }))));
+    const pct = g ? Math.min(100, (r.week / (g * 60)) * 100) : 0;
+    ($('glbar') as HTMLElement).style.width = `${pct}%`;
+    $('glbar').classList.toggle('ok', r.goalMet);
+    $('glt').textContent = !g ? Y.glNone : r.goalMet ? Y.glDone : `${fill(Y.glOf, { a: fmtDur(r.week, ui), b: fmtDur(g * 60, ui) })} · ${fill(Y.glLeft, { m: fmtDur(g * 60 - r.week, ui) })}`;
+    // Значки
+    const got = BADGES.filter(b => r.g.b[b.id]).length;
+    $('bdh').textContent = fill(Y.bdN, { a: got, b: BADGES.length });
+    $('bd').replaceChildren(...BADGES.map(b => { const [t, d] = bname(b.id); const at = r.g.b[b.id];
+      return h('div', { class: `bdg${at ? ' on' : ''}${r.fresh.includes(b.id) ? ' new' : ''}`, title: at ? new Date(at).toLocaleDateString(loc) : '' },
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, b.ico), h('b', {}, t), h('small', {}, d), r.fresh.includes(b.id) ? h('em', {}, Y.bdNew) : null); }));
+    // Время по неделям (8 недель)
+    const wk = Array.from({ length: 8 }, (_, i) => 7 - i).map(o => ({ k: weekKey(o), s: weekDays(o).reduce((a, d) => a + (r.days[d] || 0), 0) }));
+    const max = Math.max(3600, ...wk.map(x => x.s));
+    const W = 640, H = 170, bw = 50, gap = (W - 8 * bw) / 9;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'stc', role: 'img', 'aria-label': Y.grWk });
+    wk.forEach((x, i) => {
+      const bh = x.s ? Math.max(3, (x.s / max) * 110) : 0, X = gap + i * (bw + gap);
+      svg.append(sv('rect', { x: X, y: 130 - bh, width: bw, height: bh, rx: 6, style: `fill:var(${i === 7 ? '--or' : '--c'})` }),
+        sv('text', { x: X + bw / 2, y: 124 - bh, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--tx2)' }, x.s ? fmtDur(x.s, ui, true) : ''),
+        sv('text', { x: X + bw / 2, y: 152, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--mut)' }, new Date(x.k + 'T12:00').toLocaleDateString(loc, (ui === 'kk' ? { day: '2-digit', month: '2-digit' } : { day: 'numeric', month: 'short' }) as Intl.DateTimeFormatOptions)));
+    });
+    svg.append(sv('path', { d: `M0 130H${W}`, style: 'stroke:var(--line2)' }));
+    $('wkc').replaceChildren(svg);
+    // Сейчас и раньше: снимок не позже чем 4 недели назад, иначе самый старый из прошлых недель.
+    const cur = weekKey(); const past = Object.keys(r.g.h).filter(k => k < cur).sort();
+    const old = [...past].reverse().find(k => k <= weekKey(4)) || past[0];
+    if (!old) { $('grf').textContent = Y.grWait; $('grt').replaceChildren(); return; }
+    $('grf').textContent = fill(Y.grFrom, { d: new Date(old + 'T12:00').toLocaleDateString(loc, (ui === 'kk' ? { day: '2-digit', month: '2-digit' } : { day: 'numeric', month: 'long' }) as Intl.DateTimeFormatOptions) });
+    const a = r.g.h[old], b = r.g.h[cur];
+    const rows = (['p', 'a', 's', 'c', 'm'] as const).map(k => {
+      const v0 = a[k] ?? 0, v1 = b[k] ?? 0, mx = Math.max(v0, v1, k === 'a' ? 100 : 1);
+      const fmt = (v: number) => (k === 'a' ? `${v}%` : String(v));
+      const d = v1 - v0;
+      return h('div', { class: 'gr-r' }, h('span', { class: 'gr-l' }, Y.grRows[k]),
+        h('div', { class: 'gr-b' }, h('i', { class: 'then', style: `width:${(v0 / mx) * 100}%` }), h('i', { class: 'now', style: `width:${(v1 / mx) * 100}%` })),
+        h('span', { class: 'gr-v' }, `${fmt(v0)} → ${fmt(v1)}`, d ? h('b', { class: d > 0 ? 'up' : 'down' }, ` ${d > 0 ? '▲' : '▼'}${Math.abs(d)}`) : null));
+    });
+    $('grt').replaceChildren(h('div', { class: 'gr-k' }, h('span', {}, h('i', { class: 'then' }), Y.grThen), h('span', {}, h('i', { class: 'now' }), Y.grNow)), ...rows);
+  }
+  draw();
+  // Вошедший ученик: дни со всех устройств и данные аккаунта.
+  (async () => {
+    const w = load('fz-who'); if (!w?.uid) return;
+    let ch = await pullGoal();
+    if (w.role === 'student') try {
+      const a = await import('../../lib/account'); const u = await a.waitUser();
+      if (u) { cacheDays(u.uid, await a.myStudy(u.uid, lastDays(60))); ch = true; }
+    } catch {}
+    if (ch) draw();
+  })();
+</script>

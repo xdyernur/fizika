@@ -6,12 +6,14 @@ import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics
 import { at } from '../../lib/acc-i18n';
 import { xt } from '../../lib/x-i18n';
 import { et } from '../../lib/exam-i18n';
+import { yt } from '../../lib/y-i18n';
 const E = et[Astro.params.lang as 'kk' | 'ru'];
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
 const X = xt[lang];
+const Y = yt[lang];
 const tnames = Object.fromEntries(topics.map(x => [x.n, x[lang]]));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
@@ -84,6 +86,15 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     </div>
   </section>
 
+  <div class="hlinks">
+    <a class="hstrip" id="hstrip" href={`${base}/${lang}/progress/`} data-y={JSON.stringify({ st: Y.stN, gl: Y.glOf, none: Y.glNone, bd: Y.bdN, due: Y.fcDue })}>
+      <span id="hsSt">🔥 —</span><span id="hsGl">🎯 —</span><span id="hsBd">🏅 —</span><span class="more">{Y.more} →</span>
+    </a>
+    <div class="hmini">
+      <a class="hstrip" href={`${base}/${lang}/cards/`}><span>🃏 {Y.fc}</span><small id="hsCd"></small></a>
+      <a class="hstrip" href={`${base}/${lang}/weak/`}><span>🎯 {Y.wk}</span></a>
+    </div>
+  </div>
   <section class="mine" id="mine" data-names={JSON.stringify(tnames)} data-cont={X.contAt}
     data-k={JSON.stringify({ h: X.kTheory, p: X.kPractice, t: X.kTest })} data-mist={X.mistN}>
     <div class="panel">
@@ -137,6 +148,23 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     import { load, save } from '../../lib/store';
     import { get as getMine, pull } from '../../lib/mine';
     import { getLangs } from '../../lib/langs';
+    import { refresh, BADGES } from '../../lib/streak';
+    import { dueNow } from '../../lib/cards';
+    import { fmtDur } from '../../lib/studytime';
+    // Полоса «серия · цель · значки» и число карточек к повтору (всё по данным на устройстве, без запросов к базе).
+    {
+      const hs = document.getElementById('hstrip');
+      if (hs) {
+        const Y = JSON.parse(hs.dataset.y!); const ui = document.documentElement.lang; const r = refresh();
+        const f = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k]));
+        document.getElementById('hsSt')!.textContent = '🔥 ' + f(Y.st, { n: r.streak.n });
+        const gl = document.getElementById('hsGl')!;
+        gl.textContent = '🎯 ' + (r.g.min ? f(Y.gl, { a: fmtDur(r.week, ui), b: fmtDur(r.g.min * 60, ui) }) : Y.none);
+        if (r.g.min) { const m = document.createElement('span'); m.className = "gbar"; const b = document.createElement('span'); b.style.width = `${Math.min(100, (r.week / (r.g.min * 60)) * 100)}%`; m.append(b); gl.append(m); }
+        document.getElementById('hsBd')!.textContent = '🏅 ' + f(Y.bd, { a: BADGES.filter(b => r.g.b[b.id]).length, b: BADGES.length });
+        const d = dueNow().length; document.getElementById('hsCd')!.textContent = d ? f(Y.due, { n: d }) : '';
+      }
+    }
     // Фильтр по разделам
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
     chips.forEach(c => c.addEventListener('click', () => {
