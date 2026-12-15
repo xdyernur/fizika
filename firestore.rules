@@ -87,6 +87,19 @@ service cloud.firestore {
         allow delete: if isAdmin();
       }
 
+      // Закладки, «где остановился» и «Работа над ошибками» (один документ state, см. src/lib/mine.ts).
+      match /me/{d} {
+        allow read: if isMe(uid);
+        allow delete: if isMe(uid) || isAdmin();
+        allow create, update: if isMe(uid) && d == 'state'
+          && request.resource.data.keys().hasOnly(['last', 'marks', 'mist', 'ma', 'xa'])
+          && (request.resource.data.last == null || (request.resource.data.last is map
+            && request.resource.data.last.keys().hasOnly(['n', 'k', 'cl', 'at'])))
+          && request.resource.data.marks is list && request.resource.data.marks.size() <= 30
+          && request.resource.data.mist is map && request.resource.data.mist.size() <= 500
+          && request.resource.data.ma is int && request.resource.data.xa is int;
+      }
+
       // Список классов ученика (ссылки). Создать можно только после вступления в класс.
       match /classes/{code} {
         allow read, delete: if isMe(uid) || isAdmin();
@@ -136,6 +149,31 @@ service cloud.firestore {
       allow create: if isMe(uid) && role() == 'student'
         && request.resource.data.keys().hasOnly(['name', 'email', 'at']);
       allow read, write: if isAdmin();
+    }
+
+    // «Сообщить об ошибке в вопросе»: пишет любой вошедший, читает и удаляет только админ.
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['k', 'cl', 'n', 'i', 'text', 'uid', 'name', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.k in ['t', 'p'] && request.resource.data.cl in ['kk', 'ru']
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 30
+        && request.resource.data.i is int && request.resource.data.i >= 0 && request.resource.data.i < 60
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.at is int;
+      allow read, delete: if isAdmin();
+    }
+
+    // Объявления админа: видят все вошедшие, пишет и удаляет только админ.
+    match /news/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['kk', 'ru', 'at'])
+        && request.resource.data.kk is string && request.resource.data.kk.size() <= 1000
+        && request.resource.data.ru is string && request.resource.data.ru.size() <= 1000
+        && request.resource.data.at is int;
+      allow delete: if isAdmin();
     }
 
     // Админка: чтение результатов и учеников всех классов одним запросом (collection group).

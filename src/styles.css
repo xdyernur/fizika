@@ -379,3 +379,50 @@ a.thm.icb.on { background: var(--c2); border-color: var(--c2); color: var(--c); 
 @media (max-width: 520px) { .top .icb { order: 1; } }
 /* Телефон: кнопка «На главную» — только значок, чтобы шапка уместилась в две строки. */
 @media (max-width: 520px) { .nav a.homeb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nav a.homeb { padding: 9px 12px; } }
+
+/* Закладки, «продолжить», работа над ошибками, жалобы на вопросы, объявления */
+.markb { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--mut); cursor: pointer; }
+.markb:hover { color: var(--or); border-color: var(--or); }
+.markb.on { color: var(--or); border-color: var(--or); background: var(--or-soft); }
+.markb.on svg { fill: currentColor; }
+.mine { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin: 8px 0 28px; }
+@media (max-width: 760px) { .mine { grid-template-columns: 1fr; } }
+.mine .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.mine h2 { margin: 0 0 12px; font-size: 18px; }
+.mine .star { color: var(--or); }
+.mine .note { margin: 0; font-size: 14px; color: var(--mut); line-height: 1.5; }
+.mchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mchips .chip { text-decoration: none; max-width: 100%; }
+.mchips .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+.mine-x { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); transition: border-color .15s; }
+.mine-x:hover { border-color: var(--or); color: var(--ink); }
+.mine-x .btn { align-self: flex-start; }
+.card.marked .card-t::after { content: ' ★'; color: var(--or); }
+.news { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 0; }
+.news[hidden] { display: none; }
+.news-i { position: relative; background: var(--or-soft); border: 1px solid var(--or); border-radius: 14px; padding: 14px 48px 14px 18px; }
+.news-i b { font-size: 13px; color: var(--or-tx); }
+.news-i p { margin: 6px 0 0; white-space: pre-line; line-height: 1.5; color: var(--ink); }
+.news-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--tx2); font-size: 22px; cursor: pointer; }
+.news-x:hover { background: var(--card); }
+.rep { clear: both; margin-top: 12px; }
+.repb { border: 0; background: none; padding: 6px 0; color: var(--mut); font: 500 13px var(--sans); cursor: pointer; }
+.repb:hover { color: var(--bad-tx); text-decoration: underline; }
+.rep-f { display: flex; flex-direction: column; gap: 8px; }
+.rep-f textarea, .stack textarea { width: 100%; box-sizing: border-box; border: 2px solid var(--line2); border-radius: 10px; padding: 10px 12px; font: 15px/1.5 var(--sans); color: var(--ink); background: var(--card); resize: vertical; }
+.rep-f textarea:focus, .stack textarea:focus { outline: none; border-color: var(--c); }
+.rep-f .btn { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+.rep-msg { margin: 0; font-size: 14px; color: var(--bad-tx); } .rep-msg:empty { display: none; } .rep-msg.ok { color: var(--ok-tx); font-weight: 600; }
+.mistp { max-width: 860px; margin: 0 auto; padding: 24px 0 40px; }
+.mistp h1 { margin: 0 0 8px; }
+.mlead { margin: 0 0 16px; color: var(--tx2); line-height: 1.5; }
+.mistp .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.mistp .chip .mc:empty { display: none; }
+.mlist { display: flex; flex-direction: column; gap: 14px; }
+.mlist .pq[hidden] { display: none; }
+.mtopic { margin-left: auto; font-size: 14px; white-space: nowrap; }
+.mnone p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.arow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.arow p { margin: 4px 0 0; white-space: pre-line; }
+.arow > div:first-child { flex: 1 1 260px; min-width: 0; }

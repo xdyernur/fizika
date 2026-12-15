@@ -4,10 +4,13 @@ import FunArt from '../../components/FunArt.astro';
 import SecIcon from '../../components/SecIcon.astro';
 import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
+import { xt } from '../../lib/x-i18n';
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
+const X = xt[lang];
+const tnames = Object.fromEntries(topics.map(x => [x.n, x[lang]]));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.default.questions.length ?? 25;
 const ready = topics.filter(x => x.ready).map(x => x.n);
@@ -18,6 +21,7 @@ const CY = (v: number) => 12 + CH * (1 - v / 100);
 const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'];
 ---
 <Base lang={lang} title={L.topics} altPath="" skin="a">
+  <div id="news" class="news" hidden data-t={X.news} data-hide={X.newsHide}></div>
   <section class="hero">
     <div class="hero-txt">
       <p class="kicker">{L.heroKicker}</p>
@@ -78,6 +82,19 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     </div>
   </section>
 
+  <section class="mine" id="mine" data-names={JSON.stringify(tnames)} data-cont={X.contAt}
+    data-k={JSON.stringify({ h: X.kTheory, p: X.kPractice, t: X.kTest })} data-mist={X.mistN}>
+    <div class="panel">
+      <h2><span class="star" aria-hidden="true">★</span> {X.marks}</h2>
+      <div class="mchips" id="marks"><p class="note">{X.marksNone}</p></div>
+    </div>
+    <a class="panel mine-x" href={`${base}/${lang}/mistakes/`}>
+      <h2 id="mistT">{X.mist}</h2>
+      <p class="note" id="mistP">{X.mistNone}</p>
+      <span class="btn or" id="mistB" hidden>{X.mistGo} →</span>
+    </a>
+  </section>
+
   <section class="topics" id="topics">
     <div class="topics-h">
       <h2>{L.count30}</h2>
@@ -110,7 +127,8 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
   </section>
 
   <script>
-    import { load } from '../../lib/store';
+    import { load, save } from '../../lib/store';
+    import { get as getMine, pull } from '../../lib/mine';
     import { getLangs } from '../../lib/langs';
     // Фильтр по разделам
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
@@ -191,12 +209,56 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     if (pending) document.querySelectorAll<HTMLElement>('.badge[data-key]').forEach(el => {
       if (Number(/-(\d+)$/.exec(el.dataset.key!)![1]) > 1) { el.textContent = el.closest('.grid')!.getAttribute('data-lock'); el.className = 'badge lk'; }
     });
-    // «Продолжить»: первая открытая тема без результата
+    // «Продолжить»: где ученик был последним (lib/mine.ts), иначе первая открытая тема без результата.
     const cont = $('cont') as HTMLAnchorElement;
-    const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${tl}-${n}`));
-    if (Object.keys(test).length && next && !pending) {
-      cont.href = cont.href.replace(/\/\d+\/$/, `/${next}/`);
-      cont.querySelector('span')!.textContent = cont.dataset.tpl!.replace('{n}', String(next));
-    }
+    const mineEl = $('mine');
+    const names = JSON.parse(mineEl.dataset.names!);
+    const kinds = JSON.parse(mineEl.dataset.k!);
+    const home = cont.href.replace(/\/\d+\/$/, '');
+    const drawMine = () => {
+      const m = getMine();
+      const lastN = m.last && !(pending && m.last.n > 1) ? m.last : null;
+      const next = cont.dataset.ready!.split(',').map(Number).find(n => !load(`result-${tl}-${n}`));
+      if (lastN) {
+        cont.href = `${home}/${lastN.n}/${lastN.k === 'p' ? 'practice/' : lastN.k === 't' ? 'test/' : ''}`;
+        cont.querySelector('span')!.textContent = mineEl.dataset.cont!.replace('{n}', String(lastN.n)).replace('{k}', kinds[lastN.k]);
+      } else if (Object.keys(test).length && next && !pending) {
+        cont.href = `${home}/${next}/`;
+        cont.querySelector('span')!.textContent = cont.dataset.tpl!.replace('{n}', String(next));
+      }
+      // Закладки: чипы на главной и звёздочки на карточках тем.
+      const box = $('marks');
+      if (m.marks.length) box.replaceChildren(...m.marks.map(n => {
+        const a = document.createElement('a');
+        a.className = 'chip'; a.href = `${home}/${n}/`;
+        a.innerHTML = `<b class="mono"></b><span></span>`;
+        a.querySelector('b')!.textContent = String(n).padStart(2, '0');
+        a.querySelector('span')!.textContent = names[n];
+        return a;
+      }));
+      document.querySelectorAll<HTMLElement>('.grid > li').forEach((li, i) => li.querySelector('.card')?.classList.toggle('marked', m.marks.includes(i + 1)));
+      const nm = Object.keys(m.mist).length;
+      $('mistT').textContent = nm ? mineEl.dataset.mist!.replace('{n}', String(nm)) : $('mistT').textContent!.replace(/ · \d+$/, '');
+      $('mistP').hidden = nm > 0; $('mistB').hidden = !nm;
+    };
+    drawMine();
+    pull().then(ch => { if (ch) drawMine(); });
+    // Объявления админа (видят все вошедшие). Скрытые запоминаем на устройстве.
+    if (who) import('../../lib/extra').then(async x => {
+      const lang = document.documentElement.lang as 'kk' | 'ru';
+      const hidden: string[] = load('fz-news-hide') || [];
+      const list = (await x.listNews(3)).filter(n => !hidden.includes(n.id) && (n.kk || n.ru));
+      const el = $('news');
+      if (!list.length) return;
+      el.replaceChildren(...list.map(n => {
+        const d = document.createElement('div'); d.className = 'news-i';
+        const b = document.createElement('b'); b.textContent = `📢 ${el.dataset.t} · ${new Date(n.at).toLocaleDateString(lang === 'kk' ? 'kk-KZ' : 'ru-RU')}`;
+        const p = document.createElement('p'); p.textContent = (lang === 'kk' ? n.kk || n.ru : n.ru || n.kk);
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'news-x'; c.textContent = '×'; c.title = el.dataset.hide!; c.setAttribute('aria-label', el.dataset.hide!);
+        c.onclick = () => { hidden.push(n.id); save('fz-news-hide', hidden.slice(-50)); d.remove(); if (!el.children.length) el.hidden = true; };
+        d.append(b, p, c); return d;
+      }));
+      el.hidden = false;
+    }).catch(() => {});
   </script>
 </Base>
