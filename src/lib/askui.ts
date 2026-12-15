@@ -46,7 +46,7 @@ export async function askUi(box: HTMLElement, mode: 'topic' | 'inbox') {
         if (teacher) {
           const ta = h('textarea', { rows: 2, maxlength: 2000, placeholder: E.askReplyPh, value: q.a || '', 'aria-label': E.askReply });
           const b = h('button', { type: 'button', class: 'btn' }, E.askReply);
-          b.addEventListener('click', async () => { if (!ta.value.trim()) return; b.disabled = true; try { await A.answer(q.code, q.id, ta.value); await draw(); } catch { b.disabled = false; b.textContent = E.askErr; } });
+          b.addEventListener('click', async () => { if (!ta.value.trim()) return; b.disabled = true; try { await A.answer(q.code, q.id, ta.value); import('./tg').then(t => t.tgAnswered(q.code, q.id)); await draw(); } catch { b.disabled = false; b.textContent = E.askErr; } });
           item.append(ta); acts.append(b);
         }
         if (teacher || q.uid === who.uid) {

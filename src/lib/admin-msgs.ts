@@ -7,6 +7,8 @@ export function msgsPanel(X: Record<string, string>, home: string, loc: string, 
   const kk = h('textarea', { rows: 3, maxLength: 1000, 'aria-label': X.aNewsKk, placeholder: X.aNewsKk, lang: 'kk' });
   const ru = h('textarea', { rows: 3, maxLength: 1000, 'aria-label': X.aNewsRu, placeholder: X.aNewsRu, lang: 'ru' });
   const msg = h('p', { class: 'msg', role: 'status' });
+  const tgBox = h('input', { type: 'checkbox', checked: true });
+  const tgL = h('label', { class: 'row', style: 'gap:8px;font-size:15px' }, tgBox, X.aTg);
   const load = async () => {
     const x = await import('./extra');
     try {
@@ -31,10 +33,19 @@ export function msgsPanel(X: Record<string, string>, home: string, loc: string, 
   const post = h('button', { type: 'button', class: 'btn', onclick: async () => {
     if (!kk.value.trim() && !ru.value.trim()) return kk.focus();
     msg.textContent = '';
-    try { const x = await import('./extra'); await busy(post, () => x.postNews(kk.value, ru.value)); kk.value = ru.value = ''; load(); }
+    try {
+      const x = await import('./extra');
+      const a = kk.value, b = ru.value;
+      await busy(post, () => x.postNews(a, b)); kk.value = ru.value = ''; load();
+      if (tgBox.checked) {
+        const t = await import('./tg');
+        try { const r = await t.tgNews(a, b); msg.textContent = X.aTgSent.replace('{n}', String(r.sent)); msg.className = 'msg ok'; }
+        catch { msg.textContent = X.aTgErr; msg.className = 'msg err'; }
+      }
+    }
     catch (e) { msg.textContent = err(e); msg.className = 'msg err'; }
   } }, X.aPost);
   return h('div', { class: 'stack' },
-    h('section', { class: 'panel' }, h('h2', {}, X.aNews), h('p', { class: 'note' }, X.aNewsP), h('div', { class: 'stack' }, kk, ru, h('div', { class: 'row' }, post), msg), newsBox),
+    h('section', { class: 'panel' }, h('h2', {}, X.aNews), h('p', { class: 'note' }, X.aNewsP), h('div', { class: 'stack' }, kk, ru, tgL, h('div', { class: 'row' }, post), msg), newsBox),
     h('section', { class: 'panel' }, h('h2', {}, X.aReps), repBox));
 }

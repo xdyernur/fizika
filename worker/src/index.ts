@@ -7,8 +7,10 @@ import { verifyIdToken } from './auth';
 import { canUseAi, restGet } from './access';
 import { sections, pickTheory, systemPrompt, type Lang } from './prompt';
 import { topics } from '../../src/lib/topics';
+import { tgRoute, tgCron, type TgVars } from './tgroute';
+export { Tg } from './tg';
 
-export interface Env {
+export interface Env extends TgVars {
   AI: Ai;
   LIMITS: DurableObjectNamespace<Limits>;
   MODEL: string;
@@ -142,6 +144,11 @@ export default {
       const st = await env.LIMITS.get(env.LIMITS.idFromName('global')).stats();
       return out({ ...st, budget: Number(env.SITE_NEURONS) || 9500 });
     }
+    // Telegram: вебхук бота (без Origin) и запросы сайта (с Origin).
+    if (url.pathname.startsWith('/tg/') && req.method === 'POST') {
+      if (url.pathname !== '/tg/hook' && H['Access-Control-Allow-Origin'] === 'null') return out({ error: 'bad' }, 403);
+      return tgRoute(req, env, url.pathname, out);
+    }
     if (url.pathname !== '/chat' || req.method !== 'POST') return out({ error: 'bad' }, 404);
     if (H['Access-Control-Allow-Origin'] === 'null') return out({ error: 'bad' }, 403);
 
@@ -198,4 +205,6 @@ export default {
     await lim.refund(user.uid);
     return out({ error: 'busy' }, 503);
   },
+  // Раз в час: напоминания тем, у кого сейчас выбранный час (по Алматы).
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext) { ctx.waitUntil(tgCron(env)); },
 } satisfies ExportedHandler<Env>;

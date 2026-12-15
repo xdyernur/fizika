@@ -34,3 +34,20 @@ SITE_DAY = "1000"
 SITE_NEURONS = "9500"
 PRICES = "@cf/google/gemma-4-26b-a4b-it=9091/27273,@cf/meta/llama-4-scout-17b-16e-instruct=24545/77273"
 GAP_SEC = "4"
+# Telegram-бот. Ключ бота НЕ здесь: он хранится как секрет TG_TOKEN в настройках Worker на Cloudflare.
+TG_BOT = "learningphysics_bot"
+TG_HOOK_URL = "https://fizika-ai.fizika-kz.workers.dev/tg/hook"
+SITE_URL = "https://xdyernur.github.io/fizika/"
+
+# Напоминания в Telegram: хранилище привязок (только uid + номер чата + язык + час) и очередь сообщений.
+[[durable_objects.bindings]]
+name = "TG"
+class_name = "Tg"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Tg"]
+
+# Раз в час проверяем, кому пора напомнить (час выбирает ученик, время Алматы).
+[triggers]
+crons = ["0 * * * *"]
