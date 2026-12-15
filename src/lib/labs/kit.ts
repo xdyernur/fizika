@@ -83,7 +83,7 @@ export function animator(c: HTMLElement, tick: (dt: number) => void, autoplay = 
     raf = requestAnimationFrame(loop);
   };
   const kick = () => { if (playing && vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; kick(); }).observe(c);
+  new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; kick(); }).observe(c);
   document.addEventListener('visibilitychange', kick);
   const a = {
     get playing() { return playing; },
