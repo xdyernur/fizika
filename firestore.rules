@@ -44,16 +44,20 @@ service cloud.firestore {
       && (!('school' in c) || (c.school is string && c.school.size() <= 80))
       && (!('rank' in c) || c.rank is bool); }
     function isTeacherOf(code) { return signedIn() && classDoc(code).teacherId == request.auth.uid; }
-    // Профиль для рейтинга (всё по желанию): ник, город, аватарка из готового набора (номер), без фото.
+    // Профиль (всё по желанию): ник, город, аватарка из готового набора (номер) или своё фото.
     function goodNick(x) { return x is string && x.size() >= 2 && x.size() <= 20; }
     function goodCity(x) { return x is string && x.size() <= 40; }
-    function goodProf(p) { return p is map && p.keys().hasOnly(['nick', 'city', 'ava'])
+    // Своё фото: маленькая картинка (до 128×128, JPEG), хранится прямо в документе как data URL. Без платного Storage.
+    function goodPic(x) { return x is string && x.size() <= 24000 && x.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'); }
+    function goodProf(p) { return p is map && p.keys().hasOnly(['nick', 'city', 'ava', 'pic'])
+      && (!('pic' in p) || p.pic == '' || goodPic(p.pic))
       && (!('nick' in p) || p.nick == '' || goodNick(p.nick))
       && (!('city' in p) || goodCity(p.city))
       && (!('ava' in p) || (p.ava is int && p.ava >= 0 && p.ava < 24)); }
     // Рейтинг учеников board/{uid}: r = { 'номер темы': лучший % }, pts = сумма r.
     // Каждая запись меняет одну тему k, и её % не больше лучшего результата в users/{uid}/results/{k}.
-    function goodBoard(d) { return d.keys().hasOnly(['nick', 'city', 'ava', 'pts', 'r', 'k', 'at'])
+    function goodBoard(d) { return d.keys().hasOnly(['nick', 'city', 'ava', 'pic', 'pts', 'r', 'k', 'at'])
+      && (!('pic' in d) || d.pic == '' || goodPic(d.pic))
       && goodNick(d.nick) && goodCity(d.city) && d.ava is int && d.ava >= 0 && d.ava < 24
       && d.pts is int && d.pts >= 0 && d.pts <= 3000 && d.r is map && d.r.size() <= 30
       && d.at == request.time; }
