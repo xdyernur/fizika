@@ -7,6 +7,8 @@ const T = {
     hint: 'Қызыл бөлшекті бақылаңыз: ол толқынмен бірге кетпейді, тек орнында тербеледі. Толқын энергияны тасымалдайды, затты емес. υ = λν.' },
   ru: { t: 'Механическая волна', kinds: ['Поперечная', 'Продольная'], lam: 'Длина волны λ', nu: 'Частота ν',
     hint: 'Следите за красной частицей: она не уходит вместе с волной, а колеблется на месте. Волна переносит энергию, а не вещество. υ = λν.' },
+  en: { t: 'Mechanical wave', kinds: ['Transverse', 'Longitudinal'], lam: 'Wavelength λ', nu: 'Frequency ν',
+    hint: 'Watch the red particle: it does not travel with the wave but oscillates in place. A wave carries energy, not matter. υ = λν.' },
 };
 const XW = 10, N = 41;
 

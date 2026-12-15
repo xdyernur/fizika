@@ -7,6 +7,8 @@ const T = {
     hint: 'Магнит қозғалғанда ғана ток пайда болады. Магнит кіргенде және шыққанда гальванометр тілі әртүрлі жаққа ауытқиды. Жылдамырақ қозғалсаңыз, ЭҚК көбірек: ℰ = −ΔΦ/Δt. Магнитті қолмен де жылжытуға болады.' },
   ru: { t: 'Магнит в катушке: электромагнитная индукция', sp: 'Скорость магнита',
     hint: 'Ток появляется, только пока магнит движется. Когда магнит входит и выходит, стрелка гальванометра отклоняется в разные стороны. Чем быстрее движение, тем больше ЭДС: ℰ = −ΔΦ/Δt. Магнит можно двигать и рукой.' },
+  en: { t: 'A magnet in a coil: electromagnetic induction', sp: 'Magnet speed',
+    hint: 'A current appears only while the magnet moves. When the magnet enters and leaves, the galvanometer needle swings in opposite directions. The faster the motion, the larger the EMF: ℰ = −ΔΦ/Δt. You can also move the magnet by hand.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {
@@ -42,7 +44,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     // передний край витков поверх магнита
     g.strokeStyle = '#B06A1F'; g.lineWidth = 3;
     for (let i = 0; i <= 8; i++) { const x = cx - cw / 2 + cw * i / 8; g.beginPath(); g.ellipse(x, cy, 6, ch / 2, 0, -Math.PI / 2, Math.PI / 2); g.stroke(); }
-    out.textContent = `Φ = ${fmt(flux(mx), 2)} Φ₀ · ℰ = −ΔΦ/Δt = ${fmt(emf, 2)} ${lang === 'ru' ? 'усл. ед.' : 'шартты бірл.'}`;
+    out.textContent = `Φ = ${fmt(flux(mx), 2)} Φ₀ · ℰ = −ΔΦ/Δt = ${fmt(emf, 2)} ${lang !== 'kk' ? 'усл. ед.' : 'шартты бірл.'}`;
   });
   const step = (dt: number) => {
     if (!drag && anim.playing) { ph += dt * sp.get() * 2; mx = -0.35 * Math.cos(ph); }

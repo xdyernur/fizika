@@ -7,6 +7,8 @@ const T = {
     hint: 'Жылдамдық υ шеңберге жанама бағытталған, үдеу a центрге қарай бағытталған. Радиусты кішірейтіп, периодты азайтып, үдеудің қалай өсетінін қараңыз.' },
   ru: { t: 'Равномерное движение по окружности', R: 'Радиус R', P: 'Период T', v: 'скорость υ', a: 'ускорение a',
     hint: 'Скорость υ направлена по касательной, ускорение a к центру. Уменьшите радиус или период и посмотрите, как растёт ускорение.' },
+  en: { t: 'Uniform circular motion', R: 'Radius R', P: 'Period T', v: 'velocity υ', a: 'acceleration a',
+    hint: 'The velocity υ is directed along the tangent, the acceleration a toward the centre. Decrease the radius or the period and see how the acceleration grows.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {
@@ -33,7 +35,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     text(g, 'υ', px + tx * lv + 6, py + ty * lv, COL.BLUE, 'left', '700 14px Inter, sans-serif');
     text(g, 'a', px + (cx - px) / r * la + 6, py + (cy - py) / r * la - 6, COL.OR, 'left', '700 14px Inter, sans-serif');
     g.fillStyle = COL.INK; g.beginPath(); g.arc(px, py, 7, 0, 7); g.fill();
-    out.textContent = `υ = 2πR/T = ${fmt(v, 2)} ${L.ms} · a = υ²/R = ${fmt(a, 2)} ${lang === 'ru' ? 'м/с²' : 'м/с²'} · ω = ${fmt(w, 2)} ${lang === 'ru' ? 'рад/с' : 'рад/с'} · ν = ${fmt(1 / P.get(), 2)} ${lang === 'ru' ? 'Гц' : 'Гц'}`;
+    out.textContent = `υ = 2πR/T = ${fmt(v, 2)} ${L.ms} · a = υ²/R = ${fmt(a, 2)} ${lang !== 'kk' ? 'м/с²' : 'м/с²'} · ω = ${fmt(w, 2)} ${lang !== 'kk' ? 'рад/с' : 'рад/с'} · ν = ${fmt(1 / P.get(), 2)} ${lang !== 'kk' ? 'Гц' : 'Гц'}`;
   });
   const anim = animator(c, dt => { phi += 2 * Math.PI / P.get() * dt; redraw(); });
   playButton(btns, anim, L.go, L.pause);

@@ -2,18 +2,18 @@
 // Режим «Экзамен»: вопросы вперемешку из тестов выбранных тем (или пробный вариант), таймер, разбор в конце.
 // Идущий экзамен хранится в localStorage `fz-exam` (можно перезагрузить страницу), история — `fz-exams`.
 import Base from '../../layouts/Base.astro';
-import { topics, sections, t, type Lang } from '../../lib/topics';
+import { topics, sections, t, type Lang, LANGS } from '../../lib/topics';
 import { xt } from '../../lib/x-i18n';
 import { et } from '../../lib/exam-i18n';
 import { variants } from '../../lib/variants';
 import '../../acc.css';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
 const E = et[lang];
 const X = xt[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
+const names = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru, en: x.en }]));
 const vlist = variants.map(v => ({ id: v.id, title: v.title[lang], lang: v.lang, minutes: v.minutes, q: v.questions.length }));
 const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 ---
@@ -27,7 +27,7 @@ const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, 
       <div class="panel">
         <h2>{E.mixT}</h2>
         <div class="ex-row"><span class="ex-l">{E.lang}</span>
-          <div class="chips" id="clChips"><button type="button" class="chip" data-cl="kk">ҚАЗ</button><button type="button" class="chip" data-cl="ru">РУС</button></div></div>
+          <div class="chips" id="clChips"><button type="button" class="chip" data-cl="kk">ҚАЗ</button><button type="button" class="chip" data-cl="ru">РУС</button><button type="button" class="chip" data-cl="en">ENG</button></div></div>
         <div class="ex-row"><span class="ex-l">{E.topicsT}</span>
           <div class="chips"><button type="button" class="chip" id="tAll">{E.all}</button><button type="button" class="chip" id="tNone">{E.none}</button></div></div>
         <div class="ex-secs">
@@ -52,7 +52,7 @@ const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, 
         <h2>{E.varT}</h2>
         {vlist.length ? (
           <div class="ex-vars">{vlist.map(v => (
-            <div class="ex-var"><div><b>{v.title}</b><span class="mut">{v.lang === 'kk' ? 'ҚАЗ' : 'РУС'} · {fill(E.varQ, { q: v.q, m: v.minutes })}</span></div>
+            <div class="ex-var"><div><b>{v.title}</b><span class="mut">{({ kk: 'ҚАЗ', ru: 'РУС', en: 'ENG' } as Record<string, string>)[v.lang]} · {fill(E.varQ, { q: v.q, m: v.minutes })}</span></div>
               <button type="button" class="btn ghost vgo" data-id={v.id} data-t={v.title} data-cl={v.lang} data-m={v.minutes}>{E.varGo} →</button></div>
           ))}</div>
         ) : <p class="note">{E.varNone}</p>}
@@ -159,8 +159,8 @@ const fill = (s: string, o: Record<string, any>) => s.replace(/\{(\w+)\}/g, (_, 
     const H: any[] = load(HIST) || [];
     if (!H.length) return;
     $('hist').replaceChildren(h('ul', { class: 'ex-hist' }, ...H.slice(0, 8).map(x =>
-      h('li', {}, h('b', {}, `${x.ok}/${x.total}`), ` · ${Math.round((x.ok / x.total) * 100)}% · ${x.title} · ${x.cl === 'kk' ? 'ҚАЗ' : 'РУС'} · `,
-        h('span', { class: 'mut' }, new Date(x.at).toLocaleDateString(ui === 'kk' ? 'kk-KZ' : 'ru-RU'))))));
+      h('li', {}, h('b', {}, `${x.ok}/${x.total}`), ` · ${Math.round((x.ok / x.total) * 100)}% · ${x.title} · ${({ kk: 'ҚАЗ', ru: 'РУС', en: 'ENG' } as Record<string, string>)[x.cl] || 'РУС'} · `,
+        h('span', { class: 'mut' }, new Date(x.at).toLocaleDateString((({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[ui] || 'ru-RU')))))));
   };
 
   // ---------- Экзамен ----------

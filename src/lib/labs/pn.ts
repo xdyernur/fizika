@@ -10,6 +10,9 @@ const T = {
   ru: { t: 'p-n-переход и диод', U: 'Напряжение U', holes: 'дырки (+)', els: 'электроны (−)', zone: 'запирающий слой',
     fwd: 'Прямое включение: ток идёт', rev: 'Обратное включение: тока нет', zero: 'Напряжения нет', vac: 'ВАХ',
     hint: 'Сдвиньте ползунок вправо (прямое включение, «+» к p-области): запирающий слой сужается, дырки и электроны идут навстречу и, встретившись, рекомбинируют. Ток резко растёт после 0,6 В. Сдвиньте влево (обратное включение): слой расширяется, тока нет. Диод пропускает ток только в одну сторону.' },
+  en: { t: 'p-n junction and diode', U: 'Voltage U', holes: 'holes (+)', els: 'electrons (−)', zone: 'depletion layer',
+    fwd: 'Forward bias: current flows', rev: 'Reverse bias: no current', zero: 'No voltage', vac: 'I–V curve',
+    hint: 'Move the slider to the right (forward bias, “+” to the p-region): the depletion layer narrows, holes and electrons move toward each other and recombine when they meet. The current rises sharply after 0.6 V. Move it to the left (reverse bias): the layer widens and there is no current. A diode passes current in one direction only.' },
 };
 const IMAX = 35;
 const cur = (u: number) => (u <= 0 ? 0 : 3.2 * Math.log(1 + Math.exp((u - 0.6) / 0.04)) - 3.2 * Math.log(1 + Math.exp(-0.6 / 0.04)));

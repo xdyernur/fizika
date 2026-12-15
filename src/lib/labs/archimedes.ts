@@ -12,6 +12,10 @@ const T = {
     mats: ['Пробка', 'Дерево', 'Лёд', 'Кирпич', 'Алюминий', 'Железо'], liqs: ['Керосин', 'Вода', 'Ртуть'],
     float: 'плавает', sink: 'утонуло, лежит на дне', moving: 'движется', under: 'погружено',
     hint: 'Выберите тело и жидкость. Тело плавает, когда сила тяжести mg уравновешена силой Архимеда Fₐ. Если плотность тела меньше плотности жидкости, оно плавает, если больше, тонет. Лёд плавает в воде, но тонет в керосине. Железо плавает в ртути.' },
+  en: { t: 'Archimedes’ principle: will it sink or float?', body: 'Body', liq: 'Liquid',
+    mats: ['Cork', 'Wood', 'Ice', 'Brick', 'Aluminium', 'Iron'], liqs: ['Kerosene', 'Water', 'Mercury'],
+    float: 'floats', sink: 'sank, lies on the bottom', moving: 'moving', under: 'submerged',
+    hint: 'Choose a body and a liquid. A body floats when gravity mg is balanced by the buoyant force Fₐ. If the body’s density is less than the liquid’s, it floats; if greater, it sinks. Ice floats in water but sinks in kerosene. Iron floats in mercury.' },
 };
 const RHO_B = [240, 600, 900, 1800, 2700, 7800], RHO_L = [800, 1000, 13600];
 const LIQ_COL = ['#E9C46A', '#4F8FE8', '#9AA3AE'];

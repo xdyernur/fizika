@@ -14,7 +14,7 @@ const on = LW_TOPICS.includes(n);
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
       Promise.all([import('../lib/labwork/engine'), import('../lib/labwork/defs')]).then(([e, d]) => {
-        const n = Number(el.dataset.lw), lang = el.dataset.lang === 'ru' ? 'ru' : 'kk';
+        const n = Number(el.dataset.lw), dl = el.dataset.lang, lang = dl === 'ru' || dl === 'en' ? dl : 'kk';
         e.mount(el, d.defs[n], lang, `labwork-${lang}-${n}`);
       }).catch(err => { console.error('labwork', err); el.remove(); });
     }, { rootMargin: '400px' });

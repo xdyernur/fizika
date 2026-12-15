@@ -8,6 +8,8 @@ const T = {
     hint: 'Магнит индукциясының сызықтары сымды қоршаған тұйық шеңберлер. Бағыты бұранда (оң қол) ережесімен анықталады: бас бармақ ток бойымен, қалған саусақтар өріс бойымен. Сымнан алыстаған сайын өріс әлсірейді.' },
   ru: { t: 'Магнитное поле прямого тока (3D)', flip: 'Повернуть ток', up: 'Ток вверх: линии поля против часовой стрелки (если смотреть сверху)', down: 'Ток вниз: линии поля по часовой стрелке (если смотреть сверху)',
     hint: 'Линии магнитной индукции это замкнутые окружности вокруг провода. Направление по правилу буравчика (правой руки): большой палец по току, пальцы по полю. Чем дальше от провода, тем поле слабее.' },
+  en: { t: 'Magnetic field of a straight current (3D)', flip: 'Reverse the current', up: 'Current up: field lines counterclockwise (viewed from above)', down: 'Current down: field lines clockwise (viewed from above)',
+    hint: 'Magnetic field lines are closed circles around the wire. The direction follows the corkscrew (right-hand) rule: thumb along the current, fingers along the field. The farther from the wire, the weaker the field.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {

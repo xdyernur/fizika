@@ -8,6 +8,8 @@ const T = {
     hint: 'Көз әр толқынды алға жылжып шығарады, сондықтан алдында толқын ұзындығы қысқа, артында ұзын. Алдындағы бақылаушы жоғарырақ дыбыс естиді, артындағы төменірек. Мысалы, өтіп бара жатқан көліктің сиренасы осылай өзгереді. Дыбыс жылдамдығы υ = 340 м/с.' },
   ru: { t: 'Эффект Доплера: движущийся источник звука', vs: 'Скорость источника u', f: 'Частота источника ν₀', ahead: 'наблюдатель впереди', fw: 'впереди', bw: 'сзади', behind: 'наблюдатель сзади', hz: 'Гц', ms: 'м/с',
     hint: 'Источник испускает каждую следующую волну, сдвинувшись вперёд, поэтому впереди длина волны короче, а сзади длиннее. Наблюдатель впереди слышит более высокий звук, сзади более низкий. Так меняется звук сирены проезжающей машины. Скорость звука υ = 340 м/с.' },
+  en: { t: 'Doppler effect: a moving sound source', vs: 'Source speed u', f: 'Source frequency ν₀', ahead: 'observer ahead', fw: 'ahead', bw: 'behind', behind: 'observer behind', hz: 'Hz', ms: 'm/s',
+    hint: 'The source emits each next wave after moving forward, so ahead the wavelength is shorter and behind it is longer. An observer ahead hears a higher sound, one behind hears a lower sound. This is how the siren of a passing car changes. Speed of sound υ = 340 m/s.' },
 };
 const V = 340, CPX = 110, TV = 0.45; // скорость звука на экране, пикс/с; период волн на экране, с
 

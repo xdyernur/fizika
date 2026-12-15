@@ -7,6 +7,8 @@ const T = {
     hint: 'Масса артса, тербеліс баяулайды, серіппе қатаңырақ болса, жиілейді. Период T = 2π√(m/k), амплитудаға тәуелді емес.' },
   ru: { t: 'Пружинный маятник и график x(t)', m: 'Масса m', k: 'Жёсткость k',
     hint: 'Больше масса, колебания медленнее. Жёстче пружина, колебания чаще. Период T = 2π√(m/k) не зависит от амплитуды.' },
+  en: { t: 'Spring pendulum and the x(t) graph', m: 'Mass m', k: 'Stiffness k',
+    hint: 'More mass, slower oscillations. A stiffer spring, faster oscillations. The period T = 2π√(m/k) does not depend on the amplitude.' },
 };
 const TW = 6;
 

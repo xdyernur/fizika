@@ -3,7 +3,7 @@
 import { h } from './dom';
 import { load } from './store';
 export function attachReports(wrap: HTMLElement, store: string, qs: HTMLElement[]) {
-  const m = /^(result|practice)-(kk|ru)-(\d+)$/.exec(store);
+  const m = /^(result|practice)-(kk|ru|en)-(\d+)$/.exec(store);
   const R = JSON.parse(wrap.dataset.rep || '{}');
   if (!m || !R.rep) return;
   const k = m[1] === 'result' ? 't' : 'p', cl = m[2], n = Number(m[3]);

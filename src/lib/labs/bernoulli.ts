@@ -8,6 +8,8 @@ const T = {
     hint: 'Су сығылмайды, сондықтан бір секундта әр қимадан бірдей көлем өтеді: S₁υ₁ = S₂υ₂. Тар жерде су жылдамырақ ағады. Бернулли теңдеуі бойынша p + ρυ²/2 тұрақты, сондықтан тар жерде қысым аз. Манометрлік түтіктердегі су бағаналарын салыстырыңыз.' },
   ru: { t: 'Уравнение Бернулли: где узко, там быстро и давление меньше', v: 'Скорость в широкой части υ₁', r: 'Отношение сечений S₁/S₂', ms: 'м/с',
     hint: 'Вода несжимаема, поэтому за секунду через любое сечение проходит одинаковый объём: S₁υ₁ = S₂υ₂. В узкой части вода течёт быстрее. По уравнению Бернулли p + ρυ²/2 постоянно, поэтому в узкой части давление меньше. Сравните высоту воды в манометрических трубках.' },
+  en: { t: 'Bernoulli’s equation: where it is narrow, the flow is fast and the pressure is lower', v: 'Speed in the wide part υ₁', r: 'Area ratio S₁/S₂', ms: 'm/s',
+    hint: 'Water is incompressible, so the same volume passes through any cross-section per second: S₁υ₁ = S₂υ₂. In the narrow part the water flows faster. By Bernoulli’s equation p + ρυ²/2 is constant, so the pressure is lower in the narrow part. Compare the water heights in the manometer tubes.' },
 };
 const RHO = 1000, G = 10, P1 = 10000; // Па, избыточное давление в широкой части
 

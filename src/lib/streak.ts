@@ -46,7 +46,7 @@ export const cacheDays = (uid: string, d: Days) => save('fz-days', { uid, d });
 // Дни, когда решались задачи тренировки (по времени последнего решения темы) — тоже активные.
 function practiceDays(): Set<string> {
   const out = new Set<string>();
-  for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru']) { const p = load(`practice-${l}-${n}`); if (p?.at) out.add(dayKey(new Date(p.at))); }
+  for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru', 'en']) { const p = load(`practice-${l}-${n}`); if (p?.at) out.add(dayKey(new Date(p.at))); }
   for (const k of Object.keys(load('fz-daily')?.d || {})) out.add(k); // решённая задача дня (lib/daily.ts)
   return out;
 }
@@ -83,7 +83,7 @@ export function stats(): Snap & { best: Record<number, number> } {
   const best: Record<number, number> = {}; let s = 0;
   for (let n = 1; n <= 30; n++) {
     let sv = 0;
-    for (const l of ['kk', 'ru']) {
+    for (const l of ['kk', 'ru', 'en']) {
       const r = load(`result-${l}-${n}`); if (r?.total) best[n] = Math.max(best[n] ?? 0, Math.round((r.score / r.total) * 100));
       const p = load(`practice-${l}-${n}`); if (Array.isArray(p?.done)) sv = Math.max(sv, p.done.length);
     }

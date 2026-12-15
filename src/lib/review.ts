@@ -15,11 +15,11 @@ function num(raw: string): { v: number; rest: string } | null {
   return Number.isFinite(v) ? { v, rest } : null;
 }
 const nums = (s: string) => (s.match(/\d/g) || []).length > 0;
-const PROP = /(увелич|уменьш|не измен|не меня|артады|артты|кемиді|кеміді|өзгермейді|өзгермеді|есе)/i;
-const DIR = /(восток|запад|север|юг|вверх|вниз|влево|вправо|к нам|от нас|шығыс|батыс|солтүстік|оңтүстік|жоғары|төмен|солға|оңға|бізге|бізден)/i;
+const PROP = /(увелич|уменьш|не измен|не меня|артады|артты|кемиді|кеміді|өзгермейді|өзгермеді|есе|increase|decrease|not change|unchanged|times|twice|halve)/i;
+const DIR = /(восток|запад|север|юг|вверх|вниз|влево|вправо|к нам|от нас|шығыс|батыс|солтүстік|оңтүстік|жоғары|төмен|солға|оңға|бізге|бізден|\beast|\bwest|\bnorth|\bsouth|\bup\b|\bdown\b|\bleft\b|\bright\b|toward us|away from us|into the page|out of the page)/i;
 const near = (a: number, b: number) => Math.abs(a - b) <= 0.03 * Math.abs(b);
 // Вариант — набор номеров утверждений: «1 и 3», «1, 2», «тек 2», «только 1».
-const isSet = (s: string) => /^(?:(?:тек|только|барлығы|все)\s*)?\d(?:\s*(?:,|и|және|мен|және|;)\s*\d)*$/i.test(s.trim());
+const isSet = (s: string) => /^(?:(?:тек|только|барлығы|все|only|all)\s*)?\d(?:\s*(?:,|и|және|мен|және|and|;)\s*\d)*$/i.test(s.trim());
 
 export function classify(chosen: string, right: string): string {
   if (isSet(chosen) && isSet(right)) return 'multi';

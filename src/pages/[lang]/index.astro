@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FunArt from '../../components/FunArt.astro';
 import SecIcon from '../../components/SecIcon.astro';
-import { topics, sections, sectionOf, t, pad, type Lang } from '../../lib/topics';
+import { topics, sections, sectionOf, t, pad, type Lang, LANGS } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { xt } from '../../lib/x-i18n';
 import { et } from '../../lib/exam-i18n';
@@ -11,7 +11,7 @@ import { zt } from '../../lib/z-i18n';
 import { wt } from '../../lib/w-i18n';
 const E = et[Astro.params.lang as 'kk' | 'ru'];
 const tests = import.meta.glob('../../data/tests/*.json', { eager: true }) as Record<string, any>;
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const L = t[lang];
 const X = xt[lang];
@@ -22,7 +22,7 @@ const qCount = (n: number) => tests[`../../data/tests/${pad(n)}-${lang}.json`]?.
 const ready = topics.filter(x => x.ready).map(x => x.n);
 const W = wt[lang];
 const dyX = { ...X, ...Y, ...W, okMsg: W.dyOk, noMsg: W.dyNo, noMsgNum: W.dyNoNum, check: L.check, pHint: L.pHint, pWhy: L.pWhy, pAnswer: L.pAnswer, pNan: L.pNan };
-const tnamesAll = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru }]));
+const tnamesAll = Object.fromEntries(topics.map(x => [x.n, { kk: x.kk, ru: x.ru, en: x.en }]));
 // Столбчатый график: 30 тем по оси x, процент по оси y.
 const SLOT = 12, CH = 134, X0 = 36;
 const CX = (n: number) => X0 + (n - 1) * SLOT;
@@ -224,7 +224,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     const prac: Record<number, number> = {};
     let pracDone = 0;
     const put = (n: number, pct: number) => { if (!(test[n] >= pct)) test[n] = pct; };
-    for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru']) {
+    for (let n = 1; n <= 30; n++) for (const l of ['kk', 'ru', 'en']) {
       const r = load(`result-${l}-${n}`);
       if (r && r.total) put(n, Math.round((r.score / r.total) * 100));
       const p = load(`practice-${l}-${n}`);
@@ -268,7 +268,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
     // Значки на карточках тем (результат на языке тестов из настроек; по умолчанию — язык интерфейса).
     const tl = getLangs().ts || document.documentElement.lang;
     document.querySelectorAll<HTMLElement>('.badge[data-key]').forEach(el => {
-      const r = load(el.dataset.key!.replace(/^result-(kk|ru)-/, `result-${tl}-`));
+      const r = load(el.dataset.key!.replace(/^result-(kk|ru|en)-/, `result-${tl}-`));
       if (!r) return;
       const pct = Math.round((r.score / r.total) * 100);
       el.textContent = `✓ ${pct}%`;
@@ -332,7 +332,7 @@ const icons = ['M4 6h16v10H4z M8 20h8 M12 16v4', 'M9 11l3 3L22 4 M21 12v7a2 2 0 
       if (!list.length) return;
       el.replaceChildren(...list.map(n => {
         const d = document.createElement('div'); d.className = 'news-i';
-        const b = document.createElement('b'); b.textContent = `📢 ${el.dataset.t} · ${new Date(n.at).toLocaleDateString(lang === 'kk' ? 'kk-KZ' : 'ru-RU')}`;
+        const b = document.createElement('b'); b.textContent = `📢 ${el.dataset.t} · ${new Date(n.at).toLocaleDateString((({ kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' } as Record<string, string>)[lang] || 'ru-RU'))}`;
         const p = document.createElement('p'); p.textContent = (lang === 'kk' ? n.kk || n.ru : n.ru || n.kk);
         const c = document.createElement('button'); c.type = 'button'; c.className = 'news-x'; c.textContent = '×'; c.title = el.dataset.hide!; c.setAttribute('aria-label', el.dataset.hide!);
         c.onclick = () => { hidden.push(n.id); save('fz-news-hide', hidden.slice(-50)); d.remove(); if (!el.children.length) el.hidden = true; };

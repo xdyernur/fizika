@@ -9,6 +9,8 @@ const T = {
     hint: 'Сахнаны тартып бұрыңыз. Магнит өрісіндегі токты өткізгішке Ампер күші әсер етеді: F = BIl (сарғыш нұсқар). Рамканың екі қабырғасына күштер қарама-қарсы бағытталған, сондықтан рамка айналады. Жарты айналым сайын коллектор токтың бағытын өзгертеді, сондықтан рамка бір жаққа айнала береді. Ток пен индукцияны арттырсаңыз, қозғалтқыш тезірек айналады.' },
   ru: { t: 'Электродвигатель постоянного тока (3D)', I: 'Сила тока I', B: 'Индукция B',
     hint: 'Потяните, чтобы повернуть сцену. На проводник с током в магнитном поле действует сила Ампера F = BIl (оранжевые стрелки). На две стороны рамки силы направлены противоположно, поэтому рамка поворачивается. Каждые пол-оборота коллектор меняет направление тока, и рамка продолжает вращаться в одну сторону. Чем больше ток и индукция, тем быстрее вращается двигатель.' },
+  en: { t: 'DC electric motor (3D)', I: 'Current I', B: 'Induction B',
+    hint: 'Drag to rotate the scene. A current-carrying conductor in a magnetic field feels the Ampère force F = BIl (orange arrows). On the two sides of the frame the forces point opposite ways, so the frame turns. Every half turn the commutator reverses the current, and the frame keeps rotating in one direction. The larger the current and induction, the faster the motor turns.' },
 };
 const R = 1.8, HL = 3.2, LEN = 0.2, N = 50, S = 0.2 * 0.2; // для расчёта: сторона рамки 20 см, N витков
 

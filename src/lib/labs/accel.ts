@@ -7,6 +7,8 @@ const T = {
     hint: 'Үдеуді теріс етсеңіз, дене тежеледі, тоқтайды, сосын кері жүреді. υ(t) графигінің астындағы боялған аудан орын ауыстыруға тең.' },
   ru: { t: 'Равноускоренное движение: графики υ(t) и x(t)', v0: 'Начальная υ₀', a: 'Ускорение a',
     hint: 'Сделайте ускорение отрицательным: тело тормозит, останавливается и едет обратно. Закрашенная площадь под графиком υ(t) равна перемещению.' },
+  en: { t: 'Uniformly accelerated motion: graphs υ(t) and x(t)', v0: 'Initial υ₀', a: 'Acceleration a',
+    hint: 'Make the acceleration negative: the body slows down, stops and moves back. The shaded area under the υ(t) graph equals the displacement.' },
 };
 const TM = 8;
 const nice = (lo: number, hi: number) => { const st = [1, 2, 5, 10, 20, 25, 50, 100].find(s => (hi - lo) / s <= 6) || 100; return { lo: Math.floor(lo / st) * st, hi: Math.ceil(hi / st) * st, st }; };

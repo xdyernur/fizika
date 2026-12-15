@@ -90,7 +90,7 @@ const lv = JSON.stringify({ btn: X.lvBtn, idea: X.lvIdea, f: X.lvF, sub: X.lvSub
     const cnt = box.querySelector('.cnt')!;
     const res = box.querySelector<HTMLElement>('.res')!;
     const bar = document.getElementById('ansBar');
-    const [, cl, tn] = /-(kk|ru)-(\d+)$/.exec(store) || [];
+    const [, cl, tn] = /-(kk|ru|en)-(\d+)$/.exec(store) || [];
     attachReports(box, store, [...box.querySelectorAll<HTMLElement>('.pq')]);
     // Решённые задачи запоминаем на этом устройстве.
     const done = new Set<number>(load(store)?.done ?? []);
@@ -184,7 +184,7 @@ const lv = JSON.stringify({ btn: X.lvBtn, idea: X.lvIdea, f: X.lvF, sub: X.lvSub
           if (ok) { inp.disabled = true; f.querySelector('button')!.hidden = true; }
         });
         if (done.has(i)) {
-          inp.value = String(ans).replace('.', ','); inp.disabled = true; f.querySelector('button')!.hidden = true;
+          inp.value = document.documentElement.lang === 'en' ? String(ans) : String(ans).replace('.', ','); inp.disabled = true; f.querySelector('button')!.hidden = true;
           q.classList.add('right'); nav[i].classList.add('ok');
         }
       }

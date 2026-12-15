@@ -7,6 +7,8 @@ const T = {
     hint: 'Екі саңылаудан шыққан толқындар қосылады. Жол айырымы λ-ға еселі болса, жарық жолақ, жарты λ-ға тақ еселі болса, қараңғы жолақ. λ үлкейсе немесе d кішірейсе, жолақтар кеңейеді.' },
   ru: { t: 'Опыт Юнга: интерференция света', lam: 'Длина волны λ', d: 'Расстояние между щелями d', screen: 'экран',
     hint: 'Волны от двух щелей складываются. Где разность хода равна целому числу λ, светлая полоса, где нечётному числу λ/2, тёмная. Больше λ или меньше d, полосы шире.' },
+  en: { t: 'Young’s experiment: interference of light', lam: 'Wavelength λ', d: 'Slit separation d', screen: 'screen',
+    hint: 'The waves from the two slits add up. Where the path difference is a whole number of λ, there is a bright fringe; where it is an odd number of λ/2, a dark one. Larger λ or smaller d gives wider fringes.' },
 };
 // цвет по длине волны (нм)
 export function nmColor(nm: number): [number, number, number] {
@@ -22,7 +24,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
   const { stage, ctl, btns } = shell(el, lang, L.t, L.hint);
   let t = 0;
   const lam = slider(ctl, L.lam, 400, 700, 10, 550, v => `${v} нм`, () => redraw());
-  const d = slider(ctl, L.d, 2, 8, 0.5, 4, v => `${fmt(v)} ${lang === 'ru' ? 'усл.' : 'шарт.'}`, () => redraw());
+  const d = slider(ctl, L.d, 2, 8, 0.5, 4, v => `${fmt(v)} ${lang !== 'kk' ? 'усл.' : 'шарт.'}`, () => redraw());
   const out = info(ctl);
   const GW = 150, GH = 84, img = new ImageData(GW, GH), off = document.createElement('canvas');
   off.width = GW; off.height = GH;

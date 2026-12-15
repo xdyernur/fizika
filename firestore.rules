@@ -76,7 +76,7 @@ service cloud.firestore {
         && r.best is int && r.best >= 0 && r.best <= r.total
         && r.last is int && r.last >= 0 && r.last <= r.total
         && r.tries is int && r.tries >= 1
-        && r.lang in ['kk', 'ru'] && r.at is int;
+        && r.lang in ['kk', 'ru', 'en'] && r.at is int;
     }
 
     // Профиль. Роль выбирается один раз и потом не меняется.
@@ -95,8 +95,8 @@ service cloud.firestore {
         && (!('prof' in request.resource.data) || goodProf(request.resource.data.prof))
         && (!('langs' in request.resource.data) || (request.resource.data.langs is map
           && request.resource.data.langs.keys().hasOnly(['th', 'ts'])
-          && request.resource.data.langs.get('th', '') in ['', 'kk', 'ru']
-          && request.resource.data.langs.get('ts', '') in ['', 'kk', 'ru']));
+          && request.resource.data.langs.get('th', '') in ['', 'kk', 'ru', 'en']
+          && request.resource.data.langs.get('ts', '') in ['', 'kk', 'ru', 'en']));
       allow delete: if isAdmin();
 
       // Результаты ученика по темам (id = номер темы).
@@ -201,7 +201,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['k', 'cl', 'n', 'i', 'text', 'uid', 'name', 'at'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.k in ['t', 'p'] && request.resource.data.cl in ['kk', 'ru']
+        && request.resource.data.k in ['t', 'p'] && request.resource.data.cl in ['kk', 'ru', 'en']
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 30
         && request.resource.data.i is int && request.resource.data.i >= 0 && request.resource.data.i < 60
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500

@@ -8,6 +8,8 @@ const T = {
     hint: 'Бірінші реттік орамадағы айнымалы ток өзекте айнымалы магнит ағынын тудырады. Бұл ағын екі орамнан да өтеді, сондықтан әр орамда бір орамға бірдей ЭҚК пайда болады: U₂/U₁ = N₂/N₁. Идеал трансформаторда қуат сақталады: U₁I₁ = U₂I₂. Тұрақты токпен трансформатор жұмыс істемейді.' },
   ru: { t: 'Трансформатор: повышение и понижение напряжения', n1: 'Первичная обмотка N₁', n2: 'Вторичная обмотка N₂', u1: 'Напряжение U₁', R: 'Нагрузка R', up: 'повышающий', down: 'понижающий', same: 'k = 1',
     hint: 'Переменный ток в первичной обмотке создаёт в сердечнике переменный магнитный поток. Он пронизывает обе обмотки, поэтому в каждом витке наводится одинаковая ЭДС: U₂/U₁ = N₂/N₁. В идеальном трансформаторе мощность сохраняется: U₁I₁ = U₂I₂. На постоянном токе трансформатор не работает.' },
+  en: { t: 'Transformer: stepping voltage up and down', n1: 'Primary winding N₁', n2: 'Secondary winding N₂', u1: 'Voltage U₁', R: 'Load R', up: 'step-up', down: 'step-down', same: 'k = 1',
+    hint: 'Alternating current in the primary winding creates an alternating magnetic flux in the core. It passes through both windings, so the same EMF is induced in every turn: U₂/U₁ = N₂/N₁. In an ideal transformer power is conserved: U₁I₁ = U₂I₂. A transformer does not work on direct current.' },
 };
 
 export function mount(el: HTMLElement, lang: LabLang) {

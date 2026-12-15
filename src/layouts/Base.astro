@@ -31,6 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L = t[lang];
 const A = at[lang];
 const S = st[lang];
+const THM = { kk: 'Күндізгі / түнгі режим', ru: 'Светлая / тёмная тема', en: 'Light / dark theme' };
 ---
 <!doctype html>
 <html lang={lang} data-skin={skin}>
@@ -63,9 +64,9 @@ const S = st[lang];
     // Язык тем / тестов выбран в настройках отдельно — сразу открываем страницу на нужном языке.
     (function () {
       var l = {}; try { l = JSON.parse(localStorage.getItem('fz-langs') || '{}') || {}; } catch (e) {}
-      var m = /\/(\d+)\/(?:(?:kk|ru)\/)?(practice\/|test\/)?$/.exec(location.pathname); if (!m) return;
+      var m = /\/(\d+)\/(?:(?:kk|ru|en)\/)?(practice\/|test\/)?$/.exec(location.pathname); if (!m) return;
       var kind = m[2] || '', want = kind === 'test/' ? l.ts : l.th;
-      if (want !== 'kk' && want !== 'ru') want = ui;
+      if (want !== 'kk' && want !== 'ru' && want !== 'en') want = ui;
       if (want !== cl) { document.documentElement.style.visibility = 'hidden'; location.replace(base + '/' + ui + '/' + m[1] + '/' + (want !== ui ? want + '/' : '') + kind + location.search + location.hash); }
     })();
   </script>}
@@ -102,13 +103,14 @@ const S = st[lang];
       <a class="thm icb" id="setl" href={`${base}/${lang}/settings/`} title={S.settings} aria-label={S.settings} hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </a>
-      <button type="button" class="thm" id="thm" aria-label={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'} title={lang === 'kk' ? 'Күндізгі / түнгі режим' : 'Светлая / тёмная тема'}>
+      <button type="button" class="thm" id="thm" aria-label={THM[lang]} title={THM[lang]}>
         <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
       </button>
-      <nav class="lang" aria-label="Тіл / Язык">
+      <nav class="lang" aria-label="Тіл / Язык / Language">
         <a href={`${base}/kk/${altPath}`} class={lang === 'kk' ? 'on' : ''} data-lang="kk" lang="kk">ҚАЗ</a>
         <a href={`${base}/ru/${altPath}`} class={lang === 'ru' ? 'on' : ''} data-lang="ru" lang="ru">РУС</a>
+        <a href={`${base}/en/${altPath}`} class={lang === 'en' ? 'on' : ''} data-lang="en" lang="en">ENG</a>
       </nav>
     </div>
     <slot name="bar" />
@@ -162,12 +164,12 @@ const S = st[lang];
     }
     if (acc && /\/(login|cabinet|teacher|register\/\w+)\/$/.test(location.pathname)) acc.classList.add('on');
     // Кнопка «На главную»: подсвечена, когда человек уже на главной.
-    if (/^\/[^/]+\/(kk|ru)\/$/.test(location.pathname)) document.getElementById('homeb')?.classList.add('on');
+    if (/^\/[^/]+\/(kk|ru|en)\/$/.test(location.pathname)) document.getElementById('homeb')?.classList.add('on');
     // Не вошёл: кнопка «На главную» в шапке не нужна (темы открываются только после входа).
     if (!who) { const n = document.querySelector<HTMLElement>('header .nav'); if (n) n.style.visibility = 'hidden'; }
     // На странице входа переключатель языка сохраняет, куда человек шёл (?next=…), на выбранном языке.
     if (/\/(login|register\/\w+)\/$/.test(location.pathname) && location.search)
-      document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a => { a.href += location.search.replace(/%2F(kk|ru)%2F/i, `%2F${a.dataset.lang}%2F`); });
+      document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach(a => { a.href += location.search.replace(/%2F(kk|ru|en)%2F/i, `%2F${a.dataset.lang}%2F`); });
     // Метка входа есть, но в Firebase человек уже не вошёл (вышел на другом устройстве, истёк вход) —
     // стираем метку и отправляем на вход. Проверка локальная, без запросов к базе.
     if (document.body.dataset.gate && who) {

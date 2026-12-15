@@ -39,7 +39,7 @@ export async function tgRoute(req: Request, env: TgVars, path: string, out: Out)
   const s = stub(env);
 
   if (path === '/tg/me') {
-    const lang = b?.lang === 'ru' ? 'ru' : b?.lang === 'kk' ? 'kk' : undefined;
+    const lang = b?.lang === 'ru' || b?.lang === 'kk' || b?.lang === 'en' ? b.lang : undefined;
     switch (b?.act) {
       case 'status': return out(await s.status(user.uid));
       case 'seen': await s.seen(user.uid); return out({ ok: true });

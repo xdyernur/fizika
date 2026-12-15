@@ -1,5 +1,6 @@
 // Чистые функции и тексты бота (без Cloudflare API, проверяются тестами в Node).
-export type L = 'kk' | 'ru';
+export type L = 'kk' | 'ru' | 'en';
+export const toL = (x: unknown): L => (x === 'ru' || x === 'en' ? x : 'kk');
 
 // ---------- Время Алматы (UTC+5, без перехода на летнее время) ----------
 const ALMATY = 5 * 3600_000;
@@ -34,6 +35,16 @@ export const T = {
     news: '📢 Объявление от админа:',
     answer: '💬 Учитель ответил на ваш вопрос (тема {n}).',
     open: 'Открыть сайт',
+  },
+  en: {
+    linked: '✅ Done! Messages from the “General Physics” site will now come here.\nYou can change the reminder time on the site’s “Settings” page. To turn off: /stop',
+    badCode: 'The link has expired. On the site, open “Settings” → “Telegram” and press “Connect” again.',
+    stopped: 'Messages are turned off. The bot will not send anything else. To turn them on again: the “Settings” page on the site.',
+    help: 'This bot only sends reminders from the “General Physics” site. To connect: “Settings” → “Telegram” on the site. To turn off: /stop\nIf you have a question, write to the admin: @syernurr',
+    remind: '📚 You have not studied physics today yet. 15 minutes is enough: review a topic or solve a couple of practice problems!',
+    news: '📢 Announcement from the admin:',
+    answer: '💬 The teacher answered your question (topic {n}).',
+    open: 'Open the site',
   },
 } as const;
 

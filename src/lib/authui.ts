@@ -14,10 +14,10 @@ export async function mountAuth(app: HTMLElement, mode: Mode) {
   const home = app.dataset.base!;
   const a = await import('./account');
   // Письма Firebase (подтверждение почты, сброс пароля) на языке страницы: так они реже попадают в спам.
-  a.auth.languageCode = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
+  a.auth.languageCode = ['ru', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'kk';
   // После входа: туда, куда человек шёл (?next=/fizika/kk/5/), иначе в кабинет.
   const nx = new URLSearchParams(location.search).get('next') || '';
-  const base = home.replace(/\/(kk|ru)$/, '');
+  const base = home.replace(/\/(kk|ru|en)$/, '');
   const safe = nx.startsWith(base + '/') && !nx.startsWith('//') && !/\/(login|register\/\w+)\/?$/.test(nx);
   const go = (role: string) => location.replace(safe ? nx : `${home}/${role === 'teacher' ? 'teacher' : 'cabinet'}/`);
   const msg = h('p', { class: 'msg err', role: 'alert' });

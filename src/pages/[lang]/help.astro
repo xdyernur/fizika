@@ -1,10 +1,10 @@
 ---
 // «Как пользоваться»: короткая инструкция отдельно для ученика и для учителя. Открыта и без входа.
 import Base from '../../layouts/Base.astro';
-import { type Lang } from '../../lib/topics';
+import { type Lang, LANGS } from '../../lib/topics';
 import { st } from '../../lib/set-i18n';
 import '../../acc.css';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const S = st[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -54,6 +54,29 @@ const G: Record<Lang, { lead: string; s: Step[]; t: Step[] }> = {
       ['Управляйте классом', 'Ученика можно убрать из класса, класс можно переименовать или удалить. Результаты учеников останутся в их кабинетах.'],
       ['Важно', 'Балл считает устройство ученика. Итоговую оценку ставьте на контрольной в классе.'],
       ['Настройки', 'Шестерёнка вверху: язык, тема, имя, пароль, статус одобрения и места для учеников.'],
+    ],
+  },
+  en: {
+    lead: 'The site has 30 topics. Each topic has theory, practice and a test. Below is a short guide to using the site.',
+    s: [
+      ['Sign up and sign in', 'On the “Sign in” page, sign up with Google or by email and choose the role “Student”. If you sign up by email, click the link in the email: it may land in the “Spam” folder.'],
+      ['Get access', 'Until you have access, only topic 1 is open. On the “My account” page, join a class with your teacher’s 6-character code or ask the admin for permission to study on your own. Once allowed, all topics open by themselves.'],
+      ['Go through each topic in order', 'First read the theory, then solve 10 tasks in “Practice”: answers are checked at once, with a hint and a solution. Finally, take the test.'],
+      ['Test', 'The test is like a real exam: no hints and no Aqyl AI, only the calculator. Your best result is saved in your account and your teacher sees it. You can retake the test.'],
+      ['Aqyl AI helper', 'On the theory and practice pages, press the button in the corner and ask a question about the topic. The number of questions per day is limited.'],
+      ['Calculator, constants, units', 'The button above Aqyl AI opens the calculator. It has the tabs “Constants” (a table of physical constants) and “Units” (a unit converter). Tap a constant and it is inserted into the calculator.'],
+      ['Progress', 'The home page has a chart by topic. “My account” shows your scores and study time by day. Time is counted only when you are actually studying on the site.'],
+      ['Settings', 'The gear at the top opens “Settings”: separate languages for the interface, topics and tests, light or dark theme, name, password change, access status and signing out.'],
+    ],
+    t: [
+      ['Sign up as a teacher', 'On the “Sign in” page, sign up, choose the role “Teacher” and say how many students you will have. The role cannot be changed later.'],
+      ['Wait for the admin’s approval', 'The site admin reviews your request. Until approval only topic 1 is open. You can check the status with the “Check again” button in the “Teacher panel”.'],
+      ['Create a class', 'In the “Teacher panel”, type a name in the “New class” block. The site gives you a 6-character join code.'],
+      ['Give the code to your students', 'Students enter the code on the “My account” page, join the class and get access to all topics. Each student takes one seat. If there are not enough seats, press “Ask for more seats”.'],
+      ['View the results', 'The panel shows the class average, the hardest topic, each student’s scores by topic and study time by day. The table can be downloaded as Excel.'],
+      ['Manage the class', 'You can remove a student from the class, rename or delete the class. Students’ results stay in their accounts.'],
+      ['Important', 'The score is calculated on the student’s device. Give the final grade on a test in class.'],
+      ['Settings', 'The gear at the top: language, theme, name, password, approval status and student seats.'],
     ],
   },
 };

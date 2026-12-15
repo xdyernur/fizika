@@ -82,7 +82,7 @@ const rvOf = (q: Q) => JSON.stringify(q.options.map((o, j) => (letters[j] === q.
     const last2 = wrap.querySelector<HTMLElement>('.last2')!;
     const bar = document.getElementById('ansBar');
     attachReports(form, store, qs);
-    const [, cl, tn] = /-(kk|ru)-(\d+)$/.exec(store) || [];
+    const [, cl, tn] = /-(kk|ru|en)-(\d+)$/.exec(store) || [];
     wrap.querySelector('.go-check')!.addEventListener('click', () => form.requestSubmit());
     const showLast = () => {
       const r = load(store);

@@ -10,6 +10,8 @@ const T = {
     hint: 'Рамканы тартып бұрыңыз. Рамка айналғанда ол арқылы өтетін магнит ағыны Φ = BS cos ωt өзгереді, сондықтан ЭҚК пайда болады: e = NBSω sin ωt. Рамка өріс сызықтарына параллель тұрғанда (ағын нөлге тең) ЭҚК ең үлкен. Мұнда рамка көзге көрінуі үшін баяу айналады, ал электр желісінде жиілік 50 Гц.' },
   ru: { t: 'Генератор переменного тока (3D)', nu: 'Частота вращения ν', B: 'Индукция B', hz: 'Гц', flux: 'поток Φ', emf: 'ЭДС e',
     hint: 'Потяните, чтобы повернуть сцену. Когда рамка вращается, магнитный поток через неё Φ = BS cos ωt меняется, и возникает ЭДС: e = NBSω sin ωt. ЭДС максимальна, когда плоскость рамки параллельна линиям поля (поток при этом равен нулю). Здесь рамка вращается медленно, чтобы было видно, а в электросети частота 50 Гц.' },
+  en: { t: 'AC generator (3D)', nu: 'Rotation frequency ν', B: 'Induction B', hz: 'Hz', flux: 'flux Φ', emf: 'EMF e',
+    hint: 'Drag to rotate the scene. When the frame rotates, the magnetic flux through it, Φ = BS cos ωt, changes and an EMF appears: e = NBSω sin ωt. The EMF is maximal when the plane of the frame is parallel to the field lines (the flux is zero then). Here the frame rotates slowly so you can see it; in the mains the frequency is 50 Hz.' },
 };
 const N = 100, S = 0.01, WIN = 4; // витков, площадь рамки м², окно графика с
 

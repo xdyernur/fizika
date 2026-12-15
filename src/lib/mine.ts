@@ -16,7 +16,7 @@ const norm = (v: any): Mine => ({
 export const get = (): Mine => norm(load(K));
 // Ключ ошибки: {t|p}-{язык}-{тема}-{номер вопроса с 0}
 export const mKey = (k: 't' | 'p', cl: string, n: number, i: number) => `${k}-${cl}-${n}-${i}`;
-export const parseKey = (s: string) => { const m = /^(t|p)-(kk|ru)-(\d+)-(\d+)$/.exec(s); return m ? { k: m[1] as 't' | 'p', cl: m[2], n: +m[3], i: +m[4] } : null; };
+export const parseKey = (s: string) => { const m = /^(t|p)-(kk|ru|en)-(\d+)-(\d+)$/.exec(s); return m ? { k: m[1] as 't' | 'p', cl: m[2], n: +m[3], i: +m[4] } : null; };
 const who = () => load('fz-who');
 let timer: ReturnType<typeof setTimeout> | undefined;
 function push() {

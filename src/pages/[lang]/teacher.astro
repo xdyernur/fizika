@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { topics, type Lang } from '../../lib/topics';
+import { topics, type Lang, LANGS } from '../../lib/topics';
 import { at } from '../../lib/acc-i18n';
 import { authEnabled } from '../../lib/firebase-config';
 import '../../acc.css';
 import { et } from '../../lib/exam-i18n';
 import { zt } from '../../lib/z-i18n';
-export function getStaticPaths() { return [{ params: { lang: 'kk' } }, { params: { lang: 'ru' } }]; }
+export function getStaticPaths() { return LANGS.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const A = at[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

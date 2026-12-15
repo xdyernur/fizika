@@ -8,6 +8,8 @@ const T = {
     hint: 'Кран жүкті тұрақты жылдамдықпен көтереді, сондықтан тарту күші F = mg. Жұмыс F(s) графигінің астындағы ауданға тең: A = F·s = mgh. Уақытты азайтсаңыз жұмыс өзгермейді, ал қуат P = A/t артады.' },
   ru: { t: 'Работа и мощность: кран поднимает груз', m: 'Масса m', h: 'Высота h', time: 'Время t', area: 'A = площадь', kg: 'кг', s: 'с',
     hint: 'Кран поднимает груз равномерно, поэтому сила тяги F = mg. Работа равна площади под графиком F(s): A = F·s = mgh. Если уменьшить время, работа не меняется, а мощность P = A/t растёт.' },
+  en: { t: 'Work and power: a crane lifts a load', m: 'Mass m', h: 'Height h', time: 'Time t', area: 'A = area', kg: 'kg', s: 's',
+    hint: 'The crane lifts the load uniformly, so the pulling force F = mg. The work equals the area under the F(s) graph: A = F·s = mgh. If you decrease the time, the work does not change, but the power P = A/t grows.' },
 };
 const G = 10, HMAX = 20, FMAX = 2000;
 const J = (x: number) => (x >= 1000 ? `${fmt(x / 1000, 1)} кДж` : `${Math.round(x)} Дж`);

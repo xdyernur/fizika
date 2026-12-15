@@ -8,6 +8,8 @@ const T = {
     hint: 'Шамдар 220 В-қа есептелген: 40 Вт және 100 Вт. Параллель жалғағанда әр шамға толық кернеу түседі, сондықтан 100 Вт-тық шам жарығырақ. Тізбектей жалғағанда ток бірдей, ал P = I²R, сондықтан кедергісі үлкен 40 Вт-тық шам жарығырақ жанады! Джоуль–Ленц заңы: Q = I²Rt.' },
   ru: { t: 'Какая лампа горит ярче?', modes: ['Последовательно', 'Параллельно'], U: 'Напряжение U', rated: 'номинал',
     hint: 'Лампы рассчитаны на 220 В: 40 Вт и 100 Вт. При параллельном соединении на каждую лампу приходится полное напряжение, поэтому ярче лампа на 100 Вт. При последовательном ток одинаковый, а P = I²R, поэтому ярче горит лампа 40 Вт, у неё сопротивление больше! Закон Джоуля–Ленца: Q = I²Rt.' },
+  en: { t: 'Which bulb shines brighter?', modes: ['In series', 'In parallel'], U: 'Voltage U', rated: 'rated',
+    hint: 'The bulbs are rated for 220 V: 40 W and 100 W. In parallel each bulb gets the full voltage, so the 100 W bulb is brighter. In series the current is the same and P = I²R, so the 40 W bulb is brighter because its resistance is larger! Joule–Lenz law: Q = I²Rt.' },
 };
 const PN = [40, 100], R = PN.map(p => 220 * 220 / p); // 1210 и 484 Ом
 
@@ -75,7 +77,7 @@ export function mount(el: HTMLElement, lang: LabLang) {
     out.innerHTML = (mode === 0
       ? `I = U/(R₁+R₂) = ${fmt(r.It, 3)} A · P = I²R`
       : `I₁ = ${fmt(r.I[0], 3)} A, I₂ = ${fmt(r.I[1], 3)} A · P = U²/R`)
-      + `<br>R₁ = ${Math.round(R[0])} Ом, R₂ = ${Math.round(R[1])} Ом · Q₁ = ${Math.round(r.P[0] * 60)} Дж, Q₂ = ${Math.round(r.P[1] * 60)} Дж ${lang === 'ru' ? 'за 1 мин' : '1 минутта'}`;
+      + `<br>R₁ = ${Math.round(R[0])} Ом, R₂ = ${Math.round(R[1])} Ом · Q₁ = ${Math.round(r.P[0] * 60)} Дж, Q₂ = ${Math.round(r.P[1] * 60)} Дж ${lang !== 'kk' ? 'за 1 мин' : '1 минутта'}`;
   });
   onTheme(redraw);
   const anim = animator(c, dt => { const r = calc(), k = 220; if (mode === 0) ph[0] += dt * r.It * k; else { ph[0] += dt * r.I[0] * k; ph[1] += dt * r.I[1] * k; ph[2] += dt * r.It * k; } redraw(); });

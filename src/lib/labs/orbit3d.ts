@@ -9,6 +9,8 @@ const T = {
     hint: 'Серікті 200 км биіктіктен көлденең ұшырамыз. υ₁ ≈ 7,8 км/с кезде шеңбер бойымен айналады, одан көп болса эллипс, ал υ₂ ≈ 11,0 км/с болса Жерден кетеді. Көріністі саусақпен бұрыңыз.' },
   ru: { t: 'Спутник и космические скорости (3D)', v: 'Начальная скорость', fall: 'падает на Землю', circ: 'круговая орбита (≈ υ₁)', ell: 'эллиптическая орбита', esc: 'улетает от Земли (υ ≥ υ₂)', launch: 'Запустить',
     hint: 'Спутник запускают горизонтально с высоты 200 км. При υ₁ ≈ 7,8 км/с он летит по кругу, при большей скорости по эллипсу, а при υ₂ ≈ 11,0 км/с улетает. Поворачивайте вид пальцем.' },
+  en: { t: 'A satellite and cosmic velocities (3D)', v: 'Initial speed', fall: 'falls to the Earth', circ: 'circular orbit (≈ υ₁)', ell: 'elliptical orbit', esc: 'escapes from the Earth (υ ≥ υ₂)', launch: 'Launch',
+    hint: 'The satellite is launched horizontally from a height of 200 km. At υ₁ ≈ 7.8 km/s it flies in a circle, at a higher speed along an ellipse, and at υ₂ ≈ 11.0 km/s it escapes. Rotate the view with your finger.' },
 };
 const GM = 398600, RE = 6371, R0 = RE + 200, SC = 1 / 1000; // км → единицы сцены
 const NT = 4000;

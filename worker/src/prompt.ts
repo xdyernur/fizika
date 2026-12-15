@@ -1,5 +1,5 @@
 // Теория темы для подсказки ИИ и системная инструкция.
-export type Lang = 'kk' | 'ru';
+export type Lang = 'kk' | 'ru' | 'en';
 
 // Markdown темы -> простой текст по разделам (без SVG-рисунков и HTML).
 export function sections(md: string): { title: string; text: string }[] {
@@ -50,7 +50,9 @@ export function pickTheory(secs: { title: string; text: string }[], question: st
 export function systemPrompt(lang: Lang, topicTitle: string, theory: string): string {
   const langRule = lang === 'kk'
     ? 'Answer in the language of the student\'s last message: Kazakh (қазақ тілі) or Russian. If it is unclear, answer in Kazakh.'
-    : 'Answer in the language of the student\'s last message: Russian or Kazakh. If it is unclear, answer in Russian.';
+    : lang === 'en'
+      ? 'Answer in the language of the student\'s last message: English, Russian or Kazakh. If it is unclear, answer in English.'
+      : 'Answer in the language of the student\'s last message: Russian or Kazakh. If it is unclear, answer in Russian.';
   return `You are "Aqyl AI", the AI helper of the free physics learning site "Общая физика" (Kazakh: "Жалпы физика") for high-school students and first-year university students in Kazakhstan.
 Do not greet and do not introduce yourself in answers. Only if asked who you are, say you are Aqyl AI, the helper of the site "Общая физика".
 Current topic: "${topicTitle}".

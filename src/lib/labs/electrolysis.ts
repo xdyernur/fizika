@@ -8,6 +8,8 @@ const T = {
     hint: 'CuSO₄ ерітіндісінде оң Cu²⁺ иондары катодқа, теріс SO₄²⁻ иондары анодқа қозғалады. Катодта мыс шөгеді. Фарадейдің бірінші заңы: m = kIt, мұнда мыс үшін k = M/(nF) = 3,3·10⁻⁷ кг/Кл. Мұнда 1 секунд 1 минутқа тең.' },
   ru: { t: 'Электролиз: медь оседает на катоде', I: 'Сила тока I', cat: 'катод (−)', an: 'анод (+)', min: 'мин',
     hint: 'В растворе CuSO₄ положительные ионы Cu²⁺ движутся к катоду, отрицательные SO₄²⁻ к аноду. На катоде оседает медь. Первый закон Фарадея: m = kIt, для меди k = M/(nF) = 3,3·10⁻⁷ кг/Кл. Здесь 1 секунда равна 1 минуте.' },
+  en: { t: 'Electrolysis: copper deposits on the cathode', I: 'Current I', cat: 'cathode (−)', an: 'anode (+)', min: 'min',
+    hint: 'In a CuSO₄ solution, positive Cu²⁺ ions move to the cathode and negative SO₄²⁻ ions to the anode. Copper deposits on the cathode. Faraday’s first law: m = kIt; for copper k = M/(nF) = 3.3·10⁻⁷ kg/C. Here 1 second equals 1 minute.' },
 };
 const K = 3.3e-7, SPEED = 60; // кг/Кл; симулированных секунд за 1 с
 
