@@ -232,20 +232,37 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         }) }, L.tgConnect);
         return show(b, priv());
       }
-      const hours = [0, 16, 17, 18, 19, 20, 21];
-      const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': L.tgHour, style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px' }, ...hours.map(x => {
-        const on = st.hour === x;
-        const btn = h('button', { type: 'button', role: 'radio', class: on ? 'on' : '', 'aria-checked': String(on), onclick: async () => {
-          try { st = await T.tgSet(x, lang); draw(); msg.className = 'msg ok'; msg.textContent = L.saved; } catch (e) { fail(e); }
-        } }, x ? `${x}:00` : L.tgOffH);
-        return btn;
-      }));
+      // Своё время (шаг 15 минут) и дни недели. Все дни сняты — напоминания выключены.
+      const p2 = (n: number) => String(n).padStart(2, '0');
+      const time = h('input', { class: 'inp', type: 'time', step: 900, value: `${p2(Math.floor(st.min / 60))}:${p2(st.min % 60)}`, 'aria-label': L.tgTime, style: 'max-width:160px' });
+      let days = st.days;
+      const dayBtns = (L.tgDayN as string).split(',').map((n, i) => {
+        const b = h('button', { type: 'button', role: 'checkbox', 'aria-label': n }, n);
+        b.addEventListener('click', () => { days ^= 1 << i; mark(); });
+        return b;
+      });
+      const note = h('p', { class: 'note' });
+      const mark = () => {
+        dayBtns.forEach((b, i) => { const on = !!(days & (1 << i)); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+        note.textContent = days ? '' : L.tgNoDays;
+      };
+      const daysEl = h('div', { class: 'seg', role: 'group', 'aria-label': L.tgDays, style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px' }, ...dayBtns);
+      const quick = (label: string, v: number) => h('button', { type: 'button', class: 'linkb', onclick: () => { days = v; mark(); } }, label);
+      const sv = h('button', { class: 'btn', type: 'button', onclick: () => busy(sv, async () => {
+        const [hh, mm] = (time.value || '19:00').split(':').map(Number);
+        const min = (Math.round(((hh || 0) * 60 + (mm || 0)) / 15) * 15) % 1440;
+        try { st = await T.tgSet(min, days, lang); draw(); msg.className = 'msg ok'; msg.textContent = st.days ? L.saved : L.tgNoDays; } catch (e) { fail(e); }
+      }) }, L.save);
+      mark();
       const off = h('button', { class: 'btn ghost danger', type: 'button', onclick: () => {
         if (!confirm(L.tgOffQ)) return;
-        busy(off, async () => { try { await T.tgUnlink(); st = { linked: false, hour: 19, lang: '' }; draw(); msg.className = 'msg ok'; msg.textContent = L.tgDone; } catch (e) { fail(e); } });
+        busy(off, async () => { try { await T.tgUnlink(); st = { linked: false, min: 1140, days: 127, lang: '' }; draw(); msg.className = 'msg ok'; msg.textContent = L.tgDone; } catch (e) { fail(e); } });
       } }, L.tgOff);
       show(h('p', {}, h('span', { class: 'tag ok' }, L.tgOn), ' ', h('a', { href: `https://t.me/${T.TG_BOT}`, target: '_blank', rel: 'noopener noreferrer' }, '@' + T.TG_BOT)),
-        h('p', { class: 'note' }, L.tgHour), seg, off, priv());
+        h('p', { class: 'note' }, L.tgHour),
+        h('label', { class: 'fld' }, L.tgTime, time),
+        h('div', { class: 'fld' }, L.tgDays, daysEl, h('div', { class: 'row', style: 'gap:14px' }, quick(L.tgEvery, 127), quick(L.tgWork, 31), quick(L.tgNone, 0))),
+        note, sv, off, priv());
     };
     draw();
   }

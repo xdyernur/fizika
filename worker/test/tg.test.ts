@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCmd, almatyDay, almatyHour, okHour, hookSecret, T } from '../src/tgcore.ts';
+import { parseCmd, almatyDay, almatyHour, almatyMin, almatyWeekday, okTime, hookSecret, T } from '../src/tgcore.ts';
 
 test('parseCmd: start with code, stop, anything else = help', () => {
   assert.deepEqual(parseCmd('/start AbCd2345EfGh6789'), { k: 'start', code: 'AbCd2345EfGh6789' });
@@ -19,9 +19,16 @@ test('Almaty time is UTC+5', () => {
   assert.equal(almatyHour(Date.UTC(2026, 11, 15, 14, 0)), 19);
 });
 
-test('okHour accepts 0 (off) and 16..21 only', () => {
-  for (const h of [0, 16, 19, 21]) assert.ok(okHour(h));
-  for (const h of [15, 22, '19', -1, 19.5, null]) assert.ok(!okHour(h));
+test('Almaty minute of day and weekday (0 = Monday)', () => {
+  const t = Date.UTC(2026, 11, 15, 14, 45); // вторник 19:45 в Алматы
+  assert.equal(almatyMin(t), 19 * 60 + 45);
+  assert.equal(almatyWeekday(t), 1);
+  assert.equal(almatyWeekday(Date.UTC(2026, 11, 20, 20, 0)), 0); // вс 20:00 UTC = пн 01:00 Алматы
+});
+
+test('okTime: minutes in 15-min steps, days bitmask 0..127', () => {
+  assert.ok(okTime(0, 0)); assert.ok(okTime(19 * 60 + 45, 127)); assert.ok(okTime(1425, 2));
+  for (const [m, d] of [[10, 1], [1440, 1], [-15, 1], ['600', 1], [600, 128], [600, -1], [600, 1.5]]) assert.ok(!okTime(m, d));
 });
 
 test('hook secret is stable, token-dependent and Telegram-safe', async () => {
