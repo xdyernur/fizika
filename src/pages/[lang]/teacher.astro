@@ -217,7 +217,7 @@ const tps = topics.map(x => ({ n: x.n, t: x[lang], ready: !!x.ready }));
         const avg = Math.round(rs.reduce((s, r) => s + (r.best / r.total) * 100, 0) / rs.length);
         const qs = new Map<string, { cl: string; i: number; k: number; n: number }>();
         const per: Record<string, number> = {};
-        rs.forEach(r => { if (Array.isArray(r.w) && r.cl) { per[r.cl] = (per[r.cl] || 0) + 1; r.w.forEach((i: number) => { const key = `${r.cl}-${i}`; const q = qs.get(key) || { cl: r.cl, i, k: 0, n: 0 }; q.k++; qs.set(key, q); }); } });
+        rs.forEach(r => { if (Array.isArray(r.w) && ['kk', 'ru', 'en'].includes(r.cl)) { per[r.cl] = (per[r.cl] || 0) + 1; r.w.forEach((i: number) => { if (!Number.isInteger(i) || i < 0 || i >= 60) return; const key = `${r.cl}-${i}`; const q = qs.get(key) || { cl: r.cl, i, k: 0, n: 0 }; q.k++; qs.set(key, q); }); } });
         qs.forEach(q => (q.n = per[q.cl]));
         return { t, avg, cnt: rs.length, qs: [...qs.values()].sort((x, y) => y.k / y.n - x.k / x.n || y.k - x.k).slice(0, 5) };
       }).filter(Boolean).sort((x: any, y: any) => x.avg - y.avg).slice(0, 6) as any[];
