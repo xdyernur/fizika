@@ -5,8 +5,13 @@ export type L = 'kk' | 'ru';
 const ALMATY = 5 * 3600_000;
 export const almatyDay = (t = Date.now()) => new Date(t + ALMATY).toISOString().slice(0, 10);
 export const almatyHour = (t = Date.now()) => new Date(t + ALMATY).getUTCHours();
-export const HOURS = [16, 17, 18, 19, 20, 21];
-export const okHour = (h: unknown) => h === 0 || (typeof h === 'number' && HOURS.includes(h)); // 0 = не напоминать
+export const almatyMin = (t = Date.now()) => { const d = new Date(t + ALMATY); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+export const almatyWeekday = (t = Date.now()) => (new Date(t + ALMATY).getUTCDay() + 6) % 7; // 0 = понедельник … 6 = воскресенье
+export const DEF_MIN = 19 * 60, ALL_DAYS = 127;
+// Время: минуты от полуночи, кратно 15. Дни: биты 0–127 (0 = напоминания выключены).
+export const okTime = (min: unknown, days: unknown) =>
+  Number.isInteger(min) && (min as number) >= 0 && (min as number) < 1440 && (min as number) % 15 === 0
+  && Number.isInteger(days) && (days as number) >= 0 && (days as number) <= 127;
 
 // ---------- Тексты бота ----------
 export const T = {

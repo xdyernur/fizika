@@ -14,10 +14,11 @@ async function call(path: string, body: unknown): Promise<any> {
   if (!r.ok) throw Object.assign(new Error(j?.error || 'net'), { code: j?.error || 'net' });
   return j;
 }
-export interface TgStatus { linked: boolean; hour: number; lang: string }
+// min — минуты от полуночи (Алматы, шаг 15); days — биты дней недели: 1 = пн … 64 = вс, 0 = выкл.
+export interface TgStatus { linked: boolean; min: number; days: number; lang: string }
 export const tgStatus = (): Promise<TgStatus> => call('/tg/me', { act: 'status' });
 export const tgLink = (lang: string): Promise<{ url: string }> => call('/tg/me', { act: 'link', lang });
-export const tgSet = (hour: number, lang: string): Promise<TgStatus> => call('/tg/me', { act: 'set', hour, lang });
+export const tgSet = (min: number, days: number, lang: string): Promise<TgStatus> => call('/tg/me', { act: 'set', min, days, lang });
 export const tgUnlink = () => call('/tg/me', { act: 'unlink' });
 export const tgNews = (kk: string, ru: string): Promise<{ sent: number }> => call('/tg/news', { kk, ru });
 export const tgAnswered = (code: string, id: string) => call('/tg/answered', { code, id }).catch(() => {});

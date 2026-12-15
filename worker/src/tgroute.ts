@@ -1,11 +1,11 @@
 // Маршруты Telegram в Worker. Сайт шлёт запросы с токеном входа Firebase; бот — вебхук с секретным заголовком.
 //   POST /tg/hook                       — сообщения боту (только от Telegram, проверяем X-Telegram-Bot-Api-Secret-Token)
-//   POST /tg/me   { act: 'status' | 'link' | 'set' | 'unlink' | 'seen', hour?, lang? }
+//   POST /tg/me   { act: 'status' | 'link' | 'set' | 'unlink' | 'seen', min?, days?, lang? }
 //   POST /tg/news { kk, ru }            — только админ: разослать объявление
 //   POST /tg/answered { code, id }      — только учитель этого класса: «учитель ответил на ваш вопрос»
 import { verifyIdToken } from './auth';
 import { canUseAi, restGet } from './access';
-import { hookSecret, okHour, sha } from './tgcore';
+import { hookSecret, okTime, sha } from './tgcore';
 import type { Tg, TgEnv } from './tg';
 import { adminHashes } from '../../src/lib/admin';
 
@@ -45,8 +45,8 @@ export async function tgRoute(req: Request, env: TgVars, path: string, out: Out)
       case 'seen': await s.seen(user.uid); return out({ ok: true });
       case 'unlink': await s.unlink(user.uid); return out({ ok: true });
       case 'set':
-        if (!okHour(b.hour)) return out({ error: 'bad' }, 400);
-        return out(await s.setPrefs(user.uid, b.hour, lang));
+        if (!okTime(b.min, b.days)) return out({ error: 'bad' }, 400);
+        return out(await s.setPrefs(user.uid, b.min, b.days, lang));
       case 'link': {
         // Подключать могут те, у кого есть доступ к сайту (как и к Aqyl AI).
         if (!(await canUseAi(user.uid, restGet(env.FIREBASE_PROJECT, token)).catch(() => false))) return out({ error: 'access' }, 403);

@@ -11,8 +11,8 @@ import { DurableObject } from 'cloudflare:workers';
 
 export interface TgEnv { TG_TOKEN?: string; TG_BOT: string; TG_HOOK_URL: string; SITE_URL: string }
 
-import { T, almatyDay, almatyHour, parseCmd, rnd, sha, hookSecret, type L } from './tgcore';
-export { okHour, sha, hookSecret } from './tgcore';
+import { T, almatyDay, almatyMin, almatyWeekday, DEF_MIN, ALL_DAYS, parseCmd, rnd, sha, hookSecret, type L } from './tgcore';
+export { okTime, sha, hookSecret } from './tgcore';
 
 const CODE_TTL = 10 * 60_000;
 const BATCH = 25; // сообщений за один запуск (лимит бесплатного плана — 50 внешних запросов)
@@ -24,6 +24,13 @@ export class Tg extends DurableObject<TgEnv> {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS links (uid TEXT PRIMARY KEY, chat INTEGER NOT NULL, lang TEXT NOT NULL, hour INTEGER NOT NULL, seen TEXT NOT NULL DEFAULT '', sent TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL)`);
+    // v2: своё время (минуты от полуночи по Алматы, шаг 15) и дни недели (биты: 1 = пн … 64 = вс; 0 = выкл).
+    const cols = this.sql.exec<{ name: string }>('PRAGMA table_info(links)').toArray().map(c => c.name);
+    if (!cols.includes('min')) {
+      this.sql.exec('ALTER TABLE links ADD COLUMN min INTEGER NOT NULL DEFAULT -1');
+      this.sql.exec('ALTER TABLE links ADD COLUMN days INTEGER NOT NULL DEFAULT 127');
+      this.sql.exec('UPDATE links SET min = CASE WHEN hour > 0 THEN hour * 60 ELSE 1140 END, days = CASE WHEN hour > 0 THEN 127 ELSE 0 END WHERE min = -1');
+    }
     this.sql.exec('CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, uid TEXT NOT NULL, lang TEXT NOT NULL, until INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS queue (id INTEGER PRIMARY KEY AUTOINCREMENT, chat INTEGER NOT NULL, text TEXT NOT NULL, url TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
@@ -39,11 +46,12 @@ export class Tg extends DurableObject<TgEnv> {
     return code;
   }
   status(uid: string) {
-    const r = this.one<{ hour: number; lang: string }>('SELECT hour, lang FROM links WHERE uid = ?', uid);
-    return r ? { linked: true, hour: r.hour, lang: r.lang } : { linked: false, hour: 19, lang: '' };
+    const r = this.one<{ min: number; days: number; lang: string }>('SELECT min, days, lang FROM links WHERE uid = ?', uid);
+    return r ? { linked: true, min: r.min, days: r.days, lang: r.lang } : { linked: false, min: DEF_MIN, days: ALL_DAYS, lang: '' };
   }
-  setPrefs(uid: string, hour: number, lang?: L) {
-    this.sql.exec('UPDATE links SET hour = ?, lang = COALESCE(?, lang) WHERE uid = ?', hour, lang ?? null, uid);
+  setPrefs(uid: string, min: number, days: number, lang?: L) {
+    // Время поменяли — сегодняшнее напоминание снова возможно (если новый час ещё впереди).
+    this.sql.exec("UPDATE links SET min = ?, days = ?, sent = '', lang = COALESCE(?, lang) WHERE uid = ?", min, days, lang ?? null, uid);
     return this.status(uid);
   }
   unlink(uid: string) { this.sql.exec('DELETE FROM links WHERE uid = ?', uid); }
@@ -59,9 +67,9 @@ export class Tg extends DurableObject<TgEnv> {
       this.sql.exec('DELETE FROM codes WHERE code = ?', c.code);
       if (!r || r.until < Date.now()) return this.say(chat, T[lg].badCode);
       const lang = (r.lang === 'ru' ? 'ru' : 'kk') as L;
-      const old = this.one<{ hour: number }>('SELECT hour FROM links WHERE uid = ?', r.uid);
-      this.sql.exec('INSERT OR REPLACE INTO links (uid, chat, lang, hour, seen, sent, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        r.uid, chat, lang, old?.hour ?? 19, '', '', Date.now());
+      const old = this.one<{ min: number; days: number }>('SELECT min, days FROM links WHERE uid = ?', r.uid);
+      this.sql.exec('INSERT OR REPLACE INTO links (uid, chat, lang, hour, min, days, seen, sent, at) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?)',
+        r.uid, chat, lang, old?.min ?? DEF_MIN, old?.days ?? ALL_DAYS, '', '', Date.now());
       return this.say(chat, T[lang].linked);
     }
     const mine = this.one<{ lang: string }>('SELECT lang FROM links WHERE chat = ?', chat);
@@ -70,12 +78,13 @@ export class Tg extends DurableObject<TgEnv> {
     return this.say(chat, T[lang].help);
   }
 
-  // Ставит напоминания тем, у кого сейчас выбранный час и кто сегодня ещё не занимался.
+  // Ставит напоминания тем, у кого наступило выбранное время в выбранный день и кто сегодня ещё не занимался.
+  // Cron срабатывает каждые 15 минут; берём всех, чьё время попало в последние 15 минут.
   remindNow(now = Date.now()) {
-    const day = almatyDay(now), hour = almatyHour(now);
+    const day = almatyDay(now), m = almatyMin(now), bit = 1 << almatyWeekday(now);
     this.sql.exec("DELETE FROM kv WHERE k LIKE 'a:%' AND v < ?", almatyDay(now - 60 * 86400_000));
     const rows = this.sql.exec<{ uid: string; chat: number; lang: string }>(
-      'SELECT uid, chat, lang FROM links WHERE hour = ? AND seen != ? AND sent != ?', hour, day, day).toArray();
+      'SELECT uid, chat, lang FROM links WHERE min <= ? AND min > ? AND (days & ?) != 0 AND seen != ? AND sent != ?', m, m - 15, bit, day, day).toArray();
     for (const r of rows) {
       this.sql.exec('UPDATE links SET sent = ? WHERE uid = ?', day, r.uid);
       this.enqueue(r.chat, T[r.lang === 'ru' ? 'ru' : 'kk'].remind, this.env.SITE_URL + (r.lang === 'ru' ? 'ru/' : 'kk/'));

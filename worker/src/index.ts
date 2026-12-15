@@ -205,6 +205,6 @@ export default {
     await lim.refund(user.uid);
     return out({ error: 'busy' }, 503);
   },
-  // Раз в час: напоминания тем, у кого сейчас выбранный час (по Алматы).
+  // Каждые 15 минут: напоминания тем, у кого наступило выбранное время (по Алматы).
   async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext) { ctx.waitUntil(tgCron(env)); },
 } satisfies ExportedHandler<Env>;
