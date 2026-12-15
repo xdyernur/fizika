@@ -1,6 +1,7 @@
 ---
 // Страница теории темы. lang — язык интерфейса, cl — язык содержимого (см. lib/langs.ts).
 import Base from '../../layouts/Base.astro';
+import AskTeacher from '../AskTeacher.astro';
 import TopicHead from '../TopicHead.astro';
 import Labs from '../Labs.astro';
 import { topics, t, pad, type Lang } from '../../lib/topics';
@@ -34,6 +35,7 @@ const H = (m: number, k = '') => tHref(base, lang, cl, m, k);
     </details>
     <article class="theory" lang={cl}>
       <Content />
+      <AskTeacher lang={lang} n={n} />
       <div class="pager">
         {prev ? <a class="btn ghost" href={H(prev.n)}>← {L.prev}</a> : <span />}
         {hasP
