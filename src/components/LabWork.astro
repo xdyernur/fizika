@@ -1,0 +1,23 @@
+---
+// Лабораторная работа во вкладке «Тренировка» (только для тем, где она есть). На тест не влияет.
+import { LW_TOPICS } from '../lib/labwork/topics';
+import type { Lang } from '../lib/topics';
+interface Props { lang: Lang; n: number }
+const { lang, n } = Astro.props;
+const on = LW_TOPICS.includes(n);
+---
+{on && <div class="lab lw" data-lw={n} data-lang={lang} lang={lang}></div>}
+{on && <script>
+  const el = document.querySelector<HTMLElement>('.lw[data-lw]');
+  if (el) {
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      Promise.all([import('../lib/labwork/engine'), import('../lib/labwork/defs')]).then(([e, d]) => {
+        const n = Number(el.dataset.lw), lang = el.dataset.lang === 'ru' ? 'ru' : 'kk';
+        e.mount(el, d.defs[n], lang, `labwork-${lang}-${n}`);
+      }).catch(err => { console.error('labwork', err); el.remove(); });
+    }, { rootMargin: '400px' });
+    io.observe(el);
+  }
+</script>}

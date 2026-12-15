@@ -316,7 +316,7 @@ details.ex[open] { padding-bottom: 12px; }
 @media (max-width: 560px) { .ai-box { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } .ai-fab { right: 12px; bottom: 12px; width: 52px; height: 52px; } }
 
 /* Блоки «Лаборатория» (анимации в теме) */
-.theory .lab { margin: 1.6em 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 12px; line-height: 1.5; min-height: 120px; }
+.theory .lab, .lab.lw { margin: 1.6em 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 12px; line-height: 1.5; min-height: 120px; }
 .lab-k { font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--or-tx); }
 .lab-t { font-weight: 700; font-size: 19px; margin-top: -6px; }
 .lab canvas { display: block; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; touch-action: pan-y; }
@@ -653,3 +653,20 @@ a.sr-i:hover, a.sr-i:focus-visible { background: var(--bg); outline: none; }
 .dy-done[hidden] { display: none; }
 .dy-again > summary { cursor: pointer; color: var(--c); font-weight: 600; }
 .daily .q { margin-top: 10px; }
+
+/* Лабораторные работы во вкладке «Тренировка» */
+.lab.lw { margin: 28px 0 8px; }
+.lw .lab-stage canvas, .lw-plot canvas { display: block; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.lw-p { margin: 0; font-size: 15px; }
+.lw-steps summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.lw-steps ol { margin: 6px 0 0; padding-left: 1.3em; font-size: 15px; }
+.lw-msg { margin: 0; color: var(--bad-tx); font-size: 14px; } .lw-msg:empty { display: none; }
+.lw-tw { overflow-x: auto; }
+.lw-tab { border-collapse: collapse; width: 100%; background: var(--card); font-size: 14px; }
+.lw-tab th, .lw-tab td { border: 1px solid var(--line2); padding: 6px 8px; text-align: center; white-space: nowrap; }
+.lw-tab th { background: var(--c2); font-weight: 600; }
+.lw-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.lw-box p { margin: 6px 0 10px; }
+.lw-box .opts { display: grid; gap: 8px; }
+.lw .fb.yes { color: var(--ok-tx); } .lw .fb.no { color: var(--bad-tx); }
+.lw-done { margin: 0; font-weight: 700; color: var(--ok-tx); }

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Practice from '../Practice.astro';
 import TopicHead from '../TopicHead.astro';
+import LabWork from '../LabWork.astro';
 import { topics, t, pad, type Lang } from '../../lib/topics';
 import { tHref } from '../../lib/langs';
 const sets = import.meta.glob('../../data/practice/*.json', { eager: true }) as Record<string, any>;
@@ -16,4 +17,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="pbar" slot="bar"><i id="ansBar"></i></div>
   <TopicHead lang={lang} cl={cl} n={n} tab="practice" />
   <div lang={cl}><Practice data={data} lang={lang} storeKey={`practice-${cl}-${n}`} testHref={tHref(base, lang, cl, n, 'test/')} /></div>
+  <LabWork lang={cl} n={n} />
 </Base>
